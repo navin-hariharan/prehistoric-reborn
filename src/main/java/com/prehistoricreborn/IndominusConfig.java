@@ -50,6 +50,17 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue DREX_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue DREX_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue DREX_ARMOR;
+    private static final ModConfigSpec.BooleanValue RAPHUS_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue RAPHUS_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue RAPHUS_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue RAPHUS_BEAK_CRUSH;
+    private static final ModConfigSpec.BooleanValue RAPHUS_HOOK_TOSS;
+    private static final ModConfigSpec.BooleanValue RAPHUS_FEATHER_DISPLAY;
+    private static final ModConfigSpec.BooleanValue RAPHUS_CLUMSY_CHARGE;
+    private static final ModConfigSpec.BooleanValue RAPHUS_FRUIT_LURE;
+    private static final ModConfigSpec.DoubleValue RAPHUS_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue RAPHUS_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue RAPHUS_ARMOR;
     private static final ModConfigSpec.BooleanValue VREX_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue VREX_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue VREX_NATURAL_BREEDING;
@@ -326,6 +337,15 @@ public final class IndominusConfig {
     private static final ModConfigSpec.BooleanValue DIPLO_WARNING_CRACK;
     private static final ModConfigSpec.BooleanValue DIPLO_SWEEP_FEEDING;
     private static final ModConfigSpec.BooleanValue DIPLO_HATCHLINGS_HIDE;
+    private static final ModConfigSpec.BooleanValue ANKYDOC_NATURAL_BREEDING;
+    private static final ModConfigSpec.DoubleValue ANKYDOC_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue ANKYDOC_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue ANKYDOC_ARMOR;
+    private static final ModConfigSpec.BooleanValue ANKYDOC_CLUB_BREAKS_BONES;
+    private static final ModConfigSpec.BooleanValue ANKYDOC_SPIKES;
+    private static final ModConfigSpec.DoubleValue ANKYDOC_SPIKE_DAMAGE;
+    private static final ModConfigSpec.BooleanValue ANKYDOC_WARNING_SWING;
+    private static final ModConfigSpec.BooleanValue ANKYDOC_GROUND_SHAKE;
     private static final ModConfigSpec.BooleanValue MAMEN_NATURAL_BREEDING;
     private static final ModConfigSpec.DoubleValue MAMEN_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue MAMEN_ATTACK_DAMAGE;
@@ -525,6 +545,21 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue DIMETRO_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue DIMETRO_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue DIMETRO_ARMOR;
+    // [spinoraptor]
+    private static final ModConfigSpec.BooleanValue SPINOR_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue SPINOR_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue SPINOR_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue SPINOR_PACK_CALLS;
+    private static final ModConfigSpec.BooleanValue SPINOR_FISHING;
+    private static final ModConfigSpec.BooleanValue SPINOR_SAIL_DISPLAY;
+    private static final ModConfigSpec.BooleanValue SPINOR_SICKLE_CLAWS;
+    private static final ModConfigSpec.BooleanValue SPINOR_TOUGH_HIDE;
+    private static final ModConfigSpec.BooleanValue SPINOR_SOCIAL_NEEDS;
+    private static final ModConfigSpec.DoubleValue SPINOR_LONELY_MINUTES;
+    private static final ModConfigSpec.BooleanValue SPINOR_BREAK_OUT;
+    private static final ModConfigSpec.DoubleValue SPINOR_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue SPINOR_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue SPINOR_ARMOR;
     private static final ModConfigSpec.BooleanValue FOOD_CHAIN;
     private static final ModConfigSpec.BooleanValue FC_HUNT_VANILLA;
     private static final ModConfigSpec.BooleanValue FC_FIGHT_HOSTILES;
@@ -604,6 +639,24 @@ public final class IndominusConfig {
         DREX_MAX_HEALTH = b.comment("Max health of an adult (the biggest animal in the mod).").defineInRange("maxHealth", 220.0D, 20.0D, 2000.0D);
         DREX_ATTACK_DAMAGE = b.comment("Bite damage (grab-bite x1.6, grip x0.2 per squeeze).").defineInRange("attackDamage", 18.0D, 1.0D, 200.0D);
         DREX_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 10.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("raphus_rex");
+        RAPHUS_ATTACK_PLAYERS = b.comment("Whether the Raphus rex (the DodoRex) attacks players.").define("attackPlayers", true);
+        RAPHUS_ATTACK_VILLAGERS = b.comment("Whether it attacks villagers and wandering traders.").define("attackVillagers", true);
+        RAPHUS_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        RAPHUS_BEAK_CRUSH = b.comment("The crushing beak: a raised shield is wrenched aside (disabled for 5 seconds, damaged) and every bite",
+                "grinds the armour it closes on.").define("beakCrush", true);
+        RAPHUS_HOOK_TOSS = b.comment("Whether it hooks smaller creatures (players, villagers, animals up to a sheep) on its beak and flings them.")
+                .define("hookAndToss", true);
+        RAPHUS_FEATHER_DISPLAY = b.comment("The feather display: it puffs up its coat and spreads its wings at a quarry; small creatures nearby",
+                "scatter.").define("featherDisplay", true);
+        RAPHUS_CLUMSY_CHARGE = b.comment("Whether a missed charge makes it overshoot and stumble (a moment to get away).").define("clumsyCharge", true);
+        RAPHUS_FRUIT_LURE = b.comment("The greedy dodo: dropped fruit within 24 blocks draws it off its quarry to gobble it (each lure works",
+                "less well than the last for a few minutes).").define("fruitLure", true);
+        RAPHUS_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140).").defineInRange("maxHealth", 150.0D, 20.0D, 2000.0D);
+        RAPHUS_ATTACK_DAMAGE = b.comment("Beak damage (the hook x1.0, the charge's ram x1.2, stomp x1.0, tail x0.8).")
+                .defineInRange("attackDamage", 15.0D, 1.0D, 200.0D);
+        RAPHUS_ARMOR = b.comment("Natural armor points (feathers, not scales: less than the T. rex's 7).").defineInRange("armor", 5.0D, 0.0D, 30.0D);
         b.pop();
         b.push("vastatosaurus_rex");
         VREX_ATTACK_PLAYERS = b.comment("Whether the Vastatosaurus rex attacks players.").define("attackPlayers", true);
@@ -1194,6 +1247,23 @@ public final class IndominusConfig {
         DIPLO_HATCHLINGS_HIDE = b.comment("Whether hatchlings run for the cover of the trees and, keeping still under the canopy, go unseen by",
                 "hunters until they come close (Walking with Dinosaurs).").define("hatchlingsHide", true);
         b.pop();
+        b.push("ankylodocus");
+        ANKYDOC_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        ANKYDOC_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140, the Diplodocus 220, the Brachiosaurus 300): the largest",
+                "bioengineered species.").defineInRange("maxHealth", 320.0D, 10.0D, 4000.0D);
+        ANKYDOC_ATTACK_DAMAGE = b.comment("Tail club damage (the club x1.9, the thick of the tail sweeping past x0.5, the rear-up stomp x1.6;",
+                "a hatchling x0.15).").defineInRange("attackDamage", 16.0D, 1.0D, 200.0D);
+        ANKYDOC_ARMOR = b.comment("Natural armor points (the T. rex has 7, the Ankylosaurus 16): osteoderm chainmail.")
+                .defineInRange("armor", 18.0D, 0.0D, 30.0D);
+        ANKYDOC_CLUB_BREAKS_BONES = b.comment("Whether the tail club gives what it strikes a Broken Bone (slower, weaker jumps; each blow deepens",
+                "it) and makes a big predator stagger.").define("clubBreaksBones", true);
+        ANKYDOC_SPIKES = b.comment("Whether whatever bites or claws at it up close is hurt by its spikes (a predator bleeds).").define("spikes", true);
+        ANKYDOC_SPIKE_DAMAGE = b.comment("Damage the spikes do back (plus 15% of the blow, up to 5 more).")
+                .defineInRange("spikeDamage", 3.0D, 0.0D, 50.0D);
+        ANKYDOC_WARNING_SWING = b.comment("Whether it warns prowling predators off with a swing of its club through the air (ordinary predators",
+                "usually give up; a starving one or a lab hybrid does not).").define("warningSwing", true);
+        ANKYDOC_GROUND_SHAKE = b.comment("Whether an adult's footfalls shake the ground (dust, a camera tremble close by).").define("groundShake", true);
+        b.pop();
         b.push("mamenchisaurus");
         MAMEN_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
         MAMEN_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140, the Diplodocus 220, the Brachiosaurus 300).")
@@ -1479,6 +1549,33 @@ public final class IndominusConfig {
         DIMETRO_ATTACK_DAMAGE = b.comment("Bite damage (up to 15 % more when it is warmed up, 30 % less when cold; a hatchling x0.15).")
                 .defineInRange("attackDamage", 9.0D, 1.0D, 200.0D);
         DIMETRO_ARMOR = b.comment("Natural armor points (the T. rex has 7).").defineInRange("armor", 3.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("spinoraptor");
+        SPINOR_ATTACK_PLAYERS = b.comment("Whether the Spinoraptor (a lab hybrid: it attacks everything it sees) hunts players.")
+                .define("attackPlayers", true);
+        SPINOR_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        SPINOR_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        SPINOR_PACK_CALLS = b.comment("Whether one that finds prey (or is attacked) barks, and every other Spinoraptor within 48 blocks",
+                "barks back and joins the hunt.").define("packCalls", true);
+        SPINOR_FISHING = b.comment("Whether it wades into rivers and lakes and snaps fish out of the water (Evolution: a piscivore).")
+                .define("fishing", true);
+        SPINOR_SAIL_DISPLAY = b.comment("Whether it turns side-on and raises its flushed sail at a player or a big animal before it attacks.")
+                .define("sailDisplay", true);
+        SPINOR_SICKLE_CLAWS = b.comment("Whether its pounce leaves a bleeding wound (Laceration) from the sickle claws; milk cures it.")
+                .define("sickleClaws", true);
+        SPINOR_TOUGH_HIDE = b.comment("The toughened hide (the Tacano embryo that could not be subdued): immune to slowness, weakness,",
+                "poison, nausea, blindness, darkness, mining fatigue and dinosaur venom; arrows and missiles do 40 % less.")
+                .define("toughHide", true);
+        SPINOR_SOCIAL_NEEDS = b.comment("Whether it needs its kind (Evolution: a group of 2-4): content with others close by (it heals a",
+                "little faster), agitated when kept alone - it calls, roams to find them and breaks out of its pen.").define("socialNeeds", true);
+        SPINOR_LONELY_MINUTES = b.comment("Minutes alone (no other Spinoraptor within 32 blocks) before it grows agitated.")
+                .defineInRange("lonelyMinutes", 3.0D, 0.25D, 120.0D);
+        SPINOR_BREAK_OUT = b.comment("Whether an agitated one smashes through fences, fence gates and glass (mobGriefing must be on).")
+                .define("breakOut", true);
+        SPINOR_MAX_HEALTH = b.comment("Max health of an adult (the Velociraptor has 30, the Indoraptor 90, the Spinosaurus 150).")
+                .defineInRange("maxHealth", 80.0D, 10.0D, 2000.0D);
+        SPINOR_ATTACK_DAMAGE = b.comment("Bite damage (the claws x0.8, the pounce x1.4).").defineInRange("attackDamage", 11.0D, 1.0D, 200.0D);
+        SPINOR_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 5.0D, 0.0D, 30.0D);
         b.pop();
         b.push("oviraptor");
         OVI_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own, build a nest and lay eggs.")
@@ -1768,6 +1865,52 @@ public final class IndominusConfig {
 
     public static double distortusArmor() {
         return getD(DREX_ARMOR, 10.0D);
+    }
+
+    // ---- [raphus_rex]
+
+    public static boolean raphusAttackPlayers() {
+        return get(RAPHUS_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean raphusAttackVillagers() {
+        return get(RAPHUS_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean raphusNaturalBreeding() {
+        return get(RAPHUS_NATURAL_BREEDING, true);
+    }
+
+    public static boolean raphusBeakCrush() {
+        return get(RAPHUS_BEAK_CRUSH, true);
+    }
+
+    public static boolean raphusHookToss() {
+        return get(RAPHUS_HOOK_TOSS, true);
+    }
+
+    public static boolean raphusFeatherDisplay() {
+        return get(RAPHUS_FEATHER_DISPLAY, true);
+    }
+
+    public static boolean raphusClumsyCharge() {
+        return get(RAPHUS_CLUMSY_CHARGE, true);
+    }
+
+    public static boolean raphusFruitLure() {
+        return get(RAPHUS_FRUIT_LURE, true);
+    }
+
+    public static double raphusMaxHealth() {
+        return getD(RAPHUS_MAX_HEALTH, 150.0D);
+    }
+
+    public static double raphusAttackDamage() {
+        return getD(RAPHUS_ATTACK_DAMAGE, 15.0D);
+    }
+
+    public static double raphusArmor() {
+        return getD(RAPHUS_ARMOR, 5.0D);
     }
 
     public static boolean vrexAttackPlayers() {
@@ -3043,6 +3186,42 @@ public final class IndominusConfig {
         return get(DIPLO_HATCHLINGS_HIDE, true);
     }
 
+    public static boolean ankydocNaturalBreeding() {
+        return get(ANKYDOC_NATURAL_BREEDING, true);
+    }
+
+    public static double ankydocMaxHealth() {
+        return getD(ANKYDOC_MAX_HEALTH, 320.0D);
+    }
+
+    public static double ankydocAttackDamage() {
+        return getD(ANKYDOC_ATTACK_DAMAGE, 16.0D);
+    }
+
+    public static double ankydocArmor() {
+        return getD(ANKYDOC_ARMOR, 18.0D);
+    }
+
+    public static boolean ankydocClubBreaksBones() {
+        return get(ANKYDOC_CLUB_BREAKS_BONES, true);
+    }
+
+    public static boolean ankydocSpikes() {
+        return get(ANKYDOC_SPIKES, true);
+    }
+
+    public static double ankydocSpikeDamage() {
+        return getD(ANKYDOC_SPIKE_DAMAGE, 3.0D);
+    }
+
+    public static boolean ankydocWarningSwing() {
+        return get(ANKYDOC_WARNING_SWING, true);
+    }
+
+    public static boolean ankydocGroundShake() {
+        return get(ANKYDOC_GROUND_SHAKE, true);
+    }
+
     public static boolean mamenNaturalBreeding() {
         return get(MAMEN_NATURAL_BREEDING, true);
     }
@@ -3857,6 +4036,64 @@ public final class IndominusConfig {
 
     public static boolean preyHerdAlarm() {
         return get(PREY_HERD_ALARM, true);
+    }
+
+    // ---- [spinoraptor]
+    public static boolean spinorAttackPlayers() {
+        return get(SPINOR_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean spinorAttackVillagers() {
+        return get(SPINOR_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean spinorNaturalBreeding() {
+        return get(SPINOR_NATURAL_BREEDING, true);
+    }
+
+    public static boolean spinorPackCalls() {
+        return get(SPINOR_PACK_CALLS, true);
+    }
+
+    public static boolean spinorFishing() {
+        return get(SPINOR_FISHING, true);
+    }
+
+    public static boolean spinorSailDisplay() {
+        return get(SPINOR_SAIL_DISPLAY, true);
+    }
+
+    public static boolean spinorSickleClaws() {
+        return get(SPINOR_SICKLE_CLAWS, true);
+    }
+
+    public static boolean spinorToughHide() {
+        return get(SPINOR_TOUGH_HIDE, true);
+    }
+
+    public static boolean spinorSocialNeeds() {
+        return get(SPINOR_SOCIAL_NEEDS, true);
+    }
+
+    /** Ticks alone before it grows agitated ({@code lonelyMinutes} x 1200). */
+    public static int spinorLonelyTicks() {
+        return (int) Math.round(getD(SPINOR_LONELY_MINUTES, 3.0D) * 1200.0D);
+    }
+
+    public static boolean spinorBreakOut() {
+        return get(SPINOR_BREAK_OUT, true);
+    }
+
+    public static double spinorMaxHealth() {
+        return getD(SPINOR_MAX_HEALTH, 80.0D);
+    }
+
+    public static double spinorAttackDamage() {
+        return getD(SPINOR_ATTACK_DAMAGE, 11.0D);
+    }
+
+    public static double spinorArmor() {
+        return getD(SPINOR_ARMOR, 5.0D);
     }
 
     private static boolean get(ModConfigSpec.BooleanValue value, boolean fallback) {

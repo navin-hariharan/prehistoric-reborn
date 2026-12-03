@@ -695,7 +695,7 @@ public class Dreadnoughtus extends SauropodDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Dreadnoughtus)
+    // =========================================================================== sounds (the Dreadnoughtus recordings)
 
     @Override
     protected SoundEvent callSound() {

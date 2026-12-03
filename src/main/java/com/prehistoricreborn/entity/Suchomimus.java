@@ -580,7 +580,7 @@ public class Suchomimus extends IndominusRex {
         this.snapCooldown = tag.getInt("SnapCooldown");
     }
 
-    // =========================================================================== sounds (Dinopark's Suchomimus)
+    // =========================================================================== sounds (the Suchomimus recordings)
 
     @Override
     @Nullable

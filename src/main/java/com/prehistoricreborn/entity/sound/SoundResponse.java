@@ -50,6 +50,7 @@ public enum SoundResponse {
             Map.entry("pachycephalosaurus", STAND_GROUND),
             Map.entry("brachiosaurus", STAND_GROUND),
             Map.entry("diplodocus", STAND_GROUND),
+            Map.entry("ankylodocus", STAND_GROUND),
             Map.entry("apatosaurus", STAND_GROUND),
             Map.entry("mamenchisaurus", STAND_GROUND),
             Map.entry("camarasaurus", STAND_GROUND),

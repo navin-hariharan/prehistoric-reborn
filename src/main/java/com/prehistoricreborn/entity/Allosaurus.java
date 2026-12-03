@@ -744,7 +744,7 @@ public class Allosaurus extends IndominusRex {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Allosaurus)
+    // =========================================================================== sounds (the Allosaurus recordings)
 
     @Override
     @Nullable

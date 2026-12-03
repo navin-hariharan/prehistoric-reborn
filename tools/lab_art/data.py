@@ -1,4 +1,4 @@
-"""Data of the genetics lab (Dinopark's egg chain): crafting recipes, loot tables, the pickaxe tag, sound definitions
+"""Data of the genetics lab (the egg chain): crafting recipes, loot tables, the pickaxe tag, sound definitions
 and English text.
 
 usage (from the repository root):  python tools/lab_art/data.py
@@ -51,7 +51,7 @@ def shapeless(name, items, count=1, category='misc'):
 I, C, G, GP, R, N = mc('iron_ingot'), mc('copper_ingot'), mc('glass'), mc('glass_pane'), mc('redstone'), mc('iron_nugget')
 O, P, K, T = mc('observer'), mc('piston'), mc('comparator'), pr('empty_test_tube')
 
-# Dinopark's recipes, with vanilla parts where it used its computer parts (circuits, screens, disc readers, keyboards)
+# The original recipes, with vanilla parts where they used computer parts (circuits, screens, disc readers, keyboards)
 RECIPES = [
     ('empty_test_tube', 'shaped', ['G', 'G'], {'G': G}, 8),
     ('petri_dish', 'shaped', ['G.G', 'GGG'], {'G': GP}, 4),
@@ -103,7 +103,7 @@ SOUNDS = {
 }
 
 
-# Spinosaurus (Dinopark's recordings, made by tools/sound_tools/library_sounds.py): event -> (files, range, subtitle)
+# Spinosaurus (the sound library's recordings, made by tools/sound_tools/library_sounds.py): event -> (files, range, subtitle)
 SPINO_SOUNDS = {
     'roar': (['roar1', 'roar2'], 112, 'Spinosaurus roars'),
     'call': (['call1'], 112, 'Spinosaurus bellows a challenge'),
@@ -236,6 +236,9 @@ DINOS = {   # id: (name, formula, tameable / owned, a short line)
     'lambeosaurus': ('Lambeosaurus', 'Parasaurolophus + Goat + Llama', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.', 'The hatchet-crested duck-bill, the biggest of them: its herd posts sentinels that stand watch on their hind legs and take turns, two alarm calls - the herd runs from big hunters and mobs small ones - takes to the water, loves berries and flowers. Four colour schemes.'),
     'dimetrodon': ('Dimetrodon', 'Frog + Armadillo + Hoglin', 'Cannot be tamed: lab-grown ones are wild too.', 'The sail-backed synapsid (not a dinosaur): basks side-on to the morning sun, its sail flushing warm - sluggish when cold, fast and fierce when warm; lies in wait at the water\'s edge and in the dark; two kinds of teeth that grip and slice; warns you off with a sail display. Four colour schemes.'),
     'mutadon': ('Mutadon', 'Oviraptor + Phantom + Bat', 'Cannot be tamed: lab-grown ones are wild too.', 'Flying raptor that dives from the sky and carries its prey off.'),
+    'spinoraptor': ('Spinoraptor', 'Spinosaurus + Velociraptor', 'Cannot be tamed: lab-grown ones are wild too.', 'Dr. Wu\'s Spinosaurus x Velociraptor hybrid (Jurassic World Evolution): pack hunter that pounces and pins with its sickle claws, swims and fishes, raises its sail before it attacks, shrugs off slowness, poison and venom; agitated when kept alone. Four colour schemes, one bioluminescent.'),
+    'ankylodocus': ('Ankylodocus', 'Ankylosaurus + Diplodocus', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'The largest lab hybrid (~27 blocks): a Diplodocus in Ankylosaurus armour - a bone-breaking tail club on the end of a whip tail, chainmail osteoderms that turn arrows, spikes that hurt whatever bites it, a warning swing that sends predators off; a gentle plant-eater otherwise. Four colour schemes.'),
+    'raphus_rex': ('Raphus rex', 'T. rex + Chicken', 'Cannot be tamed: lab-grown ones are wild too.', 'The DodoRex (ARK): a feathered T. rex with a dodo\'s hooked beak - it crushes shields and armour, hooks and flings you, puffs up in a feather display, and can\'t resist dropped fruit. Four colour schemes.'),
     'mosasaurus': ('Mosasaurus', 'Dolphin + Guardian + Turtle', 'Cannot be tamed: lab-grown ones are wild too.', 'The giant of the Jurassic World lagoon: never leaves the water, leaps out at prey, drags you under, capsizes boats. Four colour schemes.'),
     'dunkleosteus': ('Dunkleosteus', 'Cod + Guardian + Pufferfish', 'Cannot be tamed: lab-grown ones are wild too.', 'The armoured "bone-head" fish of the Devonian seas: bony blades that cut through armour and smash shields, jaws so fast they suck prey in, an armoured front and a soft rear; lies in wait and lunges, bites through boats, coughs up bones. Suffocates on land. Four colour schemes.'),
     'baryonyx': ('Baryonyx', 'Chicken + Salmon + Turtle', 'Cannot be tamed: lab-grown ones are wild too.', 'Fish-eater: hooks fish out of the water, swims, fears no fire; siblings avenge each other.'),
@@ -383,6 +386,26 @@ LANG = {
     'subtitles.prehistoricreborn.giganotosaurus.death': 'Giganotosaurus dies',
     'subtitles.prehistoricreborn.giganotosaurus.chirp': 'Baby Giganotosaurus squeaks',
     'subtitles.prehistoricreborn.giganotosaurus.step': 'Heavy footsteps',
+    'entity.prehistoricreborn.raphus_rex': 'Raphus Rex',
+    'item.prehistoricreborn.raphus_rex_spawn_egg': 'Raphus Rex Spawn Egg',
+    'block.prehistoricreborn.raphus_rex_egg': 'Raphus Rex Egg',
+    'variant.prehistoricreborn.raphus_rex.ark': 'ARK (the DodoRex)',
+    'variant.prehistoricreborn.raphus_rex.white_dodo': 'White Dodo',
+    'variant.prehistoricreborn.raphus_rex.slate': 'Slate',
+    'variant.prehistoricreborn.raphus_rex.nightfall': 'Nightfall',
+    'jade.prehistoricreborn.raphus_rex.colours': 'Colours: %s',
+    'jade.prehistoricreborn.raphus_rex.display': 'Feather display: puffed up, wings spread',
+    'subtitles.prehistoricreborn.raphus_rex.roar': 'Raphus rex roars',
+    'subtitles.prehistoricreborn.raphus_rex.ambient': 'Raphus rex calls',
+    'subtitles.prehistoricreborn.raphus_rex.call': 'Raphus rex booms',
+    'subtitles.prehistoricreborn.raphus_rex.threat': 'Raphus rex rattles its feathers',
+    'subtitles.prehistoricreborn.raphus_rex.growl': 'Raphus rex growls',
+    'subtitles.prehistoricreborn.raphus_rex.breath': 'Raphus rex breathes',
+    'subtitles.prehistoricreborn.raphus_rex.attack': 'Beak snaps',
+    'subtitles.prehistoricreborn.raphus_rex.hurt': 'Raphus rex shrieks',
+    'subtitles.prehistoricreborn.raphus_rex.death': 'Raphus rex dies',
+    'subtitles.prehistoricreborn.raphus_rex.chirp': 'Raphus rex chick peeps',
+    'subtitles.prehistoricreborn.raphus_rex.step': 'Heavy footsteps',
     'entity.prehistoricreborn.spinosaurus': 'Spinosaurus',
     'item.prehistoricreborn.spinosaurus_spawn_egg': 'Spinosaurus Spawn Egg',
     'block.prehistoricreborn.spinosaurus_egg': 'Spinosaurus Egg',
@@ -948,6 +971,26 @@ LANG = {
     'subtitles.prehistoricreborn.diplodocus.death': 'Diplodocus dies',
     'subtitles.prehistoricreborn.diplodocus.sneeze': 'Diplodocus sneezes',
     'subtitles.prehistoricreborn.diplodocus.step': 'Ground-shaking footsteps',
+    'entity.prehistoricreborn.ankylodocus': 'Ankylodocus',
+    'item.prehistoricreborn.ankylodocus_spawn_egg': 'Ankylodocus Spawn Egg',
+    'block.prehistoricreborn.ankylodocus_egg': 'Ankylodocus Egg',
+    'variant.prehistoricreborn.ankylodocus.wu': 'Wu (Jurassic World Evolution)',
+    'variant.prehistoricreborn.ankylodocus.game': 'Game (Jurassic World: The Game)',
+    'variant.prehistoricreborn.ankylodocus.ironclad': 'Ironclad',
+    'variant.prehistoricreborn.ankylodocus.rust': 'Rust',
+    'jade.prehistoricreborn.ankylodocus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.ankylodocus.stance': 'Side-on: its club is ready',
+    'jade.prehistoricreborn.ankylodocus.swinging': 'Swinging its tail club',
+    'subtitles.prehistoricreborn.ankylodocus.ambient': 'Ankylodocus hums',
+    'subtitles.prehistoricreborn.ankylodocus.call': 'Ankylodocus calls',
+    'subtitles.prehistoricreborn.ankylodocus.threat': 'Ankylodocus bellows a warning',
+    'subtitles.prehistoricreborn.ankylodocus.rumble': 'Ankylodocus rumbles',
+    'subtitles.prehistoricreborn.ankylodocus.calf': 'Ankylodocus hatchling calls',
+    'subtitles.prehistoricreborn.ankylodocus.attack': 'Ankylodocus swings its tail club',
+    'subtitles.prehistoricreborn.ankylodocus.hurt': 'Ankylodocus hurts',
+    'subtitles.prehistoricreborn.ankylodocus.death': 'Ankylodocus dies',
+    'subtitles.prehistoricreborn.ankylodocus.sneeze': 'Ankylodocus sneezes',
+    'subtitles.prehistoricreborn.ankylodocus.step': 'Ground-shaking footsteps',
     'entity.prehistoricreborn.mamenchisaurus': 'Mamenchisaurus',
     'item.prehistoricreborn.mamenchisaurus_spawn_egg': 'Mamenchisaurus Spawn Egg',
     'block.prehistoricreborn.mamenchisaurus_egg': 'Mamenchisaurus Egg',
@@ -1080,6 +1123,31 @@ LANG = {
     'subtitles.prehistoricreborn.dimetrodon.bask': 'Dimetrodon rumbles contentedly',
     'subtitles.prehistoricreborn.dimetrodon.step': 'Footsteps',
     'subtitles.prehistoricreborn.dimetrodon.step_run': 'Footsteps run',
+    'entity.prehistoricreborn.spinoraptor': 'Spinoraptor',
+    'item.prehistoricreborn.spinoraptor_spawn_egg': 'Spinoraptor Spawn Egg',
+    'block.prehistoricreborn.spinoraptor_egg': 'Spinoraptor Egg',
+    'variant.prehistoricreborn.spinoraptor.evolution': 'Evolution (Secrets of Dr. Wu)',
+    'variant.prehistoricreborn.spinoraptor.arid': 'Arid',
+    'variant.prehistoricreborn.spinoraptor.lux': 'Lux (bioluminescent)',
+    'variant.prehistoricreborn.spinoraptor.marsh': 'Marsh',
+    'jade.prehistoricreborn.spinoraptor.colours': 'Colours: %s',
+    'jade.prehistoricreborn.spinoraptor.hybrid': 'Hybrid: Spinosaurus x Velociraptor',
+    'jade.prehistoricreborn.spinoraptor.display': 'Sail display - it is about to attack!',
+    'jade.prehistoricreborn.spinoraptor.fishing': 'Fishing',
+    'jade.prehistoricreborn.spinoraptor.content': 'Content: %s of its kind close by',
+    'jade.prehistoricreborn.spinoraptor.alone': 'Alone (it needs its kind)',
+    'jade.prehistoricreborn.spinoraptor.agitated': 'Agitated: alone for %s min - looking for its kind',
+    'subtitles.prehistoricreborn.spinoraptor.ambient': 'Spinoraptor chuffs',
+    'subtitles.prehistoricreborn.spinoraptor.call': 'Spinoraptor barks to its pack',
+    'subtitles.prehistoricreborn.spinoraptor.roar': 'Spinoraptor roars',
+    'subtitles.prehistoricreborn.spinoraptor.threat': 'Spinoraptor hisses',
+    'subtitles.prehistoricreborn.spinoraptor.attack': 'Spinoraptor snaps',
+    'subtitles.prehistoricreborn.spinoraptor.hurt': 'Spinoraptor hurts',
+    'subtitles.prehistoricreborn.spinoraptor.death': 'Spinoraptor dies',
+    'subtitles.prehistoricreborn.spinoraptor.breath': 'Spinoraptor breathes',
+    'subtitles.prehistoricreborn.spinoraptor.chirp': 'Baby Spinoraptor chirps',
+    'subtitles.prehistoricreborn.spinoraptor.step': 'Footsteps',
+    'subtitles.prehistoricreborn.spinoraptor.step_run': 'Footsteps run',
     'entity.prehistoricreborn.corythosaurus': 'Corythosaurus',
     'item.prehistoricreborn.corythosaurus_spawn_egg': 'Corythosaurus Spawn Egg',
     'block.prehistoricreborn.corythosaurus_egg': 'Corythosaurus Egg',
@@ -1269,15 +1337,15 @@ HANDBOOK = {
                "- Pteranodon: the one flying mount. A hatchling bonds with the player who hatches it; a grown one is won "
                "over with fish fed by hand (it won't attack you while you hold one out). Put a saddle on a tamed adult "
                "to ride and fly it (see Pteranodon).\n\n"
-               "- Herbivore calves (Triceratops, Styracosaurus, Sinoceratops, Gallimimus, Stegosaurus, Pachycephalosaurus, Ankylosaurus, Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Therizinosaurus): not tameable, but a calf imprints on the player who hatches or first "
+               "- Herbivore calves (Triceratops, Styracosaurus, Sinoceratops, Gallimimus, Stegosaurus, Pachycephalosaurus, Ankylosaurus, Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Therizinosaurus, Ankylodocus): not tameable, but a calf imprints on the player who hatches or first "
                "feeds it - it follows them about, loves being petted, never warns them off when grown and defends them.\n\n"
                "- Every other dinosaur hatches wild, even one grown in your lab: a T. rex or an Indominus rex from your "
                "lab will hunt you like any other. Hatch them inside a strong pen and keep your distance."),
     'breeding': ('Breeding and Genes',
                  "Well-fed adults pair up and lay eggs in a nest (one male and one female).\n\n"
-                 "- Male and female: T. rex, V-Rex, Giganotosaurus, Spinosaurus, Oviraptor, Mutadon, Baryonyx, Carnotaurus, Allosaurus, Ceratosaurus, Herrerasaurus, Suchomimus, "
+                 "- Male and female: T. rex, V-Rex, Giganotosaurus, Spinosaurus, Oviraptor, Mutadon, Spinoraptor, Baryonyx, Carnotaurus, Allosaurus, Ceratosaurus, Herrerasaurus, Suchomimus, "
                  "Compsognathus, Microraptor, Protoceratops, Hypsilophodon, Microceratus, Pteranodon, Quetzalcoatlus, Dimorphodon, "
-                 "Triceratops, Styracosaurus, Sinoceratops, Gallimimus, Stegosaurus, Pachycephalosaurus, Ankylosaurus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Therizinosaurus, Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus, Dimetrodon, "
+                 "Triceratops, Styracosaurus, Sinoceratops, Gallimimus, Stegosaurus, Pachycephalosaurus, Ankylosaurus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Therizinosaurus, Ankylodocus, Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus, Dimetrodon, "
                  "Mosasaurus (no eggs: it gives birth to live young in the water, as real mosasaurs did), "
                  "Dunkleosteus (a fish: it lays its eggs on the bottom, under water), Smilodon (a mammal: no eggs - the lab grows its cub in an embryo pod, an artificial womb that hatches like an egg; a breeding pair leaves a pod at its den).\n\n"
                  "- Can change sex when a group has no partner: Dilophosaurus, Velociraptor, Indominus rex, Indoraptor.\n\n"
@@ -1418,7 +1486,7 @@ HANDBOOK = {
                   "small ones and the calves run.\n\n"
                   "- Left alone: creepers (everyone runs from a fizzing one), endermen and piglins unless they attack, "
                   "allays, snow golems. Wild animals never pick a fight with the warden, the wither or the dragon - they "
-                  "run. The lab hybrids (Indominus, Indoraptor, Scorpios, Distortus, V-Rex, Mutadon) attack everything.\n\n"
+                  "run. The lab hybrids (Indominus, Indoraptor, Scorpios, Distortus, V-Rex, Mutadon, Spinoraptor, Raphus rex) attack everything.\n\n"
                   "- The other way round: cows, sheep, pigs, horses, chickens, rabbits, goats, camels, fish and traders "
                   "run from a predator that could eat them, and villagers panic and flee. Wild wolves, foxes, cats and "
                   "ocelots hunt the smallest dinosaurs (Compsognathus, Microraptor, Microceratus, Dimorphodon) and "
@@ -1464,6 +1532,29 @@ HANDBOOK['velociraptor'] = ('Velociraptor',
     "- They are never truly tame: turn your back on one close by for a few seconds and it may attack you. Face it "
     "and click to calm it.")
 
+HANDBOOK['spinoraptor'] = ('Spinoraptor',
+    "Dr. Henry Wu's hybrid of the Spinosaurus and the Velociraptor (Jurassic World Evolution: Secrets of Dr. Wu; back in "
+    "Evolution 2's Secret Species Pack): \"the cunning and ferociousness of its parent species\". A Velociraptor built "
+    "heavier, with a Spinosaurus head and neck and a low sail - about 7 blocks long and 2.5 tall. Four colour schemes: "
+    "Evolution (slate grey, an orange band, a rust sail), Arid, Lux (Evolution 2's bioluminescent skin: its band, sail "
+    "spots and brow dots glow in the dark) and Marsh; a hatchling takes a parent's.\n\n"
+    "Formula: Spinosaurus + Velociraptor (a hybrid: hatch both first).\n\n"
+    "- A lab-made killer: it attacks everything it sees - you, villagers, animals, other dinosaurs - except its own kind "
+    "and, mostly, the Velociraptor (in Evolution 2 it likes them).\n\n"
+    "- A pack hunter: one barks, the others within 48 blocks bark back and come; they share what they see and flank "
+    "you. It pounces from up to 9 blocks, pins you under its weight and its sickle claws leave a bleeding wound (milk "
+    "stops it); its big hooked thumb claw drags you in.\n\n"
+    "- The sail display: before it goes for a player or a big animal it turns side-on, raises its sail and flushes it "
+    "red (the Lux skin: cyan) - the attack comes next.\n\n"
+    "- The Spinosaurus in it: it swims well, wades in and snaps fish out of rivers and lakes (feed it raw fish), and "
+    "bursts out of the water at prey on the bank. Water won't save you.\n\n"
+    "- A toughened hide (the first one, on Isla Tacano, could not be subdued): nothing slows, weakens, poisons, blinds "
+    "or drugs it - not even Dilophosaurus or Scorpios venom - and arrows do less.\n\n"
+    "- A social animal (Evolution: it needs a group of 2-4): with its kind close by it is content and heals faster. "
+    "Kept alone for a few minutes it grows agitated: it calls, paces and roams to find its kind - and breaks through "
+    "fences, gates and glass to get out (mobGriefing). Keep two or more, behind stone.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
 HANDBOOK['baryonyx'] = ('Baryonyx',
     "The fish-eating spinosaurid: a long crocodile snout and a huge hooked thumb claw. Smaller than a T. rex, but at home "
     "in the water. Four colour schemes: Fallen Kingdom (the film's grey, flecked with turquoise), Riverine, Sandbar and "
@@ -1491,6 +1582,24 @@ HANDBOOK['giganotosaurus'] = ('Giganotosaurus',
     "- It tracks by smell, from twice as far if you are bleeding or carry raw meat, and steals other predators' kills.\n\n"
     "- A firework (a flare) draws it away; a hard hit in the face makes it rear back.\n\n"
     "- Two of them fight for dominance, not to the death: the loser gives up.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+HANDBOOK['raphus_rex'] = ('Raphus rex',
+    "The DodoRex of ARK: Survival Evolved - a lab-made hybrid of the T. rex and the dodo: from a distance a T. rex, "
+    "with a dodo's head and a huge hooked beak, and a coat of feathers over its back, neck and thighs (the face, the "
+    "throat, the belly, the shins and the tail stay bare). Four colour schemes: ARK (brown, rusted gold in places), "
+    "White Dodo, Slate (the real dodo's blue-grey) and Nightfall.\n\n"
+    "Formula: T. rex + Chicken (Minecraft's stand-in for the dodo).\n\n"
+    "- A lab-made killer: it attacks you and everything else it sees.\n\n"
+    "- The crushing beak: a raised shield is wrenched aside (5 seconds before you can raise it again) and every bite "
+    "grinds your armour down.\n\n"
+    "- It hooks smaller prey - you included - on its beak and flings it over its shoulder.\n\n"
+    "- The feather display: it puffs up its whole coat, spreads its stubby wings and rattles - small creatures run, and "
+    "you know it is coming.\n\n"
+    "- Its charge is clumsy: dodge it and it overshoots and stumbles - your moment.\n\n"
+    "- A greedy dodo: drop an apple, a melon slice or berries and it may break off the chase to gobble them (it gets "
+    "wise to the trick if you do it too often). It eats fruit and seeds as well as meat.\n\n"
+    "- It swims like a T. rex, sees best straight ahead, struts and bobs its head like a pigeon, preens and dust-bathes.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
 
 HANDBOOK['spinosaurus'] = ('Spinosaurus',
@@ -2199,6 +2308,32 @@ HANDBOOK['diplodocus'] = ('Diplodocus',
     "adults about, runs for the cover of the trees, and keeping still under the canopy it is not spotted by a "
     "hunter until it comes close.\n\n"
     "- Predators: a healthy adult is safe from all but the biggest lab hybrids; the hatchlings are prey.\n\n"
+    "Cannot be tamed: it is far too big. A calf imprints on whoever hatches or first feeds it.")
+
+HANDBOOK['ankylodocus'] = ('Ankylodocus',
+    "A lab hybrid of Ankylosaurus and Diplodocus (Jurassic World: The Game; Jurassic World Evolution's Secrets of Dr. "
+    "Wu) - the largest bioengineered animal: at its true size about 27 blocks from the nose to the tail club, ~5.5 "
+    "blocks to the tips of its back spikes. The long, level neck, the long body and the whip tail of a Diplodocus, "
+    "clad in an Ankylosaurus' armour: bony half-rings down the neck, a pavement of keeled plates over the back, a row "
+    "of sharp spikes along it and down the flanks and tail, an armoured, horned face - and at the end of the tail a "
+    "bony club. Four colour schemes: Wu (Evolution), Game (JW: The Game's green), Ironclad and Rust; a calf takes a "
+    "parent's.\n\n"
+    "Formula: Ankylosaurus + Diplodocus (a hybrid: hatch both first and take their DNA).\n\n"
+    "- The flail: it doesn't charge. It plants itself, turns its flank and back to you and swings - the long tail "
+    "curls round, a wave runs down it and the club at the end of 12 blocks of tail comes round last and fastest, low "
+    "across behind it. The club breaks bones (slower, weaker jumps - each blow worse) and makes a big predator "
+    "stagger; the thick of the tail it sweeps past knocks you aside. The safe place is right beside its shoulder - or "
+    "far away. Straight in front of it, it rears up and comes down on you.\n\n"
+    "- Chainmail armour: arrows glance off the plates and blows are blunted - but its belly is bare: strike up at it "
+    "from underneath.\n\n"
+    "- Spikes: bite or claw at it up close and you get a mouthful of spikes (a predator bleeds).\n\n"
+    "- The warning swing: a predator prowling round it sees the club swung through the air with a bellow - most "
+    "leave. A starving one or a lab hybrid does not.\n\n"
+    "- Unrivalled defence: nothing hunts a healthy adult; only a starving lab hybrid that finds one alone and badly "
+    "hurt. It never runs - not even from the hybrids. Its calves are prey like any others.\n\n"
+    "- A gentle giant otherwise: a plant-eater that never attacks unprovoked. It browses the tree tops (tree ferns, "
+    "conifers - any leaves) and crops ferns, half-rears for the highest leaves, eats from your hand (and may sneeze "
+    "on you). Alone or in twos and threes. Its footfalls shake the ground.\n\n"
     "Cannot be tamed: it is far too big. A calf imprints on whoever hatches or first feeds it.")
 
 HANDBOOK['mamenchisaurus'] = ('Mamenchisaurus',

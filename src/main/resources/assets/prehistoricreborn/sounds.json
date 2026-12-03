@@ -123,13 +123,13 @@
     "subtitle": "subtitles.prehistoricreborn.indominus_rex.attack",
     "sounds": [
       {
-        "name": "prehistoricreborn:indominus_rex/attack_dinopark1",
+        "name": "prehistoricreborn:indominus_rex/attack1",
         "volume": 1.0,
         "pitch": 1.0,
         "attenuation_distance": 40
       },
       {
-        "name": "prehistoricreborn:indominus_rex/attack_dinopark2",
+        "name": "prehistoricreborn:indominus_rex/attack2",
         "volume": 1.0,
         "pitch": 1.0,
         "attenuation_distance": 40
@@ -8167,6 +8167,665 @@
         "name": "prehistoricreborn:dimetrodon/run8",
         "volume": 1.0,
         "attenuation_distance": 20
+      }
+    ]
+  },
+  "entity.spinoraptor.ambient": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.ambient",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/ambient1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/ambient2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/ambient3",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/ambient4",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/ambient5",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/ambient6",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/ambient7",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.spinoraptor.call": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.call",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/call1",
+        "volume": 1.0,
+        "attenuation_distance": 72
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/call2",
+        "volume": 1.0,
+        "attenuation_distance": 72
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/call1",
+        "volume": 1.0,
+        "attenuation_distance": 72,
+        "pitch": 1.08
+      }
+    ]
+  },
+  "entity.spinoraptor.roar": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.roar",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/roar1",
+        "volume": 1.0,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/roar2",
+        "volume": 1.0,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/roar3",
+        "volume": 1.0,
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "entity.spinoraptor.threat": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.threat",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/threat1",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/threat2",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/threat3",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.spinoraptor.attack": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.attack",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/attack1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/attack2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/attack3",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.spinoraptor.hurt": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.hurt",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/hurt1",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/hurt2",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/hurt1",
+        "volume": 1.0,
+        "attenuation_distance": 40,
+        "pitch": 1.08
+      }
+    ]
+  },
+  "entity.spinoraptor.death": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.death",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/death1",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/death1",
+        "volume": 1.0,
+        "attenuation_distance": 48,
+        "pitch": 0.94
+      }
+    ]
+  },
+  "entity.spinoraptor.breath": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.breath",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/breath1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/breath2",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/breath3",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "entity.spinoraptor.chirp": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.chirp",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/chirp1",
+        "volume": 1.0,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/chirp2",
+        "volume": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.spinoraptor.step": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.step",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/step1",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/step2",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/step3",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/step4",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/step5",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/step6",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/step7",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/step8",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "entity.spinoraptor.step_run": {
+    "subtitle": "subtitles.prehistoricreborn.spinoraptor.step_run",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:spinoraptor/run1",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/run2",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/run3",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/run4",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/run5",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/run6",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/run7",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prehistoricreborn:spinoraptor/run8",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.ankylodocus.ambient": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.ambient",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/ambient1",
+        "volume": 1.0,
+        "attenuation_distance": 56
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/ambient2",
+        "volume": 1.0,
+        "attenuation_distance": 56
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/ambient3",
+        "volume": 1.0,
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "entity.ankylodocus.call": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.call",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/call1",
+        "volume": 1.0,
+        "attenuation_distance": 144
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/call2",
+        "volume": 1.0,
+        "attenuation_distance": 144
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/call1",
+        "volume": 1.0,
+        "attenuation_distance": 144,
+        "pitch": 0.92
+      }
+    ]
+  },
+  "entity.ankylodocus.threat": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.threat",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/threat1",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/threat2",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.ankylodocus.rumble": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.rumble",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/rumble1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/rumble2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.ankylodocus.calf": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.calf",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/calf1",
+        "volume": 1.0,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/calf2",
+        "volume": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.ankylodocus.attack": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.attack",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/attack1",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/attack2",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.ankylodocus.hurt": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.hurt",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/hurt1",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/hurt1",
+        "volume": 1.0,
+        "attenuation_distance": 48,
+        "pitch": 0.9
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/hurt1",
+        "volume": 1.0,
+        "attenuation_distance": 48,
+        "pitch": 1.08
+      }
+    ]
+  },
+  "entity.ankylodocus.death": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.death",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/death1",
+        "volume": 1.0,
+        "attenuation_distance": 72
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/death1",
+        "volume": 1.0,
+        "attenuation_distance": 72,
+        "pitch": 0.92
+      }
+    ]
+  },
+  "entity.ankylodocus.sneeze": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.sneeze",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/sneeze1",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/sneeze2",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.ankylodocus.step": {
+    "subtitle": "subtitles.prehistoricreborn.ankylodocus.step",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:ankylodocus/step1",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/step2",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/step3",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:ankylodocus/step4",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.raphus_rex.roar": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.roar",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/roar1",
+        "volume": 1.0,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/roar2",
+        "volume": 1.0,
+        "attenuation_distance": 128
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/roar3",
+        "volume": 1.0,
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "entity.raphus_rex.ambient": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.ambient",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/ambient1",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/ambient2",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/ambient3",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/ambient4",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.raphus_rex.call": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.call",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/call1",
+        "volume": 1.0,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/call2",
+        "volume": 1.0,
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "entity.raphus_rex.threat": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.threat",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/threat1",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/threat2",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.raphus_rex.growl": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.growl",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/growl1",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/growl2",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "entity.raphus_rex.attack": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.attack",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/attack1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/attack2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/attack3",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.raphus_rex.hurt": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.hurt",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/hurt1",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/hurt1",
+        "volume": 1.0,
+        "attenuation_distance": 48,
+        "pitch": 1.1
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/hurt2",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.raphus_rex.death": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.death",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/death1",
+        "volume": 1.0,
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "entity.raphus_rex.chirp": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.chirp",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/chirp1",
+        "volume": 1.0,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/chirp2",
+        "volume": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.raphus_rex.breath": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.breath",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/breath1",
+        "volume": 1.0,
+        "attenuation_distance": 12
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/breath1",
+        "volume": 1.0,
+        "attenuation_distance": 12,
+        "pitch": 0.88
+      }
+    ]
+  },
+  "entity.raphus_rex.step": {
+    "subtitle": "subtitles.prehistoricreborn.raphus_rex.step",
+    "sounds": [
+      {
+        "name": "prehistoricreborn:raphus_rex/step1",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/step2",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/step3",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      },
+      {
+        "name": "prehistoricreborn:raphus_rex/step4",
+        "volume": 1.0,
+        "attenuation_distance": 40
       }
     ]
   },

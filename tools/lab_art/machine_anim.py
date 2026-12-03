@@ -1,12 +1,12 @@
 """The lab machines' animations: which parts move, how, and the model fixes that make them move cleanly.
 
-Read by tools/lab_art/tabula.py, which applies the fixes to Dinopark's models, writes the motions into
+Read by tools/lab_art/tabula.py, which applies the fixes to the original models, writes the motions into
 LabMachineModels.java (played by client.lab.LabMachineRenderer) and renders preview frames with the same maths.
 
 Model space is Tabula's: pixels, y down, the front towards -z. Angles are radians. Times are seconds of work: the
 clock only runs while the machine works, easing up to speed when it starts and down when it stops.
 
-Fixes (per Dinopark model, also applied to its variants):
+Fixes (per original model, also applied to its variants):
   REPIVOT  - a part's rotation point moved to where it really turns (a hinge, an axle, its centre). The part and its
              children are not moved: only the point they turn about.
   REPARENT - a part moved up to one of its ancestors (it stays exactly where it was), so it no longer rides along
@@ -119,7 +119,7 @@ def value(motion, t, w):
 
 
 def base(model):
-    """The Dinopark model whose motions and fixes a variant shares."""
+    """The original model whose motions and fixes a variant shares."""
     for b in ('embryonic_machine', 'embryo_calcification_machine'):
         if model.startswith(b): return b
     return model
@@ -142,7 +142,7 @@ def _rot(p, r):
 
 def apply_fixes(model_name, cubes):
     b = base(model_name)
-    # reparent first (by Dinopark name), then repivot (by generated part name)
+    # reparent first (by original name), then repivot (by generated part name)
     for child_name, target in REPARENT.get(b, {}).items():
         def find(nodes, chain):
             for i, c in enumerate(nodes):

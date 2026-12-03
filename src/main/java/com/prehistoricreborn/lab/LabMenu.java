@@ -132,7 +132,7 @@ public class LabMenu extends AbstractContainerMenu {
                     && LabMachineBlockEntity.accepts(LabMenu.this.kind, this.index, stack, LabMenu.this.level);
         }
 
-        /** The Combinator's slots only show in Combinator mode, the Hybridizer's in Hybridizer mode (Dinopark's two screens). */
+        /** The Combinator's slots only show in Combinator mode, the Hybridizer's in Hybridizer mode (the original two screens). */
         @Override
         public boolean isActive() {
             int mode = LabMenu.this.kind.slotMode(this.index);

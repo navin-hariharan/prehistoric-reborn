@@ -610,7 +610,7 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
         this.ignoreUntil = this.tickCount + ticks;
     }
 
-    // =========================================================================== genetics (ported from Dinopark)
+    // =========================================================================== genetics (ported from the original)
 
     /** Inherited size / damage / health / speed, genetic code and DNA quality (null until spawned or loaded). */
     @Nullable

@@ -184,7 +184,7 @@ public class Parasaurolophus extends HadrosaurDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Parasaurolophus)
+    // =========================================================================== sounds (the Parasaurolophus recordings)
 
     @Override
     protected SoundEvent alarmSound() {

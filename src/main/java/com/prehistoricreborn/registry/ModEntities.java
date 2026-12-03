@@ -6,6 +6,7 @@ import com.prehistoricreborn.entity.TyrannosaurusRex;
 import com.prehistoricreborn.entity.ScorpiosQuill;
 import com.prehistoricreborn.entity.ScorpiosRex;
 import com.prehistoricreborn.entity.DistortusRex;
+import com.prehistoricreborn.entity.RaphusRex;
 import com.prehistoricreborn.entity.VastatosaurusRex;
 import com.prehistoricreborn.entity.Dilophosaurus;
 import com.prehistoricreborn.entity.Velociraptor;
@@ -40,6 +41,7 @@ import com.prehistoricreborn.entity.Lambeosaurus;
 import com.prehistoricreborn.entity.Mosasaurus;
 import com.prehistoricreborn.entity.Brachiosaurus;
 import com.prehistoricreborn.entity.Diplodocus;
+import com.prehistoricreborn.entity.Ankylodocus;
 import com.prehistoricreborn.entity.Mamenchisaurus;
 import com.prehistoricreborn.entity.Apatosaurus;
 import com.prehistoricreborn.entity.Camarasaurus;
@@ -93,6 +95,17 @@ public final class ModEntities {
                     .eyeHeight(4.8F)
                     .clientTrackingRange(14)
                     .build("distortus_rex"));
+
+    /**
+     * The DodoRex: the T. rex's frame (~4.5 blocks to the back) with a dodo's head and beak, ~15 blocks from the tip of its
+     * hook to the tail (head, neck and tail have their own hitboxes).
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<RaphusRex>> RAPHUS_REX =
+            ENTITY_TYPES.register("raphus_rex", () -> EntityType.Builder.of(RaphusRex::new, MobCategory.CREATURE)
+                    .sized(2.6F, 4.5F)
+                    .eyeHeight(3.9F)
+                    .clientTrackingRange(12)
+                    .build("raphus_rex"));
 
     /** Bigger than the T. rex: about 5.5 blocks to the top of the head, ~17 blocks from snout to tail tip. */
     public static final DeferredHolder<EntityType<?>, EntityType<VastatosaurusRex>> VASTATOSAURUS_REX =
@@ -393,6 +406,18 @@ public final class ModEntities {
                     .build("diplodocus"));
 
     /**
+     * The Ankylodocus (lab hybrid: Ankylosaurus x Diplodocus), at the true scale: ~27 blocks from the nose to the tail
+     * club, ~3.5 blocks at the hips, ~5.5 to the tips of the back spikes. The hitbox is the armoured body (3.8 wide, 5.0
+     * high); the level neck, the head and the tail have their own hitboxes (entity/sauropod). Tracked from far off.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<Ankylodocus>> ANKYLODOCUS =
+            ENTITY_TYPES.register("ankylodocus", () -> EntityType.Builder.of(Ankylodocus::new, MobCategory.CREATURE)
+                    .sized(3.8F, 5.0F)
+                    .eyeHeight(4.4F)
+                    .clientTrackingRange(16)
+                    .build("ankylodocus"));
+
+    /**
      * The longest neck of any animal, at the true scale: ~26 blocks from the nose to the tail club, half of it neck, the
      * head ~10 blocks up. The hitbox is the compact body (3.4 wide, 4.6 high); the neck, the head and the tail have their
      * own hitboxes (entity/sauropod). Tracked from far off.
@@ -507,6 +532,17 @@ public final class ModEntities {
                     .eyeHeight(1.75F)
                     .clientTrackingRange(12)
                     .build("mutadon"));
+
+    /**
+     * Dr. Wu's Spinosaurus x Velociraptor hybrid (Jurassic World Evolution): the raptor frame built heavier - hips ~1.5
+     * blocks up, its low sail ~2.4 blocks up, ~6.8 blocks from snout to tail tip (head, neck and tail have their own hitboxes).
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Spinoraptor>> SPINORAPTOR =
+            ENTITY_TYPES.register("spinoraptor", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Spinoraptor::new, MobCategory.CREATURE)
+                    .sized(1.1F, 2.2F)
+                    .eyeHeight(2.0F)
+                    .clientTrackingRange(12)
+                    .build("spinoraptor"));
 
     /**
      * Longer than the T. rex but a little lighter: the hitbox covers the body (~5.7 blocks to the top of the sail), ~16 blocks from snout to tail

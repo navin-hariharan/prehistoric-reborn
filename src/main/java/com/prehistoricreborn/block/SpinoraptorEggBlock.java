@@ -1,0 +1,35 @@
+package com.prehistoricreborn.block;
+
+import com.mojang.serialization.MapCodec;
+import com.prehistoricreborn.entity.IndominusRex;
+import com.prehistoricreborn.registry.ModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
+/** Spinoraptor egg: a slate-grey lab shell with burnt-orange speckles; it cracks and hatches like the others. */
+public class SpinoraptorEggBlock extends IndominusEggBlock {
+    public static final MapCodec<SpinoraptorEggBlock> CODEC = simpleCodec(SpinoraptorEggBlock::new);
+
+    public SpinoraptorEggBlock(BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public MapCodec<SpinoraptorEggBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected IndominusRex createHatchling(ServerLevel level) {
+        return ModEntities.SPINORAPTOR.get().create(level);
+    }
+
+    /** A parent's colours (stored on the egg when it was laid), or one of the four at random (an egg a player placed). */
+    @Override
+    protected void setHatchlingVariant(IndominusRex baby, int stored, ServerLevel level, BlockPos pos, RandomSource random) {
+        baby.setVariantId(stored < com.prehistoricreborn.entity.Spinoraptor.VARIANT_NAMES.length ? stored
+                : random.nextInt(com.prehistoricreborn.entity.Spinoraptor.VARIANT_NAMES.length));
+    }
+}

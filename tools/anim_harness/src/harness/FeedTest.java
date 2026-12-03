@@ -48,7 +48,7 @@ public final class FeedTest {
 
     static {
         String[] pairs = {"trike", "triceratops", "stego", "stegosaurus", "styraco", "styracosaurus", "sino", "sinoceratops",
-                "proto", "protoceratops", "anky", "ankylosaurus", "brachio", "brachiosaurus", "diplo", "diplodocus", "apato", "apatosaurus",
+                "proto", "protoceratops", "anky", "ankylosaurus", "brachio", "brachiosaurus", "diplo", "diplodocus", "ankydoc", "ankylodocus", "apato", "apatosaurus",
                 "mamen", "mamenchisaurus", "camara", "camarasaurus", "niger", "nigersaurus", "dread", "dreadnoughtus",
                 "para", "parasaurolophus", "cory", "corythosaurus", "edmonto", "edmontosaurus", "lambeo", "lambeosaurus",
                 "galli", "gallimimus", "hypsi", "hypsilophodon", "pachy", "pachycephalosaurus", "theri", "therizinosaurus",

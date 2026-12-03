@@ -83,7 +83,7 @@ public class LabMachineBlock extends BaseEntityBlock {
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;        // drawn by client.lab.LabMachineRenderer (Dinopark's models)
+        return RenderShape.ENTITYBLOCK_ANIMATED;        // drawn by client.lab.LabMachineRenderer (the machine models)
     }
 
     @Nullable

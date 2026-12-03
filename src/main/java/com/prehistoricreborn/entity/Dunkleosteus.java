@@ -739,7 +739,7 @@ public class Dunkleosteus extends MarineAnimal {
         return level.getFluidState(pos).is(FluidTags.WATER) && random.nextInt(4) == 0;
     }
 
-    // =========================================================================== sounds (Dinopark's Dunkleosteus)
+    // =========================================================================== sounds (the Dunkleosteus recordings)
 
     @Override
     @Nullable

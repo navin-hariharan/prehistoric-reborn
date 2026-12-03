@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * The DNA an item carries (ported from Dinopark's DinoDNA): the species, the DNA quality (0-100) and the 30-letter
+ * The DNA an item carries (ported from the original DinoDNA): the species, the DNA quality (0-100) and the 30-letter
  * genetic code. Hatched eggs also carry the sex the incubator's temperature decided.
  *
  * <p>Blood samples carry no quality ({@link #NO_QUALITY}): the DNA Extractor writes it to a disc at 50-99 %, the
@@ -60,14 +60,14 @@ public record DinoDNA(ResourceLocation species, int quality, String code, int se
         return new DinoDNA(this.species, this.quality, this.code, s);
     }
 
-    /** A random 30-letter A/C/G/T code (Dinopark's GeneticsHelper.randomGenetics). */
+    /** A random 30-letter A/C/G/T code (the original GeneticsHelper.randomGenetics). */
     public static String randomCode(RandomSource random) {
         StringBuilder b = new StringBuilder(CODE_LENGTH);
         for (int i = 0; i < CODE_LENGTH; i++) b.append("ACGT".charAt(random.nextInt(4)));
         return b.toString();
     }
 
-    /** Sequencing quality: Dinopark's (1..20) x 5 / 2, so 2 to 50 %. */
+    /** Sequencing quality: the original (1..20) x 5 / 2, so 2 to 50 %. */
     public static int sequencedQuality(RandomSource random) {
         return Math.max(2, (random.nextInt(20) + 1) * 5 / 2);
     }
@@ -99,7 +99,7 @@ public record DinoDNA(ResourceLocation species, int quality, String code, int se
         return this.quality >= 100;
     }
 
-    /** Tooltip lines, coloured like Dinopark's (green > 75, yellow > 50, gold > 25, red below). */
+    /** Tooltip lines, coloured like the original (green > 75, yellow > 50, gold > 25, red below). */
     public void addTooltip(List<Component> tooltip) {
         tooltip.add(Component.translatable("tooltip.prehistoricreborn.dna.species", name(this.species)).withStyle(ChatFormatting.DARK_AQUA));
         if (this.quality != NO_QUALITY) {
@@ -120,7 +120,7 @@ public record DinoDNA(ResourceLocation species, int quality, String code, int se
         }
     }
 
-    /** "ACGT ACGT ..." in groups of five, like Dinopark's tooltip. */
+    /** "ACGT ACGT ..." in groups of five, like the original tooltip. */
     public static String formatCode(String code) {
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < code.length(); i++) {

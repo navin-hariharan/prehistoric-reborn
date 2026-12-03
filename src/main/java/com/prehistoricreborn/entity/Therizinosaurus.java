@@ -579,7 +579,7 @@ public class Therizinosaurus extends HerbivoreDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Therizinosaurus)
+    // =========================================================================== sounds (the Therizinosaurus recordings)
 
     @Override
     @Nullable

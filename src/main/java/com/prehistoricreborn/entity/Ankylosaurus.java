@@ -983,7 +983,7 @@ public class Ankylosaurus extends HerbivoreDinosaur {
         if (this.flippedTicks > 0) this.entityData.set(DATA_FLIPPED, true);
     }
 
-    // =========================================================================== sounds (Dinopark's Ankylosaurus)
+    // =========================================================================== sounds (the Ankylosaurus recordings)
 
     @Override
     @Nullable

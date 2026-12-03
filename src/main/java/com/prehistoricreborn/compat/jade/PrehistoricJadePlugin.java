@@ -37,8 +37,10 @@ import snownee.jade.api.config.IPluginConfig;
  *   <li><b>a dinosaur</b> - male / female (or no sex, for the species that lay alone), baby (and how long until it is
  *       grown) or adult, and its inherited genes (size, strength, health, speed); a Velociraptor its colours, who it
  *       imprinted on, and whether it is restless or has turned on its trainer; a Baryonyx its colours, whether it is
- *       fishing, and whose killing of a packmate it is avenging; a Giganotosaurus its colours; a Spinosaurus its colours and whether
- *       it lies in wait under the water; a Pteranodon its colours, who tamed it, saddle, flight stamina and what it
+ *       fishing, and whose killing of a packmate it is avenging; a Giganotosaurus its colours; a Raphus rex its colours and
+ *       whether it is putting on its feather display; a Spinosaurus its colours and whether
+ *       it lies in wait under the water; a Spinoraptor its colours, whether it shows its sail or is fishing, and whether
+ *       it is content with its kind about, alone, or agitated after too long alone; a Pteranodon its colours, who tamed it, saddle, flight stamina and what it
  *       is carrying off; a Quetzalcoatlus its colours and whether it is stalking, swallowing its prey whole, putting on
  *       its crest display, riding a thermal, soaring or diving at an aircraft; a Dimorphodon its colours, its flight stamina, whether it clings to a perch, is mobbing someone
  *       with its flock or has been knocked out of the sky; a Carnotaurus its colours, whether it has
@@ -62,7 +64,7 @@ import snownee.jade.api.config.IPluginConfig;
  *       it is stampeding or worn out and whether it runs with another species' herd, a Parasaurolophus its colours, a
  *       Corythosaurus its colours and whether a male is in his breeding colours, an Edmontosaurus its colours, whether a
  *       male's comb is flushed, whether its herd is in a stand-off or migrating, and how many tail bites it has survived; a Lambeosaurus its colours and whether it is standing sentinel for its herd; a Brachiosaurus its colours; an Apatosaurus its colours and whether it is stampeding, mourning or badly wounded (stroke it); a Camarasaurus its colours, whether it is migrating with its herd and whether a calf is hiding; a Dreadnoughtus its colours, that a grown one fears nothing, whether it is in a feeding bout and whether a male is displaying his throat sac
- *       (any sauropod: whether it is reared up); a Nigersaurus its colours, whether it is mowing and how many rows of teeth it has shed; a Diplodocus its colours and whether a hatchling is hiding in the forest; a Mamenchisaurus its colours, whether the herd is stampeding and whether a calf is sheltering under an adult; a Therizinosaurus its colours and whether it has lost track of what it is
+ *       (any sauropod: whether it is reared up); a Nigersaurus its colours, whether it is mowing and how many rows of teeth it has shed; a Diplodocus its colours and whether a hatchling is hiding in the forest; an Ankylodocus its colours and whether it has squared up side-on to swing its club (or is swinging it); a Mamenchisaurus its colours, whether the herd is stampeding and whether a calf is sheltering under an adult; a Therizinosaurus its colours and whether it has lost track of what it is
  *       after (keep still!); a Dimetrodon (a synapsid, not a dinosaur) its colours, how warm it is (cold and sluggish,
  *       warm, or warmed up and fast), and whether it is basking, huddling, lying in wait or showing its sail; a Mosasaurus its colours; a Dunkleosteus its colours, whether it is lying in wait and whether
  *       it is digesting a meal (it will cough up the bones); any swimmer
@@ -149,6 +151,11 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (rex instanceof com.prehistoricreborn.entity.Baryonyx bary) {
                 if (bary.isAvenging()) data.putString("Avenging", bary.avengeName());
                 if (bary.isFishing()) data.putBoolean("Fishing", true);
+            }
+            if (rex instanceof com.prehistoricreborn.entity.Spinoraptor spinor) {
+                if (spinor.isFishing()) data.putBoolean("Fishing", true);
+                data.putInt("SpinorKin", spinor.companions());
+                data.putInt("SpinorAlone", spinor.lonelySeconds());
             }
             if (rex instanceof com.prehistoricreborn.entity.Carnotaurus carno) data.putBoolean("Paired", carno.hasPartner());
             if (rex instanceof com.prehistoricreborn.entity.Allosaurus allo) {
@@ -312,11 +319,36 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("Fishing")) tooltip.add(key("baryonyx.fishing").withStyle(ChatFormatting.AQUA));
                 if (data.contains("Avenging")) tooltip.add(key("baryonyx.avenging", data.getString("Avenging")).withStyle(ChatFormatting.RED));
             }
+            if (rex instanceof com.prehistoricreborn.entity.Spinoraptor spinor) {
+                String[] names = com.prehistoricreborn.entity.Spinoraptor.VARIANT_NAMES;
+                String colours = names[Math.max(0, Math.min(names.length - 1, spinor.getVariantId()))];
+                tooltip.add(key("spinoraptor.colours", Component.translatable("variant.prehistoricreborn.spinoraptor." + colours))
+                        .withStyle(ChatFormatting.GRAY));
+                tooltip.add(key("spinoraptor.hybrid").withStyle(ChatFormatting.DARK_GRAY));
+                if (spinor.isDisplaying()) tooltip.add(key("spinoraptor.display").withStyle(ChatFormatting.RED));
+                if (data.getBoolean("Fishing")) tooltip.add(key("spinoraptor.fishing").withStyle(ChatFormatting.AQUA));
+                if (!spinor.isBaby()) {
+                    if (spinor.isAgitated()) {
+                        tooltip.add(key("spinoraptor.agitated", data.getInt("SpinorAlone") / 60).withStyle(ChatFormatting.RED));
+                    } else if (data.getInt("SpinorKin") > 0) {
+                        tooltip.add(key("spinoraptor.content", data.getInt("SpinorKin")).withStyle(ChatFormatting.GREEN));
+                    } else {
+                        tooltip.add(key("spinoraptor.alone").withStyle(ChatFormatting.YELLOW));
+                    }
+                }
+            }
             if (rex instanceof com.prehistoricreborn.entity.Giganotosaurus giga) {
                 String[] names = com.prehistoricreborn.entity.Giganotosaurus.VARIANT_NAMES;
                 String colours = names[Math.max(0, Math.min(names.length - 1, giga.getVariantId()))];
                 tooltip.add(key("giganotosaurus.colours", Component.translatable("variant.prehistoricreborn.giganotosaurus." + colours))
                         .withStyle(ChatFormatting.GRAY));
+            }
+            if (rex instanceof com.prehistoricreborn.entity.RaphusRex raphus) {
+                String[] names = com.prehistoricreborn.entity.RaphusRex.VARIANT_NAMES;
+                String colours = names[Math.max(0, Math.min(names.length - 1, raphus.getVariantId()))];
+                tooltip.add(key("raphus_rex.colours", Component.translatable("variant.prehistoricreborn.raphus_rex." + colours))
+                        .withStyle(ChatFormatting.GRAY));
+                if (raphus.isFrillFlared()) tooltip.add(key("raphus_rex.display").withStyle(ChatFormatting.GOLD));
             }
             if (rex instanceof com.prehistoricreborn.entity.Spinosaurus spino) {
                 String colours = com.prehistoricreborn.entity.Spinosaurus.VARIANT_NAMES[Math.max(0, Math.min(
@@ -607,6 +639,14 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 tooltip.add(key("diplodocus.colours", Component.translatable("variant.prehistoricreborn.diplodocus." + colours))
                         .withStyle(ChatFormatting.GRAY));
                 if (diplo.isHidden()) tooltip.add(key("diplodocus.hiding").withStyle(ChatFormatting.DARK_GREEN));
+            }
+            if (rex instanceof com.prehistoricreborn.entity.Ankylodocus ankydoc) {
+                String colours = com.prehistoricreborn.entity.Ankylodocus.VARIANT_NAMES[Math.max(0, Math.min(
+                        com.prehistoricreborn.entity.Ankylodocus.VARIANT_NAMES.length - 1, ankydoc.getVariantId()))];
+                tooltip.add(key("ankylodocus.colours", Component.translatable("variant.prehistoricreborn.ankylodocus." + colours))
+                        .withStyle(ChatFormatting.GRAY));
+                if (ankydoc.isSwingingClub()) tooltip.add(key("ankylodocus.swinging").withStyle(ChatFormatting.RED));
+                else if (ankydoc.inClubStance()) tooltip.add(key("ankylodocus.stance").withStyle(ChatFormatting.GOLD));
             }
             if (rex instanceof com.prehistoricreborn.entity.Mamenchisaurus mamen) {
                 String colours = com.prehistoricreborn.entity.Mamenchisaurus.VARIANT_NAMES[Math.max(0, Math.min(

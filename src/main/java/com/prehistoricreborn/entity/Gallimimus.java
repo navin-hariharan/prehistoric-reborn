@@ -553,7 +553,7 @@ public class Gallimimus extends HerbivoreDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Gallimimus)
+    // =========================================================================== sounds (the Gallimimus recordings)
 
     @Override
     @Nullable

@@ -16,6 +16,18 @@ section is empty, the release workflow writes it from the commit messages instea
 
 ### Changed
 
+- **The mod is now MIT-licensed.** [`LICENSE.md`](LICENSE.md) puts the mod's own code, models, textures, animations,
+  sounds (the sound library's recordings and everything made from them included), docs and images under the MIT
+  License: anyone may use, change, share and sell it. Only third-party parts keep their own licences, listed as
+  exceptions: the Citadel-derived `lib/citadel` package (LGPL-3.0-only, with the full LGPL / GPL texts kept), the
+  Pixabay sounds, the Fira Sans lettering, and the Oviraptor voice and the other recordings of unknown origin (still to
+  be cleared before a public release). `mod_license`, the mod metadata and the README follow; the trademark notice now
+  names Studio Wildcard / *ARK* too (the Raphus rex is ARK's DodoRex).
+- **Neutral names for the lab and sound sources.** The lab machine models now live in `tools/lab_art/lab_models/` and
+  the Petri Dish texture in `tools/lab_art/lab_items_src/`, and the Indominus rex's attack sounds are
+  `indominus_rex/attack1..2.ogg` (same recordings, same `entity.indominus_rex.attack` event); the code comments, tools
+  and docs describe them neutrally.
+
 - **Prey runs from sounds instead of going to look.** Every animal used to walk over to a sound it couldn't place, the
   plant-eaters included (the shared hearing sent each one to "investigate"; a plant-eater only cut it short when it
   was not curious - a curious one still went; a hunter's footsteps, a half-seen movement or a hit sent them over too;
@@ -32,6 +44,40 @@ section is empty, the release workflow writes it from the commit messages instea
 
 ### Added
 
+- **Spinoraptor** (*Jurassic World Evolution*: Secrets of Dr. Wu; Evolution 2's Secret Species Pack), the lab hybrid of the
+  Spinosaurus and the Velociraptor: a raptor built heavier (~6.8 blocks long) with the Spinosaurus' crocodile snout and
+  neck, a low sail, sickle claws and a big hooked thumb claw, a finned tail. A lab-made killer that leaves its kin the
+  Velociraptor alone; a pack (bark calls, shared sight, the pack's flank); a pounce that pins and bleeds; the sail
+  display before it attacks (the sail rises and flushes); swims, fishes and lunges out of the water; a toughened hide
+  (immune to slowness, weakness, poison, blindness, nausea, darkness and dinosaur venom, missiles do 40 % less);
+  content with its kind, agitated when kept alone (it calls, roams and breaks out of fences and glass). Four skins:
+  Evolution, Arid, Lux (bioluminescent: it glows in the dark) and Marsh. Formula Spinosaurus + Velociraptor. Its voice
+  is only its own Spinoraptor recordings from the sound library; the roar, bite, threat hiss and the hatchling's chirp are made from them.
+  Config `[spinoraptor]`; `SpinoraptorHarness` / `SpinoraptorSlipTest` in the anim harness, also in the leap and swim
+  harnesses.
+
+- **Ankylodocus**, the eighth lab hybrid (Ankylosaurus + Diplodocus; *Jurassic World: The Game*, *Jurassic World
+  Evolution*'s Secrets of Dr. Wu, *Evolution 2*, *Evolution 3*): a ~27-block Diplodocus clad in an Ankylosaurus'
+  armour, on the shared sauropod body. **The flail** - it plants itself side-on and swings the club at the end of its
+  whip tail: a wave runs down 15 tail joints and the club comes round last and fastest; what the club really passes
+  through (the server follows the drawn swing, `AnkylodocusClub`) gets a crushing blow and a Broken Bone, a big
+  predator staggers, and the thick of the tail sweeps things aside. Chainmail osteoderms (arrows glance off, the belly
+  is bare), spikes that hurt whatever bites it, a warning swing that sends ordinary predators away, ground-shaking
+  footfalls, a half-rear (too heavy for the tripod). A plant-eater that only defends itself - no lab hybrid's killing
+  temper; nothing hunts a healthy adult. Alone or in groups of up to three. Four colour schemes (Wu, Game, Ironclad,
+  Rust), its own model, egg, handbook chapter, Jade lines and config `[ankylodocus]`; its voice from the sound library's
+  Ankylodocus recordings only (the warning bellow, rumble, calf, club grunt and sneeze derived from them). Anim harness:
+  `AnkydocHarness` (every gait, state and action, the swing both ways: feet planted, the drawn club and tail = the
+  server's).
+- **Raphus rex (the DodoRex, ARK: Survival Evolved)**, a lab-made hybrid of the T. rex and the dodo (DNA: T. rex +
+  Chicken). The T. rex's body with a dodo's head: a huge hooked beak lined with tomial "fangs", a feather crest, a
+  feather coat over the back, neck and thighs with bare skin on the face, throat, belly and tail, scaly dodo legs, a
+  curly tail tuft and stubby wings. A killer like the other hybrids: its **crushing beak** wrenches shields aside and
+  grinds armour, it **hooks and flings** smaller prey, puts on a **feather display** (coat puffed, wings spread - small
+  creatures scatter), its **charge is clumsy** (a miss and it stumbles) and it is a **greedy dodo** - dropped fruit can
+  lure it off the chase (less each time). Binocular vision, swims like a T. rex, struts and head-bobs, preens,
+  dust-bathes and booms. Four skins (ARK, White Dodo, Slate, Nightfall), eggs, handbook chapter, Jade, JEI, config
+  `[raphus_rex]`, `RaphusRexPoser` and its anim harness; its voice is made only from the sound library's Raphus rex recordings.
 - **Smarter hunting.** The hunters no longer just run at where their quarry is: they run to where it is going
   (intercept), re-plan only when that has really changed, steer straight in over open ground for the last stretch,
   lunge the last gap, brake into a hairpin instead of circling, meet a quarry dodging round a tree trunk head-on from
@@ -331,7 +377,7 @@ Java 21; no other mods needed (Jade and JEI are supported).
 
 ### Added
 
-- **41 new animals**, each with its own model, four colour schemes (unless noted), sounds from Dinopark's recordings, a
+- **41 new animals**, each with its own model, four colour schemes (unless noted), sounds from the sound library's recordings, a
   lab formula, a config section, Jade lines, JEI pages and a handbook chapter:
   - **Carnivores**
     - **Velociraptor** - pack hunter that barks the pack together, flanks and pounces sickle claws first, opens wooden
@@ -418,13 +464,13 @@ Java 21; no other mods needed (Jade and JEI are supported).
       jaws, a soft rear; coughs up bones, suffocates on land.
     - **Dimetrodon** - the sail-backed synapsid: basks to warm up (sluggish when cold, fierce when warm), ambushes at
       the water's edge and in the dark, a territorial sail display.
-- **Genetics lab** ([docs/GENETICS_LAB.md](docs/GENETICS_LAB.md)), ported from Dinopark's egg chain without its world
+- **Genetics lab** ([docs/GENETICS_LAB.md](docs/GENETICS_LAB.md)), ported from the original egg chain without its world
   generation: the DNA Extraction Syringe and seven machines (DNA Extractor, Sequencer, Combinator / Hybridizer,
-  Synthesizer, Embryonic Machine, Embryo Calcification Machine, Incubator) with Dinopark's models, newly textured and
+  Synthesizer, Embryonic Machine, Embryo Calcification Machine, Incubator) with the original lab machine models, newly textured and
   animated, and new jungle-research-station menus; no power needed. 49 formulas in three tiers (stage 1: Minecraft
   animals; stage 2: plus a hatched animal; the five hybrids), Hatched Eggs, the lab items, and the operator commands
   `/prehistoricreborn dna` and `/prehistoricreborn formula`.
-- **Genes and sexes**: inherited size, damage, health and speed and a 30-letter genetic code (Dinopark's, with its two
+- **Genes and sexes**: inherited size, damage, health and speed and a 30-letter genetic code (the original one, with its two
   bugs fixed); males and females, sex-changing species (Dilophosaurus, Velociraptor, Indominus rex, Indoraptor) and
   asexual ones that lay an egg alone (Scorpios rex, Distortus rex); the Incubator's temperature sets the sex.
 - **Paleontologist's Handbook**: an in-game field guide given on first join (craftable from Book + Egg + Bone), with a

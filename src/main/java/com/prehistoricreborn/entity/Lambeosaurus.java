@@ -536,7 +536,7 @@ public class Lambeosaurus extends HadrosaurDinosaur implements HadrosaurSentinel
         this.lastWatch = tag.getLong("LastWatch");
     }
 
-    // =========================================================================== sounds (Dinopark's Lambeosaurus)
+    // =========================================================================== sounds (the Lambeosaurus recordings)
 
     /** Every animal has its own voice; a calf's is high and deepens as it grows. */
     @Override

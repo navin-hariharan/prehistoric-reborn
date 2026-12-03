@@ -3,7 +3,7 @@
 usage (from the repository root):  python tools/lab_art/gui.py
 writes assets/prehistoricreborn/textures/gui/lab/jei.png and textures/gui/handbook.png
 
-The machine menus themselves are Dinopark's own textures (textures/gui/lab/<machine>.png), not generated here.
+The machine menus themselves are the original textures (textures/gui/lab/<machine>.png), not generated here.
 """
 import math
 import os
@@ -198,7 +198,7 @@ def widgets():
 
 
 def main():
-    """The JEI panel and the handbook's pages. (The machine menus are Dinopark's own textures.)"""
+    """The JEI panel and the handbook's pages. (The machine menus are the original textures.)"""
     os.makedirs(OUT, exist_ok=True)
     jei_panel().img.save(os.path.join(OUT, 'jei.png'))
     handbook_art().save(os.path.join(os.path.dirname(OUT), 'handbook.png'))

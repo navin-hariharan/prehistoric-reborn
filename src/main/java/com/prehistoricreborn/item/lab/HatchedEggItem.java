@@ -16,7 +16,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 /**
- * Hatched Egg (Dinopark's HatchedEggItem): what the Incubator makes. Used on a block it lets the hatchling out on top
+ * Hatched Egg (ported from the original HatchedEggItem): what the Incubator makes. Used on a block it lets the hatchling out on top
  * of it: a baby of the egg's species, with the egg's genetic code and DNA quality, fresh size / damage / health /
  * speed genes and the sex the incubator's temperature decided. Lab-grown or not, every hatchling is wild: nobody owns
  * it (an Oviraptor can still be tamed afterwards, with eggs, like any wild one).

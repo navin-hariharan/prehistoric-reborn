@@ -783,7 +783,7 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Camarasaurus)
+    // =========================================================================== sounds (the Camarasaurus recordings)
 
     @Override
     protected SoundEvent callSound() {

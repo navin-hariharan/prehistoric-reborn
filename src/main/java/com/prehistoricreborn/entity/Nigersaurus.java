@@ -542,7 +542,7 @@ public class Nigersaurus extends SauropodDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Nigersaurus)
+    // =========================================================================== sounds (the Nigersaurus recordings)
 
     @Override
     protected SoundEvent callSound() {

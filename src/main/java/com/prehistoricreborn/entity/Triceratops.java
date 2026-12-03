@@ -364,7 +364,7 @@ public class Triceratops extends HerbivoreDinosaur {
         this.sickTicks = tag.getInt("Sick");
     }
 
-    // =========================================================================== sounds (Dinopark's Triceratops)
+    // =========================================================================== sounds (the Triceratops recordings)
 
     @Override
     @Nullable

@@ -135,6 +135,7 @@ HEAVY_STEPS = {            # species: pitch of the stomp recordings (lower = big
     'therizinosaurus': 0.96,
     'brachiosaurus': 0.72,
     'diplodocus': 0.76,
+    'ankylodocus': 0.7,        # a Diplodocus in osteoderm armour: heavier, deeper footfalls (its rear-up thud too)
     'mamenchisaurus': 0.74,
     'apatosaurus': 0.7,        # the heaviest for its length: deep, ground-shaking footfalls
     'camarasaurus': 0.74,      # shorter and boxier than the Apatosaurus, nearly as heavy
@@ -152,13 +153,14 @@ LIGHT_STEPS = {            # species: pitch for walking (running is a little hig
     'herrerasaurus': 1.48,     # a light, quick runner between the raptor and the big theropods
     'smilodon': 1.62,          # soft padded paws: light, muffled footfalls (and played very quietly)
     'dimetrodon': 1.3,         # a low, sprawling 250 kg synapsid: quick, padding steps, heavier than a raptor's
+    'spinoraptor': 1.36,       # the raptor's quick feet under 800 kg: heavier than the Velociraptor's and the Indoraptor's
 }
 
 # (species folder, file name): (source, pitch, extra ffmpeg filters)
 VOICE = {
-    # Indominus rex: keeps Prehistoric Reborn's own voice; only its attack uses Dinopark's Indominus recordings
-    ('indominus_rex', 'attack_dinopark1'): (dino('indominus', 'roar'), 1.25, ''),
-    ('indominus_rex', 'attack_dinopark2'): (dino('indominus', 'hurt_1'), 0.85, ''),
+    # Indominus rex: keeps Prehistoric Reborn's own voice; only its attack uses the library's Indominus recordings
+    ('indominus_rex', 'attack1'): (dino('indominus', 'roar'), 1.25, ''),
+    ('indominus_rex', 'attack2'): (dino('indominus', 'hurt_1'), 0.85, ''),
     # T. rex: crushed roars, growls and bites -> complete T. rex recordings
     ('tyrannosaurus_rex', 'roar1'): (dino('tyrannosaurus', 'roar_1'), 1.0, ''),
     ('tyrannosaurus_rex', 'roar4'): (dino('tyrannosaurus', 'roar_3'), 1.0, ''),
@@ -173,7 +175,7 @@ VOICE = {
     ('vastatosaurus_rex', 'rumble1'): (dino('tyrannosaurus', 'breath_1'), 0.72, ''),
     ('vastatosaurus_rex', 'snarl1'): (dino('tyrannosaurus', 'hurt_2'), 0.85, ''),
     ('vastatosaurus_rex', 'attack1'): (dino('tyrannosaurus', 'living_6'), 0.84, ''),
-    # Velociraptor: Dinopark's recordings, whole
+    # Velociraptor: the library's recordings, whole
     **{('velociraptor', f'ambient{i}'): (dino('velociraptor', f'living_{i}'), 1.0, '') for i in range(1, 7)},
     **{('velociraptor', f'call{i}'): (dino('velociraptor', f'bark_{i}'), 1.0, '') for i in range(1, 4)},
     **{('velociraptor', f'attack{i}'): (dino('velociraptor', f'attack_{i}'), 1.0, '') for i in range(1, 4)},
@@ -182,7 +184,7 @@ VOICE = {
     ('velociraptor', 'hiss1'): (dino('velociraptor', 'breath_1'), 1.0, ''),
     ('velociraptor', 'roar1'): (dino('velociraptor', 'bark_2'), 0.86, ''),          # the alarm: a deeper, longer bark
     ('velociraptor', 'roar2'): (dino('velociraptor', 'attack_3'), 0.9, ''),
-    # Baryonyx: Dinopark's recordings, whole (it has no attack recording: its threat and a hurt cry, shorter and higher)
+    # Baryonyx: the library's recordings, whole (it has no attack recording: its threat and a hurt cry, shorter and higher)
     **{('baryonyx', f'ambient{i}'): (dino('baryonyx', f'living_{i}'), 1.0, '') for i in range(1, 7)},
     ('baryonyx', 'roar1'): (dino('baryonyx', 'roar_1'), 1.0, ''),
     ('baryonyx', 'roar2'): (dino('baryonyx', 'roar_2'), 1.0, ''),
@@ -194,7 +196,7 @@ VOICE = {
     ('baryonyx', 'attack1'): (dino('baryonyx', 'hurt_2'), 1.12, 'atrim=0:0.9'),
     ('baryonyx', 'attack2'): (dino('baryonyx', 'living_4'), 1.15, 'atrim=0:1.0'),
     ('baryonyx', 'attack3'): (dino('baryonyx', 'threat'), 1.25, 'atrim=0:1.1'),
-    # Giganotosaurus: Dinopark's recordings, whole (the snap of the slashing bite: its short growls, a little higher)
+    # Giganotosaurus: the library's recordings, whole (the snap of the slashing bite: its short growls, a little higher)
     **{('giganotosaurus', f'roar{i}'): (dino('giganotosaurus', f'roar_{i}'), 1.0, '') for i in range(1, 4)},
     **{('giganotosaurus', f'ambient{i}'): (dino('giganotosaurus', f'living_{i}'), 1.0, '') for i in range(1, 5)},
     ('giganotosaurus', 'threat1'): (dino('giganotosaurus', 'threat'), 1.0, ''),
@@ -208,7 +210,7 @@ VOICE = {
     ('giganotosaurus', 'death1'): (dino('giganotosaurus', 'death'), 1.0, ''),
     ('giganotosaurus', 'chirp1'): (dino('giganotosaurus', 'living_5'), 1.7, ''),     # a hatchling's squeak
     ('giganotosaurus', 'chirp2'): (dino('giganotosaurus', 'hurt_2'), 1.8, ''),
-    # Spinosaurus: Dinopark's recordings, whole; the hatchling's chirps are its idle calls, higher
+    # Spinosaurus: the library's recordings, whole; the hatchling's chirps are its idle calls, higher
     **{('spinosaurus', f'roar{i}'): (dino('spinosaurus', f'roar_{i}'), 1.0, '') for i in range(1, 3)},
     ('spinosaurus', 'call1'): (dino('spinosaurus', 'calling'), 1.0, ''),
     **{('spinosaurus', f'ambient{i}'): (dino('spinosaurus', f'living_{i}'), 1.0, '') for i in range(1, 5)},
@@ -219,7 +221,7 @@ VOICE = {
     ('spinosaurus', 'death1'): (dino('spinosaurus', 'death'), 1.0, ''),
     ('spinosaurus', 'chirp1'): (dino('spinosaurus', 'living_1'), 1.7, 'highpass=f=180'),
     ('spinosaurus', 'chirp2'): (dino('spinosaurus', 'living_3'), 1.8, 'highpass=f=180'),
-    # Carnotaurus: Dinopark's recordings, whole (the attacks are the separate snarls of its fight recording, below)
+    # Carnotaurus: the library's recordings, whole (the attacks are the separate snarls of its fight recording, below)
     **{('carnotaurus', f'ambient{i}'): (dino('carnotaurus', f'living_{i}'), 1.0, '') for i in range(1, 6)},
     **{('carnotaurus', f'roar{i}'): (dino('carnotaurus', f'roar_{i}'), 1.0, '') for i in range(1, 4)},
     **{('carnotaurus', f'hurt{i}'): (dino('carnotaurus', f'hurt_{i}'), 1.0, '') for i in range(1, 4)},
@@ -227,14 +229,14 @@ VOICE = {
     ('carnotaurus', 'call1'): (dino('carnotaurus', 'mate_call'), 1.0, ''),            # calls its hunting partner
     ('carnotaurus', 'snarl1'): (dino('carnotaurus', 'threat'), 1.0, ''),
     ('carnotaurus', 'breath1'): (dino('carnotaurus', 'living_3'), 0.8, 'lowpass=f=1600'),   # the breathing that gives it away
-    # Allosaurus: Dinopark's recordings, whole (the attacks are separate snarls of its fight recording, below)
+    # Allosaurus: the library's recordings, whole (the attacks are separate snarls of its fight recording, below)
     **{('allosaurus', f'ambient{i}'): (dino('allosaurus', f'living_{i}'), 1.0, '') for i in range(1, 6)},
     **{('allosaurus', f'roar{i}'): (dino('allosaurus', f'roar_{i}'), 1.0, '') for i in range(1, 4)},
     **{('allosaurus', f'hurt{i}'): (dino('allosaurus', f'hurt_{i}'), 1.0, '') for i in range(1, 4)},
     ('allosaurus', 'death1'): (dino('allosaurus', 'death'), 1.0, ''),
     ('allosaurus', 'call1'): (dino('allosaurus', 'mate_call'), 1.0, ''),             # rallies the others to a big kill
     ('allosaurus', 'threat1'): (dino('allosaurus', 'threat'), 1.0, ''),              # the gape before the hatchet bite
-    # Ceratosaurus: Dinopark's recordings, whole; it has no fight recording, so its snaps are the first moments of its
+    # Ceratosaurus: the library's recordings, whole; it has no fight recording, so its snaps are the first moments of its
     # threat calls and a roar, a little higher
     **{('ceratosaurus', f'ambient{i}'): (dino('ceratosaurus', f'living_{i}'), 1.0, '') for i in range(1, 4)},
     **{('ceratosaurus', f'roar{i}'): (dino('ceratosaurus', f'roar_{i}'), 1.0, '') for i in range(1, 5)},
@@ -247,7 +249,7 @@ VOICE = {
     ('ceratosaurus', 'attack1'): (dino('ceratosaurus', 'threat_1'), 1.12, 'atrim=0:0.8'),
     ('ceratosaurus', 'attack2'): (dino('ceratosaurus', 'threat_2'), 1.15, 'atrim=0:0.75'),
     ('ceratosaurus', 'attack3'): (dino('ceratosaurus', 'roar_4'), 1.2, 'atrim=0:0.7'),
-    # Herrerasaurus: Dinopark's recordings, whole; it has no fight recording, so its snaps are the first moments of its
+    # Herrerasaurus: the library's recordings, whole; it has no fight recording, so its snaps are the first moments of its
     # threat call and roars, a little higher
     **{('herrerasaurus', f'ambient{i}'): (dino('herrerasaurus', f'living_{i}'), 1.0, '') for i in range(1, 6)},
     **{('herrerasaurus', f'roar{i}'): (dino('herrerasaurus', f'roar_{i}'), 1.0, '') for i in range(1, 4)},
@@ -258,7 +260,7 @@ VOICE = {
     ('herrerasaurus', 'attack1'): (dino('herrerasaurus', 'threat'), 1.15, 'atrim=0:0.55'),
     ('herrerasaurus', 'attack2'): (dino('herrerasaurus', 'roar_1'), 1.22, 'atrim=0:0.6'),
     ('herrerasaurus', 'attack3'): (dino('herrerasaurus', 'roar_3'), 1.18, 'atrim=0:0.6'),
-    # Smilodon: Dinopark's recordings, whole; its roars are its two longest calls (one deeper); the growl, the pride
+    # Smilodon: the library's recordings, whole; its roars are its two longest calls (one deeper); the growl, the pride
     # call and the cub's mewl are its shorter calls at other pitches; the bites are its attack snarl (whole, and its
     # first moments); the rumble at rest is its breathing
     **{('smilodon', f'ambient{i}'): (dino('smilodon', f'living_{i}'), 1.0, '') for i in (3, 4, 5, 6)},
@@ -275,7 +277,7 @@ VOICE = {
     ('smilodon', 'breath1'): (dino('smilodon', 'breath_1'), 1.0, ''),
     ('smilodon', 'cub1'): (dino('smilodon', 'living_4'), 1.55, 'highpass=f=260'),
     ('smilodon', 'cub2'): (dino('smilodon', 'living_5'), 1.6, 'highpass=f=260'),
-    # Suchomimus: Dinopark's recordings, whole; it has no threat or fight recording, so its growls are its lower living
+    # Suchomimus: the library's recordings, whole; it has no threat or fight recording, so its growls are its lower living
     # sounds a little deeper, and its snaps are the first moments of its hurt cries and its roar, quicker
     **{('suchomimus', f'ambient{i}'): (dino('suchomimus', f'living_{i}'), 1.0, '') for i in range(1, 5)},
     ('suchomimus', 'roar1'): (dino('suchomimus', 'roar'), 1.0, ''),
@@ -287,7 +289,7 @@ VOICE = {
     ('suchomimus', 'attack1'): (dino('suchomimus', 'hurt_1'), 1.15, 'atrim=0:0.8'),
     ('suchomimus', 'attack2'): (dino('suchomimus', 'living_4'), 1.18, 'atrim=0:0.9'),
     ('suchomimus', 'attack3'): (dino('suchomimus', 'roar'), 1.28, 'atrim=0:0.9'),
-    # Compsognathus: Dinopark's recordings, whole; the alarm is its call, shriller; the nips are short snatches of its
+    # Compsognathus: the library's recordings, whole; the alarm is its call, shriller; the nips are short snatches of its
     # threat call and calls, higher (it has no attack recording)
     **{('compsognathus', f'ambient{i}'): (dino('compsognathus', f'living_{i}'), 1.0, '') for i in range(1, 6)},
     **{('compsognathus', f'call{i}'): (dino('compsognathus', f'call_{i}'), 1.0, '') for i in range(1, 3)},
@@ -309,7 +311,7 @@ VOICE = {
     **{('microraptor', f'attack{i}'): (dino('microraptor', f'attack_{i}'), 1.0, '') for i in range(1, 3)},
     **{('microraptor', f'hurt{i}'): (dino('microraptor', f'hurt_{i}'), 1.0, '') for i in range(1, 4)},
     ('microraptor', 'death1'): (dino('microraptor', 'death'), 1.0, ''),
-    # Protoceratops: Dinopark's ten recordings, whole; the herd's contact call and the alarm are its living sounds and its
+    # Protoceratops: the library's ten recordings, whole; the herd's contact call and the alarm are its living sounds and its
     # threat, the beak bite is a snatch of its threat and hurt cries, a little higher; the hatchlings' peeps are its
     # living sounds pitched well up
     **{('protoceratops', f'ambient{i}'): (dino('protoceratops', f'living_{i}'), 1.0, '') for i in range(1, 5)},
@@ -334,7 +336,7 @@ VOICE = {
     ('hypsilophodon', 'attack2'): (dino('hypsilophodon', 'living_4'), 1.12, 'atrim=0:0.3'),
     **{('hypsilophodon', f'hurt{i}'): (dino('hypsilophodon', f'hurt_{i}'), 1.0, '') for i in range(1, 4)},
     ('hypsilophodon', 'death1'): (dino('hypsilophodon', 'hurt_1'), 0.82, ''),      # (no death recording: its cry, deeper)
-    # Microceratus: Dinopark's recordings, whole; its alarm squeak is a living chirp pitched up, the herd's contact call is
+    # Microceratus: the library's recordings, whole; its alarm squeak is a living chirp pitched up, the herd's contact call is
     # its mate call, and its beak nips are the first moment of its threat call, higher (it has no attack recording)
     **{('microceratus', f'ambient{i}'): (dino('microceratus', f'living_{i}'), 1.0, '') for i in range(1, 5)},
     ('microceratus', 'call1'): (dino('microceratus', 'mate_call'), 1.0, ''),
@@ -346,7 +348,7 @@ VOICE = {
     ('microceratus', 'attack1'): (dino('microceratus', 'threat'), 1.25, 'atrim=0:0.4'),
     **{('microceratus', f'hurt{i}'): (dino('microceratus', f'hurt_{i}'), 1.0, '') for i in range(1, 3)},
     **{('microceratus', f'death{i}'): (dino('microceratus', f'death_{i}'), 1.0, '') for i in range(1, 3)},
-    # Pteranodon: Dinopark's four Pteranodon recordings, whole; extra takes are the same calls at other pitches
+    # Pteranodon: the library's four Pteranodon recordings, whole; extra takes are the same calls at other pitches
     ('pteranodon', 'ambient1'): (dino('pteranodon', 'living_1'), 1.0, ''),
     ('pteranodon', 'ambient2'): (dino('pteranodon', 'living_1'), 1.12, ''),
     ('pteranodon', 'call1'): (dino('pteranodon', 'call_1'), 1.0, ''),                 # the screech (colony call, the dive)
@@ -358,7 +360,7 @@ VOICE = {
     ('pteranodon', 'death1'): (dino('pteranodon', 'death_1'), 1.0, ''),
     ('pteranodon', 'chick1'): (dino('pteranodon', 'living_1'), 1.6, ''),              # the chicks' begging cheeps
     ('pteranodon', 'chick2'): (dino('pteranodon', 'call_1'), 1.75, 'atrim=0:1.2'),
-    # Quetzalcoatlus: Dinopark's four Quetzalcoatlus recordings, whole; the far-carrying call, the attack, the chick and
+    # Quetzalcoatlus: the library's four Quetzalcoatlus recordings, whole; the far-carrying call, the attack, the chick and
     # the second takes are those same recordings at other pitches (it has no others)
     ('quetzalcoatlus', 'ambient1'): (dino('quetzalcoatlus', 'living_1'), 1.0, ''),       # the low croak on the ground
     ('quetzalcoatlus', 'ambient2'): (dino('quetzalcoatlus', 'living_1'), 0.92, ''),
@@ -373,7 +375,7 @@ VOICE = {
     ('quetzalcoatlus', 'death1'): (dino('quetzalcoatlus', 'death_1'), 1.0, ''),
     ('quetzalcoatlus', 'chick1'): (dino('quetzalcoatlus', 'living_1'), 1.65, 'highpass=f=250'),   # a hatchling's cheeps
     ('quetzalcoatlus', 'chick2'): (dino('quetzalcoatlus', 'hurt_1'), 1.7, 'highpass=f=250'),
-    # Dimorphodon: Dinopark's seven Dimorphodon recordings, whole; the snap and the chicks' cheeps are its own calls
+    # Dimorphodon: the library's seven Dimorphodon recordings, whole; the snap and the chicks' cheeps are its own calls
     # pitched up and cut short, extra takes the same calls at other pitches
     **{('dimorphodon', f'ambient{i}'): (dino('dimorphodon', f'living_{i}'), 1.0, '') for i in range(1, 4)},
     ('dimorphodon', 'call1'): (dino('dimorphodon', 'calling'), 1.0, ''),             # the shrill warning cry (rallies the flock)
@@ -387,7 +389,7 @@ VOICE = {
     ('dimorphodon', 'death1'): (dino('dimorphodon', 'death'), 1.0, ''),
     ('dimorphodon', 'chick1'): (dino('dimorphodon', 'living_1'), 1.5, ''),           # the chicks' cheeps
     ('dimorphodon', 'chick2'): (dino('dimorphodon', 'living_2'), 1.55, ''),
-    # Triceratops: Dinopark's five recordings, whole; the bellow, the snort, the gore and the calf are those same
+    # Triceratops: the library's five recordings, whole; the bellow, the snort, the gore and the calf are those same
     # recordings at other pitches (it has no others)
     **{('triceratops', f'ambient{i}'): (dino('triceratops', f'living_{i}'), 1.0, '') for i in range(1, 4)},
     ('triceratops', 'bellow1'): (dino('triceratops', 'living_1'), 0.82, ''),          # the deep territorial bellow
@@ -400,7 +402,7 @@ VOICE = {
     ('triceratops', 'death1'): (dino('triceratops', 'death_1'), 1.0, ''),
     ('triceratops', 'calf1'): (dino('triceratops', 'living_1'), 1.7, 'highpass=f=200'),   # a calf's bleat
     ('triceratops', 'calf2'): (dino('triceratops', 'living_2'), 1.8, 'highpass=f=200'),
-    # Parasaurolophus: Dinopark's six recordings, whole. The crest calls are its two call recordings (the long one is the
+    # Parasaurolophus: the library's six recordings, whole. The crest calls are its two call recordings (the long one is the
     # far-carrying alarm / herd call); a calf's bleat and the grunt of a kick or tail blow are made from the same calls
     **{('parasaurolophus', f'ambient{i}'): (dino('parasaurolophus', f'living_{i}'), 1.0, '') for i in range(1, 3)},
     ('parasaurolophus', 'call1'): (dino('parasaurolophus', 'call_2'), 1.0, ''),             # the herd's contact call
@@ -412,7 +414,7 @@ VOICE = {
     ('parasaurolophus', 'death1'): (dino('parasaurolophus', 'death_1'), 1.0, ''),
     ('parasaurolophus', 'calf1'): (dino('parasaurolophus', 'living_1'), 1.7, 'highpass=f=200'),
     ('parasaurolophus', 'calf2'): (dino('parasaurolophus', 'call_2'), 1.75, 'highpass=f=200'),
-    # Corythosaurus: Dinopark's ten recordings, whole. The helmet's BOOMING contact call is its calling recording and a
+    # Corythosaurus: the library's ten recordings, whole. The helmet's BOOMING contact call is its calling recording and a
     # living call taken down and low-passed (the resonating crest: deep, far-carrying); the alarm is its threat call; the
     # breeding display ends in the deepest boom; a calf's voice is the living calls pitched up (it deepens as it grows,
     # in game)
@@ -430,7 +432,7 @@ VOICE = {
     ('corythosaurus', 'death2'): (dino('corythosaurus', 'death_2'), 1.0, ''),
     ('corythosaurus', 'calf1'): (dino('corythosaurus', 'living_1'), 1.4, 'highpass=f=200'),
     ('corythosaurus', 'calf2'): (dino('corythosaurus', 'living_3'), 1.45, 'highpass=f=200'),
-    # Edmontosaurus: Dinopark's eleven recordings, whole. The contact call is its calling recording; the alarm its threat
+    # Edmontosaurus: the library's eleven recordings, whole. The contact call is its calling recording; the alarm its threat
     # call; the BELLOW through the nasal sacs (the stand-off, the comb display) the calling and a living call taken down
     # and low-passed (deep, booming); the calf's voice the living calls pitched up (it deepens as it grows, in game)
     **{('edmontosaurus', f'ambient{i}'): (dino('edmontosaurus', f'living_{i}'), 1.0, '') for i in (1, 2, 3, 4)},
@@ -445,7 +447,7 @@ VOICE = {
     **{('edmontosaurus', f'death{i}'): (dino('edmontosaurus', f'death_{i}'), 1.0, '') for i in (1, 2, 3)},
     ('edmontosaurus', 'calf1'): (dino('edmontosaurus', 'living_1'), 1.45, 'highpass=f=200'),
     ('edmontosaurus', 'calf2'): (dino('edmontosaurus', 'living_4'), 1.5, 'highpass=f=200'),
-    # Lambeosaurus: Dinopark's fifteen recordings, whole. Its two alarm calls: the long note of the hatchet crest (its
+    # Lambeosaurus: the library's fifteen recordings, whole. Its two alarm calls: the long note of the hatchet crest (its
     # calling recording) when a big hunter comes - the herd runs - and the honking threat calls when it is a small one
     # the herd can see off; the contact call (the sentinel's change of watch) is the calling recording taken down and
     # low-passed; a calf's voice is the living calls pitched up
@@ -461,9 +463,9 @@ VOICE = {
     ('lambeosaurus', 'calf1'): (dino('lambeosaurus', 'living_3'), 1.45, 'highpass=f=200'),
     ('lambeosaurus', 'calf2'): (dino('lambeosaurus', 'living_5'), 1.5, 'highpass=f=200'),
     ('triceratops', 'sick1'): (dino('triceratops', 'living_3'), 0.72, 'lowpass=f=1200'),  # the sick animal's laboured breath
-    # Gallimimus: Dinopark's six recordings, whole; the alarm honk, the kick's grunt and the chicks' peeps are the same
+    # Gallimimus: the library's six recordings, whole; the alarm honk, the kick's grunt and the chicks' peeps are the same
     # recordings at other pitches (it has no others)
-    # Therizinosaurus: Dinopark's seven recordings, whole; the slash's grunt is its threat hiss / hurt cry, shorter and
+    # Therizinosaurus: the library's seven recordings, whole; the slash's grunt is its threat hiss / hurt cry, shorter and
     # higher; the calves' calls are its idle calls, higher
     **{('therizinosaurus', f'ambient{i}'): (dino('therizinosaurus', f'living_{i}'), 1.0, '') for i in range(1, 4)},
     ('therizinosaurus', 'roar1'): (dino('therizinosaurus', 'roar_1'), 1.0, ''),
@@ -486,7 +488,7 @@ VOICE = {
     ('gallimimus', 'death2'): (dino('gallimimus', 'death_2'), 1.0, ''),
     ('gallimimus', 'chick1'): (dino('gallimimus', 'living_1'), 1.6, 'highpass=f=250'),  # a chick's peep
     ('gallimimus', 'chick2'): (dino('gallimimus', 'living_2'), 1.7, 'highpass=f=250'),
-    # Pachycephalosaurus: Dinopark's eight recordings, whole; the ram's grunt and the calf's bleat are the same recordings
+    # Pachycephalosaurus: the library's eight recordings, whole; the ram's grunt and the calf's bleat are the same recordings
     # at other pitches, and the crack of the dome striking is one of the library's stomps, pitched up and cut short
     **{('pachycephalosaurus', f'ambient{i}'): (dino('pachycephalosaurus', f'living_{i}'), 1.0, '') for i in range(1, 3)},
     **{('pachycephalosaurus', f'call{i}'): (dino('pachycephalosaurus', f'calling_{i}'), 1.0, '') for i in range(1, 3)},
@@ -499,7 +501,7 @@ VOICE = {
     ('pachycephalosaurus', 'calf2'): (dino('pachycephalosaurus', 'living_2'), 1.7, 'highpass=f=220'),
     ('pachycephalosaurus', 'ram1'): (lib('footsteps/stomp_1.ogg'), 1.7, 'highpass=f=180,atrim=0:0.5'),  # bone on bone
     ('pachycephalosaurus', 'ram2'): (lib('footsteps/stomp_3.ogg'), 1.85, 'highpass=f=200,atrim=0:0.45'),
-    # Stegosaurus: Dinopark's six recordings, whole; the bellow, the alarm, the swing grunt and the calf are those same
+    # Stegosaurus: the library's six recordings, whole; the bellow, the alarm, the swing grunt and the calf are those same
     # recordings at other pitches (it has no others)
     **{('stegosaurus', f'ambient{i}'): (dino('stegosaurus', f'living_{i}'), 1.0, '') for i in range(1, 3)},
     ('stegosaurus', 'bellow1'): (dino('stegosaurus', 'living_1'), 0.84, ''),          # the deep warning bellow
@@ -515,7 +517,7 @@ VOICE = {
     ('stegosaurus', 'calf1'): (dino('stegosaurus', 'living_1'), 1.7, 'highpass=f=200'),   # a calf's cry (The Lost World)
     ('stegosaurus', 'calf2'): (dino('stegosaurus', 'hurt_2'), 1.75, 'highpass=f=200,atrim=0:1.0'),
     ('stegosaurus', 'sick1'): (dino('stegosaurus', 'living_2'), 0.72, 'lowpass=f=1200'),  # the sick animal's laboured breath
-    # Styracosaurus: Dinopark's fifteen recordings, whole; the gore grunt and the calf are some of them at other pitches
+    # Styracosaurus: the library's fifteen recordings, whole; the gore grunt and the calf are some of them at other pitches
     **{('styracosaurus', f'ambient{i}'): (dino('styracosaurus', f'living_{i}'), 1.0, '') for i in range(1, 6)},
     ('styracosaurus', 'bellow1'): (dino('styracosaurus', 'roar_1'), 1.0, ''),          # the bellow (the herd's alarm)
     ('styracosaurus', 'bellow2'): (dino('styracosaurus', 'roar_2'), 1.0, ''),
@@ -529,7 +531,7 @@ VOICE = {
     **{('styracosaurus', f'death{i}'): (dino('styracosaurus', f'death_{i}'), 1.0, '') for i in range(1, 4)},
     ('styracosaurus', 'calf1'): (dino('styracosaurus', 'living_3'), 1.7, 'highpass=f=200'),   # a calf's bleat
     ('styracosaurus', 'calf2'): (dino('styracosaurus', 'living_1'), 1.75, 'highpass=f=200'),
-    # Sinoceratops: Dinopark's ten recordings, whole; the gore grunt, the lick's snuffle and the calf are some of them at
+    # Sinoceratops: the library's ten recordings, whole; the gore grunt, the lick's snuffle and the calf are some of them at
     # other pitches
     **{('sinoceratops', f'ambient{i}'): (dino('sinoceratops', f'living_{i}'), 1.0, '') for i in range(1, 5)},
     ('sinoceratops', 'bellow1'): (dino('sinoceratops', 'calling'), 1.0, ''),             # the herd call / the alarm
@@ -545,7 +547,7 @@ VOICE = {
     ('sinoceratops', 'calf2'): (dino('sinoceratops', 'living_4'), 1.75, 'highpass=f=200'),
     ('sinoceratops', 'lick1'): (dino('sinoceratops', 'living_1'), 1.25, 'highpass=f=150'),  # the curious snuffle (the lick)
     ('sinoceratops', 'lick2'): (dino('sinoceratops', 'living_3'), 1.3, 'highpass=f=150'),
-    # Ankylosaurus: Dinopark's thirteen recordings, whole; the calf's bleats are the idle calls pitched up, the second
+    # Ankylosaurus: the library's thirteen recordings, whole; the calf's bleats are the idle calls pitched up, the second
     # club grunt the attack call a little lower and darker
     **{('ankylosaurus', f'ambient{i}'): (dino('ankylosaurus', f'living_{i}'), 1.0, '') for i in range(1, 5)},
     ('ankylosaurus', 'call1'): (dino('ankylosaurus', 'calling'), 1.0, ''),               # the herd's far-carrying call
@@ -558,7 +560,7 @@ VOICE = {
     ('ankylosaurus', 'death1'): (dino('ankylosaurus', 'death_1'), 1.0, ''),
     ('ankylosaurus', 'calf1'): (dino('ankylosaurus', 'living_2'), 1.7, 'highpass=f=200'),  # Bumpy's bleats
     ('ankylosaurus', 'calf2'): (dino('ankylosaurus', 'living_4'), 1.75, 'highpass=f=200'),
-    # Brachiosaurus: Dinopark's eight recordings, whole. Its long calls are the herd song; the contented rumble, the
+    # Brachiosaurus: the library's eight recordings, whole. Its long calls are the herd song; the contented rumble, the
     # calf's call, the grunt of the tail swing and the sneeze are those same recordings at other pitches / filtered
     **{('brachiosaurus', f'ambient{i}'): (dino('brachiosaurus', f'living_{i}'), 1.0, '') for i in range(1, 5)},
     ('brachiosaurus', 'call1'): (dino('brachiosaurus', 'living_3'), 0.92, ''),           # the herd song
@@ -576,7 +578,7 @@ VOICE = {
     ('brachiosaurus', 'death2'): (dino('brachiosaurus', 'death_2'), 1.0, ''),
     ('brachiosaurus', 'sneeze1'): (dino('brachiosaurus', 'hurt_2'), 1.4, 'highpass=f=350'),   # the sneeze: a short, wet snort
     ('brachiosaurus', 'sneeze2'): (dino('brachiosaurus', 'death_2'), 1.55, 'highpass=f=350,atrim=0:0.45'),
-    # Diplodocus: Dinopark's eleven recordings, whole. The low hums are its ambient; the long calls the herd song; the
+    # Diplodocus: the library's eleven recordings, whole. The low hums are its ambient; the long calls the herd song; the
     # deepest ones (lowpassed) its rumble; a hatchling's call is the short calls pitched up; the grunt of the tail
     # swing; the sneeze a short, wet snort (the hurt cry pitched up and cut short). (The whip CRACK itself is the
     # game's own firework blast, played at the tip of the tail - see Diplodocus#crack.)
@@ -594,7 +596,28 @@ VOICE = {
     ('diplodocus', 'death1'): (dino('diplodocus', 'death'), 1.0, ''),
     ('diplodocus', 'sneeze1'): (dino('diplodocus', 'hurt'), 1.45, 'highpass=f=350,atrim=0:0.5'),
     ('diplodocus', 'sneeze2'): (dino('diplodocus', 'living_5'), 1.6, 'highpass=f=350,atrim=0:0.45'),
-    # Mamenchisaurus: Dinopark's thirteen recordings, whole. The low hums are its ambient; the long call and the mate
+    # Ankylodocus: the library's nine recordings (living x7, hurt, death). The soft swelling hums (2, 4, 5) are its ambient;
+    # the bright, sustained trumpet (1) and the long loud bellow (6) its call; the calls it lacks are DERIVED from these
+    # recordings alone: the threat / warning bellow = the sharp-onset bellow (7) and the falling call (3), a little
+    # lower; the deep rumble = the hums (2, 5) pitched down and low-passed; the calf = the hum 4 and the falling call 3
+    # pitched up and high-passed; the club-swing grunt = the hurt cry pitched down and the first second of bellow 7;
+    # the sneeze = the opening of the hurt cry and of hum 2, pitched up and high-passed.
+    **{('ankylodocus', f'ambient{i}'): (dino('ankylodocus', f'living_{n}'), 1.0, '') for i, n in enumerate((2, 4, 5), 1)},
+    ('ankylodocus', 'call1'): (dino('ankylodocus', 'living_1'), 0.95, ''),                 # the herd song: the trumpet
+    ('ankylodocus', 'call2'): (dino('ankylodocus', 'living_6'), 0.92, ''),                 # the long bellow
+    ('ankylodocus', 'threat1'): (dino('ankylodocus', 'living_7'), 0.9, ''),                # the warning bellow
+    ('ankylodocus', 'threat2'): (dino('ankylodocus', 'living_3'), 0.86, 'lowpass=f=2500'),
+    ('ankylodocus', 'rumble1'): (dino('ankylodocus', 'living_2'), 0.72, 'lowpass=f=700'),  # a deep, contented rumble
+    ('ankylodocus', 'rumble2'): (dino('ankylodocus', 'living_5'), 0.7, 'lowpass=f=700'),
+    ('ankylodocus', 'calf1'): (dino('ankylodocus', 'living_4'), 1.8, 'highpass=f=240'),    # a hatchling's call
+    ('ankylodocus', 'calf2'): (dino('ankylodocus', 'living_3'), 1.85, 'highpass=f=240'),
+    ('ankylodocus', 'attack1'): (dino('ankylodocus', 'hurt'), 0.8, ''),                   # the grunt of the club swing
+    ('ankylodocus', 'attack2'): (dino('ankylodocus', 'living_7'), 0.85, 'atrim=0:1.0'),
+    ('ankylodocus', 'hurt1'): (dino('ankylodocus', 'hurt'), 1.0, ''),
+    ('ankylodocus', 'death1'): (dino('ankylodocus', 'death'), 1.0, ''),
+    ('ankylodocus', 'sneeze1'): (dino('ankylodocus', 'hurt'), 1.45, 'highpass=f=350,atrim=0:0.5'),
+    ('ankylodocus', 'sneeze2'): (dino('ankylodocus', 'living_2'), 1.6, 'highpass=f=350,atrim=0:0.45'),
+    # Mamenchisaurus: the library's thirteen recordings, whole. The low hums are its ambient; the long call and the mate
     # call its herd song; the threat its alarm bellow (the sentinel's warning) and the grunt of the club swing; the
     # deepest hums (lowpassed) its rumble; a hatchling's call the short hums pitched up; the sneeze a short, wet snort.
     **{('mamenchisaurus', f'ambient{i}'): (dino('mamenchisaurus', f'living_{n}'), 1.0, '') for i, n in enumerate((1, 2, 4, 5), 1)},
@@ -615,7 +638,7 @@ VOICE = {
     ('mamenchisaurus', 'death2'): (dino('mamenchisaurus', 'death_2'), 1.0, ''),
     ('mamenchisaurus', 'sneeze1'): (dino('mamenchisaurus', 'hurt_1'), 1.45, 'highpass=f=350,atrim=0:0.5'),
     ('mamenchisaurus', 'sneeze2'): (dino('mamenchisaurus', 'living_2'), 1.6, 'highpass=f=350,atrim=0:0.45'),
-    # Apatosaurus: Dinopark's eleven recordings, whole. The mating call is its long herd call; the low rumble, the
+    # Apatosaurus: the library's eleven recordings, whole. The mating call is its long herd call; the low rumble, the
     # mourning moan over a dead herd member, the calf's call and the grunt of the tail crack are the same recordings at
     # other pitches / filtered
     **{('apatosaurus', f'ambient{i}'): (dino('apatosaurus', f'living_{i}'), 1.0, '') for i in range(1, 6)},
@@ -634,7 +657,7 @@ VOICE = {
     ('apatosaurus', 'death1'): (dino('apatosaurus', 'death'), 1.0, ''),
     ('apatosaurus', 'calf1'): (dino('apatosaurus', 'living_1'), 1.75, 'highpass=f=220'),  # a calf's call
     ('apatosaurus', 'calf2'): (dino('apatosaurus', 'living_5'), 1.8, 'highpass=f=220'),
-    # Camarasaurus: Dinopark's nine recordings, whole. The two longest calls are its trumpeting herd call (the novel's
+    # Camarasaurus: the library's nine recordings, whole. The two longest calls are its trumpeting herd call (the novel's
     # "like an elephant"); the soft contact calls of a herd on the move, the low rumble, the warning bellow, the calf
     # and the grunt of the tail sweep are the same recordings at other pitches / filtered
     **{('camarasaurus', f'ambient{i}'): (dino('camarasaurus', f'living_{i}'), 1.0, '') for i in range(1, 6)},
@@ -653,7 +676,7 @@ VOICE = {
     ('camarasaurus', 'death1'): (dino('camarasaurus', 'death'), 1.0, ''),
     ('camarasaurus', 'calf1'): (dino('camarasaurus', 'living_1'), 1.75, 'highpass=f=220'),  # a calf's call
     ('camarasaurus', 'calf2'): (dino('camarasaurus', 'living_5'), 1.8, 'highpass=f=220'),
-    # Nigersaurus: Dinopark's six recordings, whole. The longest idle call is its herd call; the low rumble, the warning
+    # Nigersaurus: the library's six recordings, whole. The longest idle call is its herd call; the low rumble, the warning
     # bellow, the calf's bleat and the snort (the dust blown out of its nostrils while it mows) are the same recordings
     # at other pitches / filtered
     **{('nigersaurus', f'ambient{i}'): (dino('nigersaurus', f'living_{i}'), 1.0, '') for i in range(1, 4)},
@@ -672,7 +695,7 @@ VOICE = {
     ('nigersaurus', 'calf2'): (dino('nigersaurus', 'living_3'), 1.8, 'highpass=f=220'),
     ('nigersaurus', 'snort1'): (dino('nigersaurus', 'hurt'), 1.5, 'highpass=f=350,atrim=0:0.5'),   # the dust snorted out
     ('nigersaurus', 'snort2'): (dino('nigersaurus', 'living_1'), 1.6, 'highpass=f=350,atrim=0:0.45'),
-    # Dreadnoughtus: Dinopark's thirteen recordings, whole. The low hums are its ambient; the long call, the mating call
+    # Dreadnoughtus: the library's thirteen recordings, whole. The low hums are its ambient; the long call, the mating call
     # and a hum a little lower its herd call; the mating call slowed and muffled the BOOM of the male's throat-sac
     # display; the threat its warning bellow and (shorter, lower) the grunt of the tail swipe; the deepest hums its
     # rumble; a hatchling's call and the sneeze the short hums pitched up / filtered.
@@ -696,7 +719,7 @@ VOICE = {
     ('dreadnoughtus', 'death1'): (dino('dreadnoughtus', 'death'), 1.0, ''),
     ('dreadnoughtus', 'sneeze1'): (dino('dreadnoughtus', 'hurt_1'), 1.45, 'highpass=f=350,atrim=0:0.5'),
     ('dreadnoughtus', 'sneeze2'): (dino('dreadnoughtus', 'living_2'), 1.6, 'highpass=f=350,atrim=0:0.45'),
-    # Mosasaurus: Dinopark's recordings, whole (no footsteps: it swims). The hatchling's chirps are its idle calls,
+    # Mosasaurus: the library's recordings, whole (no footsteps: it swims). The hatchling's chirps are its idle calls,
     # higher; the blow at the surface is a low exhale made from an idle call, slowed and muffled
     **{('mosasaurus', f'ambient{i}'): (dino('mosasaurus', f'living_{i}'), 1.0, '') for i in range(1, 6)},
     **{('mosasaurus', f'roar{i}'): (dino('mosasaurus', f'roar_{i}'), 1.0, '') for i in range(1, 3)},
@@ -707,7 +730,7 @@ VOICE = {
     ('mosasaurus', 'chirp1'): (dino('mosasaurus', 'living_3'), 1.8, 'highpass=f=180'),
     ('mosasaurus', 'chirp2'): (dino('mosasaurus', 'living_5'), 1.9, 'highpass=f=180'),
     ('mosasaurus', 'breath1'): (dino('mosasaurus', 'living_2'), 0.7, 'lowpass=f=700'),
-    # Dunkleosteus: Dinopark's recordings (no footsteps: it swims). The jaw snap is the start of the threat call and of
+    # Dunkleosteus: the library's recordings (no footsteps: it swims). The jaw snap is the start of the threat call and of
     # a hurt call, quicker; the fry squeak with its idle calls pitched up; the gulp (swallowing, coughing up a bolus) is
     # an idle call slowed and muffled
     **{('dunkleosteus', f'ambient{i}'): (dino('dunkleosteus', f'living_{i}'), 1.0, '') for i in range(1, 3)},
@@ -723,7 +746,7 @@ VOICE = {
     ('indoraptor', 'growl2'): (dino('indoraptor', 'living_2'), 1.0, ''),
     # Dilophosaurus: a real spit instead of the synthesised one
     ('dilophosaurus', 'spit1'): (dino('dilophosaurus', 'spit'), 1.0, ''),
-    # Dimetrodon: Dinopark's two recordings (its idle call and its roar), whole or their opening moments, at other
+    # Dimetrodon: the library's two recordings (its idle call and its roar), whole or their opening moments, at other
     # pitches or filtered for its other voices; the eerie call is the idle call with a cave echo (the Dominion amber
     # mine, where the miners heard calls that sounded almost human)
     ('dimetrodon', 'ambient1'): (dino('dimetrodon', 'living_1'), 1.0, ''),
@@ -741,6 +764,29 @@ VOICE = {
     ('dimetrodon', 'baby1'): (dino('dimetrodon', 'living_1'), 1.8, 'atrim=0:0.6,highpass=f=220'),
     ('dimetrodon', 'baby2'): (dino('dimetrodon', 'roar_1'), 1.9, 'atrim=0:0.5,highpass=f=220'),
     ('dimetrodon', 'bask1'): (dino('dimetrodon', 'living_1'), 0.78, 'lowpass=f=900'),                 # a slow, contented rumble
+    # Spinoraptor: the library's Spinoraptor recordings (bark x2, breathing x3, death, hurt x2, living x8 - living_4 is the same
+    # recording as bark_2, so it isn't used twice). It has no roar, bite, threat or hatchling recordings: the roar is its two
+    # longest, loudest idle calls slowed down (and a bark slowed further, with a short echo), the bite its bark, a hurt cry
+    # and an idle call cut short and pitched up, the sail display's hiss its long breath raised and high-passed (and two
+    # idle calls slowed into growls), the hatchling's chirps two idle calls pitched well up
+    **{('spinoraptor', f'ambient{i}'): (dino('spinoraptor', f'living_{n}'), 1.0, '') for i, n in enumerate((1, 2, 3, 5, 6, 7, 8), 1)},
+    ('spinoraptor', 'call1'): (dino('spinoraptor', 'bark_1'), 1.0, ''),
+    ('spinoraptor', 'call2'): (dino('spinoraptor', 'bark_2'), 1.0, ''),
+    **{('spinoraptor', f'breath{i}'): (dino('spinoraptor', f'breathing_{i}'), 1.0, '') for i in range(1, 4)},
+    ('spinoraptor', 'hurt1'): (dino('spinoraptor', 'hurt_1'), 1.0, ''),
+    ('spinoraptor', 'hurt2'): (dino('spinoraptor', 'hurt_2'), 1.0, ''),
+    ('spinoraptor', 'death1'): (dino('spinoraptor', 'death_1'), 1.0, ''),
+    ('spinoraptor', 'roar1'): (dino('spinoraptor', 'living_3'), 0.84, 'lowpass=f=6000'),
+    ('spinoraptor', 'roar2'): (dino('spinoraptor', 'living_5'), 0.86, 'lowpass=f=6000'),
+    ('spinoraptor', 'roar3'): (dino('spinoraptor', 'bark_1'), 0.74, 'lowpass=f=5000,aecho=0.8:0.5:70:0.22'),
+    ('spinoraptor', 'threat1'): (dino('spinoraptor', 'breathing_1'), 1.06, 'highpass=f=700'),     # the sail display's hiss
+    ('spinoraptor', 'threat2'): (dino('spinoraptor', 'living_7'), 0.9, ''),
+    ('spinoraptor', 'threat3'): (dino('spinoraptor', 'living_6'), 0.92, 'atrim=0:1.1'),
+    ('spinoraptor', 'attack1'): (dino('spinoraptor', 'bark_1'), 1.12, 'atrim=0:0.55'),
+    ('spinoraptor', 'attack2'): (dino('spinoraptor', 'hurt_2'), 1.15, ''),
+    ('spinoraptor', 'attack3'): (dino('spinoraptor', 'living_8'), 1.18, 'atrim=0:0.7'),
+    ('spinoraptor', 'chirp1'): (dino('spinoraptor', 'living_2'), 1.75, 'highpass=f=250'),
+    ('spinoraptor', 'chirp2'): (dino('spinoraptor', 'living_6'), 1.8, 'highpass=f=250,atrim=0:0.6'),
     # Oviraptor: complete idle calls instead of the ones cut off at 4 seconds
     ('oviraptor', 'ambient3'): (dino('oviraptor', 'living_1'), 1.0, ''),
     ('oviraptor', 'ambient4'): (dino('oviraptor', 'living_2'), 1.0, ''),
@@ -767,7 +813,7 @@ FADE_IN = ['tyrannosaurus_rex/snarl1', 'scorpios_rex/roar4', 'distortus_rex/atta
            'oviraptor/ambient14']
 
 EVENTS = {   # sound event -> files (a file or (file, pitch)); only the events that change
-    'entity.indominus_rex.attack': ['indominus_rex/attack_dinopark1', 'indominus_rex/attack_dinopark2'],
+    'entity.indominus_rex.attack': ['indominus_rex/attack1', 'indominus_rex/attack2'],
     'entity.dilophosaurus.spit': ['dilophosaurus/spit1'],
     'entity.velociraptor.ambient': [f'velociraptor/ambient{i}' for i in range(1, 7)],
     'entity.velociraptor.call': [f'velociraptor/call{i}' for i in range(1, 4)],
@@ -1027,6 +1073,15 @@ EVENTS = {   # sound event -> files (a file or (file, pitch)); only the events t
     'entity.diplodocus.hurt': ['diplodocus/hurt1', ('diplodocus/hurt1', 0.9), ('diplodocus/hurt1', 1.08)],
     'entity.diplodocus.death': ['diplodocus/death1', ('diplodocus/death1', 0.92)],
     'entity.diplodocus.sneeze': ['diplodocus/sneeze1', 'diplodocus/sneeze2'],
+    'entity.ankylodocus.ambient': [f'ankylodocus/ambient{i}' for i in range(1, 4)],
+    'entity.ankylodocus.call': ['ankylodocus/call1', 'ankylodocus/call2', ('ankylodocus/call1', 0.92)],
+    'entity.ankylodocus.threat': ['ankylodocus/threat1', 'ankylodocus/threat2'],
+    'entity.ankylodocus.rumble': ['ankylodocus/rumble1', 'ankylodocus/rumble2'],
+    'entity.ankylodocus.calf': ['ankylodocus/calf1', 'ankylodocus/calf2'],
+    'entity.ankylodocus.attack': ['ankylodocus/attack1', 'ankylodocus/attack2'],
+    'entity.ankylodocus.hurt': ['ankylodocus/hurt1', ('ankylodocus/hurt1', 0.9), ('ankylodocus/hurt1', 1.08)],
+    'entity.ankylodocus.death': ['ankylodocus/death1', ('ankylodocus/death1', 0.92)],
+    'entity.ankylodocus.sneeze': ['ankylodocus/sneeze1', 'ankylodocus/sneeze2'],
     'entity.mamenchisaurus.ambient': [f'mamenchisaurus/ambient{i}' for i in range(1, 5)],
     'entity.mamenchisaurus.call': ['mamenchisaurus/call1', 'mamenchisaurus/call2', 'mamenchisaurus/call3'],
     'entity.mamenchisaurus.alarm': ['mamenchisaurus/alarm1', 'mamenchisaurus/alarm2'],
@@ -1082,6 +1137,15 @@ EVENTS = {   # sound event -> files (a file or (file, pitch)); only the events t
     'entity.dimetrodon.call': [('dimetrodon/call1', 1.0), ('dimetrodon/call1', 0.9)],
     'entity.dimetrodon.baby': ['dimetrodon/baby1', 'dimetrodon/baby2'],
     'entity.dimetrodon.bask': [('dimetrodon/bask1', 1.0), ('dimetrodon/bask1', 0.94)],
+    'entity.spinoraptor.ambient': [f'spinoraptor/ambient{i}' for i in range(1, 8)],
+    'entity.spinoraptor.call': ['spinoraptor/call1', 'spinoraptor/call2', ('spinoraptor/call1', 1.08)],
+    'entity.spinoraptor.roar': ['spinoraptor/roar1', 'spinoraptor/roar2', 'spinoraptor/roar3'],
+    'entity.spinoraptor.threat': ['spinoraptor/threat1', 'spinoraptor/threat2', 'spinoraptor/threat3'],
+    'entity.spinoraptor.attack': ['spinoraptor/attack1', 'spinoraptor/attack2', 'spinoraptor/attack3'],
+    'entity.spinoraptor.hurt': ['spinoraptor/hurt1', 'spinoraptor/hurt2', ('spinoraptor/hurt1', 1.08)],
+    'entity.spinoraptor.death': ['spinoraptor/death1', ('spinoraptor/death1', 0.94)],
+    'entity.spinoraptor.breath': [f'spinoraptor/breath{i}' for i in range(1, 4)],
+    'entity.spinoraptor.chirp': ['spinoraptor/chirp1', 'spinoraptor/chirp2'],
 }
 # events this script adds to sounds.json when they are not there yet: event -> attenuation distance
 NEW_EVENTS = {
@@ -1155,6 +1219,12 @@ NEW_EVENTS.update({
     'entity.mamenchisaurus.rumble': 32, 'entity.mamenchisaurus.calf': 16, 'entity.mamenchisaurus.attack': 40,
     'entity.mamenchisaurus.hurt': 48, 'entity.mamenchisaurus.death': 72, 'entity.mamenchisaurus.sneeze': 24,
     'entity.mamenchisaurus.step': 40,
+})
+NEW_EVENTS.update({
+    'entity.ankylodocus.ambient': 56, 'entity.ankylodocus.call': 144, 'entity.ankylodocus.threat': 64,
+    'entity.ankylodocus.rumble': 32, 'entity.ankylodocus.calf': 16, 'entity.ankylodocus.attack': 48,
+    'entity.ankylodocus.hurt': 48, 'entity.ankylodocus.death': 72, 'entity.ankylodocus.sneeze': 24,
+    'entity.ankylodocus.step': 48,
 })
 NEW_EVENTS.update({
     'entity.diplodocus.ambient': 56, 'entity.diplodocus.call': 144, 'entity.diplodocus.rumble': 32,
@@ -1294,6 +1364,65 @@ NEW_EVENTS.update({
     'entity.dimetrodon.attack': 24, 'entity.dimetrodon.hurt': 32, 'entity.dimetrodon.death': 40,
     'entity.dimetrodon.call': 80, 'entity.dimetrodon.baby': 16, 'entity.dimetrodon.bask': 12,
     'entity.dimetrodon.step': 16, 'entity.dimetrodon.step_run': 20,
+})
+
+NEW_EVENTS.update({
+    'entity.spinoraptor.ambient': 32, 'entity.spinoraptor.call': 72, 'entity.spinoraptor.roar': 96,
+    'entity.spinoraptor.threat': 40, 'entity.spinoraptor.attack': 32, 'entity.spinoraptor.hurt': 40,
+    'entity.spinoraptor.death': 48, 'entity.spinoraptor.breath': 12, 'entity.spinoraptor.chirp': 16,
+    'entity.spinoraptor.step': 20, 'entity.spinoraptor.step_run': 24,
+})
+
+# Raphus rex (the DodoRex): the library's raphusrex folder has breathing, death, hurt and six calls ("living" 1-6; its six
+# "roar" files are byte-identical copies of the six calls). Everything else is derived from those recordings only:
+#  roar   - the three fullest calls (living 5, 1, 3) played lower (0.86-0.9): a deeper, bigger roar
+#  call   - the territorial boom: calls 1 and 5 played much lower (0.7) through a low-pass (900 Hz)
+#  threat - the feather display: calls 6 and 4 with a fast tremolo, the quaver of a rattling, puffed-up coat
+#  growl  - calls 2 and 3 lower (0.72-0.75) and low-passed (1.5 kHz): a throaty rumble
+#  attack - the beak snap: the sharp onset (the first ~half second) of call 4, the hurt cry and call 6, played higher
+#  hurt   - the hurt cry (+ the same higher, in sounds.json) and the death cry's first second, higher, as a pained shriek
+#  chirp  - a hatchling: call 4 and the hurt cry played much higher (1.75-1.8)
+#  breath - the breathing recording (also played lower in sounds.json)
+HEAVY_STEPS['raphus_rex'] = 0.9          # the T. rex's frame: deep, heavy footfalls (the shared stomp recordings)
+_RX = 'raphusrex'
+VOICE.update({
+    ('raphus_rex', 'roar1'): (dino(_RX, 'living_5'), 0.86, ''),
+    ('raphus_rex', 'roar2'): (dino(_RX, 'living_1'), 0.88, ''),
+    ('raphus_rex', 'roar3'): (dino(_RX, 'living_3'), 0.9, ''),
+    **{('raphus_rex', f'ambient{i}'): (dino(_RX, f'living_{n}'), 1.0, '') for i, n in enumerate((2, 4, 6, 1), 1)},
+    ('raphus_rex', 'call1'): (dino(_RX, 'living_1'), 0.7, 'lowpass=f=900'),
+    ('raphus_rex', 'call2'): (dino(_RX, 'living_5'), 0.7, 'lowpass=f=900'),
+    ('raphus_rex', 'threat1'): (dino(_RX, 'living_6'), 0.95, 'tremolo=f=13:d=0.55'),
+    ('raphus_rex', 'threat2'): (dino(_RX, 'living_4'), 1.0, 'tremolo=f=15:d=0.5'),
+    ('raphus_rex', 'growl1'): (dino(_RX, 'living_2'), 0.72, 'lowpass=f=1500'),
+    ('raphus_rex', 'growl2'): (dino(_RX, 'living_3'), 0.75, 'lowpass=f=1500'),
+    ('raphus_rex', 'attack1'): (dino(_RX, 'living_4'), 1.25, 'atrim=0:0.55'),
+    ('raphus_rex', 'attack2'): (dino(_RX, 'hurt_1'), 1.15, 'atrim=0:0.5'),
+    ('raphus_rex', 'attack3'): (dino(_RX, 'living_6'), 1.3, 'atrim=0:0.45'),
+    ('raphus_rex', 'hurt1'): (dino(_RX, 'hurt_1'), 1.0, ''),
+    ('raphus_rex', 'hurt2'): (dino(_RX, 'death_1'), 1.25, 'atrim=0:0.9'),
+    ('raphus_rex', 'death1'): (dino(_RX, 'death_1'), 1.0, ''),
+    ('raphus_rex', 'chirp1'): (dino(_RX, 'living_4'), 1.75, ''),
+    ('raphus_rex', 'chirp2'): (dino(_RX, 'hurt_1'), 1.8, ''),
+    ('raphus_rex', 'breath1'): (dino(_RX, 'breathing_1'), 1.0, ''),
+})
+EVENTS.update({
+    'entity.raphus_rex.roar': [f'raphus_rex/roar{i}' for i in range(1, 4)],
+    'entity.raphus_rex.ambient': [f'raphus_rex/ambient{i}' for i in range(1, 5)],
+    'entity.raphus_rex.call': ['raphus_rex/call1', 'raphus_rex/call2'],
+    'entity.raphus_rex.threat': ['raphus_rex/threat1', 'raphus_rex/threat2'],
+    'entity.raphus_rex.growl': ['raphus_rex/growl1', 'raphus_rex/growl2'],
+    'entity.raphus_rex.attack': [f'raphus_rex/attack{i}' for i in range(1, 4)],
+    'entity.raphus_rex.hurt': ['raphus_rex/hurt1', ('raphus_rex/hurt1', 1.1), 'raphus_rex/hurt2'],
+    'entity.raphus_rex.death': ['raphus_rex/death1'],
+    'entity.raphus_rex.chirp': ['raphus_rex/chirp1', 'raphus_rex/chirp2'],
+    'entity.raphus_rex.breath': ['raphus_rex/breath1', ('raphus_rex/breath1', 0.88)],
+})
+NEW_EVENTS.update({
+    'entity.raphus_rex.roar': 128, 'entity.raphus_rex.ambient': 48, 'entity.raphus_rex.call': 160,
+    'entity.raphus_rex.threat': 64, 'entity.raphus_rex.growl': 40, 'entity.raphus_rex.attack': 32,
+    'entity.raphus_rex.hurt': 48, 'entity.raphus_rex.death': 80, 'entity.raphus_rex.chirp': 16,
+    'entity.raphus_rex.breath': 12, 'entity.raphus_rex.step': 40,
 })
 
 for sp in HEAVY_STEPS:

@@ -53,6 +53,7 @@ public final class SwimHarness {
         List<Case> cases = List.of(
                 new Case("baryonyx", SwimStyle.THEROPOD, true, plain, () -> new BaryonyxModel<>(BaryonyxModel.createBodyLayer().bakeRoot())),
                 new Case("suchomimus", SwimStyle.THEROPOD, true, plain, () -> new SuchomimusModel<>(SuchomimusModel.createBodyLayer().bakeRoot())),
+                new Case("spinoraptor", SwimStyle.THEROPOD, true, plain, () -> new com.prehistoricreborn.client.model.SpinoraptorModel<>(com.prehistoricreborn.client.model.SpinoraptorModel.createBodyLayer().bakeRoot())),
                 new Case("ceratosaurus", SwimStyle.THEROPOD, true, plain, () -> new CeratosaurusModel<>(CeratosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("trex", SwimStyle.THEROPOD, false, plain, () -> new TyrannosaurusRexModel<>(TyrannosaurusRexModel.createBodyLayer().bakeRoot())),
                 new Case("indominus", SwimStyle.THEROPOD, false, plain, () -> new IndominusRexModel<>(IndominusRexModel.createBodyLayer().bakeRoot())),
@@ -66,6 +67,7 @@ public final class SwimHarness {
                 new Case("lambeo", SwimStyle.HADROSAUR, false, plain, () -> new LambeosaurusModel<>(LambeosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("brachio", SwimStyle.SAUROPOD, false, sauro, () -> new BrachiosaurusModel<>(BrachiosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("diplo", SwimStyle.SAUROPOD, false, sauro, () -> new DiplodocusModel<>(DiplodocusModel.createBodyLayer().bakeRoot())),
+                new Case("ankydoc", SwimStyle.SAUROPOD, false, sauro, () -> new AnkydocHarness.Posed(AnkylodocusModel.createBodyLayer().bakeRoot())),
                 new Case("apato", SwimStyle.SAUROPOD, false, sauro, () -> new ApatosaurusModel<>(ApatosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("mamen", SwimStyle.SAUROPOD, false, sauro, () -> new MamenchisaurusModel<>(MamenchisaurusModel.createBodyLayer().bakeRoot())),
                 new Case("camara", SwimStyle.SAUROPOD, false, sauro, () -> new CamarasaurusModel<>(CamarasaurusModel.createBodyLayer().bakeRoot())),

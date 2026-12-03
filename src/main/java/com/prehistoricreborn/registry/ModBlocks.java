@@ -41,6 +41,7 @@ import com.prehistoricreborn.block.MosasaurusEggBlock;
 import com.prehistoricreborn.block.DunkleosteusEggBlock;
 import com.prehistoricreborn.block.BrachiosaurusEggBlock;
 import com.prehistoricreborn.block.DiplodocusEggBlock;
+import com.prehistoricreborn.block.AnkylodocusEggBlock;
 import com.prehistoricreborn.block.MamenchisaurusEggBlock;
 import com.prehistoricreborn.block.ApatosaurusEggBlock;
 import com.prehistoricreborn.block.CamarasaurusEggBlock;
@@ -86,6 +87,14 @@ public final class ModBlocks {
             () -> new DistortusEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BROWN)
                     .strength(0.6F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.RaphusRexEggBlock> RAPHUS_REX_EGG = BLOCKS.register("raphus_rex_egg",
+            () -> new com.prehistoricreborn.block.RaphusRexEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
                     .sound(SoundType.METAL)
                     .randomTicks()
                     .noOcclusion()));
@@ -371,6 +380,15 @@ public final class ModBlocks {
                     .randomTicks()
                     .noOcclusion()));
 
+    /** A big, round lab-grown sauropod egg, its thick shell knobbed with little bony bumps (the Ankylodocus). */
+    public static final DeferredBlock<AnkylodocusEggBlock> ANKYLODOCUS_EGG = BLOCKS.register("ankylodocus_egg",
+            () -> new AnkylodocusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_GRAY)
+                    .strength(0.6F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
     /** A round sauropod egg, pale sandy cream speckled rust-brown - laid among the bamboo. */
     public static final DeferredBlock<MamenchisaurusEggBlock> MAMENCHISAURUS_EGG = BLOCKS.register("mamenchisaurus_egg",
             () -> new MamenchisaurusEggBlock(BlockBehaviour.Properties.of()
@@ -465,6 +483,14 @@ public final class ModBlocks {
     public static final DeferredBlock<MutadonEggBlock> MUTADON_EGG = BLOCKS.register("mutadon_egg",
             () -> new MutadonEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.SpinoraptorEggBlock> SPINORAPTOR_EGG = BLOCKS.register("spinoraptor_egg",
+            () -> new com.prehistoricreborn.block.SpinoraptorEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
                     .strength(0.5F)
                     .sound(SoundType.METAL)
                     .randomTicks()

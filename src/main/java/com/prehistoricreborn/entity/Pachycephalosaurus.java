@@ -817,7 +817,7 @@ public class Pachycephalosaurus extends HerbivoreDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Pachycephalosaurus)
+    // =========================================================================== sounds (the Pachycephalosaurus recordings)
 
     @Override
     @Nullable

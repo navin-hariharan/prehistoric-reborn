@@ -11,8 +11,10 @@ usage (from the repo root; run tools/anim_harness/run.sh first so the pose files
     python tools/docs_images/render.py Mutadon
     python tools/docs_images/render.py oviraptor          # the female variant is drawn with her smaller crest
     python tools/docs_images/render.py velociraptor
+    python tools/docs_images/render.py spinoraptor        # the Lux skin's glow drawn as in the dark (variants/lux.png)
     python tools/docs_images/render.py baryonyx
     python tools/docs_images/render.py giganotosaurus
+    python tools/docs_images/render.py raphus_rex         # the DodoRex (the T. rex rig + RaphusRexPoser: RaphusHarness poses)
     python tools/docs_images/render.py spinosaurus
     python tools/docs_images/render.py carnotaurus
     python tools/docs_images/render.py allosaurus
@@ -45,6 +47,7 @@ usage (from the repo root; run tools/anim_harness/run.sh first so the pose files
     python tools/docs_images/render.py therizinosaurus    # every skin drawn with its feather coat
     python tools/docs_images/render.py brachiosaurus      # the first sauropod (quadruped rig + sauropod layer: SauropodHarness poses)
     python tools/docs_images/render.py diplodocus         # the whip-tailed sauropod (same rig + layer: DiploHarness poses)
+    python tools/docs_images/render.py ankylodocus        # the armoured lab-hybrid sauropod (same rig + layer + AnkylodocusPoser: AnkydocHarness poses)
     python tools/docs_images/render.py mamenchisaurus     # the longest neck (same rig + layer: MamenHarness poses)
     python tools/docs_images/render.py apatosaurus        # the whip-tailed sauropod (same rig + sauropod layer)
     python tools/docs_images/render.py camarasaurus       # the boxy, blunt-nosed sauropod (same rig + sauropod layer: CamaraHarness poses)
@@ -85,12 +88,18 @@ ALL = {
  'velociraptor':      dict(geom='geometry_velociraptor', res='4', poses='poses_raptor.json', variants=['slate', 'fern', 'dune', 'ember'],
                            hero='slate', feather=None,
                            acts=[('idle','Idle'),('run','Run'),('act_ROAR','Barking to the pack'),('act_POUNCE','Pounce'),('act_DOOR_OPEN','Opening a door'),('act_BITE','Bite'),('stalk','Stalk'),('sleep','Sleep')]),
+ 'spinoraptor':       dict(geom='geometry_spinoraptor', res='4', poses='poses_spinoraptor.json', variants=['evolution', 'arid', 'lux', 'marsh'],
+                           hero='evolution', feather=None,
+                           acts=[('idle','Idle'),('run','Run'),('sail_display','The sail display'),('pounce_leap','Pounce'),('act_ROAR','Barking to the pack'),('fish_hold','A fish in its jaws'),('swim','Swim'),('sleep','Sleep')]),
  'baryonyx':          dict(geom='geometry_baryonyx', res='4', poses='poses_baryonyx.json', variants=['fallen_kingdom', 'riverine', 'sandbar', 'umber'],
                            hero='fallen_kingdom', feather=None,
                            acts=[('idle','Idle'),('run','Run'),('act_ROAR','Calling the pack'),('act_CLAW_SWIPE','Hook-claw swipe'),('jaw_hold','A fish in its jaws'),('swim','Swim'),('act_BITE','Bite'),('sleep','Sleep')]),
  'giganotosaurus':    dict(geom='geometry_giga',      res='4', poses='poses_giga.json',  variants=['dominion', 'patagonia', 'ash', 'umber'],
                            hero='dominion', feather=None,
                            acts=[('idle','Idle'),('run','Run'),('act_ROAR','Dominance roar'),('act_BITE','Slashing bite'),('act_HEADBUTT','Body slam'),('act_STOMP','Ground-shaking stomp'),('stalk','Stalk'),('sleep','Sleep')]),
+ 'raphus_rex':        dict(geom='geometry_raphusrex', res='4', poses='poses_raphus.json', variants=['ark', 'white_dodo', 'slate', 'nightfall'],
+                           hero='ark', feather=None,
+                           acts=[('idle','Idle'),('walk_c5','The strut (head-bob)'),('act_FRILL_DISPLAY_flared','The feather display'),('act_BITE','The crushing beak'),('charge','The clumsy charge'),('stumble','Overshooting: the stumble'),('act_ROAR','Roar'),('preen','Preening'),('dust_bath','The dust bath'),('head_cock','A bird\'s head-cock'),('feed','Feeding'),('swim','Swim'),('sleep','Sleep')]),
  'spinosaurus':       dict(geom='geometry_spinosaurus', res='4', poses='poses_spino.json', variants=['isla_sorna', 'kem_kem', 'nile', 'crimson'],
                            hero='isla_sorna', feather=None,
                            acts=[('idle','Idle'),('run','Run'),('act_ROAR','Roar'),('swim','Swim'),('lurk_still','Lying in wait under the water'),('lurk_lunge','Bursting out of the water'),('act_CLAW_SWIPE','Claw swipe'),('sleep','Sleep')]),
@@ -188,6 +197,9 @@ ALL = {
  'diplodocus':        dict(geom='geometry_diplodocus', res='4', poses='poses_diplo.json', variants=['titans', 'morrison', 'fernwood', 'seismo'],
                            hero='titans', feather=None,
                            acts=[('idle','Idle'),('walk_c5','Walk'),('act_TAIL_WHIP_sauropod','The whip crack'),('rear','The tripod: reared up on its tail'),('feed_ground','Sweeping the ground for ferns'),('feed_high','Raking a branch'),('call','The herd call'),('rest','Lying down')]),
+ 'ankylodocus':       dict(geom='geometry_ankylodocus', res='4', poses='poses_ankydoc.json', variants=['wu', 'game', 'ironclad', 'rust'],
+                           hero='wu', feather=None,
+                           acts=[('idle','Idle'),('walk_c5','Walk'),('club_L_windup','The flail: the wind-up',2.6,0.75),('club_L_strike','The flail: the club comes round',2.6,0.75),('club_L_follow','The flail: the follow-through',2.6,0.75),('club_R_strike','Swinging to the other side',-2.6,0.75),('rear','Half-rearing for the stomp'),('feed_high','Browsing the tree tops'),('feed_ground','Cropping ferns'),('call','The herd call'),('rest','Lying down')]),
  'mamenchisaurus':    dict(geom='geometry_mamenchisaurus', res='4', poses='poses_mamen.json', variants=['sorna', 'sichuan', 'bamboo', 'monsoon'],
                            hero='sorna', feather=None,
                            acts=[('idle','Idle'),('walk_c5','Walk'),('act_TAIL_WHIP_sauropod','The tail-club swing'),('rear','Rearing up'),('feed_ground','Reaching down to feed'),('feed_high','Browsing high'),('call','The herd call'),('rest','Lying down')]),
@@ -207,13 +219,15 @@ ALL = {
                            hero='rebirth', feather=None,
                            acts=[('idle','Idle'),('knuckle_walk','Knuckle-walk'),('knuckle_run','Lumbering run'),('act_ROAR','Roar'),('act_GRAB','Grab'),('hold','Holding prey'),('act_BITE','Bite'),('sleep','Sleep')]),
 }
-SCALE = {'indominus_rex': 1.2, 'tyrannosaurus_rex': 1.1, 'scorpios_rex': 0.78, 'distortus_rex': 1.4, 'vastatosaurus_rex': 1.2, 'indoraptor': 0.55, 'dilophosaurus': 0.42, 'mutadon': 0.56, 'oviraptor': 0.28, 'velociraptor': 0.42, 'baryonyx': 0.82, 'giganotosaurus': 1.25, 'spinosaurus': 1.05, 'carnotaurus': 0.72, 'allosaurus': 0.78, 'ceratosaurus': 0.66, 'herrerasaurus': 0.48, 'suchomimus': 0.92, 'compsognathus': 0.11, 'microceratus': 0.07, 'microraptor': 0.065, 'pteranodon': 0.34, 'quetzalcoatlus': 0.6, 'dimorphodon': 0.075, 'gallimimus': 0.6, 'hypsilophodon': 0.19, 'pachycephalosaurus': 0.5, 'therizinosaurus': 0.9, 'triceratops': 0.95, 'styracosaurus': 0.65, 'sinoceratops': 0.78, 'protoceratops': 0.27, 'smilodon': 0.6, 'stegosaurus': 0.95, 'ankylosaurus': 0.8, 'parasaurolophus': 0.92, 'corythosaurus': 0.9, 'edmontosaurus': 1.08, 'lambeosaurus': 1.0, 'mosasaurus': 1.6, 'dunkleosteus': 1.2, 'brachiosaurus': 1.85, 'diplodocus': 1.7, 'mamenchisaurus': 1.7, 'apatosaurus': 1.85, 'camarasaurus': 1.85, 'nigersaurus': 1.0, 'dreadnoughtus': 1.8, 'dimetrodon': 0.5}   # in-game model scales
+SCALE = {'indominus_rex': 1.2, 'tyrannosaurus_rex': 1.1, 'scorpios_rex': 0.78, 'distortus_rex': 1.4, 'vastatosaurus_rex': 1.2, 'indoraptor': 0.55, 'dilophosaurus': 0.42, 'mutadon': 0.56, 'oviraptor': 0.28, 'velociraptor': 0.42, 'baryonyx': 0.82, 'giganotosaurus': 1.25, 'raphus_rex': 1.1, 'spinosaurus': 1.05, 'carnotaurus': 0.72, 'allosaurus': 0.78, 'ceratosaurus': 0.66, 'herrerasaurus': 0.48, 'suchomimus': 0.92, 'compsognathus': 0.11, 'microceratus': 0.07, 'microraptor': 0.065, 'pteranodon': 0.34, 'quetzalcoatlus': 0.6, 'dimorphodon': 0.075, 'gallimimus': 0.6, 'hypsilophodon': 0.19, 'pachycephalosaurus': 0.5, 'therizinosaurus': 0.9, 'triceratops': 0.95, 'styracosaurus': 0.65, 'sinoceratops': 0.78, 'protoceratops': 0.27, 'smilodon': 0.6, 'stegosaurus': 0.95, 'ankylosaurus': 0.8, 'parasaurolophus': 0.92, 'corythosaurus': 0.9, 'edmontosaurus': 1.08, 'lambeosaurus': 1.0, 'mosasaurus': 1.6, 'dunkleosteus': 1.2, 'brachiosaurus': 1.85, 'diplodocus': 1.7, 'ankylodocus': 1.7, 'mamenchisaurus': 1.7, 'apatosaurus': 1.85, 'camarasaurus': 1.85, 'nigersaurus': 1.0, 'dreadnoughtus': 1.8, 'dimetrodon': 0.5}   # in-game model scales
+SCALE['spinoraptor'] = 0.52
 
 if SP == 'lineup':
     import subprocess
     from PIL import Image
     import numpy as np
-    order = ['microraptor', 'microceratus', 'dimorphodon', 'compsognathus', 'oviraptor', 'protoceratops', 'hypsilophodon', 'smilodon', 'dimetrodon', 'velociraptor', 'pteranodon', 'dilophosaurus', 'mutadon', 'indoraptor', 'scorpios_rex', 'herrerasaurus', 'pachycephalosaurus', 'gallimimus', 'styracosaurus', 'sinoceratops', 'carnotaurus', 'baryonyx', 'suchomimus', 'ceratosaurus', 'allosaurus', 'ankylosaurus', 'triceratops', 'stegosaurus', 'nigersaurus', 'corythosaurus', 'parasaurolophus', 'edmontosaurus', 'lambeosaurus', 'therizinosaurus', 'quetzalcoatlus', 'indominus_rex', 'tyrannosaurus_rex', 'spinosaurus', 'vastatosaurus_rex', 'distortus_rex', 'giganotosaurus', 'mosasaurus', 'dunkleosteus', 'camarasaurus', 'diplodocus', 'apatosaurus', 'mamenchisaurus', 'brachiosaurus', 'dreadnoughtus']
+    order = ['microraptor', 'microceratus', 'dimorphodon', 'compsognathus', 'oviraptor', 'protoceratops', 'hypsilophodon', 'smilodon', 'dimetrodon', 'velociraptor', 'pteranodon', 'dilophosaurus', 'mutadon', 'indoraptor', 'scorpios_rex', 'herrerasaurus', 'pachycephalosaurus', 'gallimimus', 'styracosaurus', 'sinoceratops', 'carnotaurus', 'baryonyx', 'suchomimus', 'ceratosaurus', 'allosaurus', 'ankylosaurus', 'triceratops', 'stegosaurus', 'nigersaurus', 'corythosaurus', 'parasaurolophus', 'edmontosaurus', 'lambeosaurus', 'therizinosaurus', 'quetzalcoatlus', 'indominus_rex', 'tyrannosaurus_rex', 'raphus_rex', 'spinosaurus', 'vastatosaurus_rex', 'distortus_rex', 'giganotosaurus', 'mosasaurus', 'dunkleosteus', 'camarasaurus', 'diplodocus', 'ankylodocus', 'apatosaurus', 'mamenchisaurus', 'brachiosaurus', 'dreadnoughtus']
+    order.insert(order.index('mutadon') + 1, 'spinoraptor')
     for sp in order:
         subprocess.check_call([sys.executable, os.path.abspath(__file__), sp, '--lineup'])
     BGc = np.array((214, 216, 220)); crops = []; top = 10 ** 9

@@ -115,6 +115,10 @@ public class HandbookScreen extends Screen {
         chapter("scorpios_rex", ModItems.SCORPIOS_REX_SPAWN_EGG.get(), ModItems.SCORPIOS_REX_EGG.get());
         chapter("distortus_rex", ModItems.DISTORTUS_REX_SPAWN_EGG.get(), ModItems.DISTORTUS_REX_EGG.get());
         chapter("mutadon", ModItems.MUTADON_SPAWN_EGG.get(), ModItems.MUTADON_EGG.get());
+        chapter("spinoraptor", ModItems.SPINORAPTOR_SPAWN_EGG.get(), ModItems.SPINORAPTOR_EGG.get(), net.minecraft.world.item.Items.COD);
+        chapter("ankylodocus", ModItems.ANKYLODOCUS_SPAWN_EGG.get(), ModItems.ANKYLODOCUS_EGG.get(), net.minecraft.world.item.Items.SPRUCE_LEAVES);
+        chapter("raphus_rex", ModItems.RAPHUS_REX_SPAWN_EGG.get(), ModItems.RAPHUS_REX_EGG.get(), net.minecraft.world.item.Items.MELON_SLICE,
+                net.minecraft.world.item.Items.SHIELD);
         section("fliers");
         chapter("pteranodon", ModItems.PTERANODON_SPAWN_EGG.get(), ModItems.PTERANODON_EGG.get(), net.minecraft.world.item.Items.COD, net.minecraft.world.item.Items.SADDLE);
         chapter("quetzalcoatlus", ModItems.QUETZALCOATLUS_SPAWN_EGG.get(), ModItems.QUETZALCOATLUS_EGG.get(), net.minecraft.world.item.Items.ELYTRA,

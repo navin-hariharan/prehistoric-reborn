@@ -33,6 +33,7 @@ public final class LeapHarness {
         List<Case> cases = List.of(
                 new Case("velociraptor", m(() -> new VelociraptorModel<>(VelociraptorModel.createBodyLayer().bakeRoot())), x -> new ModelPart[] {((VelociraptorModel<?>) x).leftFoot, ((VelociraptorModel<?>) x).rightFoot}),
                 new Case("indoraptor", m(() -> new IndoraptorModel<>(IndoraptorModel.createBodyLayer().bakeRoot())), x -> new ModelPart[] {((IndoraptorModel<?>) x).leftFoot, ((IndoraptorModel<?>) x).rightFoot}),
+                new Case("spinoraptor", m(() -> new com.prehistoricreborn.client.model.SpinoraptorModel<>(com.prehistoricreborn.client.model.SpinoraptorModel.createBodyLayer().bakeRoot())), x -> new ModelPart[] {((com.prehistoricreborn.client.model.SpinoraptorModel<?>) x).leftFoot, ((com.prehistoricreborn.client.model.SpinoraptorModel<?>) x).rightFoot}),
                 new Case("compsognathus", m(() -> new CompsognathusModel<>(CompsognathusModel.createBodyLayer().bakeRoot())), x -> new ModelPart[] {((CompsognathusModel<?>) x).leftFoot, ((CompsognathusModel<?>) x).rightFoot}),
                 new Case("gallimimus", m(() -> new GallimimusModel<>(GallimimusModel.createBodyLayer().bakeRoot())), x -> new ModelPart[] {((GallimimusModel<?>) x).leftFoot, ((GallimimusModel<?>) x).rightFoot}),
                 new Case("dilophosaurus", m(() -> new DilophosaurusModel<>(DilophosaurusModel.createBodyLayer().bakeRoot())), x -> new ModelPart[] {((DilophosaurusModel<?>) x).leftFoot, ((DilophosaurusModel<?>) x).rightFoot}),

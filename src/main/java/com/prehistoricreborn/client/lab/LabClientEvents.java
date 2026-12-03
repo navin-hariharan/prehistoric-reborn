@@ -33,7 +33,7 @@ public final class LabClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.LAB_MACHINE.get(), LabMachineRenderer::new);
     }
 
-    /** Dinopark's machine models (client.lab.LabMachineModels). */
+    /** The lab machine models (client.lab.LabMachineModels). */
     private static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         LabMachineRenderer.SPECS.values().forEach(spec -> event.registerLayerDefinition(spec.layer(), spec.definition()));
     }
@@ -51,7 +51,7 @@ public final class LabClientEvents {
         }, java.util.Arrays.stream(MachineKind.values()).map(com.prehistoricreborn.registry.ModItems::machine).toArray(net.minecraft.world.item.Item[]::new));
     }
 
-    /** The DNA of anything carrying it (samples, discs, DNA, syringes, eggs, hatched eggs): Dinopark's tooltip. */
+    /** The DNA of anything carrying it (samples, discs, DNA, syringes, eggs, hatched eggs): the DNA tooltip. */
     private static void onTooltip(ItemTooltipEvent event) {
         DinoDNA dna = DinoDNA.of(event.getItemStack());
         if (dna == null) return;

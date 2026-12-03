@@ -29,10 +29,10 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * Draws the lab machines with Dinopark's models (client.lab.LabMachineModels, generated from its Tabula files by
+ * Draws the lab machines with their models (client.lab.LabMachineModels, generated from its Tabula files by
  * tools/lab_art/tabula.py) and the lab's own textures (textures/block/lab/<model>.png):
  * <ul>
- *   <li>the model variant shows what the machine holds, as in Dinopark (the Combinator's or the Hybridizer's top, the
+ *   <li>the model variant shows what the machine holds (the Combinator's or the Hybridizer's top, the
  *       embryonic machine's Petri dish and test tubes, the calcification machine's egg);</li>
  *   <li>while it works, its moving parts play the motions in LabMachineModels.MOTIONS (tools/lab_art/machine_anim.py:
  *       the extractor's lid lifts over the turning specimen, the sequencer's chambers spin up in turn, the
@@ -81,7 +81,7 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
         return kind == MachineKind.DNA_COMBINATOR_HYBRIDIZER ? "dna_hybridizer" : kind.id();
     }
 
-    /** The model variant for what the machine holds (Dinopark's variants). */
+    /** The model variant for what the machine holds (the model's variants). */
     static String modelFor(LabMachineBlockEntity be) {
         return switch (be.kind) {
             case DNA_COMBINATOR_HYBRIDIZER -> be.hybridizerMode() ? "dna_hybridizer" : "dna_combinator";
@@ -97,7 +97,7 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
 
     // ------------------------------------------------------------------------------------------------ models
 
-    /** A baked model with its parts found by Dinopark's cube names. */
+    /** A baked model with its parts found by their cube names. */
     static final class Baked {
         final ModelPart root;
         final Map<String, ModelPart> parts = new HashMap<>();

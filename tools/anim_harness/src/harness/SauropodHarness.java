@@ -42,6 +42,9 @@ public final class SauropodHarness {
     static boolean ok = true;
     /** A species that scales its downward neck reach (Apatosaurus.neckReach: 0.8): the feeding test does the same. */
     public static float downScale = 1F;
+    /** A species' own sequences, run after the sauropod layer's (e.g. the Ankylodocus' club swings: AnkydocHarness). */
+    public static Runnable more = () -> {
+    };
 
     public static void run(Supplier<? extends HierarchicalModel<IndominusRex>> factory, String posesFile, float modelScale) throws Exception {
         QuadHarness.make = Stub::new;
@@ -112,6 +115,7 @@ public final class SauropodHarness {
             ramp(s, 0.0F, "rest_neck_up");
             // the tail swing on a long tail
             QuadHarness.action(IndominusAction.TAIL_WHIP, "act_TAIL_WHIP_sauropod");
+            more.run();
         };
         QuadHarness.run(factory, posesFile);       // (exits 1 on bad values / sliding feet)
         if (!ok) System.exit(1);

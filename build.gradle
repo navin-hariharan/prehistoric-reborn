@@ -183,8 +183,9 @@ sourceSets.main.resources.srcDir generateModMetadata
 // To avoid having to run "generateModMetadata" manually, make it run on every project reload
 neoForge.ideSyncTask generateModMetadata
 
-// Ship LICENSE.md inside the jar (the LGPL requires it for lib/citadel): it holds the mod's licence, the third-party
-// notices and the full LGPL-3.0 and GPL-3.0 texts. It's copied from the repository root at build time, so the copy in
+// Ship LICENSE.md inside the jar (the MIT License asks for its notice to travel with copies, and the LGPL requires it for
+// lib/citadel): it holds the mod's MIT licence, its exceptions, the third-party notices and the full LGPL-3.0 and GPL-3.0
+// texts. It's copied from the repository root at build time, so the copy in
 // the jar always matches.
 tasks.named('jar', Jar).configure {
     from(rootDir) {

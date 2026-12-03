@@ -7,9 +7,11 @@ import com.prehistoricreborn.entity.Brachiosaurus;
 import com.prehistoricreborn.entity.Camarasaurus;
 import com.prehistoricreborn.entity.Corythosaurus;
 import com.prehistoricreborn.entity.Diplodocus;
+import com.prehistoricreborn.entity.Ankylodocus;
 import com.prehistoricreborn.entity.Dreadnoughtus;
 import com.prehistoricreborn.entity.Edmontosaurus;
 import com.prehistoricreborn.entity.Lambeosaurus;
+import com.prehistoricreborn.entity.RaphusRex;
 import com.prehistoricreborn.entity.Mamenchisaurus;
 import com.prehistoricreborn.entity.Nigersaurus;
 import com.prehistoricreborn.entity.Parasaurolophus;
@@ -22,6 +24,7 @@ import com.prehistoricreborn.entity.Quetzalcoatlus;
 import com.prehistoricreborn.entity.IndominusRex;
 import com.prehistoricreborn.entity.Smilodon;
 import com.prehistoricreborn.entity.Spinosaurus;
+import com.prehistoricreborn.entity.Spinoraptor;
 import com.prehistoricreborn.entity.Suchomimus;
 import com.prehistoricreborn.entity.TyrannosaurusRex;
 import com.prehistoricreborn.entity.herbivore.HadrosaurDinosaur;
@@ -62,6 +65,8 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     public static final SwimProfile BARYONYX = new SwimProfile(SwimStyle.THEROPOD, 0.9F, 0.8F, 55.0F, Dive.PREY, 0.0F, 200, Group.FISH_EATERS);
     public static final SwimProfile SUCHOMIMUS = new SwimProfile(SwimStyle.THEROPOD, 0.9F, 0.8F, 57.0F, Dive.PREY, 0.0F, 200, Group.FISH_EATERS);
     // the deep, flat-sided tail (Bakker's semi-aquatic Ceratosaurus): a strong swimmer already in this mod.
+    // the Spinoraptor: the Spinosaurus in it - a deep finned tail, a strong swimmer that goes under after prey.
+    public static final SwimProfile SPINORAPTOR = new SwimProfile(SwimStyle.THEROPOD, 0.95F, 0.85F, 50.0F, Dive.PREY, 0.0F, 200, Group.FISH_EATERS);
     public static final SwimProfile CERATOSAURUS = new SwimProfile(SwimStyle.THEROPOD, 0.85F, 0.75F, 57.0F, Dive.PREY, 0.0F, 160, Group.FISH_EATERS);
     // large theropods left swim tracks (the Cameros basin, the Kayenta); Crichton's T. rex swims after the raft.
     public static final SwimProfile TYRANNOSAURUS = new SwimProfile(SwimStyle.THEROPOD, 0.6F, 0.55F, 54.0F, Dive.NONE, 2.0F, 60, Group.OTHERS);
@@ -74,6 +79,8 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     // (they float high: the back well out of the water)
     public static final SwimProfile BRACHIOSAURUS = new SwimProfile(SwimStyle.SAUROPOD, 0.5F, 0.55F, 51.0F, Dive.NONE, 2.0F, 80, Group.SAUROPODS);
     public static final SwimProfile DIPLODOCUS = BRACHIOSAURUS.withWaterline(36.0F);
+    // (the armour is heavy: it floats lower than the Diplodocus it is built on)
+    public static final SwimProfile ANKYLODOCUS = BRACHIOSAURUS.withWaterline(40.0F);
     public static final SwimProfile APATOSAURUS = BRACHIOSAURUS.withWaterline(46.0F);
     public static final SwimProfile MAMENCHISAURUS = BRACHIOSAURUS.withWaterline(37.0F);
     public static final SwimProfile CAMARASAURUS = BRACHIOSAURUS.withWaterline(44.0F);
@@ -94,15 +101,18 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     public static SwimProfile of(IndominusRex rex) {
         if (rex instanceof Spinosaurus) return SPINOSAURUS;
         if (rex instanceof Baryonyx) return BARYONYX;
+        if (rex instanceof Spinoraptor) return SPINORAPTOR;
         if (rex instanceof Suchomimus) return SUCHOMIMUS;
         if (rex instanceof Ceratosaurus) return CERATOSAURUS;
         if (rex instanceof TyrannosaurusRex) return TYRANNOSAURUS;
+        if (rex instanceof RaphusRex) return TYRANNOSAURUS;           // (the T. rex's body: it swims like one - ARK's DodoRex "swims quickly")
         if (rex instanceof Parasaurolophus) return PARASAUROLOPHUS;
         if (rex instanceof Corythosaurus) return CORYTHOSAURUS;
         if (rex instanceof Edmontosaurus) return EDMONTOSAURUS;
         if (rex instanceof Lambeosaurus) return LAMBEOSAURUS;
         if (rex instanceof Brachiosaurus) return BRACHIOSAURUS;
         if (rex instanceof Diplodocus) return DIPLODOCUS;
+        if (rex instanceof Ankylodocus) return ANKYLODOCUS;
         if (rex instanceof Apatosaurus) return APATOSAURUS;
         if (rex instanceof Mamenchisaurus) return MAMENCHISAURUS;
         if (rex instanceof Camarasaurus) return CAMARASAURUS;

@@ -698,7 +698,7 @@ public class Carnotaurus extends IndominusRex {
         this.partner = tag.hasUUID("Partner") ? tag.getUUID("Partner") : null;
     }
 
-    // =========================================================================== sounds (Dinopark's Carnotaurus)
+    // =========================================================================== sounds (the Carnotaurus recordings)
 
     @Override
     @Nullable

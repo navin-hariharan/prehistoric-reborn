@@ -27,7 +27,7 @@ All rendered pictures have transparent backgrounds, so they work on both light a
 
 ## Animals and their pictures
 
-All 49, grouped as in the main README and the creative tab.
+All 52, grouped as in the main README and the creative tab.
 
 | Animal | Folder | Skins / variants | Animation poses (drawn on demand, see below) | GIFs (`anim/`) |
 |:--|:--|:--|:--|:--|
@@ -38,6 +38,9 @@ All 49, grouped as in the main README and the creative tab.
 | Vastatosaurus rex | [`images/vastatosaurus_rex`](images/vastatosaurus_rex) | male, female, juvenile | idle, run, roar, bite, crushing prey in its jaws, lying in wait, claw swipe, sleep | roar, run |
 | Indoraptor | [`images/indoraptor`](images/indoraptor) | prototype | idle, run, low stalk, opening a door, the slow reach, playing dead, pounce, smile | roar, run |
 | Mutadon | [`images/mutadon`](images/mutadon) | storm | idle, run, flying, gliding, the dive, strike from the air, stalk, sleep | - |
+| Spinoraptor | [`images/spinoraptor`](images/spinoraptor) | evolution, arid, lux, marsh | idle, run, the sail display, pounce, barking to the pack, a fish in its jaws, swim, sleep | - |
+| Ankylodocus | [`images/ankylodocus`](images/ankylodocus) | Wu (Jurassic World Evolution), Game (Jurassic World: The Game), Ironclad, Rust | idle, walk, the flail (wind-up, the club coming round, follow-through, to either side), half-rearing for the stomp, browsing the tree tops, cropping ferns, the herd call, lying down | - |
+| Raphus rex | [`images/raphus_rex`](images/raphus_rex) | ARK (ARK: Survival Evolved), White Dodo, Slate, Nightfall | idle, the strut (head-bob), the feather display, the crushing beak, the clumsy charge, the stumble, roar, preening, the dust bath, the head-cock, feeding, swim, sleep | - |
 | **Carnivores** | | | | |
 | Tyrannosaurus rex | [`images/tyrannosaurus_rex`](images/tyrannosaurus_rex) | classic, bite-marked, feathered, adult male, adult female, juvenile | idle, run, roar, bite, stomp, swim, tail whip, sleep | roar, run |
 | Giganotosaurus | [`images/giganotosaurus`](images/giganotosaurus) | Dominion, Patagonia, Ash, Umber | idle, run, dominance roar, slashing bite, body slam, ground-shaking stomp, stalk, sleep | - |
@@ -100,8 +103,8 @@ The animation poses listed in the table above and the swimming poses are not kep
 checking an animation by eye. `python tools/docs_images/render.py <id> --poses` and
 `python tools/docs_images/render_swim.py <id>` draw them into `build/docs_images/<id>/` (ignored by git).
 
-The ids: `indominus_rex`, `scorpios_rex`, `distortus_rex`, `vastatosaurus_rex`, `indoraptor`, `mutadon`, `tyrannosaurus_rex`, `giganotosaurus`, `spinosaurus`, `baryonyx`, `suchomimus`, `allosaurus`, `carnotaurus`, `ceratosaurus`, `herrerasaurus`, `dilophosaurus`, `velociraptor`, `compsognathus`, `microraptor`, `smilodon`, `oviraptor`, `gallimimus`, `triceratops`, `styracosaurus`, `sinoceratops`, `protoceratops`, `microceratus`, `stegosaurus`, `ankylosaurus`, `pachycephalosaurus`, `hypsilophodon`, `therizinosaurus`, `parasaurolophus`, `corythosaurus`, `edmontosaurus`, `lambeosaurus`, `brachiosaurus`, `diplodocus`, `apatosaurus`, `mamenchisaurus`, `camarasaurus`, `nigersaurus`, `dreadnoughtus`, `pteranodon`, `quetzalcoatlus`, `dimorphodon`, `mosasaurus`, `dunkleosteus`, `dimetrodon`.
-To redo them all: `for a in indominus_rex scorpios_rex distortus_rex vastatosaurus_rex indoraptor mutadon tyrannosaurus_rex giganotosaurus spinosaurus baryonyx suchomimus allosaurus carnotaurus ceratosaurus herrerasaurus dilophosaurus velociraptor compsognathus microraptor smilodon oviraptor gallimimus triceratops styracosaurus sinoceratops protoceratops microceratus stegosaurus ankylosaurus pachycephalosaurus hypsilophodon therizinosaurus parasaurolophus corythosaurus edmontosaurus lambeosaurus brachiosaurus diplodocus apatosaurus mamenchisaurus camarasaurus nigersaurus dreadnoughtus pteranodon quetzalcoatlus dimorphodon mosasaurus dunkleosteus dimetrodon; do python tools/docs_images/render.py $a; done`.
+The ids: `indominus_rex`, `scorpios_rex`, `distortus_rex`, `vastatosaurus_rex`, `indoraptor`, `mutadon`, `spinoraptor`, `ankylodocus`, `raphus_rex`, `tyrannosaurus_rex`, `giganotosaurus`, `spinosaurus`, `baryonyx`, `suchomimus`, `allosaurus`, `carnotaurus`, `ceratosaurus`, `herrerasaurus`, `dilophosaurus`, `velociraptor`, `compsognathus`, `microraptor`, `smilodon`, `oviraptor`, `gallimimus`, `triceratops`, `styracosaurus`, `sinoceratops`, `protoceratops`, `microceratus`, `stegosaurus`, `ankylosaurus`, `pachycephalosaurus`, `hypsilophodon`, `therizinosaurus`, `parasaurolophus`, `corythosaurus`, `edmontosaurus`, `lambeosaurus`, `brachiosaurus`, `diplodocus`, `apatosaurus`, `mamenchisaurus`, `camarasaurus`, `nigersaurus`, `dreadnoughtus`, `pteranodon`, `quetzalcoatlus`, `dimorphodon`, `mosasaurus`, `dunkleosteus`, `dimetrodon`.
+To redo them all: `for a in indominus_rex scorpios_rex distortus_rex vastatosaurus_rex indoraptor mutadon spinoraptor ankylodocus raphus_rex tyrannosaurus_rex giganotosaurus spinosaurus baryonyx suchomimus allosaurus carnotaurus ceratosaurus herrerasaurus dilophosaurus velociraptor compsognathus microraptor smilodon oviraptor gallimimus triceratops styracosaurus sinoceratops protoceratops microceratus stegosaurus ankylosaurus pachycephalosaurus hypsilophodon therizinosaurus parasaurolophus corythosaurus edmontosaurus lambeosaurus brachiosaurus diplodocus apatosaurus mamenchisaurus camarasaurus nigersaurus dreadnoughtus pteranodon quetzalcoatlus dimorphodon mosasaurus dunkleosteus dimetrodon; do python tools/docs_images/render.py $a; done`.
 
 For a new animal, add an entry (geometry module, texture resolution, variants, poses and in-game scale) at the top of `tools/docs_images/render.py`.
 

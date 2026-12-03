@@ -11,7 +11,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /**
- * The inherited traits of one animal (ported from Dinopark's DinosaurAttributes, with its bugs fixed): a size,
+ * The inherited traits of one animal (ported from the original DinosaurAttributes, with its bugs fixed): a size,
  * damage, health and speed multiplier, the 30-letter genetic code and the DNA quality it was made from.
  *
  * <ul>
@@ -20,7 +20,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
  *       damage and health 0.8-1.2 scaled with size, speed 0.8-1.0 divided by size (big ones are a little slower).</li>
  *   <li>A hatchling of two parents gets each trait somewhere between the parents' values, but each trait has a
  *       1-in-3 chance to mutate into a fresh roll instead. Its genetic code takes each letter from one parent or the
- *       other. (Dinopark copied the same letter 30 times and capped health mutations at the speed limit.)</li>
+ *       other. (The original copied the same letter 30 times and capped health mutations at the speed limit.)</li>
  * </ul>
  * The multipliers act as attribute modifiers on top of the species' (configurable) base values.
  */
@@ -40,7 +40,7 @@ public record DinosaurGenes(float scale, float damage, float health, float speed
     }
 
     /**
-     * Fresh genes (Dinopark's DinosaurAttributes.create). Better DNA makes better animals: at 100 % quality each value
+     * Fresh genes (the original DinosaurAttributes.create). Better DNA makes better animals: at 100 % quality each value
      * can come out anywhere in its range; at lower quality the top of the range is out of reach (at 50 % only the
      * lower three quarters of it, at 0 % the lower half).
      */
@@ -63,7 +63,7 @@ public record DinosaurGenes(float scale, float damage, float health, float speed
         return create(random, "", 100);
     }
 
-    /** A hatchling of two parents (Dinopark's DinosaurAttributes.combine, fixed). */
+    /** A hatchling of two parents (the original DinosaurAttributes.combine, fixed). */
     public static DinosaurGenes combine(RandomSource random, DinosaurGenes a, DinosaurGenes b) {
         float scale = random.nextInt(3) == 0 ? between(random, MIN_SCALE, MAX_SCALE) : between(random, a.scale, b.scale);
         float stat = (2.0F + scale) / 3.0F;

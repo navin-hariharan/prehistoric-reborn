@@ -592,7 +592,7 @@ public class Edmontosaurus extends HadrosaurDinosaur implements HerbivoreMigrati
         this.migrationTarget = NbtUtils.readBlockPos(tag, "MigrationTarget").orElse(null);
     }
 
-    // =========================================================================== sounds (Dinopark's Edmontosaurus)
+    // =========================================================================== sounds (the Edmontosaurus recordings)
 
     /** A big animal's deep voice; every one its own; a calf's high, deepening as it grows. */
     @Override

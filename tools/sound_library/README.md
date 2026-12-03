@@ -1,6 +1,6 @@
 # Sound library
 
-The dinosaur recordings supplied for the mod (`sounds.rar`: Dinopark's recordings), kept whole and unchanged: 913 files for
+The dinosaur recordings supplied for the mod (`sounds.rar`: the author's own recordings from an earlier mod), kept whole and unchanged: 913 files for
 88 animals in `dinosaurs/<animal>/<animal>_<call>.ogg`, plus four heavy stomps in `footsteps/`.
 
 This folder is **not packed into the mod jar** (it lives under `tools/`). The game uses the processed copies in
@@ -15,7 +15,7 @@ Call names: `living` = idle / ambient, `calling` / `mate_call` = calls, `threat`
 | achillobator | 16 | attack x2, bark x3, death, fight, hurt x3, living x5, mate_call | not in the mod yet |
 | allosaurus | 15 | death, fight_female, hurt x3, living x5, mate_call, roar x3, threat | Allosaurus |
 | alvarezsaurus | 12 | calling, death, hurt x3, living x5, mate_call, threat | not in the mod yet |
-| ankylodocus | 9 | death, hurt, living x7 | not in the mod yet |
+| ankylodocus | 9 | death, hurt, living x7 | Ankylodocus (all of them; pitched / filtered / trimmed for its warning bellow, rumble, calf, club-swing grunt and sneeze) |
 | ankylosaurus | 13 | attack, calling, death, hurt x3, living x4, mate_call, threat x2 | Ankylosaurus (all of them; pitched for its calf's bleats and a second club grunt) |
 | apatosaurus | 11 | death, hurt x3, living x5, mate_call, threat | Apatosaurus (all of them; pitched / filtered for its rumble, mourning moan, calf and tail crack) |
 | arsinoitherium | 11 | death, hurt x2, living x7, threat | not in the mod yet |
@@ -81,12 +81,12 @@ Call names: `living` = idle / ambient, `calling` / `mate_call` = calls, `threat`
 | protoceratops | 10 | death x2, hurt x2, living x4, threat x2 | Protoceratops (all of them; its threat calls pitched up for the alarm, its living sounds pitched up for the hatchlings) |
 | pteranodon | 4 | call, death, hurt, living | Pteranodon |
 | quetzalcoatlus | 4 | death, hurt, living, threat | Quetzalcoatlus (all of them; pitched or shortened for its warning, the snap and the hatchlings' calls) |
-| raphusrex | 15 | breathing, death, hurt, living x6, roar x6 | not in the mod yet |
+| raphusrex | 15 | breathing, death, hurt, living x6, roar x6 (the six roar files are byte-identical copies of the six living files) | Raphus rex (all of them; pitched / filtered / trimmed for its roar, booming call, display quaver, growl, beak snap and chick) |
 | rugops | 9 | attack, death x2, hurt x2, living x4 | not in the mod yet |
 | segisaurus | 7 | death x2, hurt, living x3, threat | not in the mod yet |
 | sinoceratops | 10 | calling, death, hurt x2, living x4, mate_call, threat | Sinoceratops (all of them; some pitched for the ram grunt, the lick snuffle and the calf bleat) |
 | smilodon | 11 | attack, breath, death, hurt x2, living x6 | Smilodon (all of them; pitched for its snarls, its roar and the cubs' mewls) |
-| spinoraptor | 16 | bark x2, breathing x3, death, hurt x2, living x8 | not in the mod yet |
+| spinoraptor | 16 | bark x2, breathing x3, death, hurt x2, living x8 | Spinoraptor (all of them but living_4 - the same recording as bark_2; its roar, bite, threat hiss and the hatchling's chirps made from its own calls, slowed, pitched up or filtered) |
 | spinosaurus | 15 | attack x2, breathing, calling, death, hurt x3, living x4, roar x2, threat | Spinosaurus |
 | stegosaurus | 6 | death x2, hurt x2, living x2 | Stegosaurus (all of them; pitched for its bellow, alarm honk, tail-swing grunt, calf cry and sick breathing) |
 | styracosaurus | 15 | calling, death x3, hurt x2, living x5, roar x2, threat x2 | Styracosaurus (all of them; some pitched for the gore grunt and the calf bleat) |

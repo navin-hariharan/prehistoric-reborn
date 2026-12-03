@@ -468,7 +468,7 @@ public class Styracosaurus extends HerbivoreDinosaur implements CalfRing.Holder 
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Styracosaurus)
+    // =========================================================================== sounds (the Styracosaurus recordings)
 
     @Override
     @Nullable

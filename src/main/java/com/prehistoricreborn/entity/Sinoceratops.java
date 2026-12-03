@@ -657,7 +657,7 @@ public class Sinoceratops extends HerbivoreDinosaur implements CalfRing.Holder {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Sinoceratops)
+    // =========================================================================== sounds (the Sinoceratops recordings)
 
     @Override
     @Nullable

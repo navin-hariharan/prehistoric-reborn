@@ -49,7 +49,7 @@ public final class PreyFrightTest {
             species(id, true, SoundResponse.PREY_FLEE);
         }
         for (String id : new String[] {"triceratops", "styracosaurus", "sinoceratops", "ankylosaurus", "stegosaurus", "therizinosaurus",
-                "pachycephalosaurus", "brachiosaurus", "diplodocus", "apatosaurus", "mamenchisaurus", "camarasaurus", "nigersaurus",
+                "pachycephalosaurus", "brachiosaurus", "diplodocus", "ankylodocus", "apatosaurus", "mamenchisaurus", "camarasaurus", "nigersaurus",
                 "dreadnoughtus"}) {
             species(id, true, SoundResponse.STAND_GROUND);
         }

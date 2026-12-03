@@ -138,6 +138,8 @@ public class PrehistoricRebornClient {
                 com.prehistoricreborn.client.model.BrachiosaurusModel::createBodyLayer);
         event.registerLayerDefinition(com.prehistoricreborn.client.model.DiplodocusModel.LAYER_LOCATION,
                 com.prehistoricreborn.client.model.DiplodocusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.AnkylodocusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.AnkylodocusModel::createBodyLayer);
         event.registerLayerDefinition(com.prehistoricreborn.client.model.MamenchisaurusModel.LAYER_LOCATION,
                 com.prehistoricreborn.client.model.MamenchisaurusModel::createBodyLayer);
         event.registerLayerDefinition(com.prehistoricreborn.client.model.ApatosaurusModel.LAYER_LOCATION,
@@ -151,6 +153,10 @@ public class PrehistoricRebornClient {
         event.registerLayerDefinition(com.prehistoricreborn.client.model.DimetrodonModel.LAYER_LOCATION,
                 com.prehistoricreborn.client.model.DimetrodonModel::createBodyLayer);
         event.registerLayerDefinition(MutadonModel.LAYER_LOCATION, MutadonModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.SpinoraptorModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.SpinoraptorModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.RaphusRexModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.RaphusRexModel::createBodyLayer);
         event.registerLayerDefinition(OviraptorModel.LAYER_LOCATION, OviraptorModel::createBodyLayer);
     }
 
@@ -196,6 +202,7 @@ public class PrehistoricRebornClient {
         event.registerEntityRenderer(ModEntities.DUNKLEOSTEUS.get(), com.prehistoricreborn.client.renderer.DunkleosteusRenderer::new);
         event.registerEntityRenderer(ModEntities.BRACHIOSAURUS.get(), com.prehistoricreborn.client.renderer.BrachiosaurusRenderer::new);
         event.registerEntityRenderer(ModEntities.DIPLODOCUS.get(), com.prehistoricreborn.client.renderer.DiplodocusRenderer::new);
+        event.registerEntityRenderer(ModEntities.ANKYLODOCUS.get(), com.prehistoricreborn.client.renderer.AnkylodocusRenderer::new);
         event.registerEntityRenderer(ModEntities.MAMENCHISAURUS.get(), com.prehistoricreborn.client.renderer.MamenchisaurusRenderer::new);
         event.registerEntityRenderer(ModEntities.APATOSAURUS.get(), com.prehistoricreborn.client.renderer.ApatosaurusRenderer::new);
         event.registerEntityRenderer(ModEntities.CAMARASAURUS.get(), com.prehistoricreborn.client.renderer.CamarasaurusRenderer::new);
@@ -204,6 +211,8 @@ public class PrehistoricRebornClient {
         event.registerEntityRenderer(ModEntities.DIMETRODON.get(), com.prehistoricreborn.client.renderer.DimetrodonRenderer::new);
         event.registerEntityRenderer(ModEntities.THERIZINOSAURUS.get(), com.prehistoricreborn.client.renderer.TherizinosaurusRenderer::new);
         event.registerEntityRenderer(ModEntities.MUTADON.get(), MutadonRenderer::new);
+        event.registerEntityRenderer(ModEntities.SPINORAPTOR.get(), com.prehistoricreborn.client.renderer.SpinoraptorRenderer::new);
+        event.registerEntityRenderer(ModEntities.RAPHUS_REX.get(), com.prehistoricreborn.client.renderer.RaphusRexRenderer::new);
         event.registerEntityRenderer(ModEntities.OVIRAPTOR.get(), OviraptorRenderer::new);
         event.registerEntityRenderer(ModEntities.VENOM_SPIT.get(), NoopRenderer::new);          // (it is drawn with particles)
     }

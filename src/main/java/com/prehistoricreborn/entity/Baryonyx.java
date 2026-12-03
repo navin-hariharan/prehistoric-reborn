@@ -601,7 +601,7 @@ public class Baryonyx extends IndominusRex {
         this.avengeUntil = this.tickCount + tag.getInt("AvengeTicks");
     }
 
-    // =========================================================================== sounds (Dinopark's Baryonyx)
+    // =========================================================================== sounds (the Baryonyx recordings)
 
     @Override
     @Nullable

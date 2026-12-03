@@ -8,9 +8,9 @@ import net.minecraft.util.StringRepresentable;
 import java.util.function.Supplier;
 
 /**
- * Every machine of the genetics lab (Dinopark's egg chain, rebuilt). One block class, one block-entity class, one
+ * Every machine of the genetics lab (the original egg chain, rebuilt). One block class, one block-entity class, one
  * menu and one screen serve them all; this table says what each one is called, how it is laid out (LabLayouts,
- * generated from tools/lab_art/layout.py), how long a job takes (Dinopark's times) and how it sounds. The models are Dinopark's (client.lab.LabMachineRenderer).
+ * generated from tools/lab_art/layout.py), how long a job takes (the original times) and how it sounds. The models: client.lab.LabMachineRenderer.
  *
  * <p>The machines need no power: give a machine its inputs and it works. A redstone signal pauses it.
  */
@@ -27,7 +27,7 @@ public enum MachineKind implements StringRepresentable {
 
 
     private final String id;
-    /** Ticks one job takes (Dinopark's process times). */
+    /** Ticks one job takes (the original process times). */
     public final int processTime;
     /** Jobs that run side by side (the sequencer's three lanes, the incubator's five eggs). */
     public final int lanes;

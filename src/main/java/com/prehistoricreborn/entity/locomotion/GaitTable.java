@@ -16,7 +16,7 @@ import net.minecraft.world.level.pathfinder.PathType;
  *       Scorpios rex, Mutadon; more modestly the Pachycephalosaurus and the Microceratus;</li>
  *   <li>STRIDER (a 1.5-block step, strides over 1-block gaps, crashes through plants): the T. rex, the Indominus,
  *       Giganotosaurus, Spinosaurus, Allosaurus, Carnotaurus, Ceratosaurus, Baryonyx, Suchomimus, the Distortus and
- *       Vastatosaurus rexes, the Therizinosaurus;</li>
+ *       Vastatosaurus rexes, the Therizinosaurus, the Raphus rex;</li>
  *   <li>HADROSAUR (strides 1-block gaps): the duck-bills;</li>
  *   <li>HEAVY (never leaves the ground, walks round): sauropods, ceratopsians, the Stegosaurus, the Ankylosaurus, the
  *       sprawling Dimetrodon;</li>
@@ -34,6 +34,7 @@ public final class GaitTable {
             return Gait.Build.HEAVY;
         }
         if (rex instanceof HadrosaurDinosaur) return Gait.Build.HADROSAUR;
+        if (rex instanceof Spinoraptor) return Gait.Build.AGILE;               // the Velociraptor's legs, a heavier body
         if (rex instanceof Velociraptor || rex instanceof Indoraptor || rex instanceof Compsognathus || rex instanceof Microraptor
                 || rex instanceof Gallimimus || rex instanceof Dilophosaurus || rex instanceof Herrerasaurus || rex instanceof Hypsilophodon
                 || rex instanceof Oviraptor || rex instanceof Smilodon || rex instanceof ScorpiosRex || rex instanceof Mutadon
@@ -62,6 +63,10 @@ public final class GaitTable {
                     drop = 6;
                 }
                 if (rex instanceof Gallimimus) up = 1.5D;                       // a runner, not a climber
+                if (rex instanceof Spinoraptor) {                               // raptor leaps, a heavier landing
+                    gap = 4;
+                    drop = 6;
+                }
                 if (rex instanceof Pachycephalosaurus || rex instanceof Microceratus) {
                     gap = 2;
                     up = 1.5D;

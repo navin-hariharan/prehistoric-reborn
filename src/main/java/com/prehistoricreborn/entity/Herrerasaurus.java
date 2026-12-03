@@ -647,7 +647,7 @@ public class Herrerasaurus extends IndominusRex {
         this.lurkCooldown = tag.getInt("HerreraLurkCooldown");
     }
 
-    // =========================================================================== sounds (Dinopark's Herrerasaurus)
+    // =========================================================================== sounds (the Herrerasaurus recordings)
 
     @Override
     @Nullable

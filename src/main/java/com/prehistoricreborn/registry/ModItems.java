@@ -48,6 +48,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DISTORTUS_REX_EGG = ITEMS.register("distortus_rex_egg",
             () -> new BlockItem(ModBlocks.DISTORTUS_EGG.get(), new Item.Properties()));
 
+    public static final DeferredItem<DeferredSpawnEggItem> RAPHUS_REX_SPAWN_EGG = ITEMS.register("raphus_rex_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.RAPHUS_REX, 0x5C3D24, 0xC49A44, new Item.Properties()));
+
+    public static final DeferredItem<BlockItem> RAPHUS_REX_EGG = ITEMS.register("raphus_rex_egg",
+            () -> new BlockItem(ModBlocks.RAPHUS_REX_EGG.get(), new Item.Properties()));
+
     public static final DeferredItem<DeferredSpawnEggItem> VASTATOSAURUS_REX_SPAWN_EGG = ITEMS.register("vastatosaurus_rex_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.VASTATOSAURUS_REX, 0x56604F, 0xA6A58F, new Item.Properties()));
 
@@ -253,6 +259,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DIPLODOCUS_EGG = ITEMS.register("diplodocus_egg",
             () -> new BlockItem(ModBlocks.DIPLODOCUS_EGG.get(), new Item.Properties()));
 
+    public static final DeferredItem<DeferredSpawnEggItem> ANKYLODOCUS_SPAWN_EGG = ITEMS.register("ankylodocus_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.ANKYLODOCUS, 0x76745E, 0xC6B696, new Item.Properties()));
+
+    public static final DeferredItem<BlockItem> ANKYLODOCUS_EGG = ITEMS.register("ankylodocus_egg",
+            () -> new BlockItem(ModBlocks.ANKYLODOCUS_EGG.get(), new Item.Properties()));
+
     public static final DeferredItem<DeferredSpawnEggItem> MAMENCHISAURUS_SPAWN_EGG = ITEMS.register("mamenchisaurus_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.MAMENCHISAURUS, 0x80745F, 0x4E4438, new Item.Properties()));
 
@@ -319,6 +331,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MUTADON_EGG = ITEMS.register("mutadon_egg",
             () -> new BlockItem(ModBlocks.MUTADON_EGG.get(), new Item.Properties()));
 
+    public static final DeferredItem<DeferredSpawnEggItem> SPINORAPTOR_SPAWN_EGG = ITEMS.register("spinoraptor_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.SPINORAPTOR, 0x7A7E7C, 0xC4602A, new Item.Properties()));
+
+    public static final DeferredItem<BlockItem> SPINORAPTOR_EGG = ITEMS.register("spinoraptor_egg",
+            () -> new BlockItem(ModBlocks.SPINORAPTOR_EGG.get(), new Item.Properties()));
+
     /** The laser sight and acoustic signal the Indoraptor was trained to answer (it attacks what the dot marks). */
     public static final DeferredItem<TargetingLaserItem> TARGETING_LASER = ITEMS.register("targeting_laser",
             () -> new TargetingLaserItem(new Item.Properties().stacksTo(1)));
@@ -331,7 +349,7 @@ public final class ModItems {
     public static final DeferredItem<com.prehistoricreborn.item.HandbookItem> HANDBOOK = ITEMS.register("paleontologists_handbook",
             () -> new com.prehistoricreborn.item.HandbookItem(new Item.Properties().stacksTo(1)));
 
-    // =========================================================================== genetics laboratory (Dinopark's chain)
+    // =========================================================================== genetics laboratory (the egg chain)
 
     public static final DeferredItem<com.prehistoricreborn.item.lab.DnaSyringeItem> DNA_EXTRACTION_SYRINGE = ITEMS.register("dna_extraction_syringe",
             () -> new com.prehistoricreborn.item.lab.DnaSyringeItem(new Item.Properties().durability(64)));

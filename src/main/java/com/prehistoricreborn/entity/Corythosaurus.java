@@ -421,7 +421,7 @@ public class Corythosaurus extends HadrosaurDinosaur {
         this.courtCooldown = tag.getInt("CourtCooldown");
     }
 
-    // =========================================================================== sounds (Dinopark's Corythosaurus)
+    // =========================================================================== sounds (the Corythosaurus recordings)
 
     @Override
     protected SoundEvent alarmSound() {

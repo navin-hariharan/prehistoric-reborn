@@ -11,6 +11,10 @@ final class FeedingEnvelopeData {
     }
 
     static void fill(Map<String, FeedingEnvelope> m) {
+        m.put("ankylodocus", new FeedingEnvelope(
+                new float[] {0.50F, 6.89F, 13.79F, 20.68F, 27.57F, 34.47F, 41.36F, 48.25F, 55.15F, 62.04F, 68.93F, 75.83F, 82.72F},
+                new float[] {85.24F, 85.24F, 95.08F, 90.16F, 95.08F, 95.08F, 95.08F, 95.08F, 90.16F, 90.16F, 80.33F, 75.41F, 75.41F},
+                new float[] {100.00F, 100.00F, 100.00F, 104.92F, 104.92F, 104.92F, 104.92F, 104.92F, 100.00F, 100.00F, 95.08F, 95.08F, 85.24F}));
         m.put("ankylosaurus", new FeedingEnvelope(
                 new float[] {0.50F, 3.18F, 6.35F, 9.53F, 12.71F, 15.88F, 19.06F, 22.24F, 25.41F, 28.59F, 31.77F, 34.95F, 38.12F},
                 new float[] {39.79F, 42.57F, 45.35F, 48.12F, 53.67F, 53.67F, 56.45F, 56.45F, Float.NaN, Float.NaN, Float.NaN, Float.NaN, Float.NaN},

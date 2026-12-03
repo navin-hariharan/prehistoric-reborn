@@ -21,7 +21,7 @@ LAB = [  # (name, first seen in)
     ('Scorpios rex', '*Jurassic World: Camp Cretaceous* (2020)'),
     ('Vastatosaurus rex (V-Rex)', '*King Kong* (2005)'),
     ('Ankylodocus', '*Jurassic World: The Game* (2015)'),
-    ('Raphusrex', '*Source to confirm*'),
+    ('Raphusrex (DodoRex)', '*ARK: Survival Evolved* (2015)'),
     ('Spinoraptor', '*Jurassic World Evolution* (2018)'),
 ]
 HERBIVORES = ['Alamosaurus', 'Amargasaurus', 'Ankylosaurus', 'Apatosaurus', 'Aquilops', 'Brachiosaurus',
@@ -67,6 +67,8 @@ HIGHLIGHTS = {
     'vastatosaurus_rex': 'Families of three · lies in wait in foliage · crushes prey · tracks by scent',
     'indoraptor': 'Opens doors · pretends not to look at you · plays dead · answers the laser',
     'mutadon': 'Flies · perches up high · dives claws-first · hunts in packs',
+    'spinoraptor': 'Spinosaurus x Velociraptor · pack pounce and pin · sail display · swims and fishes · glows (Lux)',
+    'ankylodocus': 'Tail club on a whip tail · breaks bones · chainmail armour · spiked',
     'dilophosaurus': 'Spits blinding venom · fans its frill · calls the pack to hunt',
     'velociraptor': 'Pack hunter · flanks and pounces · opens doors · imprints · the Raptor Clicker',
     'giganotosaurus': 'Biggest land carnivore · bleeding bite · body slam · rival of the T. rex',
@@ -109,6 +111,7 @@ HIGHLIGHTS = {
     'dunkleosteus': 'Armoured fish · armour-cutting bite · breaks shields · suction ambush',
     'dimetrodon': 'Sail-backed synapsid · basks to warm up · slow when cold · bank ambush',
     'smilodon': 'Sabre-toothed cat · pounce, pin and stab · prides · born from a lab pod',
+    'raphus_rex': 'Dodo beak that crushes shields · hooks and flings · feather display · lured by fruit',
 }
 
 # ------------------------------------------------------------------ helpers
@@ -131,8 +134,13 @@ def make_card(eid):
     out.paste(im, ((CARD_W - im.width) // 2, (CARD_H - im.height) // 2), im)
     out.save(card, optimize=True)
 
+# roadmap names whose registry name isn't simply the name lower-cased (the mod's id for the animal)
+ENTITY_IDS = {'Raphusrex (DodoRex)': 'raphus_rex'}
+
 def entity_id(name):
     """'Distortus rex (D-Rex)' -> 'distortus_rex' (the registry name the mod uses)."""
+    if name in ENTITY_IDS:
+        return ENTITY_IDS[name]
     return re.sub(r'[^a-z0-9]+', '_', re.sub(r'\(.*?\)', '', name).strip().lower()).strip('_')
 
 def registered():
@@ -287,7 +295,7 @@ Animations, skins and close-ups for each animal are in [`images/`](images/).
     print(f'{OUT}: {done} of {total} added ({", ".join(order)})')
 
 # left-to-right order of the lineup banner (smallest first): the same list as `order` in tools/docs_images/render.py
-SCALE_ORDER = {sp: i for i, sp in enumerate(['microraptor', 'microceratus', 'dimorphodon', 'compsognathus', 'oviraptor', 'protoceratops', 'hypsilophodon', 'smilodon', 'dimetrodon', 'velociraptor', 'pteranodon', 'dilophosaurus', 'mutadon', 'indoraptor', 'scorpios_rex', 'herrerasaurus', 'pachycephalosaurus', 'gallimimus', 'styracosaurus', 'sinoceratops', 'carnotaurus', 'baryonyx', 'suchomimus', 'ceratosaurus', 'allosaurus', 'ankylosaurus', 'triceratops', 'stegosaurus', 'nigersaurus', 'corythosaurus', 'parasaurolophus', 'edmontosaurus', 'lambeosaurus', 'therizinosaurus', 'quetzalcoatlus', 'indominus_rex', 'tyrannosaurus_rex', 'spinosaurus', 'vastatosaurus_rex', 'distortus_rex', 'giganotosaurus', 'mosasaurus', 'dunkleosteus', 'camarasaurus', 'diplodocus', 'apatosaurus', 'mamenchisaurus', 'brachiosaurus', 'dreadnoughtus'])}
+SCALE_ORDER = {sp: i for i, sp in enumerate(['microraptor', 'microceratus', 'dimorphodon', 'compsognathus', 'oviraptor', 'protoceratops', 'hypsilophodon', 'smilodon', 'dimetrodon', 'velociraptor', 'pteranodon', 'dilophosaurus', 'mutadon', 'spinoraptor', 'indoraptor', 'scorpios_rex', 'herrerasaurus', 'pachycephalosaurus', 'gallimimus', 'styracosaurus', 'sinoceratops', 'carnotaurus', 'baryonyx', 'suchomimus', 'ceratosaurus', 'allosaurus', 'ankylosaurus', 'triceratops', 'stegosaurus', 'nigersaurus', 'corythosaurus', 'parasaurolophus', 'edmontosaurus', 'lambeosaurus', 'therizinosaurus', 'quetzalcoatlus', 'indominus_rex', 'tyrannosaurus_rex', 'raphus_rex', 'spinosaurus', 'vastatosaurus_rex', 'distortus_rex', 'giganotosaurus', 'mosasaurus', 'dunkleosteus', 'camarasaurus', 'diplodocus', 'ankylodocus', 'apatosaurus', 'mamenchisaurus', 'brachiosaurus', 'dreadnoughtus'])}
 
 if __name__ == '__main__':
     main()

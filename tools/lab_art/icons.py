@@ -2,7 +2,7 @@
 
 usage (from the repository root):  python tools/lab_art/icons.py [--preview out.png]
 writes assets/prehistoricreborn/textures/item/<item>.png and models/item/<item>.json (item/generated).
-The Petri Dish is Dinopark's own texture (tools/lab_art/dinopark_items/petri_dish.png), copied as it is.
+The Petri Dish is the original texture (tools/lab_art/lab_items_src/petri_dish.png), copied as it is.
 
 Every icon is built from a few shapes painted pixel by pixel (no anti-aliasing): tubes and syringes lie on the
 45-degree diagonal so their edges step cleanly, and each shape is shaded across its width (a cylinder) or by its
@@ -401,7 +401,7 @@ ICONS = {
     'hatched_egg': hatched_egg,
     'raptor_clicker': raptor_clicker,
 }
-DINOPARK = {'petri_dish': os.path.join(HERE, 'dinopark_items', 'petri_dish.png')}
+COPIED = {'petri_dish': os.path.join(HERE, 'lab_items_src', 'petri_dish.png')}
 
 
 def write():
@@ -409,17 +409,17 @@ def write():
     os.makedirs(tex, exist_ok=True)
     for name, make in ICONS.items():
         make().image().save(os.path.join(tex, name + '.png'))
-    for name, src in DINOPARK.items():
+    for name, src in COPIED.items():
         shutil.copyfile(src, os.path.join(tex, name + '.png'))
-    for name in list(ICONS) + list(DINOPARK):
+    for name in list(ICONS) + list(COPIED):
         with open(os.path.join(ASSETS, 'models/item', name + '.json'), 'w') as f:
             f.write('{\n  "parent": "minecraft:item/generated",\n  "textures": {\n    "layer0": "prehistoricreborn:item/%s"\n  }\n}\n' % name)
-    print(len(ICONS) + len(DINOPARK), 'item icons written')
+    print(len(ICONS) + len(COPIED), 'item icons written')
 
 
 def preview(path):
     """Each icon at 8x (to check every pixel), 2x and 1x on a slot-coloured background."""
-    names = list(ICONS) + list(DINOPARK)
+    names = list(ICONS) + list(COPIED)
     tex = os.path.join(ASSETS, 'textures/item')
     cell = 300
     sheet = Image.new('RGBA', (cell * 6, cell * ((len(names) + 5) // 6)), (139, 139, 139, 255))

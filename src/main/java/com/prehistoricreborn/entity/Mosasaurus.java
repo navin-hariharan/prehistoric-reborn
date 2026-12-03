@@ -623,7 +623,7 @@ public class Mosasaurus extends MarineAnimal {
         return level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER) && random.nextInt(4) == 0;
     }
 
-    // =========================================================================== sounds (Dinopark's Mosasaurus)
+    // =========================================================================== sounds (the Mosasaurus recordings)
 
     @Override
     @Nullable

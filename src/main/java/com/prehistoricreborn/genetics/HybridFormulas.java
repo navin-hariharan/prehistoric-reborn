@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * What the Hybridizer can make (Dinopark's {@code Hybrid.getDinosaurs()} lists, for this mod's animals). Every
+ * What the Hybridizer can make (the original {@code Hybrid.getDinosaurs()} lists, for this mod's animals). Every
  * ingredient must be a 100 % DNA disc; the discs in the machine must be exactly the listed species, no more.
  *
  * <p>Stage 1 needs only Minecraft animals; stage 2 adds the DNA of a creature you have hatched; the hybrids need two
@@ -70,6 +70,9 @@ public final class HybridFormulas {
         add("scorpios_rex", Tier.HYBRID, "prehistoricreborn:tyrannosaurus_rex", "minecraft:spider", "minecraft:cave_spider");
         add("distortus_rex", Tier.HYBRID, "prehistoricreborn:tyrannosaurus_rex", "minecraft:spider", "minecraft:ravager");
         add("mutadon", Tier.HYBRID, "prehistoricreborn:oviraptor", "minecraft:phantom", "minecraft:bat");
+        add("spinoraptor", Tier.HYBRID, "prehistoricreborn:spinosaurus", "prehistoricreborn:velociraptor");
+        add("ankylodocus", Tier.HYBRID, "prehistoricreborn:ankylosaurus", "prehistoricreborn:diplodocus");
+        add("raphus_rex", Tier.HYBRID, "prehistoricreborn:tyrannosaurus_rex", "minecraft:chicken");   // the DodoRex: the chicken stands in for the dodo
     }
 
     private static void add(String result, Tier tier, String... parents) {

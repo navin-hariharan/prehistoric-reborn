@@ -519,7 +519,7 @@ public class Stegosaurus extends HerbivoreDinosaur {
         this.sickTicks = tag.getInt("Sick");
     }
 
-    // =========================================================================== sounds (Dinopark's Stegosaurus)
+    // =========================================================================== sounds (the Stegosaurus recordings)
 
     @Override
     @Nullable

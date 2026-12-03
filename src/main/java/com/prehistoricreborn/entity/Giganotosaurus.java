@@ -616,7 +616,7 @@ public class Giganotosaurus extends IndominusRex {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Giganotosaurus recordings)
+    // =========================================================================== sounds (the Giganotosaurus recordings)
 
     @Override
     @Nullable

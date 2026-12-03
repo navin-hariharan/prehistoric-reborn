@@ -12,6 +12,7 @@ import com.prehistoricreborn.entity.IndominusRex;
 import com.prehistoricreborn.entity.Indoraptor;
 import com.prehistoricreborn.entity.Smilodon;
 import com.prehistoricreborn.entity.Spinosaurus;
+import com.prehistoricreborn.entity.Spinoraptor;
 import com.prehistoricreborn.entity.Suchomimus;
 import com.prehistoricreborn.entity.Velociraptor;
 import com.prehistoricreborn.util.ModLog;
@@ -195,6 +196,7 @@ public final class HuntSupport {
 
     /** How this species runs its prey down. */
     public static PursuitPlanner.Style styleOf(IndominusRex rex) {
+        if (rex instanceof Spinoraptor) return PursuitPlanner.Style.PURSUIT;     // the raptor's speed and stamina
         if (rex instanceof Carnotaurus) return PursuitPlanner.Style.SPRINTER;
         if (rex instanceof Smilodon || rex instanceof Herrerasaurus || rex instanceof Spinosaurus || rex instanceof Baryonyx
                 || rex instanceof Suchomimus || rex instanceof Ceratosaurus) {
@@ -209,6 +211,7 @@ public final class HuntSupport {
 
     /** Raptors feint at a player who is watching them (the others just come). */
     public static boolean feints(IndominusRex rex) {
+        if (rex instanceof Spinoraptor) return true;                           // the Velociraptor's cunning
         return rex instanceof Velociraptor || rex instanceof Dilophosaurus || rex instanceof Compsognathus;
     }
 

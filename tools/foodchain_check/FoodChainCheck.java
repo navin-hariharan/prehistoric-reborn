@@ -59,6 +59,7 @@ public final class FoodChainCheck {
         d("ceratosaurus", 1.5F, 2.9F); d("carnotaurus", 1.6F, 3.0F); d("baryonyx", 1.7F, 3.2F); d("allosaurus", 1.8F, 3.4F);
         d("suchomimus", 1.9F, 3.5F); d("spinosaurus", 2.4F, 4.6F); d("tyrannosaurus_rex", 2.6F, 4.5F);
         d("giganotosaurus", 2.7F, 5.0F); d("triceratops", 2.6F, 3.4F);
+        d("spinoraptor", 1.1F, 2.2F); d("raphus_rex", 2.6F, 4.5F);
     }
     static final float BABY = 0.3F;
 

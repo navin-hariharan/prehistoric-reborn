@@ -2,9 +2,9 @@
 
 # 🦖 Prehistoric Reborn
 
-**Forty-nine prehistoric animals - six film-inspired lab hybrids, 36 dinosaurs, three flying reptiles, two giants of the sea, a sail-backed synapsid and a sabre-toothed cat - with real senses, smart pack AI and a fully procedural animation system, for Minecraft 1.21.1 on NeoForge.**
+**Fifty-two prehistoric animals - nine film- and game-inspired lab hybrids, 36 dinosaurs, three flying reptiles, two giants of the sea, a sail-backed synapsid and a sabre-toothed cat - with real senses, smart pack AI and a fully procedural animation system, for Minecraft 1.21.1 on NeoForge.**
 
-![All 49 animals side by side at their true in-game sizes](https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/images/lineup.png)
+![All 52 animals side by side at their true in-game sizes](https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/images/lineup.png)
 
 Every animal has its own model, skins, sounds and behaviour, and they all share one brain. They hunt **only what they can see**, so you can hide from them. They **hear** footsteps, vibrations and noise like real animals. They retreat to heal, guard their territory, herd, sleep, breed and lay eggs. No other mods are needed.
 
@@ -14,7 +14,7 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 
 ## The animals
 
-### 🧬 Lab-made hybrids (6)
+### 🧬 Lab-made hybrids (9)
 
 - **Indominus rex:** 8 colour variants · chameleon camouflage · fakes giving up, then ambushes
 - **Scorpios rex (E750):** feral · climbs · venom spines · pounces
@@ -22,6 +22,9 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 - **Vastatosaurus rex (V-Rex):** crushes prey in its jaws · lies in wait · males, females, juveniles
 - **Indoraptor:** opens doors · works buttons and levers · plays dead · follows the laser
 - **Mutadon:** flies and perches · dives on its prey · runs and pounces · hunts in packs
+- **Spinoraptor:** Spinosaurus x Velociraptor · pack pounce and pin · sail display · swims and fishes · glows in the dark (Lux)
+- **Ankylodocus:** a ~27-block Diplodocus in Ankylosaurus armour · a bone-breaking club on a whip tail · arrows glance off its plates · spikes bite back · a gentle plant-eater · 4 colours
+- **Raphus rex (DodoRex):** T. rex x dodo (ARK's DodoRex) · a crushing, hooked beak that wrenches shields aside · hooks and tosses its prey · feather display · can't resist fruit · 4 colours
 
 ### 🥩 Carnivores (14)
 
@@ -89,7 +92,7 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 
 ## Features
 
-- **The Genetics Lab:** seven machines (no power needed), 49 formulas in three stages, inherited genes (size, health, damage, speed, a genetic code), males and females, sex-changing raptors and asexual hybrids.
+- **The Genetics Lab:** seven machines (no power needed), 52 formulas in three stages, inherited genes (size, health, damage, speed, a genetic code), males and females, sex-changing raptors and asexual hybrids.
 - **Stealth gameplay:** they target only what they see; break line of sight and hide. They hear footsteps, block breaking, explosions and vibrations.
 - **Six small pets:** tame the Oviraptor, Compsognathus, Microraptor, Protoceratops, Hypsilophodon or Microceratus by hand-feeding it. Each follows, sits, wanders, defends you and has its own ability: fetching eggs or items, riding on your shoulder and breaking your fall, digging up treasure, leading you home with a compass, warning you of monsters.
 - **A flying mount:** tame and saddle a Pteranodon and fly it, with flight stamina, glides and dives.
@@ -110,7 +113,7 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 
 ## Roadmap
 
-49 of 125 planned animals are in - see the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md).
+52 of 125 planned animals are in - see the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md).
 
 *Unofficial fan-made mod. Not affiliated with Universal Pictures, Amblin Entertainment or the Jurassic World / King Kong franchises.*
 Modrinth description
@@ -121,9 +124,9 @@ Modrinth’s editor takes Markdown with some HTML (tables, centred blocks and im
 
 # 🦖 Prehistoric Reborn
 
-**Forty-nine prehistoric animals - six film-inspired lab hybrids, 36 dinosaurs, three flying reptiles, two giants of the sea, a sail-backed synapsid and a sabre-toothed cat - with real senses, smart pack AI and a fully procedural animation system, for Minecraft 1.21.1 on NeoForge.**
+**Fifty-two prehistoric animals - nine film- and game-inspired lab hybrids, 36 dinosaurs, three flying reptiles, two giants of the sea, a sail-backed synapsid and a sabre-toothed cat - with real senses, smart pack AI and a fully procedural animation system, for Minecraft 1.21.1 on NeoForge.**
 
-<img src="https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/images/lineup.png" alt="All 49 animals side by side at their true in-game sizes" width="100%">
+<img src="https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/images/lineup.png" alt="All 52 animals side by side at their true in-game sizes" width="100%">
 
 </div>
 
@@ -135,7 +138,7 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 
 ## 🦕 The animals
 
-### 🧬 Lab-made hybrids (6)
+### 🧬 Lab-made hybrids (9)
 
 <table>
 <tr>
@@ -173,6 +176,26 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 <p><b>Mutadon</b></p>
 <p>flies and perches · dives on its prey · runs and pounces · hunts in packs</p>
 </td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><img src="https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/images/spinoraptor/card.png" alt="Spinoraptor" width="100%"></p>
+<p><b>Spinoraptor</b></p>
+<p>Spinosaurus x Velociraptor · pack pounce and pin · sail display · swims and fishes · glows in the dark (Lux)</p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/images/ankylodocus/card.png" alt="Ankylodocus" width="100%"></p>
+<p><b>Ankylodocus</b></p>
+<p>a ~27-block Diplodocus in Ankylosaurus armour · a bone-breaking club on a whip tail · arrows glance off its plates · spikes bite back · a gentle plant-eater · 4 colours</p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><img src="https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/images/raphus_rex/card.png" alt="Raphus rex" width="100%"></p>
+<p><b>Raphus rex (DodoRex)</b></p>
+<p>T. rex x dodo (ARK's DodoRex) · a crushing, hooked beak that wrenches shields aside · hooks and tosses its prey · feather display · can't resist fruit · 4 colours</p>
+</td>
+<td align="center" valign="top" width="50%"></td>
 </tr>
 </table>
 
@@ -493,7 +516,7 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 
 ## ✨ Features
 
-- **The Genetics Lab:** seven machines (no power needed), 49 formulas in three stages, inherited genes (size, health, damage, speed, a genetic code), males and females, sex-changing raptors and asexual hybrids.
+- **The Genetics Lab:** seven machines (no power needed), 52 formulas in three stages, inherited genes (size, health, damage, speed, a genetic code), males and females, sex-changing raptors and asexual hybrids.
 - **Stealth gameplay:** they target only what they see; break line of sight and hide. They hear footsteps, block breaking, explosions and vibrations.
 - **Six small pets:** tame the Oviraptor, Compsognathus, Microraptor, Protoceratops, Hypsilophodon or Microceratus by hand-feeding it. Each follows, sits, wanders, defends you and has its own ability: fetching eggs or items, riding on your shoulder and breaking your fall, digging up treasure, leading you home with a compass, warning you of monsters.
 - **A flying mount:** tame and saddle a Pteranodon and fly it, with flight stamina, glides and dives.
@@ -508,4 +531,4 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 
 ## 🗺️ Roadmap
 
-49 of 125 planned animals are in - see the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md).
+52 of 125 planned animals are in - see the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md).

@@ -1,52 +1,64 @@
 # Licence
 
-**Prehistoric Reborn**
-Copyright © 2026 the Prehistoric Reborn author. All rights reserved.
-
-Unless a file or folder says otherwise, the source code, models, textures, animations, synthesised sounds, documentation and images in this repository are **All Rights Reserved**. You may read the source and build the mod for your own personal use. You may not redistribute it, re-upload it, or publish modified versions of it without the author's written permission.
+**Prehistoric Reborn** is free and open: under the [MIT License](#mit-license) below, anyone may use, copy, modify, merge, publish, distribute, sublicense and sell it, with or without changes, as long as the copyright notice and the licence text stay with it. The only exceptions are the few [third-party parts](#exceptions-third-party-parts-under-their-own-licences) listed below, which the author doesn't own and which keep their own licences.
 
 This one file holds the mod's licence, the exceptions to it, the trademark notice, every third-party notice, and the full texts of the GNU LGPL v3.0 and GNU GPL v3.0. It is shipped inside the mod jar as `META-INF/licenses/LICENSE.md`.
 
-**Contents:** [Exceptions](#exceptions) · [Trademarks](#trademarks) · [Third-party notices](#third-party-notices) · [Appendix A: GNU LGPL v3.0](#appendix-a-gnu-lesser-general-public-license-v30) · [Appendix B: GNU GPL v3.0](#appendix-b-gnu-general-public-license-v30)
+**Contents:** [MIT License](#mit-license) · [Exceptions](#exceptions-third-party-parts-under-their-own-licences) · [Trademarks](#trademarks) · [Third-party notices](#third-party-notices) · [Appendix A: GNU LGPL v3.0](#appendix-a-gnu-lesser-general-public-license-v30) · [Appendix B: GNU GPL v3.0](#appendix-b-gnu-general-public-license-v30)
 
-## Exceptions
+## MIT License
 
-These parts are under their own licences, which take precedence over the above for those parts only. Details are in the [third-party notices](#third-party-notices) below.
+```text
+MIT License
 
-| Part | Licence |
-|:--|:--|
-| `src/main/java/com/prehistoricreborn/lib/citadel/` (adapted from Citadel by Alexthe666) | GNU LGPL v3.0 only: [Appendix A](#appendix-a-gnu-lesser-general-public-license-v30), on top of the GNU GPL v3.0 in [Appendix B](#appendix-b-gnu-general-public-license-v30) |
-| Sounds made from Pixabay recordings | Pixabay Content License |
-| Sounds made from recordings of unknown origin | Not licensed for redistribution until cleared (see [Other recordings of unknown origin](#other-recordings-of-unknown-origin)) |
+Copyright (c) 2026 the Prehistoric Reborn author
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Here "the Software" is everything in this repository and in the mod jar that is the author's own, unless it is listed under the exceptions below: the source code, models (including the genetics lab's machine models), textures (including the Petri Dish), animations, sounds (the recordings in `tools/sound_library/`, which are the author's own, every sound made from them, and every synthesised sound), the creative-tab art (`tools/creative_tab_art/source/panel_design.png` and the images cut from it), the tools, the documentation and the images.
+
+## Exceptions (third-party parts under their own licences)
+
+These parts are not the author's, so the MIT License above does not cover them. Each keeps its own licence, which applies to that part only; the rest of the mod stays MIT. Details are in the [third-party notices](#third-party-notices) below.
+
+| Part | Where | Licence and what it requires |
+|:--|:--|:--|
+| Code adapted from Citadel by Alexthe666 | `src/main/java/com/prehistoricreborn/lib/citadel/` | **GNU LGPL v3.0 only** ([Appendix A](#appendix-a-gnu-lesser-general-public-license-v30), on top of the GNU GPL v3.0 in [Appendix B](#appendix-b-gnu-general-public-license-v30)): keep the file headers, ship this file with the jar, and make that package's source available ([details](#citadel-alexthe666--alexmodguy)) |
+| Sounds made from Pixabay recordings | the files listed under [Pixabay](#pixabay-pixabay-content-license) | **Pixabay Content License**: free to use and modify inside the mod; don't sell or publish the raw clips on their own |
+| Lettering on the creative-tab art (Fira Sans) | the count digits and the Tools / Items banner titles (pictures only; no font files are shipped) | **SIL Open Font License 1.1** |
+| The Oviraptor's voice, from the Steam Workshop pack "JWD and Primal Carnage Oviraptor Sounds" by leekebumr34 | `oviraptor/` sounds (see [below](#other-recordings-of-unknown-origin)) | **Not licensed: must be cleared with the rights holders, or replaced, before a public release** |
+| Other recordings of unknown origin (some Indominus rex, Scorpios rex, Distortus rex, Indoraptor, Dilophosaurus and Mutadon sounds) | the files listed under [Other recordings of unknown origin](#other-recordings-of-unknown-origin) | **Unknown / not licensed: must be cleared, or replaced, before a public release** |
 
 ## Trademarks
 
-Prehistoric Reborn is an unofficial fan-made mod. It is **not affiliated with, endorsed or sponsored by** Universal Pictures, Amblin Entertainment or the owners of the *Jurassic World* and *King Kong* franchises. *Jurassic World*, *Jurassic Park*, and the names and designs of the Indominus rex, Indoraptor, Scorpios rex, Distortus rex, Mutadon and the other franchise creatures (and the films' frilled, venom-spitting take on the Dilophosaurus) belong to their respective owners. The models, textures and code in this mod were made for it.
+Prehistoric Reborn is an unofficial fan-made mod. It is **not affiliated with, endorsed or sponsored by** Universal Pictures, Amblin Entertainment, Studio Wildcard or the owners of the *Jurassic World*, *King Kong* and *ARK: Survival Evolved* franchises. *Jurassic World*, *Jurassic Park*, *ARK: Survival Evolved*, and the names and designs of the Indominus rex, Indoraptor, Scorpios rex, Distortus rex, Mutadon, Ankylodocus, the Raphus rex (ARK's DodoRex) and the other franchise creatures (and the films' frilled, venom-spitting take on the Dilophosaurus) belong to their respective owners. The models, textures and code in this mod were made for it. This notice is a disclaimer, not a restriction: the MIT License above grants rights only in the author's own work, not in anyone's trademarks.
 
 ---
 
 ## Third-party notices
 
-Prehistoric Reborn is a standalone mod: it does **not** depend on, require or bundle the Citadel mod jar. This section lists everything in the mod that was not written for it, and the terms each part is under. The mod's own licence is at the [top of this file](#licence).
+Prehistoric Reborn is a standalone mod: it does **not** depend on, require or bundle the Citadel mod jar. This section lists everything in the mod that is not the author's own, and the terms each part is under. Everything else is under the [MIT License](#mit-license).
 
-| Part | Where | Licence |
-|:--|:--|:--|
-| The mod's own code, models, textures and synthesised sounds | everything not listed below | All Rights Reserved ([above](#licence)) |
-| Code adapted from Citadel | `com.prehistoricreborn.lib.citadel` | LGPL-3.0-only |
-| Heartbeat, some T. rex and V-Rex sounds | `assets/prehistoricreborn/sounds/…` | Pixabay Content License |
-| Creative-tab art (frame, title plaque, ornaments, slots, banners) | `assets/prehistoricreborn/textures/gui/creative/…`, cut from `tools/creative_tab_art/source/panel_design.png` | The mod author's own design (see below) |
-| Lettering added to that art (Fira Sans) | the count digits and the Tools / Items banner titles (rendered into the images; no font files are shipped) | SIL Open Font License 1.1 |
-| The sound library: Dinopark's recordings, the voices of most animals and the footsteps | `assets/prehistoricreborn/sounds/…`, made from `tools/sound_library/` | **No stated licence: confirm before release** (see below) |
-| Dinopark's lab machine models, Petri Dish texture and Indominus attack sounds | `client/lab/LabMachineModels.java`, `textures/item/petri_dish.png`, `sounds/indominus_rex/attack_dinopark*` | **Check origin and licence before release** (see below) |
-| Other sound recordings (including the Oviraptor's voice, from the Steam Workshop pack "JWD and Primal Carnage Oviraptor Sounds" by leekebumr34) supplied by the mod author | `assets/prehistoricreborn/sounds/…` | **Unknown / not licensed: must be cleared before release** (see below) |
+### Fira Sans (creative-tab lettering)
 
----
-
-### Creative-tab art
-
-The creative tab's frame, title plaque, corner ornaments, slot cells and section banners are cut from a design image supplied by the mod author (`tools/creative_tab_art/source/panel_design.png`) by `tools/creative_tab_art/make_art.py`. It is listed as the author's own work. If any part of that image was made with a tool or taken from somewhere whose terms restrict reuse, check those terms before releasing the mod publicly.
-
-The count digits and the titles of the two banners the design doesn't include (Tools & Weapons, Items) are drawn with **Fira Sans** (Carrois Apostrophe / Mozilla), under the SIL Open Font License 1.1 (https://openfontlicense.org). Only pictures of the lettering are in the mod; the font files themselves are not included.
+The creative tab's frame, title plaque, corner ornaments, slot cells and section banners are the author's own design (MIT). The count digits and the titles of the two banners the design doesn't include (Tools & Weapons, Items) are drawn with **Fira Sans** (Carrois Apostrophe / Mozilla), under the SIL Open Font License 1.1 (https://openfontlicense.org). Only pictures of the lettering are in the mod; the font files themselves are not included.
 
 ---
 
@@ -83,11 +95,13 @@ When you distribute the jar:
 - keep the headers in `lib/citadel`;
 - make the source of the `lib/citadel` package, with your changes, available (publishing this source tree does that).
 
-The rest of the mod may keep its own licence, because the LGPL code sits in its own package and is used only through its public API.
+The rest of the mod stays under the MIT License, because the LGPL code sits in its own package and is used only through its public API.
 
 ---
 
 ### Sounds
+
+Every sound not listed here is the author's own (the recordings in `tools/sound_library/` and everything made from them by `tools/sound_tools/library_sounds.py`, and the sounds synthesised for the mod) and is under the [MIT License](#mit-license).
 
 #### Pixabay (Pixabay Content License)
 The Pixabay Content License allows these to be used for free, modified and built into new works, without attribution (credit is given anyway). It forbids selling or distributing the audio **on a standalone basis**, meaning unchanged, on its own. Shipping it inside the mod is fine; don't publish the raw clips separately. Terms: https://pixabay.com/service/license/
@@ -96,94 +110,11 @@ The Pixabay Content License allows these to be used for free, modified and built
 |:--|:--|
 | `indominus_rex/heartbeat.ogg` | A seamless 5-beat loop cut from "dinosaur-heart-beat" (file 70443) |
 | `tyrannosaurus_rex/roar2`, `roar3`, `hurt*`, `death1`, `chirp*`, `rumble*`, `snarl*`, `attack2` | Cut, pitch-shifted, filtered and normalised from "dinosaur roar with screams and growls" by **dffdv** (193210), "dinosaur growl" by **Dragon Studio** (487679), and "dinosaur roar or scream" 2 and 8 by **gsmsea** (431297, 431294) |
-| `vastatosaurus_rex/*.ogg` (except `crunch`, `step*` and the files listed under the sound library below) | Reworked from the same T. rex recordings: pitched down, with a sub-octave layer and saturation for a deeper, raspier voice |
-
-#### Synthesised for this mod (All Rights Reserved, like the rest of the mod)
-- `scorpios_rex/breath*.ogg` and `spine*.ogg`: the breathing and the spine-strike whoosh (generated with numpy/scipy).
-- `distortus_rex/breath*.ogg`: the breathing.
-- `vastatosaurus_rex/crunch*.ogg`: the bone crunch of the jaw crush.
-- `indoraptor/tap*`, `beep1.ogg`: the Indoraptor's claw taps and the Targeting Laser's beep.
-- `mutadon/flap*.ogg`, `dive*.ogg`: the Mutadon's wingbeats and the rush of air of its dive (`tools/sound_tools/mutadon_voice.py`).
-- `oviraptor/tamed1.ogg`: the Oviraptor's happy trill when tamed (`tools/sound_tools/oviraptor_voice.py`).
-- `item/raptor_clicker1..3.ogg`: the Raptor Clicker's click (`tools/sound_tools/clicker_sound.py`).
-
-#### Dinopark's recordings (the sound library)
-
-**Sound library (`sounds.rar`).** The recordings in `tools/sound_library/` - Dinopark's dinosaur calls for 88 animals
-and four stomps - were supplied by the mod author without a stated licence. Dinopark is the author's earlier mod, and
-it descends from the JurassiCraft / Jurassic Reborn line of mods (see the note on its machine models below), so
-**confirm where these recordings come from and under what licence before a public release.** The folder is not
-packed into the jar; these files in the mod are made from it (`tools/sound_tools/library_sounds.py`), one row per
-animal:
-
-| Animal | Files in the mod (`assets/prehistoricreborn/sounds/`) | Made from (`tools/sound_library/`) |
-|:--|:--|:--|
-| Indominus rex | `indominus_rex/roar4`, `hurt1`, `living1`, `breath1` | `dinosaurs/indominus/`; the attack sounds `attack_dinopark1..2` are Dinopark's Indominus recordings too (see below) |
-| Vastatosaurus rex | `vastatosaurus_rex/growl1`, `growl2`, `rumble1`, `snarl1`, `attack1` | `dinosaurs/tyrannosaurus/`, pitched down |
-| Indoraptor | `indoraptor/growl2` | `dinosaurs/indoraptor/indoraptor_living_2` |
-| Tyrannosaurus rex | `tyrannosaurus_rex/roar1`, `roar4`, `growl1..3`, `attack1`, `attack3` | `dinosaurs/tyrannosaurus/` |
-| Giganotosaurus | `giganotosaurus/*` (every voice file: `roar1..3`, `ambient1..4`, `threat1..2`, `rumble1..2`, `attack1..3`, `hurt1..3`, `death1`, `chirp1..2`) | `dinosaurs/giganotosaurus/` (Dinopark's Giganotosaurus recordings, some pitched or filtered) |
-| Spinosaurus | `spinosaurus/*` (every voice file: `roar1..2`, `call1`, `ambient1..4`, `threat1`, `breath1`, `attack1..2`, `hurt1..3`, `death1`, and `chirp1..2` pitched up from `living_1`, `living_3`) | `dinosaurs/spinosaurus/` (Dinopark's Spinosaurus recordings) |
-| Baryonyx | `baryonyx/*` (every voice file: `ambient1..6`, `roar1..2`, `call1..2`, `threat1`, `attack1..3`, `hurt1..3`, `death1`) | `dinosaurs/baryonyx/` (Dinopark's Baryonyx recordings, used whole; the attacks are its threat and hurt cries, shortened and pitched up) |
-| Suchomimus | `suchomimus/*` (every voice file: `ambient1..4`, `roar1`, `call1` - its mate call -, `threat1..2` - `living_3` deeper and the start of its roar -, `attack1..3` - the first moments of `hurt_1`, `living_4` and its roar, pitched up -, `hurt1..2`, `death1`) | `dinosaurs/suchomimus/` (Dinopark's Suchomimus recordings) |
-| Allosaurus | `allosaurus/*` (every voice file: `ambient1..5`, `roar1..3`, `call1`, `threat1`, `attack1..7` - the separate snarls of `allosaurus_fight_female` -, `hurt1..3`, `death1`) | `dinosaurs/allosaurus/` (Dinopark's Allosaurus recordings) |
-| Carnotaurus | `carnotaurus/*` (every voice file: `ambient1..5`, `roar1..3`, `call1`, `snarl1`, `attack1..4` - the separate snarls of `carnotaurus_fight_1` -, `hurt1..3`, `death1`, `breath1`) | `dinosaurs/carnotaurus/` (Dinopark's Carnotaurus recordings) |
-| Ceratosaurus | `ceratosaurus/*` (every voice file: `ambient1..3`, `roar1..4`, `call1..2`, `threat1..2`, `breath1`, `attack1..3` - the first moments of its threat calls and `roar_4`, pitched up -, `hurt1..2`, `death1..2`) | `dinosaurs/ceratosaurus/` (Dinopark's Ceratosaurus recordings) |
-| Herrerasaurus | `herrerasaurus/*` (every voice file: `ambient1..5`, `roar1..3`, `call1`, `threat1`, `attack1..3` - the first moments of its threat call and `roar_1`, `roar_3`, pitched up -, `hurt1..3`, `death1`) | `dinosaurs/herrerasaurus/` (Dinopark's Herrerasaurus recordings) |
-| Dilophosaurus | `dilophosaurus/spit1` | `dinosaurs/dilophosaurus/dilophosaurus_spit` |
-| Velociraptor | `velociraptor/*` (every voice file: `ambient1..6`, `call1..3`, `roar1..2`, `attack1..3`, `hiss1`, `hurt1..3`, `death1`) | `dinosaurs/velociraptor/` (Dinopark's Velociraptor recordings) |
-| Compsognathus | `compsognathus/*` (every voice file: `ambient1..5`, `call1..2`, `alarm1..2` - its calls, shriller -, `threat1`, `attack1..3` - short snatches of its threat call and calls, pitched up -, `hurt1..3`, `death1`) | `dinosaurs/compsognathus/` (Dinopark's Compsognathus recordings) |
-| Microraptor | `microraptor/*` (every voice file: `ambient1..4`, `call1..2`, `alarm1..2` - its calls, shriller -, `threat1..2` - its attack calls, pitched down -, `attack1..2`, `hurt1..3`, `death1`) | `dinosaurs/microraptor/` (Dinopark's Microraptor recordings) |
-| Smilodon | `smilodon/*` (every voice file: `ambient3..6`, `roar1..2`, `growl1..2`, `call1`, `attack1..3` - its attack snarl, whole and its first moments, and a moment of a hurt cry -, `hurt1..2`, `death1`, `breath1`, `cub1..2` - two calls pitched up -) | `dinosaurs/smilodon/` (Dinopark's Smilodon recordings) |
-| Oviraptor | `oviraptor/ambient3`, `ambient4` | `dinosaurs/oviraptor/oviraptor_living_1`, `_2` |
-| Gallimimus | `gallimimus/*` (every voice file: `ambient1..2`, `call1..2`, `attack1`, `hurt1..2`, `death1..2`, `chick1..2` - Dinopark's six recordings, whole, some at other pitches) | `dinosaurs/gallimimus/` (Dinopark's Gallimimus recordings) |
-| Triceratops | `triceratops/*` (every voice file: `ambient1..3`, `bellow1..2`, `snort1..2`, `attack1..2`, `hurt1`, `death1`, `calf1..2`, `sick1` - Dinopark's five recordings, whole, some at other pitches) | `dinosaurs/triceratops/` (Dinopark's Triceratops recordings) |
-| Styracosaurus | `styracosaurus/*` (every voice file: `ambient1..5`, `bellow1..3`, `threat1..2`, `attack1..2`, `hurt1..2`, `death1..3`, `calf1..2` - Dinopark's fifteen recordings, whole, some at other pitches or filtered) | `dinosaurs/styracosaurus/` (Dinopark's Styracosaurus recordings) |
-| Sinoceratops | `sinoceratops/*` (every voice file: `ambient1..4`, `bellow1..2`, `mate1`, `threat1`, `attack1..2`, `hurt1..2`, `death1`, `calf1..2`, `lick1..2` - Dinopark's ten recordings, whole, some at other pitches or filtered) | `dinosaurs/sinoceratops/` (Dinopark's Sinoceratops recordings) |
-| Protoceratops | `protoceratops/*` (every voice file: `ambient1..4`, `call1..2` - its living sounds -, `alarm1..2` - its threat calls, pitched up -, `threat1..2`, `attack1..2` - short snatches of its threat and hurt cries, pitched up -, `hurt1..2`, `death1..2`, and the hatchlings' `chick1..2` - its living sounds pitched well up) | `dinosaurs/protoceratops/` (Dinopark's ten Protoceratops recordings) |
-| Microceratus | `microceratus/*` (every voice file: `ambient1..4`, `call1..2` - its mate call -, `alarm1..2` - its chirps, pitched up -, `threat1..2`, `attack1` - the start of its threat call, higher -, `hurt1..2`, `death1..2`) | `dinosaurs/microceratus/` (Dinopark's Microceratus recordings) |
-| Stegosaurus | `stegosaurus/*` (every voice file: `ambient1..2`, `bellow1..2`, `alarm1..2`, `attack1..2`, `hurt1..2`, `death1..2`, `calf1..2`, `sick1` - Dinopark's six recordings, whole, some at other pitches or filtered) | `dinosaurs/stegosaurus/` (Dinopark's Stegosaurus recordings) |
-| Ankylosaurus | `ankylosaurus/*` (every voice file: `ambient1..4`, `call1..2`, `threat1..2`, `attack1..2`, `hurt1..3`, `death1`, `calf1..2` - Dinopark's thirteen recordings, whole, the calf's and one club grunt at other pitches) | `dinosaurs/ankylosaurus/` (Dinopark's Ankylosaurus recordings) |
-| Pachycephalosaurus | `pachycephalosaurus/*` (every voice file: `ambient1..2`, `call1..2`, `threat1..2`, `attack1..2` - the first moments of its threat calls, pitched up -, `hurt1`, `death1`, `calf1..2` - its calls pitched up - : Dinopark's eight recordings, whole, some at other pitches) | `dinosaurs/pachycephalosaurus/` (Dinopark's Pachycephalosaurus recordings) |
-| Hypsilophodon | `hypsilophodon/*` (every voice file: `ambient1..4`, `call1..2`, `alarm1..2` - its calls, shriller -, `threat1` - a call, pitched down -, `attack1..2` - its cries, clipped and pitched up -, `hurt1..3`, `death1` - a hurt cry, deeper) | `dinosaurs/hypsilophodon/` (Dinopark's Hypsilophodon recordings) |
-| Therizinosaurus | `therizinosaurus/*` (every voice file: `ambient1..3`, `roar1`, `threat1..2`, `attack1..2`, `hurt1`, `death1`, `calf1..2` - Dinopark's seven recordings, whole, some at other pitches) | `dinosaurs/therizinosaurus/` (Dinopark's Therizinosaurus recordings) |
-| Parasaurolophus | `parasaurolophus/*` (every voice file: `ambient1..2`, `call1..2`, `alarm1..2`, `attack1`, `hurt1`, `death1`, `calf1..2` - Dinopark's six recordings, whole, some at other pitches) | `dinosaurs/parasaurolophus/` (Dinopark's Parasaurolophus recordings) |
-| Corythosaurus | `corythosaurus/*` (every voice file: `ambient1`, `ambient3..4`, `call1..2`, `alarm1..2`, `display1..2`, `attack1`, `hurt1..2`, `death1..2`, `calf1..2` - Dinopark's ten recordings, whole, some at other pitches or low-passed) | `dinosaurs/corythosaurus/` (Dinopark's Corythosaurus recordings) |
-| Edmontosaurus | `edmontosaurus/*` (every voice file: `ambient1..4`, `call1..2`, `alarm1`, `bellow1..2`, `attack1`, `hurt1..2`, `death1..3`, `calf1..2` - Dinopark's eleven recordings, whole, some at other pitches or low-passed) | `dinosaurs/edmontosaurus/` (Dinopark's Edmontosaurus recordings) |
-| Lambeosaurus | `lambeosaurus/*` (every voice file: `ambient1..5`, `call1..2`, `alarm1`, `threat1..2`, `attack1`, `hurt1..4`, `death1..3`, `calf1..2` - Dinopark's fifteen recordings, whole, some at other pitches or low-passed) | `dinosaurs/lambeosaurus/` (Dinopark's Lambeosaurus recordings) |
-| Brachiosaurus | `brachiosaurus/*` (every voice file: `ambient1..4`, `call1..3`, `rumble1..2`, `calf1..2`, `attack1..2`, `hurt1..2`, `death1..2`, `sneeze1..2` - Dinopark's eight recordings, whole, some at other pitches or filtered) | `dinosaurs/brachiosaurus/` (Dinopark's Brachiosaurus recordings) |
-| Diplodocus | `diplodocus/*` (every voice file: `ambient1..4`, `call1..3`, `rumble1..2`, `calf1..2`, `attack1..2`, `hurt1`, `death1`, `sneeze1..2` - Dinopark's eleven recordings, whole, some at other pitches or filtered; the whip crack is the game's own firework blast) | `dinosaurs/diplodocus/` (Dinopark's Diplodocus recordings) |
-| Apatosaurus | `apatosaurus/*` (every voice file: `ambient1..5`, `call1..3`, `rumble1..2`, `mourn1..2`, `threat1..2`, `attack1..2`, `hurt1..3`, `death1`, `calf1..2` - Dinopark's eleven recordings, whole, some at other pitches or filtered) | `dinosaurs/apatosaurus/` (Dinopark's Apatosaurus recordings) |
-| Mamenchisaurus | `mamenchisaurus/*` (every voice file: `ambient1..4`, `call1..3`, `alarm1..2`, `rumble1..2`, `calf1..2`, `attack1..2`, `hurt1..2`, `death1..2`, `sneeze1..2` - Dinopark's thirteen recordings, whole, some at other pitches or filtered; the club's crack is the game's own bone / door-bash sounds) | `dinosaurs/mamenchisaurus/` (Dinopark's Mamenchisaurus recordings) |
-| Camarasaurus | `camarasaurus/*` (every voice file: `ambient1..5`, `call1..3`, `contact1..2`, `rumble1..2`, `threat1..2`, `attack1..2`, `hurt1`, `death1`, `calf1..2` - Dinopark's nine recordings, whole, some at other pitches or filtered) | `dinosaurs/camarasaurus/` (Dinopark's Camarasaurus recordings) |
-| Nigersaurus | `nigersaurus/*` (every voice file: `ambient1..3`, `call1..3`, `rumble1..2`, `threat1..2`, `attack1..2`, `hurt1`, `death1`, `calf1..2`, `snort1..2` - Dinopark's six recordings, whole, some at other pitches or filtered) | `dinosaurs/nigersaurus/` (Dinopark's Nigersaurus recordings) |
-| Dreadnoughtus | `dreadnoughtus/*` (every voice file: `ambient1..4`, `call1..3`, `display1..2`, `threat1..2`, `rumble1..2`, `calf1..2`, `attack1..2`, `hurt1..3`, `death1`, `sneeze1..2` - Dinopark's thirteen recordings, whole, some at other pitches or filtered) | `dinosaurs/dreadnoughtus/` (Dinopark's Dreadnoughtus recordings) |
-| Pteranodon | `pteranodon/*` (every voice file: `ambient1..2`, `call1..2`, `attack1..2`, `hurt1..2`, `death1`, and the chicks' `chick1..2` - its calls pitched up) | `dinosaurs/pteranodon/` (Dinopark's four Pteranodon recordings, some pitched or shortened) |
-| Quetzalcoatlus | `quetzalcoatlus/*` (every voice file: `ambient1..2`, `call1..2` - its croak and warning, deeper -, `threat1..2`, `attack1..2` - its hurt cry deeper and a snatch of its warning -, `hurt1..2`, `death1`, and the hatchlings' `chick1..2` - its calls pitched up) | `dinosaurs/quetzalcoatlus/` (Dinopark's four Quetzalcoatlus recordings, some pitched or shortened) |
-| Dimorphodon | `dimorphodon/*` (every voice file: `ambient1..3`, `call1..2` - its warning cry -, `threat1..2`, `attack1..2` - a threat call and a chatter, pitched up and cut short -, `hurt1..2`, `death1`, and the chicks' `chick1..2` - its calls pitched up) | `dinosaurs/dimorphodon/` (Dinopark's seven Dimorphodon recordings) |
-| Mosasaurus | `mosasaurus/*` (every voice file: `ambient1..5`, `roar1..2`, `call1`, `attack1..5`, `hurt1..3`, `death1`, and `chirp1..2` pitched up from `living_3`, `living_5`, `breath1` slowed and muffled from `living_2`) | `dinosaurs/mosasaurus/` (Dinopark's Mosasaurus recordings) |
-| Dunkleosteus | `dunkleosteus/*` (every voice file: `ambient1..2`, `threat1`, `hurt1..2`, `death1..2` whole; `attack1..2` the start of the threat call and of `hurt_1`, quicker; `chirp1..2` pitched up from `living_1`, `living_2`; `gulp1` slowed and muffled from `living_2`) | `dinosaurs/dunkleosteus/` (Dinopark's Dunkleosteus recordings) |
-| Dimetrodon | `dimetrodon/*` (every voice file: `ambient1..2`, `roar1..2`, `threat1..2`, `attack1..2`, `hurt1..2`, `death1`, `call1` (with a cave echo), `baby1..2`, `bask1` - Dinopark's two recordings, whole or their opening moments, at other pitches or filtered) | `dinosaurs/dimetrodon/` (Dinopark's Dimetrodon recordings) |
-| Footsteps (38 animals) | every `step*.ogg` and `run*.ogg` of the Indominus rex, Scorpios rex, Distortus rex, Vastatosaurus rex, Indoraptor, Mutadon, Tyrannosaurus rex, Giganotosaurus, Spinosaurus, Baryonyx, Suchomimus, Allosaurus, Carnotaurus, Ceratosaurus, Herrerasaurus, Dilophosaurus, Velociraptor, Smilodon, Gallimimus, Triceratops, Styracosaurus, Sinoceratops, Stegosaurus, Ankylosaurus, Pachycephalosaurus, Therizinosaurus, Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus, Brachiosaurus, Diplodocus, Apatosaurus, Mamenchisaurus, Camarasaurus, Nigersaurus, Dreadnoughtus and Dimetrodon; and the Pachycephalosaurus' dome crack `pachycephalosaurus/ram1..2` (stomps pitched up and cut short) | `footsteps/stomp_1..4` |
-
-#### Dinopark's models and textures
-
-**Dinopark machine models.** The seven lab machines use the shapes of the author's earlier mod Dinopark
-(`tools/lab_art/dinopark_models/*.tbl`, turned into `client/lab/LabMachineModels.java`). Dinopark descends from the
-JurassiCraft / Jurassic Reborn line of mods, so check whether these models came from there and under what licence
-before a public release. The machine textures are new (`tools/lab_art/tabula.py`); the `*_original.png` files kept
-next to the models are only read to tell which parts were which colour and are not shipped.
-
-**Dinopark Petri Dish and Indominus attack.** The Petri Dish's texture (`assets/prehistoricreborn/textures/item/petri_dish.png`,
-kept as `tools/lab_art/dinopark_items/petri_dish.png`) and the Indominus rex's attack sounds
-(`indominus_rex/attack_dinopark1.ogg`, `attack_dinopark2.ogg`, made by `tools/sound_tools/library_sounds.py` from
-Dinopark's Indominus recordings) come from Dinopark too, with the same JurassiCraft / Jurassic Reborn ancestry:
-**check their origin and licence before a public release.** The machine menus and the other lab item icons are the
-mod's own (`tools/lab_art/menus.py`, `tools/lab_art/icons.py`).
+| `vastatosaurus_rex/*.ogg` (except `crunch*`, `step*`, and `growl1`, `growl2`, `rumble1`, `snarl1`, `attack1`, which are made from the sound library) | Reworked from the same T. rex recordings: pitched down, with a sub-octave layer and saturation for a deeper, raspier voice |
 
 #### Other recordings of unknown origin
 
-These were supplied by the mod author without a known source or licence. They may come from a film, a game or a sound library, and if so they can't be published without the owner's permission. Find each one's source and licence, or replace it, before releasing the mod publicly.
+These were supplied to the project without a known source or licence; they are not known to be the author's own, so they are **not** covered by the MIT License (if one of them turns out to be the author's own recording, it falls under the MIT License and its row can be deleted). They may come from a film, a game or a sound library, and if so they can't be published without the owner's permission. Find each one's source and licence, or replace it, before releasing the mod publicly.
 
 | Files | Made from |
 |:--|:--|
@@ -191,12 +122,10 @@ These were supplied by the mod author without a known source or licence. They ma
 | `indominus_rex/death1.ogg` | "Death_sound.mp3", converted to mono and levelled |
 | `scorpios_rex/*.ogg` (except `step`, `breath` and `spine`) | Reworked (pitch-shifted, saturated, filtered) from the Indominus recordings above, so they inherit their status |
 | `distortus_rex/*.ogg` (except `step` and `breath`) | "Drexroar.mp3": used as the roars, and cut, pitch-shifted and filtered into the growls, hurt, death, attack, snarl and chirp sounds |
-| `indoraptor/roar*`, `snarl*`, `attack*`, `hurt*`, `death1`, `growl*`, `chirp*` | The "indoraptor-sounds" pack (five clips, tagged *101soundboards.com*, so most likely taken from the film): used as the roars, and cut, pitch-shifted and filtered into the rest. Script: `tools/sound_tools/indoraptor_voice.py` |
+| `indoraptor/roar*`, `snarl*`, `attack*`, `hurt*`, `death1`, `growl*` (except `growl2`, from the sound library), `chirp*` | The "indoraptor-sounds" pack (five clips, tagged *101soundboards.com*, so most likely taken from the film): used as the roars, and cut, pitch-shifted and filtered into the rest. Script: `tools/sound_tools/indoraptor_voice.py` |
 | `dilophosaurus/roar*`, `hiss*`, `attack*`, `call*`, `ambient*`, `hurt*`, `death1` | The "dilophosaurus-sounds" pack (five unique clips - the two attack files are the same recording; file names in the 101soundboards style, so most likely taken from the film): used as the screeches and the call, and cut, pitch-shifted and filtered into the rest. Script: `tools/sound_tools/dilophosaurus_voice.py` |
 | `mutadon/screech*`, `call*`, `hiss*`, `attack*`, `hurt*`, `death1`, `ambient*` | A blend of the Indoraptor and Dilophosaurus clips above (each sound layers one of each; `tools/sound_tools/mutadon_voice.py`), so they share those clips' status |
-| `oviraptor/ambient*`, `call*`, `alarm*`, `screech*`, `hiss*`, `peck*`, `hurt*`, `death*` | **"JWD and Primal Carnage Oviraptor Sounds"** by **leekebumr34**, a *Left 4 Dead 2* Steam Workshop sound mod (https://steamcommunity.com/sharedfiles/filedetails/?id=3795371524) that swaps the Spitter's voice (hence the `spitter_*` file names). The clips are trimmed, faded and levelled but otherwise unchanged (`tools/sound_tools/oviraptor_voice.py`). The Workshop page gives **no licence or permission to reuse**. Its title says the sounds come from *Jurassic World Dominion* and *Primal Carnage*, and Steam has removed the item for breaking its community guidelines. **Get permission from the rights holders, or replace these sounds, before a public release.** |
-
----
+| `oviraptor/ambient*` (except `ambient3`, `ambient4`, from the sound library), `call*`, `alarm*`, `screech*`, `hiss*`, `peck*`, `hurt*`, `death*` | **"JWD and Primal Carnage Oviraptor Sounds"** by **leekebumr34**, a *Left 4 Dead 2* Steam Workshop sound mod (https://steamcommunity.com/sharedfiles/filedetails/?id=3795371524) that swaps the Spitter's voice (hence the `spitter_*` file names). The clips are trimmed, faded and levelled but otherwise unchanged (`tools/sound_tools/oviraptor_voice.py`). The Workshop page gives **no licence or permission to reuse**. Its title says the sounds come from *Jurassic World Dominion* and *Primal Carnage*, and Steam has removed the item for breaking its community guidelines. **Get permission from the rights holders, or replace these sounds, before a public release.** |
 
 ## Appendix A: GNU Lesser General Public License v3.0
 

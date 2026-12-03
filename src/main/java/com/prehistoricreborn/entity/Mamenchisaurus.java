@@ -926,7 +926,7 @@ public class Mamenchisaurus extends SauropodDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Mamenchisaurus)
+    // =========================================================================== sounds (the Mamenchisaurus recordings)
 
     @Override
     protected SoundEvent callSound() {

@@ -39,8 +39,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * One block entity for every lab machine; what it does depends on its {@link MachineKind}. Dinopark's chain, with the
- * DNA of living creatures instead of fossils (slots as in Dinopark's menus, tools/lab_art/layout.py):
+ * One block entity for every lab machine; what it does depends on its {@link MachineKind}. The original egg chain, with the
+ * DNA of living creatures instead of fossils (slots as in the original menus, tools/lab_art/layout.py):
  * <ul>
  *   <li><b>DNA Extractor</b>: Blood Sample + empty Storage Disc -> a DNA disc of 50-99 % quality (+ the test tube back).</li>
  *   <li><b>DNA Sequencer</b> (3 lanes): Blood Sample + a disc of the same species -> the disc, 10-25 % better (up to
@@ -73,7 +73,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
     private final IItemHandler automation;
     private final int[] progress = new int[5];
     private final int[] temperature = {50, 50, 50, 50, 50};
-    private int mode = MODE_HYBRIDIZER;            // Dinopark opened on the hybridizer
+    private int mode = MODE_HYBRIDIZER;            // the original opened on the hybridizer
     private int status = IDLE;
     private int lastStatus = IDLE;
     private boolean redstone;
@@ -351,7 +351,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
                     List<DinoDNA> discs = this.discs();
                     HybridFormulas.Formula f = HybridFormulas.match(discs.stream().map(DinoDNA::species).distinct().toList());
                     int quality = (int) Math.round(discs.stream().mapToInt(d -> Math.max(0, d.quality())).average().orElse(0));
-                    // the new species takes the genetic code of the first disc (Dinopark)
+                    // the new species takes the genetic code of the first disc (as in the original)
                     this.items.setStackInSlot(10, disc(new DinoDNA(f.result(), quality, discs.get(0).code(), DinoDNA.SEX_UNKNOWN)));
                     for (int i = 0; i < 8; i++) if (DinoDNA.of(this.at(i)) != null) this.take(i);
                 }
@@ -394,7 +394,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
 
     /**
      * Menu buttons (vanilla's menu-button packet): 0 switches Combinator / Hybridizer; 1000 + lane * 128 + t sets an
-     * incubator egg slot's temperature to t (0-100, dragged on Dinopark's slider).
+     * incubator egg slot's temperature to t (0-100, dragged on the menu's slider).
      */
     public boolean button(int id) {
         if (id == 0 && this.kind == MachineKind.DNA_COMBINATOR_HYBRIDIZER) {

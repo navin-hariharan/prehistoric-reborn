@@ -914,7 +914,7 @@ public class Dimetrodon extends IndominusRex {
         this.lurkCooldown = tag.getInt("DimetroLurkCooldown");
     }
 
-    // =========================================================================== sounds (Dinopark's Dimetrodon)
+    // =========================================================================== sounds (the Dimetrodon recordings)
 
     @Override
     @Nullable

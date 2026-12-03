@@ -4,17 +4,18 @@
 
 # Prehistoric Reborn
 
-**Forty-nine prehistoric animals - six film-inspired lab hybrids, 36 dinosaurs, three flying reptiles, two giants of the sea, a sail-backed synapsid and a sabre-toothed cat - with real senses, smart AI and a full procedural animation system, for Minecraft 1.21.1 on NeoForge.**
+**Fifty-two prehistoric animals - nine film- and game-inspired lab hybrids, 36 dinosaurs, three flying reptiles, two giants of the sea, a sail-backed synapsid and a sabre-toothed cat - with real senses, smart AI and a full procedural animation system, for Minecraft 1.21.1 on NeoForge.**
 
 <a href="https://github.com/navin-hariharan/prehistoric-reborn/releases/latest"><img src="https://img.shields.io/badge/version-1.0.0-2ea44f?style=for-the-badge" alt="Version"></a>
 <img src="https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=for-the-badge" alt="Minecraft 1.21.1">
 <img src="https://img.shields.io/badge/NeoForge-21.1.1%2B-e04e14?style=for-the-badge" alt="NeoForge 21.1.1+">
 <img src="https://img.shields.io/badge/Java-21-b07219?style=for-the-badge" alt="Java 21">
-<a href="docs/Dinosaurs-list.md"><img src="https://img.shields.io/badge/animals-49%20of%20125-f0a500?style=for-the-badge" alt="49 of 125 planned animals"></a>
+<a href="LICENSE.md"><img src="https://img.shields.io/badge/licence-MIT-blue?style=for-the-badge" alt="Licence: MIT"></a>
+<a href="docs/Dinosaurs-list.md"><img src="https://img.shields.io/badge/animals-52%20of%20125-f0a500?style=for-the-badge" alt="52 of 125 planned animals"></a>
 
-<img src="docs/images/lineup.png" alt="All 49 animals side by side at their true in-game sizes" width="100%">
+<img src="docs/images/lineup.png" alt="All 52 animals side by side at their true in-game sizes" width="100%">
 
-<sub>All 49 animals at their true in-game sizes, from the Microraptor to the Dreadnoughtus</sub>
+<sub>All 52 animals at their true in-game sizes, from the Microraptor to the Dreadnoughtus</sub>
 
 **[⬇️ Download](https://github.com/navin-hariharan/prehistoric-reborn/releases/latest)** · **[📜 Changelog](CHANGELOG.md)** · **[🗺️ Roadmap](docs/Dinosaurs-list.md)** · **[🖼️ Pictures](docs/README.md)** · **[🧬 Genetics lab](docs/GENETICS_LAB.md)** · **[🐞 Report a bug](https://github.com/navin-hariharan/prehistoric-reborn/issues)** · **[🛒 CurseForge & Modrinth page](docs/marketplaces.md)**
 
@@ -32,7 +33,7 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 
 | Group | | The animals |
 |:--|:--:|:--|
-| 🧬 Lab-made hybrids | 6 | [Indominus rex](#indominus-rex), [Scorpios rex](#scorpios-rex-e750), [Distortus rex](#distortus-rex-d-rex), [Vastatosaurus rex](#vastatosaurus-rex-v-rex), [Indoraptor](#indoraptor) and [Mutadon](#mutadon) - they kill everything they see |
+| 🧬 Lab-made hybrids | 9 | [Indominus rex](#indominus-rex), [Scorpios rex](#scorpios-rex-e750), [Distortus rex](#distortus-rex-d-rex), [Vastatosaurus rex](#vastatosaurus-rex-v-rex), [Indoraptor](#indoraptor), [Mutadon](#mutadon), [Spinoraptor](#spinoraptor), [Ankylodocus](#ankylodocus) and [Raphus rex](#raphus-rex-dodorex) - the killers kill everything they see; the Ankylodocus is a plant-eater that only defends itself |
 | 🥩 Carnivores | 14 | [Tyrannosaurus rex](#tyrannosaurus-rex), [Giganotosaurus](#giganotosaurus), [Spinosaurus](#spinosaurus), [Baryonyx](#baryonyx), [Suchomimus](#suchomimus), [Allosaurus](#allosaurus), [Carnotaurus](#carnotaurus), [Ceratosaurus](#ceratosaurus), [Herrerasaurus](#herrerasaurus), [Dilophosaurus](#dilophosaurus), [Velociraptor](#velociraptor), [Compsognathus](#compsognathus), [Microraptor](#microraptor) and [Smilodon](#smilodon) (a mammal) |
 | 🍖 Omnivores | 2 | [Oviraptor](#oviraptor) and [Gallimimus](#gallimimus) |
 | 🌿 Herbivores | 21 | [Triceratops](#triceratops), [Styracosaurus](#styracosaurus), [Sinoceratops](#sinoceratops), [Protoceratops](#protoceratops), [Microceratus](#microceratus), [Stegosaurus](#stegosaurus), [Ankylosaurus](#ankylosaurus), [Pachycephalosaurus](#pachycephalosaurus), [Hypsilophodon](#hypsilophodon), [Therizinosaurus](#therizinosaurus), [Parasaurolophus](#parasaurolophus), [Corythosaurus](#corythosaurus), [Edmontosaurus](#edmontosaurus), [Lambeosaurus](#lambeosaurus), [Brachiosaurus](#brachiosaurus), [Diplodocus](#diplodocus), [Apatosaurus](#apatosaurus), [Mamenchisaurus](#mamenchisaurus), [Camarasaurus](#camarasaurus), [Nigersaurus](#nigersaurus) and [Dreadnoughtus](#dreadnoughtus) |
@@ -48,7 +49,7 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 - [The animals](#the-animals) · [In motion](#in-motion) · [Install](#install-players)
 - [Genetics lab](#genetics-lab) · [Paleontologist's Handbook](#paleontologists-handbook) · [Jade and JEI](#jade-and-jei) · [Creative tab](#creative-tab) · [Configuration](#configuration)
 - [Shared systems](#shared-systems): [the shared brain](#the-shared-brain) · [animation](#animation-system) · [small pets](#small-pets-and-companions) · [the flying mount](#the-flying-mount) · [the food chain](#food-chain--vanilla-mobs) · [herbivores and the quadruped rig](#herbivore-brain-and-quadruped-rig) · [hadrosaurs](#hadrosaur-brain-and-rig) · [sauropods](#sauropod-body-and-animation-layer) · [swimmers](#swimmers) · [river fishing](#river-fishing) · [logging](#logging)
-- [Lab-made hybrids](#lab-made-hybrids): [Indominus rex](#indominus-rex) · [Scorpios rex](#scorpios-rex-e750) · [Distortus rex](#distortus-rex-d-rex) · [Vastatosaurus rex](#vastatosaurus-rex-v-rex) · [Indoraptor](#indoraptor) · [Mutadon](#mutadon)
+- [Lab-made hybrids](#lab-made-hybrids): [Indominus rex](#indominus-rex) · [Scorpios rex](#scorpios-rex-e750) · [Distortus rex](#distortus-rex-d-rex) · [Vastatosaurus rex](#vastatosaurus-rex-v-rex) · [Indoraptor](#indoraptor) · [Mutadon](#mutadon) · [Spinoraptor](#spinoraptor) · [Ankylodocus](#ankylodocus) · [Raphus rex](#raphus-rex-dodorex)
 - [Carnivores](#carnivores): [Tyrannosaurus rex](#tyrannosaurus-rex) · [Giganotosaurus](#giganotosaurus) · [Spinosaurus](#spinosaurus) · [Baryonyx](#baryonyx) · [Suchomimus](#suchomimus) · [Allosaurus](#allosaurus) · [Carnotaurus](#carnotaurus) · [Ceratosaurus](#ceratosaurus) · [Herrerasaurus](#herrerasaurus) · [Dilophosaurus](#dilophosaurus) · [Velociraptor](#velociraptor) · [Compsognathus](#compsognathus) · [Microraptor](#microraptor) · [Smilodon](#smilodon)
 - [Omnivores](#omnivores): [Oviraptor](#oviraptor) · [Gallimimus](#gallimimus)
 - [Herbivores](#herbivores): [Triceratops](#triceratops) · [Styracosaurus](#styracosaurus) · [Sinoceratops](#sinoceratops) · [Protoceratops](#protoceratops) · [Microceratus](#microceratus) · [Stegosaurus](#stegosaurus) · [Ankylosaurus](#ankylosaurus) · [Pachycephalosaurus](#pachycephalosaurus) · [Hypsilophodon](#hypsilophodon) · [Therizinosaurus](#therizinosaurus) · [Parasaurolophus](#parasaurolophus) · [Corythosaurus](#corythosaurus) · [Edmontosaurus](#edmontosaurus) · [Lambeosaurus](#lambeosaurus) · [Brachiosaurus](#brachiosaurus) · [Diplodocus](#diplodocus) · [Apatosaurus](#apatosaurus) · [Mamenchisaurus](#mamenchisaurus) · [Camarasaurus](#camarasaurus) · [Nigersaurus](#nigersaurus) · [Dreadnoughtus](#dreadnoughtus)
@@ -57,7 +58,7 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 
 ## The animals
 
-### Lab-made hybrids (6)
+### Lab-made hybrids (9)
 
 <table>
 <tr>
@@ -95,6 +96,26 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 <p><b><a href="#mutadon">Mutadon</a></b></p>
 <p><sub>flies and perches · dives on its prey · runs and pounces · hunts in packs</sub></p>
 </td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#spinoraptor"><img src="docs/images/spinoraptor/card.png" alt="Spinoraptor" width="100%"></a></p>
+<p><b><a href="#spinoraptor">Spinoraptor</a></b></p>
+<p><sub>Spinosaurus x Velociraptor · pack pounce and pin · sail display · swims and fishes · glows (Lux)</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#ankylodocus"><img src="docs/images/ankylodocus/card.png" alt="Ankylodocus" width="100%"></a></p>
+<p><b><a href="#ankylodocus">Ankylodocus</a></b></p>
+<p><sub>tail club on a whip tail · breaks bones · chainmail armour · spikes that bite back</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#raphus-rex-dodorex"><img src="docs/images/raphus_rex/card.png" alt="Raphus rex" width="100%"></a></p>
+<p><b><a href="#raphus-rex-dodorex">Raphus rex (DodoRex)</a></b></p>
+<p><sub>dodo beak that crushes shields · hooks and flings · feather display · lured by fruit</sub></p>
+</td>
+<td align="center" valign="top" width="50%"></td>
 </tr>
 </table>
 
@@ -492,21 +513,22 @@ Settings are in `config/prehistoricreborn-common.toml`, with a section per anima
 
 ## Genetics lab
 
-**No animal spawns in the world.** Every one of the 49 is grown in the lab from DNA (or placed with a spawn egg in
+**No animal spawns in the world.** Every one of the 52 is grown in the lab from DNA (or placed with a spawn egg in
 creative) and hatched from its egg; there is no world generation either. A modpack that wants wild animals can still
 add them with an ordinary NeoForge `add_spawns` biome modifier in a datapack: the spawn rules (on the ground, under open
 sky) are registered for every species.
 
-Dinopark's genetics, rebuilt: syringe Minecraft animals for their blood, then extract, sequence, combine and hybridize
+The genetics lab: syringe Minecraft animals for their blood, then extract, sequence, combine and hybridize
 the DNA into dinosaur DNA, grow an embryo, calcify it into an egg and incubate it (the temperature decides the sex).
-Seven machines with Dinopark's models (newly textured and animated) and their own jungle-research-station menus, which
+Seven machines with the original lab machine models (newly textured and animated) and their own jungle-research-station menus, which
 need no power. The formulas come in three tiers:
 
 - **Stage 1** (26 species): Minecraft animals only - the Oviraptor is Chicken + Parrot, the Triceratops Chicken + Cow + Goat.
 - **Stage 2** (18 species): adds the DNA of an animal you have hatched - the T. rex needs a Dilophosaurus, the
   Spinosaurus a Baryonyx, the sauropods a Brachiosaurus or a Diplodocus, the duck-bills a Parasaurolophus.
-- **Hybrids** (5): the Indominus rex, Indoraptor, Scorpios rex, Distortus rex and Mutadon, which mix a lab animal's
-  DNA (the T. rex's, the Oviraptor's, the Indominus') with Minecraft animals'.
+- **Hybrids** (8): the Indominus rex, Indoraptor, Scorpios rex, Distortus rex, Mutadon and Raphus rex, which mix a lab animal's
+  DNA (the T. rex's, the Oviraptor's, the Indominus') with Minecraft animals', and the Spinoraptor and the Ankylodocus,
+  which mix two lab animals' (Spinosaurus + Velociraptor, Ankylosaurus + Diplodocus).
 
 Every animal has inherited genes (size, damage, health, speed and a genetic code); the species are male and female,
 sex-changing (Dilophosaurus, Velociraptor, Indominus rex, Indoraptor) or asexual (Scorpios rex, Distortus rex). Every
@@ -547,7 +569,7 @@ Items are grouped into **collapsible sections**. Each section starts on its own 
 
 | Section | Contents |
 |:--|:--|
-| Lab-Made Hybrids | Indominus rex, Scorpios rex, Distortus rex, Vastatosaurus rex, Indoraptor and Mutadon spawn eggs |
+| Lab-Made Hybrids | Indominus rex, Scorpios rex, Distortus rex, Vastatosaurus rex, Indoraptor, Mutadon, Spinoraptor, Ankylodocus and Raphus rex spawn eggs |
 | Natural · Carnivores | Tyrannosaurus rex, Dilophosaurus, Velociraptor, Baryonyx, Giganotosaurus, Spinosaurus, Carnotaurus, Allosaurus, Ceratosaurus, Herrerasaurus, Smilodon, Suchomimus, Compsognathus and Microraptor spawn eggs |
 | Natural · Herbivores | Triceratops, Stegosaurus, Ankylosaurus, Parasaurolophus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Styracosaurus, Sinoceratops, Protoceratops, Pachycephalosaurus, Therizinosaurus, Corythosaurus, Edmontosaurus, Lambeosaurus, Hypsilophodon and Microceratus spawn eggs |
 | Natural · Omnivores | Oviraptor and Gallimimus spawn eggs |
@@ -563,7 +585,7 @@ The art is cut from the design image `tools/creative_tab_art/source/panel_design
 ## Configuration
 
 Everything is in `config/prehistoricreborn-common.toml` (a common config: on a server, the server's file counts). It has
-one section per animal (49 of them, named after the animal's id: `[indominus_rex]`, `[tyrannosaurus_rex]`,
+one section per animal (52 of them, named after the animal's id: `[indominus_rex]`, `[tyrannosaurus_rex]`,
 `[velociraptor]`, ...), two shared sections and eight general ones:
 
 - **Every animal's section** has `naturalBreeding` (well-fed adults pair up and breed on their own), `maxHealth`,
@@ -598,7 +620,7 @@ crops and the like also need the `mobGriefing` game rule.
 
 Every animal runs on the same base (`entity/IndominusRex`, first written for the Indominus rex; the plant-eaters, the pets and the swimmers extend it): **eyesight-only targeting** (an animal hunts only what it sees, so you can hide), **hearing** of sounds and vibrations, **touch**, the **hunting phases** (stalk, ambush, roar, chase, charge, search), **retreat to heal** and come back, territories and rivals, sleep, swimming, nests, eggs, babies that grow up, genes and sexes. Each is described once, for the Indominus: [hearing](#hearing-like-a-real-animal-no-visuals), [eyesight](#eyesight-it-only-hunts-what-it-sees-stealth-gameplay), [hunting](#hunting-movie-style), [fighting](#apex-predator-it-attacks-anything-it-sees-and-fights-to-win), [water](#water), [collision](#collision-no-attacks-through-walls), [territory](#territory-rivals-fight-to-the-death), [healing](#when-badly-hurt-shelter-and-food), [ambush](#ambush-it-pretends-to-give-up-like-the-film), [camouflage](#camouflage-cuttlefish-tree-frog-and-pit-viper-genes-as-in-the-film) and [behaviour](#behaviour). Each species then changes what it needs: who it hunts, its weapons, its senses, its habits.
 
-**Predators and prey.** The six lab-made hybrids kill on sight; every other hunter hunts for food. A predator asks its quarry whether it is fair game (`isQuarryFor`): small dinosaurs and every baby are prey, big plant-eaters only when alone, weak or the hunter is starving, and plant-eaters are never a predator's rival. Once the hunter breaks cover its prey bolts, and the hunter runs it down.
+**Predators and prey.** The lab-made hybrids (all but the plant-eating Ankylodocus) kill on sight; every other hunter hunts for food. A predator asks its quarry whether it is fair game (`isQuarryFor`): small dinosaurs and every baby are prey, big plant-eaters only when alone, weak or the hunter is starving, and plant-eaters are never a predator's rival. Once the hunter breaks cover its prey bolts, and the hunter runs it down.
 
 ### Movement: paths, leaps and getting unstuck
 
@@ -1042,8 +1064,8 @@ The duck-bills (Parasaurolophus, Corythosaurus, Edmontosaurus and Lambeosaurus) 
 
 ### Sauropod body and animation layer
 
-The long-necked giants (Apatosaurus, Diplodocus, Camarasaurus, Mamenchisaurus, Dreadnoughtus, Nigersaurus)
-reuse what was made with the Brachiosaurus:
+The long-necked giants (Apatosaurus, Diplodocus, Camarasaurus, Mamenchisaurus, Dreadnoughtus, Nigersaurus and the
+lab hybrid Ankylodocus) reuse what was made with the Brachiosaurus:
 
 - **`entity/sauropod/`** - `SauropodDinosaur` (extends `HerbivoreDinosaur`): a species gives its **body plan**
   (`SauropodBody`: neck base, head in its normal carriage / at the ground / stretched up, hip joint, tail, hitbox sizes,
@@ -1085,6 +1107,7 @@ keep-afloat (vanilla's float: slow in the water, out as soon as they can).
 |---|---|---|---|
 | Spinosaurus | tail-propelled undulation, legs trailing; cruises submerged and dives after prey | 115 % | semi-aquatic, finned tail (Ibrahim et al. 2020); *JP III* |
 | Baryonyx, Suchomimus | alternating hind-leg strokes, tail sculling; dive after prey | 90 % | fish-eating spinosaurids (fish in the Baryonyx' gut); *Camp Cretaceous* |
+| Spinoraptor | the same | 95 % | the Spinosaurus in it: a deep finned tail; a piscivore in *Jurassic World Evolution* |
 | Ceratosaurus | the same | 85 % | the deep, flat-sided tail (Bakker's semi-aquatic Ceratosaurus) |
 | Tyrannosaurus rex | the same | 60 % | large-theropod swim tracks; Crichton's T. rex swims after the raft |
 | Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus | tail sculling, all four limbs paddling, neck high | 75 % | strong tails, river herds (*JP III*'s river) |
@@ -1111,7 +1134,7 @@ sequence and fails on a pop; `tools/docs_images/render_swim.py <animal>` draws t
 
 ### River fishing
 
-Three hunters fish in rivers and lakes with one shared component (`entity/RiverFishing` + `ai/RiverFishingGoal`), each in its own style: the **Baryonyx** wades in and gaffs fish out with its thumb claw, the **Suchomimus** stands over the water like a heron and snaps them out sideways, and the **Dimetrodon** catches them in the shallows. The Spinosaurus, Ceratosaurus, Pteranodon, Dimorphodon, Microraptor and the swimmers catch fish their own way.
+Three hunters fish in rivers and lakes with one shared component (`entity/RiverFishing` + `ai/RiverFishingGoal`), each in its own style: the **Baryonyx** wades in and gaffs fish out with its thumb claw, the **Suchomimus** stands over the water like a heron and snaps them out sideways, the **Spinoraptor** holds still over the water and snaps them up in its crocodile snout, and the **Dimetrodon** catches them in the shallows. The Spinosaurus, Ceratosaurus, Pteranodon, Dimorphodon, Microraptor and the swimmers catch fish their own way.
 
 ### Logging
 
@@ -1545,6 +1568,116 @@ A flying raptor with leathery wings, modelled on its creator's own Blender rende
 
 **Logs:** "takes to the air: …", "folds its wings and DIVES at …", "STRIKES … from the air", "misses the dive at … - pulls up", "settles on a perch at …", "POUNCES on …", "CALLS the pack against …", "answers the cry of …".
 
+### Spinoraptor
+
+Dr. Henry Wu's hybrid of the **Spinosaurus and the Velociraptor** from *Jurassic World Evolution* (the *Secrets of Dr. Wu*
+expansion, 2018; back in *Evolution 2*'s Secret Species Pack, 2024): "the cunning and ferociousness of its parent
+species" - Spinosaurus size and power with the Velociraptor's speed and intelligence. Evolution's look: **a Velociraptor
+with a Spinosaurus head and neck and a greatly reduced sail**. It runs on the same senses and AI as the others, plus:
+
+| | |
+|---|---|
+| Body | The raptor frame built heavier (Evolution: ~6.5 m, 2.8 m tall, 800 kg): hips about 1.5 blocks up, **~6.8 blocks** from snout to tail tip, the sail ~2.4 blocks up - bigger than a Velociraptor, far smaller than a Spinosaurus. The **long, low crocodile snout** with a rosette of big conical teeth at the tip, nostrils set far back and a small bony crest before the eyes; a thick neck with low scutes; a **low sail** of spines down the back (tallest over the middle of the back); long raptor arms with three clawed fingers and the spinosaurid's **big hooked thumb claw**; raptor legs with the raised **sickle claw** (Evolution: 20 cm claws); a long, deep tail with a low **fin** along the top and a keel below. 80 health, bite 11, armor 5, speed 0.35. |
+| Skins | Four, a hatchling takes a parent's: **Evolution** (the *Secrets of Dr. Wu* look: slate grey with dark tiger bands, a burnt-orange band from the eye along the flank, a rust sail barred dark), **Arid** (Evolution's Arid Pattern: sand and ochre), **Lux** (Evolution 2's bioluminescent skin: a blue-black hide whose band, sail spots, fin edge and brow dots **glow cyan in the dark** - faintly by day, brighter the darker it is where it stands, breathing slowly) and **Marsh** (olive with black bands and an olive sail barred yellow). |
+| A lab-made killer | Evolution: "a large, aggressive hybrid carnivore", "particularly notable for its aggression and tenacity". It attacks **everything it sees** - players, villagers, animals, monsters, other dinosaurs - hungry or not. Its own kind is its pack, and, as in Evolution 2 where it "likes" them, it leaves the **Velociraptor** alone unless one goes for it. |
+| The pack | Evolution: it needs a group of two to four. Every Spinoraptor is pack: one that finds prey **barks**, every other Spinoraptor within 48 blocks barks back and joins in; they share what they see and hunt with the pack's plan ([Hunting tactics](#hunting-tactics): a driver, flankers on the side you aren't watching, a feint, all in at once). Attacked, it barks for help. |
+| The pounce and the pin | From 3.5 to 9 blocks it **pounces**, sickle claws first; what it lands on is **pinned** (heavy slowness) and the sickle claws leave a **bleeding wound** (Laceration, deeper with each pounce; milk cures it). Its **thumb-claw swipe** hooks the victim and drags it in. It leaps gaps like a raptor (4 blocks; drops of 6). |
+| The sail display | Before it goes for a player or a big animal it **turns half side-on, raises its sail** (the sail stands up a third taller), drops its head, hisses with its jaws apart and spreads its arms - and the sail **flushes red** (the Lux skin's flushes bright cyan, glowing). Then it attacks. The sail flushes in its threat display too, and rides a little higher whenever it is roused. |
+| The Spinosaurus in it | A piscivore (Evolution): it **swims well** (95 % of its land speed, dives after prey, paths straight across rivers), **wades in and snaps fish** out of rivers and lakes in its crocodile snout ([River fishing](#river-fishing)), eats raw fish from your hand, and **bursts out of the water** at prey on the bank. It drinks as it swims. |
+| A toughened hide | The first Spinoraptor, at the Tacaño Research Facility, had been **tampered with in the embryo** and could not be subdued; Evolution gives it dart and sedative resistance far above the other species. Nothing slows, weakens, poisons, blinds or drugs it: it is immune to **slowness, weakness, poison, nausea, blindness, darkness, mining fatigue** and to the Dilophosaurus' and Scorpios' **venom**; **arrows** and other missiles do 40 % less, and it is hard to knock back. |
+| Social needs | Evolution 2: "as a social creature the Spinoraptor requires a small group to remain content". With another of its kind within 32 blocks it is **content** (it heals a little faster). Kept **alone** for 3 minutes (config) it grows **agitated**: it **calls** for its kind (now and then with its sail up), **paces and roams** to find them (straight to one it can scent within 96 blocks) and - mobGriefing on - **breaks out of its pen** through fences, fence gates and glass. Keep two or more, behind stone. Jade shows whether it is content, alone or agitated. |
+| Habits | Hunts by day, sleeps at night (the Lux skin glows on as it sleeps; the sail settles low). Male and female; a well-fed pair lays slate-grey eggs speckled burnt orange. Never spawns in the world. |
+| Lab formula | **Spinosaurus + Velociraptor** (a hybrid: hatch both first) |
+
+**Sounds:** only the Spinoraptor recordings (`tools/sound_library/dinosaurs/spinoraptor/`: bark ×2, breathing ×3,
+death, hurt ×2, living ×8; living_4 is the same recording as bark_2), with the shared stomp recordings for its
+footsteps. It had no roar, bite, threat or hatchling recordings, so those are **made from its own calls**
+(`tools/sound_tools/library_sounds.py`): the **roar** - its two longest, loudest idle calls (living_3, living_5) slowed
+to 0.84-0.86 and softened, and a bark slowed to 0.74 with a short echo; the **bite** - its bark, a hurt cry and an idle
+call cut short and pitched up (1.12-1.18); the **sail display's hiss** - its long breath (breathing_1) raised a little
+and high-passed, plus two idle calls slowed into growls; the **hatchling's chirps** - two idle calls pitched up to
+1.75-1.8. The pack **bark** is its two bark recordings, whole.
+
+**Pictures:** [`docs/images/spinoraptor/`](docs/images/spinoraptor) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[spinoraptor]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `packCalls`, `fishing`, `sailDisplay`, `sickleClaws`, `toughHide`, `socialNeeds`, `lonelyMinutes`, `breakOut`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "raises its SAIL at …", "BARKS for the pack against …", "answers the bark of …", "POUNCES on …", "PINS … under its sickle claws", "HOOKS … with its thumb claw", "BURSTS OUT OF THE WATER at …", "goes FISHING for …", "SNAPS … out of the water", "has been alone for … s - AGITATED", "CALLS for its kind", "scents its kind … - CHARGES toward it", "roams, looking for its kind, at …", "BREAKS OUT of its pen at …", "found its kind again - calms down".
+
+### Ankylodocus
+
+A lab hybrid of **Ankylosaurus** and **Diplodocus** - *Jurassic World: The Game* (2015), *Jurassic World Evolution*'s
+Secrets of Dr. Wu (2018), *Evolution 2*'s Secret Species Pack and *Evolution 3*: "the largest bioengineered species ...
+sharp spikes on its back and a clubbed tail for defence; its defensive capabilities are unrivalled". At the **true
+scale**: about **27 blocks** from the nose to the tail club, ~3.5 blocks at the hips and ~5.5 to the tips of its back
+spikes. The Diplodocus' frame - the hind legs longer than the fore legs, the long neck carried **level**, the long,
+low head, a long, flexible tail - clad in an Ankylosaurus' armour: an **armoured, horned face** (skull-roof plates,
+heavy brows, short pyramid horns at the back corners and under the eyes: *JW: The Game*'s "Ankylosaurus-like face"),
+bony **half-rings** of keeled plates down the whole neck, a pavement of keeled **osteoderms** over the back and hips with
+a row of tall **spikes** along the middle, flat **spikes down each flank** and the tail, and at the end of the tail a
+stiffened handle and the **tail club** (two great knobs and a small one: "about 8 feet long"). Unlike the other hybrids
+it is a **plant-eater**: it never hunts and never attacks unprovoked - it was made a gentle giant (*JW: The Game*: "an
+otherwise gentle giant") and only defends itself, its calves and its group. It is built on the shared sauropod body and
+animation layer (see the Brachiosaurus), plus:
+
+| | |
+|---|---|
+| Body | ~27 blocks long, the head ~5 blocks up; **320 health, armor 18** (toughness 6), can't be knocked back. The hitbox is the armoured body (3.8 wide, 5.0 high); the neck, head and tail have their own hitboxes. A hatchling is tiny, its club and horns little nubs. |
+| The flail | The Ankylosaurus' tail club on the end of a Diplodocus' whip. It doesn't charge: it **plants itself and turns its flank and back to you** - pivoting on its feet, edging forward or backing up until you stand on the ring its club sweeps, ~10 blocks behind it - and **swings**: the tail curls round to the far side and lifts, a held beat, then the hips lead and **a wave runs down the 15 joints of the tail**, the club arriving last and fastest, low across behind it to your side (the whoosh as it passes), and the slow recovery. What the **club** actually passes through - checked against the swing the client draws, tick by tick (`AnkylodocusClub`) - takes **1.9x damage**, is hurled the way the club was travelling and gets a **Broken Bone** (each blow deepens it); a big predator struck on the leg **staggers**. The thick of the tail it sweeps past on the way knocks you aside (0.5x, the Diplodocus' sweep). Config `clubBreaksBones`. |
+| Up close in front | Straight in front of it, it half-rears and comes down on you (the shared sauropod stomp, 1.6x). The safest place is beside its shoulder - or far away. |
+| Chainmail armour | "Like chainmail for this otherwise gentle giant" (*JW: The Game*): blows from above and the sides are blunted (0.7x) and **arrows glance off the plates** (0.3x, the clink of a shield). Its **belly is bare**: something under it striking up hurts it far more (1.5x). |
+| Spikes that bite back | Whatever bites or claws at it up close gets a **mouthful of spikes** (3 damage + 15 % of the blow, like Thorns); a predator is torn and **bleeds** (Laceration). Config `spikes`, `spikeDamage`. |
+| The warning swing | A predator prowling round it (not yet attacking) sees the **club swung through the air** toward it with a warning bellow: an ordinary predator usually thinks better of it and **leaves** (a hungry one less often; a lab hybrid never). Config `warningSwing`. |
+| Unrivalled defence | Nothing hunts a healthy adult - only a **starving lab hybrid** big enough to take on a sauropod, and only one that finds it **alone and badly hurt**. It **never flees** and stands its ground at any noise, the hybrids included. Its calves are prey like any calves, and the group defends them. |
+| A heavy giant | Every footfall of an adult **shakes the ground** (dust, a camera tremble close by; config `groundShake`). Too heavy in its armour for the Diplodocus' tripod, it only **half-rears** (to reach the highest leaves, and for the stomp). It swims like the other sauropods, floating a little lower. |
+| Feeding | Browses the **tree tops** - tree ferns and conifers, any leaves - and crops ferns and grass below (the shared sauropod feeding by height). Hand-feed it leaves, ferns or a spruce sapling - up close it may sneeze on you. |
+| Groups | **Alone or in twos and threes** (*Evolution 2*: a social group of 1 - 3); the herd song. |
+| Sexes | Male and female; a well-fed pair lays big, round, grey-olive eggs knobbed with little pale bony bumps. Lab formula: **Ankylosaurus + Diplodocus** (a hybrid of two lab animals: hatch both first and take their DNA). |
+| Colours | **Wu** (*Evolution*'s Secrets of Dr. Wu: grey-olive with dark brown saddles, brown armour with pale keels), **Game** (*JW: The Game*'s green body: leaf green, olive armour, a cream belly), **Ironclad** (charcoal with bone-white keels, spikes and club) and **Rust** (a reddish back over a buff belly, after the nodosaur *Borealopelta*'s preserved colour). A calf takes a parent's. |
+
+**Sounds:** the nine Ankylodocus recordings (`tools/sound_library/dinosaurs/ankylodocus/`: living x7, hurt,
+death), used whole: three soft hums (its ambient), the bright trumpet and the long bellow (the herd call), its hurt and
+death cries. The calls the library lacks are **made from these recordings only** (pitched / filtered / trimmed by
+`tools/sound_tools/library_sounds.py`): the **warning bellow** (the sharp-onset bellow and the falling call, a little
+lower), the deep **rumble** (two hums pitched down, low-passed), the **hatchling's call** (a hum and the falling call
+pitched up, high-passed), the **club-swing grunt** (the hurt cry pitched down; the first second of the sharp bellow) and
+the **sneeze** (the opening of the hurt cry and of a hum, pitched up, high-passed); heavy footsteps (the shared stomp
+recordings, pitched down). The club's whoosh and impact are the game's own sweep and knockback sounds, pitched down.
+
+**Pictures:** [`docs/images/ankylodocus/`](docs/images/ankylodocus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[ankylodocus]`:** `naturalBreeding`, `maxHealth`, `attackDamage`, `armor`, `clubBreaksBones`, `spikes`, `spikeDamage`, `warningSwing`, `groundShake` (and the shared `[sauropods]`).
+
+**Logs:** "swings its TAIL CLUB to the left / right at …", "… - a WARNING", "TAIL CLUB hits …", "… STAGGERS - its leg struck by the club", "TAIL SWEEP knocks … aside", "… gets a mouthful of SPIKES", "… is DETERRED by …'s club", "has driven off … - lets it go", "struck on the BELLY".
+
+### Raphus rex (DodoRex)
+
+The DodoRex of *ARK: Survival Evolved* (2015): a lab-made hybrid of the **T. rex and the dodo** - "from a distance a T. rex, with a dodo's head". Built here as a plain hybrid (ARK's Halloween-event powers - fire breath, regeneration, summoned Zomdodos - are left out). It runs on the same senses and AI as the others, plus:
+
+| | |
+|---|---|
+| Body | The T. rex's frame (about 4.5 blocks to the back, ~15 blocks from the tip of its hook to the tail) with a **dodo's head**: a big, rounded skull with heavy brows, the eyes in a patch of **bare skin**, and the dodo's **huge hooked beak** - long, deep and laterally flattened, a swollen horny tip that curls down into a **hook** over the lower beak, slit nostrils near its base and a short row of sharp **tomial "fangs"** along the cutting edge (ARK's beak "lined with fangs"). A **feather crest** at the back of the head rises when it is alert. A **feather coat** over the back, flanks, the back of the neck and the thighs, **bare skin** on the face, the front of the neck, the belly and the tail (as in ARK), **scaly dodo legs** with bony scutes down the shins, a dodo's **curly tuft** at the root of the tail, and **stubby dodo wings** with a fan of barred quills in place of the T. rex's arms. |
+| Temperament | A **lab-made killer**: it attacks everything it sees - players, villagers, animals, monsters and every other dinosaur - sparing only its own family. |
+| The crushing beak | It **crushes rather than slices**: a raised **shield is wrenched aside** (disabled for 5 seconds and damaged) and every bite **grinds the armour** it closes on. |
+| Hook and toss | It **hooks smaller creatures** (players, villagers, animals up to a sheep, small dinosaurs) on its beak and **flings them over its shoulder**. |
+| The feather display | Squaring up to a quarry it **puffs up its whole coat, spreads its stubby wings, raises its crest** and rattles - small creatures nearby scatter, and its quarry knows it is coming. |
+| The clumsy charge | It charges like a T. rex - but a **missed charge carries it on and it stumbles** before it can turn: a moment to get away, or to strike. |
+| A greedy dodo | **Fruit** (an apple, a melon slice or a melon, berries, chorus fruit, a golden apple) dropped within 24 blocks catches its eye: unless its quarry is right at its beak it **breaks off the chase to gobble it** - every lure it fell for lately makes the next less likely to work. It eats **fruit and seeds** as well as meat. |
+| Senses | The T. rex's **forward-facing eyes**: it picks out what is straight ahead of it faster (binocular vision). No camouflage. |
+| Habits | The dodo's **strut**: a pigeon-like **head-bob** and a waddle at a walk. It **preens**, **dust-bathes** when it rests on sand, dirt or gravel by day, cocks its head to look with one eye, and calls with deep **booms**. It **swims** like a T. rex. 150 HP, 5 armour. Male and female; it lays eggs. |
+| Skins | Four: **ARK** (brown and dark-brown feathers, rusted gold in places, grey bare skin, orange eyes), **White Dodo** (ivory, a pink face, yellow beak and legs), **Slate** (the real dodo's blue-grey with a white tail tuft) and **Nightfall** (near-black with a green-violet sheen, a dusky face, ember eyes). A hatchling takes a parent's. |
+| Lab formula | **T. rex + Chicken** (Minecraft's stand-in for the dodo; a hybrid: hatch a T. rex first) |
+
+**Animations:** everything the T. rex has, plus (`RaphusRexPoser` over the shared rig) the **strut and head-bob**, the **feather display** (the coat puffed, the wings spread, the crest raised, the chest swelling), the **dust bath** (a wriggle while it lies down), a bird's **head-cock** when alert; the coat lies flat at a run and in the water, and the long beak is kept off the ground when it feeds, drinks and sleeps.
+
+**Sounds:** only the Raphus rex recordings (the folder has breathing, death, hurt and six calls; its six "roar" files are copies of the six calls). Roars, calls, the hurt and death cries and the breathing are used whole; the rest is made from them: a deeper **roar** (the fullest calls played lower), the **territorial boom** (calls played much lower through a low-pass), the **display rattle** (calls with a fast tremolo), a **growl** (calls lower, low-passed), the **beak snap** (the sharp onset of a call and of the hurt cry, higher), a pained **shriek** (the start of the death cry, higher) and a **chick's peep** (a call and the hurt cry played much higher). Its own heavy footsteps.
+
+**Pictures:** [`docs/images/raphus_rex/`](docs/images/raphus_rex) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[raphus_rex]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `beakCrush`, `hookAndToss`, `featherDisplay`, `clumsyCharge`, `fruitLure`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "puts on its FEATHER DISPLAY at …", "lunges to HOOK …", "HOOKS … on its beak and FLINGS it", "wrenches the shield of … aside with its beak", "overshoots and STUMBLES", "spots FRUIT …", "abandons … - it can't resist the FRUIT", "ignores the fruit - it has fallen for that before", "GOBBLES the fruit", "DUST-BATHES".
+
 ## Carnivores
 
 Natural predators: they hunt when they are hungry (about a minute after their last meal) or hurt, go for players and villagers on sight (configurable; the small ones only in a group or when you are hurt - [Who attacks players](#who-attacks-players)) and fight back when attacked. The Compsognathus and the Microraptor are also small pets; the Smilodon is a mammal, the sabre-toothed cat.
@@ -1615,7 +1748,7 @@ It runs on the same senses and AI as the others (the T. rex rig, so every animat
 | Sexes | Male and female; well-fed adults pair up and lay big off-white eggs blotched with grey-green and rust. Never tamed. Lab formula: **T. rex + Ravager + Polar Bear**. |
 | Colours | **Dominion** (the film's grey-green with dark stripes, a pale belly, yellow eyes and the battle scars down its face, the "Joker" scar torn to the gum), **Patagonia** (rust-ochre with dark brown bands), **Ash** (pale ash-grey with charcoal blotches) and **Umber** (dark chocolate brown, amber eyes). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Giganotosaurus recordings from the sound library (`tools/sound_library/dinosaurs/giganotosaurus/`):
+**Sounds:** the Giganotosaurus recordings from the sound library (`tools/sound_library/dinosaurs/giganotosaurus/`):
 its roars, the threat snarl, growls and rumbles, hurt and death cries, a hatchling's squeaks; heavy footsteps made from
 the shared stomp recordings.
 
@@ -1648,7 +1781,7 @@ the others, plus:
 | Sexes | Male and female. Well-fed adults pair up and lay big sandy-ochre, rust-blotched eggs; a stranger of its own kind is a territorial rival, as for the Indominus. Lab formula: **Baryonyx + Ravager + Axolotl** (stage 2: hatch a Baryonyx first). |
 | Colours | **Isla Sorna** (the film: grey-brown with a rust-red, dark-barred sail), **Kem Kem** (sandy ochre, an ochre sail barred dark brown), **Nile** (dark olive like a Nile crocodile, an olive sail with pale yellow bars and spots) and **Crimson** (dark slate with a scarlet, black-rimmed display sail). A hatchling takes a parent's colours; Jade shows the colours and whether it is lying in wait. |
 
-**Sounds:** Dinopark's Spinosaurus recordings from the sound library (`tools/sound_library/dinosaurs/spinosaurus/`),
+**Sounds:** the Spinosaurus recordings from the sound library (`tools/sound_library/dinosaurs/spinosaurus/`),
 whole: two roars, the challenge call (for a T. rex), four idle rumbles, the threat snarl, a low breath (while it lies in
 wait), two bites, three hurt cries and the death cry; the hatchling's chirps are its idle calls pitched up; heavy
 footsteps from the shared stomp recordings, a little deeper than the T. rex's.
@@ -1681,7 +1814,7 @@ as the others (and the shared big-theropod rig, so every animation carries over)
 | Colours | **Fallen Kingdom** (the film's look: drab grey, a greyish-black back flecked with turquoise, a cream belly and turquoise round the eyes), **Riverine** (olive green with dark bands and a rust-red patch round each eye), **Sandbar** (pale sand with grey-brown saddles and a dark band through the eye) and **Umber** (dark mud-brown with rusty bands). A hatchling takes a parent's colours. |
 | Getting one | Lab formula: **Chicken + Salmon + Turtle**. |
 
-**Sounds:** Dinopark's Baryonyx recordings from the sound library (`tools/sound_library/dinosaurs/baryonyx/`), used
+**Sounds:** the Baryonyx recordings from the sound library (`tools/sound_library/dinosaurs/baryonyx/`), used
 whole: its idle rumbles, roars, the pack call and the mate call, the threat growl, hurt and death cries (its snaps are
 its threat and a hurt cry, shorter and higher); heavy footsteps made from the shared stomp recordings.
 
@@ -1715,7 +1848,7 @@ others (and the shared T. rex rig, so every animation carries over), plus:
 | Sexes | Male and female. A well-fed pair lays sandy eggs blotched olive-brown, like river-bank pebbles. Lab formula: **Baryonyx + Cod + Frog**. Never tamed. |
 | Colours | **Chaos Theory** (the series' animal: orange with dark leopard-like rosettes, a lime-green belly, glossy black feet and red-orange eyes), **Tenere** (sandy ochre with brown bands and a dark band through the eye, like a heron), **Delta** (olive green mottled darker, like the crocodiles of its rivers) and **Slate** (dark blue-grey barred with yellow). The back ridge takes each scheme's own colours. A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Suchomimus recordings from the sound library (`tools/sound_library/dinosaurs/suchomimus/`): its
+**Sounds:** the Suchomimus recordings from the sound library (`tools/sound_library/dinosaurs/suchomimus/`): its
 rumbles, roar, mate call, hurt and death cries, used whole; its growls are its lower calls a little deeper and the start
 of its roar; the snaps are the first moments of its hurt cry, a call and its roar, pitched up; heavy footsteps made
 from the shared stomp recordings.
@@ -1752,7 +1885,7 @@ plus:
 | Sexes | Male and female. A well-fed pair lays big, chalky off-white eggs speckled brown. Lab formula: **Chicken + Wolf + Hoglin**. |
 | Colours | **Fallen Kingdom** (the film look: dusky brown with dark tiger bands, a pale belly, rust-red horns), **Big Rock** (the short film's darker, scarred animal: charcoal-brown, blood-red horns and face), **Morrison** (ochre with brown rosettes) and **Fern** (olive green with slate bands). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Allosaurus recordings from the sound library (`tools/sound_library/dinosaurs/allosaurus/`):
+**Sounds:** the Allosaurus recordings from the sound library (`tools/sound_library/dinosaurs/allosaurus/`):
 its growls, roars, the mate call (rallying the others), the threat hiss (the gape), the separate snarls of its fight
 recording (attacks), hurt and death cries; heavy footsteps made from the shared stomp recordings.
 
@@ -1783,7 +1916,7 @@ animation carries over), plus:
 | Sexes | Male and female. A well-fed pair lays big, rough, sandy-cream eggs blotched rust-brown. Lab formula: **Chicken + Goat + Wolf**. |
 | Colours | **Toro** (the film look: rust red with near-black bands), **Pampas** (sandy ochre with brown rosettes), **Dusk** (slate grey, near-black bands, yellow-green eyes) and **Marsh** (olive green with dark bands). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Carnotaurus recordings from the sound library (`tools/sound_library/dinosaurs/carnotaurus/`):
+**Sounds:** the Carnotaurus recordings from the sound library (`tools/sound_library/dinosaurs/carnotaurus/`):
 its grunts, roars, the mate call (calling its partner), the threat snort, the separate snarls of its fight recording
 (attacks), hurt and death cries and the soft breathing that betrays it when it is hidden; heavy footsteps made from
 the shared stomp recordings.
@@ -1821,7 +1954,7 @@ carries over), plus:
 | Sexes | Male and female. A well-fed pair lays pale grey-green eggs blotched with olive. Lab formula: **Chicken + Fox + Hoglin**. Never tamed. |
 | Colours | **Fallen Kingdom** (the film look: charcoal grey with black bands, flame-orange horns, brow and osteoderms), **Camp Cretaceous** (the series' animal: a blood-red head, a mustard-yellow body barred black), **Riverbank** (olive brown with dark bands) and **Lourinha** (sandy ochre with dark rosettes). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Ceratosaurus recordings from the sound library (`tools/sound_library/dinosaurs/ceratosaurus/`):
+**Sounds:** the Ceratosaurus recordings from the sound library (`tools/sound_library/dinosaurs/ceratosaurus/`):
 its growls, roars, calls, threat snarls (the horn display), its breathing (lying in wait in the water), hurt and death
 cries; the snaps are the first moments of its threat calls and a roar, a little higher; heavy footsteps made from the
 shared stomp recordings.
@@ -1856,7 +1989,7 @@ every animation carries over), plus:
 | Sexes | Male and female. A well-fed pair lays creamy eggs freckled rust-brown. Lab formula: **Chicken + Fox + Cat**. Never tamed. |
 | Colours | **Telltale** (the game's animal: bright red with dark red stripes, yellow patches and a white underbelly), **Ischigualasto** (dusty ochre with brown bands and a dark mask through the eye), **Woodland** (dark olive-green mottled black, for hunting from cover) and **Nightstalker** (charcoal slate, a pale grey belly and bright eye-shine). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Herrerasaurus recordings from the sound library (`tools/sound_library/dinosaurs/herrerasaurus/`):
+**Sounds:** the Herrerasaurus recordings from the sound library (`tools/sound_library/dinosaurs/herrerasaurus/`):
 its growls, roars, its call, its threat snarl, hurt and death cries; the snaps are the first moments of its threat call
 and roars, a little higher; light, quick footsteps (walking and running) made from the shared stomp recordings.
 
@@ -1912,7 +2045,7 @@ others (and the Indoraptor's raptor frame, so every animation carries over), plu
 | Fighting for you | An imprinted raptor goes for **whatever hurts you** and **whatever you attack**. |
 | Never turn your back | Close by (8 blocks) and **not watched**, it grows restless: look away for about six seconds and it may **test you - and attack**. Only a click **while you face it** calls it off; it gives up on its own after 20 seconds or if you get away. Clicking without looking does nothing to one that has turned. Jade shows who it imprinted on and when it is restless. |
 
-**Sounds:** Dinopark's Velociraptor recordings from the sound library (`tools/sound_library/dinosaurs/velociraptor/`):
+**Sounds:** the Velociraptor recordings from the sound library (`tools/sound_library/dinosaurs/velociraptor/`):
 its idle chirps, the pack **barks** (deeper for the alarm), hisses, snaps, hurt and death cries; light footsteps made
 from the shared stomp recordings.
 
@@ -1948,7 +2081,7 @@ half its length, and a low row of small scales down its back. It runs on the sam
 | Sexes | Male and female; a pair lays a **clutch of small pale speckled eggs** in a scrape (two to four chicks). Lab formula: **Chicken + Rabbit + Silverfish**. |
 | Colours | **Lost World** (the film: green with dark stripes over the back, flecked with rust, and a yellow belly), **Solnhofen** (sandy with brown rosettes), **Canjuers** (grey-brown, banded) and **Russet** (red-brown with a dark band through the eye). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Compsognathus recordings (`tools/sound_library/dinosaurs/compsognathus/`): its chirps, pack
+**Sounds:** the Compsognathus recordings (`tools/sound_library/dinosaurs/compsognathus/`): its chirps, pack
 calls (and the same calls, shriller, as the alarm), the threat hiss, short snatches of its calls for the nips, hurt
 squeals and the death cry. Its footsteps are the quiet step sound of whatever it scampers over.
 
@@ -1989,7 +2122,7 @@ four-winged glider) and the tail frond fanned into a diamond.
 | Sexes | Male and female; a pair lays **two or three glossy blue-green eggs** in a little cup of twigs. Lab formula: **Chicken + Parrot + Bat**. |
 | Colours | **Dominion** (the film look: jet black with a vivid **blue-violet iridescence**), **Jehol** (the colour of its fossil feathers: glossy black with a starling's **green-purple sheen** and pale spangles), **Barred** (grey-brown barred dark, like a cuckoo) and **Rufous** (chestnut with dark streaks, like a kestrel). The sheen shifts with the angle of each feather. A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Microraptor recordings (`tools/sound_library/dinosaurs/microraptor/`): its chirrups, calls (and
+**Sounds:** the Microraptor recordings (`tools/sound_library/dinosaurs/microraptor/`): its chirrups, calls (and
 the same calls, shriller, as the alarm), the threat hiss (its attack calls, pitched down), snaps, hurt squawks and the
 death cry. Its wing flutters are the Mutadon's wingbeats, pitched up and quiet; its footsteps are the step sound of
 whatever it scampers over.
@@ -2027,7 +2160,7 @@ stab, the wide gape, the paw cuff); it runs on the same senses and AI as the oth
 | Sexes | Male and female (pairs breed with any adult of the other sex that is not a rival). Lab formula: **Ocelot + Wolf + Polar Bear**. Never tamed. |
 | Coats | **Diego** (*Ice Age*: a warm orange-tan coat, dark brown stripes over the back, a cream muzzle, chest and belly, green eyes), **La Brea** (a plain tawny lion's coat), **Pampas** (*S. populator*, Half Tooth's pride: rich red-brown with faint dark spots and rosettes, a darker back) and **Glacier** (a thick, pale silver-cream winter coat with faint grey rosettes). A cub takes a parent's coat. Every coat has the dark backs of the ears with a pale spot, a dark tail tip, the tear lines and a cat's eye-shine at night. |
 
-**Sounds:** Dinopark's Smilodon recordings from the sound library (`tools/sound_library/dinosaurs/smilodon/`): its
+**Sounds:** the Smilodon recordings from the sound library (`tools/sound_library/dinosaurs/smilodon/`): its
 growls and calls, its two longest calls for the roar (one a little deeper), the snarls (its shorter calls, lower), the
 pride call, its attack snarl for the bites, hurt and death cries, its breathing for the rumbling purr at rest, and its
 calls pitched up for the cubs' mewls; soft, muffled paw steps (walking and running) made from the shared stomp
@@ -2094,7 +2227,7 @@ the shared biped rig (its own model, like the Compsognathus), plus:
 | Sexes | Male and female. A well-fed pair lays long, glossy cream-white eggs flecked with tan. Lab formula: **Chicken + Horse + Rabbit** (it is the parent of the Therizinosaurus formula). |
 | Colours | **Nublar** (the films: scaly, a warm grey-tan with dark brown stripes over the back and tail, a cream belly, a dark horn beak), **Nemegt** (feathered, like the real animal: a shaggy sandy-brown coat, wing-like plumes on the forearms, a fringe along the tail, bare scaly shins), **Ostrich** (feathered: sooty black-brown plumage over a pale belly, pale bare legs, like a cock ostrich) and **Gobi** (scaly, sand-coloured with rust rosettes). A chick takes a parent's colours. |
 
-**Sounds:** Dinopark's six Gallimimus recordings (`tools/sound_library/dinosaurs/gallimimus/`): its soft honks, the
+**Sounds:** the six Gallimimus recordings (`tools/sound_library/dinosaurs/gallimimus/`): its soft honks, the
 flock's alarm honk, the grunt of the kick and the chicks' peeps (the same recordings at other pitches), its hurt and
 death cries; light running footsteps from the shared stomp recordings.
 
@@ -2133,7 +2266,7 @@ impressions of the real fossils). It is the first animal on the shared **quadrup
 | Sexes | Male and female. A well-fed pair lays big, chalky off-white eggs mottled grey-brown. Lab formula: **Chicken + Cow + Goat** (it is the parent of the Styracosaurus and Sinoceratops formulas). |
 | Colours | **Nublar** (the films: grey-brown with a dark back, a tan-orange frill veined in brown), **Hell Creek** (olive with dark bands, two pale display spots on the frill), **Prairie** (sandy ochre, the frill banded rust and cream) and **Slate** (rhino grey, the frill flushed crimson). A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's five Triceratops recordings (`tools/sound_library/dinosaurs/triceratops/`): its grunts, the
+**Sounds:** the five Triceratops recordings (`tools/sound_library/dinosaurs/triceratops/`): its grunts, the
 bellow and the warning snort, the grunt of the gore, a calf's bleat and the sick animal's laboured breathing (the same
 recordings at other pitches), its hurt and death cries; heavy footsteps from the shared stomp recordings.
 
@@ -2168,7 +2301,7 @@ tubercles. On the shared **quadruped rig** and **herbivore brain** (below), plus
 | Sexes | Male and female. A well-fed pair lays round, chalky greenish-grey eggs speckled dark brown. Lab formula: **Triceratops + Goat + Armadillo** (stage 2: needs a hatched Triceratops' DNA). |
 | Colours | **Nublar** (the franchise look: warm brown with dark stripes, a rust-orange frill veined dark), **Alberta** (olive-brown, blotched, two pale display spots on the frill), **Badlands** (sandy grey-tan, the frill banded rust and sand) and **Ember** (charcoal-brown, the frill flushed crimson toward the spikes). A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's fifteen Styracosaurus recordings (`tools/sound_library/dinosaurs/styracosaurus/`): its grunts,
+**Sounds:** the fifteen Styracosaurus recordings (`tools/sound_library/dinosaurs/styracosaurus/`): its grunts,
 the bellow and the herd call, the warning snorts, the grunt of the gore and a calf's bleat (some of them at other
 pitches), its hurt and death cries; heavy footsteps from the shared stomp recordings.
 
@@ -2208,7 +2341,7 @@ pillar legs, a short tail and rows of rounded tubercles. On the shared **quadrup
 | Sexes | Male and female. A well-fed pair lays round, chalky cream eggs mottled olive green. Lab formula: **Triceratops + Mooshroom + Goat** (stage 2: needs a hatched Triceratops' DNA). |
 | Colours | **Nublar** (*Fallen Kingdom*: bright forest green with a white belly and face, the frill ringed orange and white round its openings, the horns white with black tips), **Wangshi** (warm grey-brown, a dark saddle, the frill russet veined dark), **Loess** (pale ochre with rust bands, the frill banded rust and cream) and **Dusk** (blue-grey slate, the frill flushed crimson toward the crown). A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's ten Sinoceratops recordings (`tools/sound_library/dinosaurs/sinoceratops/`): its grunts, the
+**Sounds:** the ten Sinoceratops recordings (`tools/sound_library/dinosaurs/sinoceratops/`): its grunts, the
 herd call and the courting call, the warning snort, the grunt of the ram, the curious snuffle of the lick and a calf's
 bleat (some of them at other pitches), its hurt and death cries; heavy footsteps from the shared stomp recordings.
 
@@ -2247,7 +2380,7 @@ quadruped template animates like any other quadruped (see the `Protoceratops` cl
 | Sexes | Male and female. Lab formula: **Chicken + Armadillo + Rabbit**. |
 | Colours | **Flaming Cliffs** (red ochre with dark rust bands, the frill with two pale eye-spots), **Gobi** (pale dune sand, countershaded), **Tugrik** (dusky grey-brown, the frill flushed crimson toward its rim) and **Saxaul** (olive-khaki with dark bands, a veined frill). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's ten Protoceratops recordings (`tools/sound_library/dinosaurs/protoceratops/`): its grunts and
+**Sounds:** the ten Protoceratops recordings (`tools/sound_library/dinosaurs/protoceratops/`): its grunts and
 calls, the honking alarm (its threat calls, pitched up), the threat hiss, short snatches of its threat and hurt cries
 for the bite, hurt cries, the death cry, and its living sounds pitched well up for the hatchlings' peeps. Its footsteps
 are the quiet step sound of whatever it walks on.
@@ -2283,7 +2416,7 @@ of small scales down the back. It is a small pet (`entity/pet/SmallPetDinosaur`)
 | Sexes | Male and female; a pair lays a **clutch of small cream eggs speckled brown** in a sandy scrape (two to four chicks). Lab formula: **Chicken + Rabbit + Cat**. |
 | Colours | **Jurassic World** (the film: slate blue with a yellow belly, dark spots and stripes and a mustard frill), **Ember** (the film's other look: a red-and-yellow head and frill fading into a green body), **Gobi** (sandy, speckled brown, the frill rimmed rust) and **Fern** (green banded darker, for the undergrowth it hides in). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Microceratus recordings (`tools/sound_library/dinosaurs/microceratus/`): its chirps, its mate
+**Sounds:** the Microceratus recordings (`tools/sound_library/dinosaurs/microceratus/`): its chirps, its mate
 call as the herd's contact call, two of its chirps pitched up as the alarm squeak, the threat hiss (and its first
 moment, higher, as the nip), hurt squeals and death cries. Its footsteps are the faint step sound of whatever it
 scampers over.
@@ -2319,7 +2452,7 @@ brain** (below), plus:
 | Sexes | Male and female. A well-fed pair lays oval, leathery cream eggs speckled rust-brown. Lab formula: **Chicken + Pig + Armadillo**. |
 | Colours | **Sorna** (the films: grey-brown with a dark back, the plates grey-olive veined and edged rust-red), **Morrison** (ochre with dark bands, cream plates banded brown), **Fern** (mossy green, olive plates rimmed black) and **Dusk** (slate blue-grey, fiery orange-to-red plates). A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's six Stegosaurus recordings (`tools/sound_library/dinosaurs/stegosaurus/`): its grunts, the
+**Sounds:** the six Stegosaurus recordings (`tools/sound_library/dinosaurs/stegosaurus/`): its grunts, the
 bellow, the alarm honk, the grunt of the tail swing, a calf's cry and the sick animal's laboured breathing (the same
 recordings at other pitches), its hurt and death cries; heavy footsteps from the shared stomp recordings.
 
@@ -2354,7 +2487,7 @@ the back a pavement of keeled **osteoderms** with a fringe of spikes down each f
 | Sexes | Male and female. A well-fed pair lays round, thick, pebbly grey-brown eggs flecked dark brown. Lab formula: **Chicken + Armadillo + Turtle**. |
 | Colours | **Nublar** (the films: grey-brown, dark brown armour with pale worn keels, a tan belly), **Rust** (a reddish-brown back countershaded to buff below - the preserved colour of the nodosaur *Borealopelta*), **Scollard** (olive-green banded darker, straw keels) and **Ash** (charcoal with bone-white keels and club). A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's thirteen Ankylosaurus recordings (`tools/sound_library/dinosaurs/ankylosaurus/`): its grunts,
+**Sounds:** the thirteen Ankylosaurus recordings (`tools/sound_library/dinosaurs/ankylosaurus/`): its grunts,
 the herd call and the mating call, the threat growls, the grunt of the club swing, its hurt and death cries, and a
 calf's bleats (the idle calls pitched up); heavy footsteps from the shared stomp recordings.
 
@@ -2396,7 +2529,7 @@ and the shared biped rig (its own model, like the Gallimimus), with the **headbu
 | Sexes | Male and female. A well-fed pair lays thick, chalky cream eggs mottled grey-brown. Lab formula: **Chicken + Goat + Sheep** (a ram's genes). |
 | Colours | **Lost World** (the film: dark brown with slate-blue bands over the back, a tan belly, a pale dome flecked with brown), **Hell Creek** (olive-brown, faint bands, a cream belly, a sandy dome), **Crimson Crown** (the dome as a display: grey-brown with pale speckles and a crown flushed deep red) and **Badlands** (rusty ochre barred dark brown, a bone-white dome with dark knobs). A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's eight Pachycephalosaurus recordings (`tools/sound_library/dinosaurs/pachycephalosaurus/`): its
+**Sounds:** the eight Pachycephalosaurus recordings (`tools/sound_library/dinosaurs/pachycephalosaurus/`): its
 grunts, calls, threat snorts, hurt and death cries, the grunt of the ram and the calves' bleats (the same recordings at
 other pitches); the crack of the dome and its footsteps from the shared stomp recordings.
 
@@ -2434,7 +2567,7 @@ on the shared small-pet code (`entity/pet/SmallPetDinosaur`).
 | Sexes | Male and female; a pair lays **two to four elongated, pale eggs** standing upright in a ring in a scrape. Lab formula: **Chicken + Rabbit + Goat**. |
 | Colours | **Jurassic World** (Mattel's figure: dark red with amber stripes and belly, a shaggy feather coat down the back, feathered thighs and tail - the only feathered skin), **Wessex** (olive green, dark-striped, countershaded pale below, like a forest antelope), **Dappled** (warm fawn with dark dapples, like a fawn in the undergrowth) and **Slate** (blue-grey barred dark, a pale throat). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Hypsilophodon recordings (`tools/sound_library/dinosaurs/hypsilophodon/`): its chirrups, the
+**Sounds:** the Hypsilophodon recordings (`tools/sound_library/dinosaurs/hypsilophodon/`): its chirrups, the
 honking call (and the same calls, shriller, as the alarm), a lower threat call, kicks (the hurt cries, clipped), hurt
 squeals and, deeper, the death cry. Its footsteps are the step sound of whatever it runs over.
 
@@ -2470,7 +2603,7 @@ frame, its own model), plus:
 | Sexes | Male and female. A well-fed pair lays big, rounded, thick-shelled cream eggs mottled grey-brown. Lab formula (stage 2): **Gallimimus + Panda + Polar Bear**. |
 | Colours | **Dominion** (the film: dark chocolate-brown plumes, sooty at the tips, grey-brown face and legs, black claws), **Nemegt** (sandy ochre barred with brown), **Russet** (a rufous red-brown coat with a pale throat) and **Pied** (black and white, after the panda of its formula: white neck, body and tail, black shoulders, arms, thighs and tail tip). A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's seven Therizinosaurus recordings (`tools/sound_library/dinosaurs/therizinosaurus/`): its idle
+**Sounds:** the seven Therizinosaurus recordings (`tools/sound_library/dinosaurs/therizinosaurus/`): its idle
 grumbles, the roar, the warning hiss, the grunts of the slash and the calves' calls (the same recordings at other
 pitches), its hurt and death cries; heavy footsteps from the shared stomp recordings.
 
@@ -2505,7 +2638,7 @@ back, pebbly skin with rows of tubercles. It is the first animal on the shared *
 | Sexes | Male and female. A well-fed pair lays oval sage-cream eggs speckled olive. Lab formula: **Chicken + Cow + Horse** (it is the parent of the Corythosaurus, Lambeosaurus and Edmontosaurus formulas). |
 | Colours | **Isla Sorna** (the films: tan-brown with dark stripes over the back and tail, an orange-red crest banded dark), **Walkeri** (olive green dappled paler, a crimson crest with a pale tip), **Tubicen** (sandy ochre banded rust, a slate-blue crest striped white) and **Dusk** (slate grey with a dark back, a golden crest with a black band). A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's six Parasaurolophus recordings (`tools/sound_library/dinosaurs/parasaurolophus/`): its two crest
+**Sounds:** the six Parasaurolophus recordings (`tools/sound_library/dinosaurs/parasaurolophus/`): its two crest
 calls (the long one is the far-carrying alarm), its grunts, a calf's bleat and the grunt of a strike (the same
 recordings at other pitches), its hurt and death cries; heavy footsteps from the shared stomp recordings.
 
@@ -2537,7 +2670,7 @@ and slender "mitten" fore legs, a very deep tail. Its own model on the shared **
 | Sexes | Male and female. A well-fed pair lays round stone-grey eggs blotched rusty brown. Lab formula (stage 2): **Parasaurolophus + Parrot + Sheep**. |
 | Colours | **Isla Sorna** (*Jurassic Park III* / *Evolution*: olive green mottled dark yellow, a cream-tan belly lined dark grey, a rosy helmet streaked light grey), **Casuarius** (glossy brown-black, a blue casque edged scarlet, like the cassowary), **Delta** (olive-brown barred paler, an ochre helmet barred dark) and **Red Deer** (rust-tan mottled dark brown, a cream helmet rimmed crimson). Each has its breeding-colour overlay. A calf takes a parent's colours and has only a small bump of a crest. |
 
-**Sounds:** Dinopark's ten Corythosaurus recordings (`tools/sound_library/dinosaurs/corythosaurus/`), whole: its calling
+**Sounds:** the ten Corythosaurus recordings (`tools/sound_library/dinosaurs/corythosaurus/`), whole: its calling
 recording and a living call taken down and low-passed for the deep boom (deepest for the display), its threat call as
 the alarm, its grunts, hurt and death cries, a calf's voice (the living calls pitched up); heavy footsteps from the
 shared stomp recordings.
@@ -2576,7 +2709,7 @@ herds, fighting back with tail, kick and rearing strike), plus:
 | Sexes | Male and female. A well-fed pair lays big round, pebbly olive-grey eggs speckled dark brown. Lab formula (stage 2): **Parasaurolophus + Cow + Turtle**. |
 | Colours | **Evolution** (*Jurassic World Evolution*: olive-green banded dark brown, a cream belly, a red comb), **Regalis** (slate-grey back, buff flanks, a scarlet "rooster comb"), **Hell Creek** (warm brown dappled darker, a rusty-orange comb) and **Arctic** (*Prehistoric Planet*'s Alaskan herds: pale ash-grey mottled charcoal, a wine-red comb). Each has its comb-flush overlay. A calf takes a parent's colours. |
 
-**Sounds:** Dinopark's eleven Edmontosaurus recordings (`tools/sound_library/dinosaurs/edmontosaurus/`), whole: its
+**Sounds:** the eleven Edmontosaurus recordings (`tools/sound_library/dinosaurs/edmontosaurus/`), whole: its
 calling recording as the contact call, its threat call as the alarm, the bellow (calling and threat taken down and
 low-passed), its grunts, hurt and death cries, a calf's voice (living calls pitched up); heavy footsteps from the
 shared stomp recordings.
@@ -2612,7 +2745,7 @@ Parasaurolophus does - the alarm call, the stampede, mixed herds, fighting back)
 | Sexes | Male and female. A well-fed pair lays big round, pale buff eggs streaked dark brown. Lab formula (stage 2): **Parasaurolophus + Goat + Llama**. |
 | Colours | **Isla Sorna** (the films' islands; *Jurassic World Alive*'s tan with dark brown markings, a cream belly, an orange hatchet), **Lambei** (sage green dappled olive, a mustard-yellow hatchet rimmed black), **Magnicristatus** (deep chestnut, an ivory hatchet barred crimson) and **Estuary** (slate blue-grey countershaded white, a teal hatchet streaked white). A calf takes a parent's colours and has only a small bump of a crest. |
 
-**Sounds:** Dinopark's fifteen Lambeosaurus recordings (`tools/sound_library/dinosaurs/lambeosaurus/`), whole: its
+**Sounds:** the fifteen Lambeosaurus recordings (`tools/sound_library/dinosaurs/lambeosaurus/`), whole: its
 calling recording as the crest's alarm note and, taken down and low-passed, the contact call (the change of watch);
 its two threat calls for mobbing a small hunter; its grunts, hurt and death cries; a calf's voice (the living calls
 pitched up). Every animal has its own voice; a calf's deepens as it grows. Heavy footsteps from the shared stomp
@@ -2654,7 +2787,7 @@ with the shared **sauropod body** and **sauropod animation layer** (see [Shared 
 | Sexes | Male and female; a well-fed pair lays big, round, cream eggs speckled ochre. Lab formula: **Chicken + Camel + Sniffer** (it is the parent of the Apatosaurus, Diplodocus, Camarasaurus and Dreadnoughtus formulas). |
 | Colours | **Nublar** (the films: muted grey-green, darker bands down the neck, a cream throat), **Morrison** (*Brachiosaurus altithorax*'s Colorado: sandy ochre, rust bands over the back), **Tendaguru** (*Giraffatitan*'s Tanzania: chestnut patches on cream, like a giraffe) and **Highland** (elephant grey, the nasal arch flushed crimson). A calf takes a parent's. |
 
-**Sounds:** Dinopark's eight Brachiosaurus recordings (`tools/sound_library/dinosaurs/brachiosaurus/`): its hums and
+**Sounds:** the eight Brachiosaurus recordings (`tools/sound_library/dinosaurs/brachiosaurus/`): its hums and
 long calls (the herd song), a deep rumble, a calf's call, the grunt of the tail swing and the sneeze (the same
 recordings at other pitches / filtered), its hurt and death cries; the heaviest footsteps in the mod (the shared stomp
 recordings, pitched down - lower still for the landing thud).
@@ -2689,7 +2822,7 @@ animation layer (see the Brachiosaurus), plus:
 | Sexes | Male and female. Lab formula: **Brachiosaurus + Llama + Sniffer** (stage 2: hatch a Brachiosaurus first and take its DNA; it is the parent of the Mamenchisaurus and Nigersaurus formulas). |
 | Colours | **Titans** (*Walking with Dinosaurs*' herds: grey-olive with darker saddles), **Morrison** (sandy tan, bold rust crossbands down the back and tail), **Fernwood** (moss green dappled with pale spots, a cream belly) and **Seismo** (*D. hallorum*, the old "Seismosaurus": rusty red-brown, dark bands). A calf takes a parent's. |
 
-**Sounds:** Dinopark's eleven Diplodocus recordings (`tools/sound_library/dinosaurs/diplodocus/`): low hums, long calls
+**Sounds:** the eleven Diplodocus recordings (`tools/sound_library/dinosaurs/diplodocus/`): low hums, long calls
 (the herd song), a deep rumble, a hatchling's call, the grunt of the tail swing and the sneeze (the same recordings at
 other pitches / filtered), its hurt and death cries; heavy footsteps (the shared stomp recordings, pitched down). The
 whip crack itself is the game's own firework blast, high-pitched, played at the tip of the tail.
@@ -2726,7 +2859,7 @@ teeth only at the front, and the long tail thins out into a **whip**.
 | Sexes | Male and female; a well-fed pair lays big, round, grey-white eggs blotched with slate. Lab formula (Stage 2): **Brachiosaurus + Cow + Sniffer**. |
 | Colours | **Jurassic World** (the films: a variable grey, darker over the back, thin pale stripes down the flanks and neck, a pale throat, blue eyes), **Morrison** (olive-brown with dark bands over the back), **Louisae** (warm russet with darker stripes, a cream belly) and **Floodplain** (dark mottled olive-green). The whip of the tail darkens to its tip. A calf takes a parent's. |
 
-**Sounds:** Dinopark's eleven Apatosaurus recordings (`tools/sound_library/dinosaurs/apatosaurus/`): its hums, the long
+**Sounds:** the eleven Apatosaurus recordings (`tools/sound_library/dinosaurs/apatosaurus/`): its hums, the long
 herd call (the mating call), the warning bellow, a deep rumble, the mourning moan, a calf's call and the grunt of the
 tail crack (the same recordings at other pitches / filtered), its hurt and death cries; the shared stomp recordings for
 its footsteps, pitched down. The crack itself is Minecraft's thunder crack and firework blast, pitched.
@@ -2763,7 +2896,7 @@ animation layer (see the Brachiosaurus), plus:
 | Sexes | Male and female; a well-fed pair lays round, sandy-cream eggs speckled rust. Lab formula: **Diplodocus + Llama + Camel** (stage 2: hatch a Diplodocus first and take its DNA). |
 | Colours | **Sorna** (*The Lost World*: dusky grey-brown, a darker back, faint bands down the neck), **Sichuan** (the red beds: rusty orange-brown with dark crossbands), **Bamboo** (olive green with thin pale streaks, like light through the stems) and **Monsoon** (slate grey-blue dappled with pale spots). A calf takes a parent's. |
 
-**Sounds:** Dinopark's thirteen Mamenchisaurus recordings (`tools/sound_library/dinosaurs/mamenchisaurus/`): low hums,
+**Sounds:** the thirteen Mamenchisaurus recordings (`tools/sound_library/dinosaurs/mamenchisaurus/`): low hums,
 the long call and the mating call (the herd song), the threat call (the lookout's alarm bellow and the grunt of the club
 swing), a deep rumble, a hatchling's call and the sneeze (the same recordings at other pitches / filtered), its hurt and
 death cries; heavy footsteps (the shared stomp recordings, pitched down). The club's crack is the game's own bone and
@@ -2799,7 +2932,7 @@ jaws.
 | Sexes | Male and female; a well-fed pair lays big, round, buff-white eggs speckled with brown. Lab formula (Stage 2): **Brachiosaurus + Camel + Goat**. |
 | Colours | **Evolution** (inspired by *Jurassic World Evolution*'s blunt-nosed sauropod: dusty tan-grey, brown bands over the back, the dome flushed rust), **Supremus** (Cope's giant from Garden Park, Colorado: warm ochre-brown with dark saddles), **Lentus** (the young one of Dinosaur National Monument: sage green-grey dappled with pale spots) and **Uplands** (the migrants: slate blue-grey, the dome flushed red). A calf takes a parent's. |
 
-**Sounds:** Dinopark's nine Camarasaurus recordings (`tools/sound_library/dinosaurs/camarasaurus/`): its hums, the
+**Sounds:** the nine Camarasaurus recordings (`tools/sound_library/dinosaurs/camarasaurus/`): its hums, the
 trumpeting herd call, and - the same recordings at other pitches / filtered - the soft contact calls of the column, a
 deep rumble, the warning bellow, a calf's bleat and the grunt of the tail sweep; its hurt and death cries; the shared
 stomp recordings for its footsteps, pitched down.
@@ -2833,7 +2966,7 @@ is a **"vacuum cleaner"** - a straight, flat, **square muzzle wider than the sku
 | Sexes | Male and female; a well-fed pair lays small, round, sandy-white eggs flecked with rust, near water. Lab formula (Stage 2): **Diplodocus + Sheep + Rabbit**. |
 | Colours | **Evolution** (inspired by *Jurassic World Evolution*'s Nigersaurus: warm brown, darker over the back, a buff belly), **Elrhaz** (sandy ochre with bold rust crossbands), **Gadoufaoua** (pale dune grey-buff with a dark face) and **Tenere** (deep olive green dappled pale - the green delta the Tenere desert once was). The front edge of the muzzle is always dark (the horny sheath over the tooth row). A calf takes a parent's. |
 
-**Sounds:** Dinopark's six Nigersaurus recordings (`tools/sound_library/dinosaurs/nigersaurus/`): its grunts and herd
+**Sounds:** the six Nigersaurus recordings (`tools/sound_library/dinosaurs/nigersaurus/`): its grunts and herd
 call, the grunt of its tail swing, its hurt and death cries, and - the same recordings at other pitches / filtered - a
 contented rumble, the warning bellow, a calf's bleat and the snort; the shared stomp recordings for its footsteps,
 pitched for a light sauropod.
@@ -2870,7 +3003,7 @@ on the shared **sauropod body** and animation layer.
 | Sexes | Male and female; a well-fed pair lays round, rough-shelled, grey-white eggs stained with soil. Lab formula (Stage 2): **Brachiosaurus + Ravager + Camel**. |
 | Colours | **Dominion** (the titanosaur of *Jurassic World Dominion* / *Evolution 2*: dirty light brown-grey, a darker back), **Moss** (*Jurassic World Evolution*: dark moss green), **Patagonia** (the red beds it was found in: warm ochre with rust saddles) and **Ashfall** (charcoal dappled with pale ash, from the volcanic nesting grounds). The osteoderm plates and the male's throat sac are picked out in each. A calf takes a parent's. |
 
-**Sounds:** Dinopark's thirteen Dreadnoughtus recordings (`tools/sound_library/dinosaurs/dreadnoughtus/`): its low hums,
+**Sounds:** the thirteen Dreadnoughtus recordings (`tools/sound_library/dinosaurs/dreadnoughtus/`): its low hums,
 the herd call and mating call, the warning bellow, and - the same recordings at other pitches / filtered - the boom of
 the throat-sac display, a deep rumble, a calf's call, the grunt of the tail swipe and the sneeze; its hurt and death
 cries; the shared stomp recordings for its footsteps, pitched lowest of all.
@@ -2909,7 +3042,7 @@ folded wings**, the wing finger folded back up along the arm.
 | Sexes | Male and female. A well-fed pair lays chalky, speckled eggs. Lab formula: **Parrot + Phantom + Salmon**. |
 | Colours | **Aviary** (the films' look: grey-brown, dark leathery wings, a rust-red crest), **Niobrara** (a gull of the Western Interior Seaway: white, grey wings with black tips, a yellow crest), **Tern** (pale grey, black cap and crest, an orange-red beak) and **Ember** (ochre, rust wings barred dark, a gold-to-crimson crest). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Pteranodon recordings from the sound library (`tools/sound_library/dinosaurs/pteranodon/`): its
+**Sounds:** the Pteranodon recordings from the sound library (`tools/sound_library/dinosaurs/pteranodon/`): its
 croaks, the screech (colony call and dive), the squawk as it stabs, hurt and death cries, and the chicks' begging
 (the same calls pitched up); wingbeats and the rush of the dive are the Mutadon's, footsteps the step sound of what it
 walks on.
@@ -2947,7 +3080,7 @@ walks on all fours on its folded wings - as tall as a giraffe. Its own touches o
 | Sexes | Male and female. A well-fed pair lays big, leathery eggs. Lab formula: **Pteranodon + Phantom + Camel** (stage 2). |
 | Colours | **Dominion** (the film look: pale grey fibres, black wings flushed light orange, a blue crest, a black head tuft), **Northropi** (a stork's colours: white, black wings, a scarlet crest), **Javelina** (sandy ochre, brown wings barred dark, an orange crest) and **Lawsoni** (smoky slate grey, charcoal wings, a yellow crest tipped orange). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's Quetzalcoatlus recordings from the sound library (`tools/sound_library/dinosaurs/quetzalcoatlus/`):
+**Sounds:** the Quetzalcoatlus recordings from the sound library (`tools/sound_library/dinosaurs/quetzalcoatlus/`):
 its croaks, the far-carrying call from the air and the warning hiss of the display, the grunt of the strike, hurt and
 death cries, and the hatchlings' cheeps (the same calls pitched up); wingbeats and the rush of the dive are the
 Mutadon's (deeper), the quad launch a dragon-wing whoosh, footsteps the step sound of what it walks on.
@@ -2985,7 +3118,7 @@ vane**. On the ground it **scrambles on all fours on its folded wings**.
 | Sexes | Male and female. A well-fed pair lays two **soft, leathery eggs** in a scrape of grit (pterosaur eggs were pliable, like a lizard's). Lab formula: **Parrot + Bat + Cod**. |
 | Colours | **Aviary** (the Jurassic World look: slate grey with a blue cast, dark stripes down the back, a pink face, red skin round the yellow eyes, wings paler than the body), **Puffin** (the old Lyme Regis restorations: a black back and crown, white belly and cheeks, the deep snout banded grey-blue, yellow and orange-red like a puffin's bill, orange feet), **Lias** (the yellow beds of the Blue Lias cliffs: tawny, dark-spotted and saddled, russet wings) and **Canopy** (a forest climber: mossy olive with dark bars, a yellow face, green-brown wings barred dark). A hatchling takes a parent's colours. |
 
-**Sounds:** Dinopark's seven Dimorphodon recordings from the sound library (`tools/sound_library/dinosaurs/dimorphodon/`):
+**Sounds:** the seven Dimorphodon recordings from the sound library (`tools/sound_library/dinosaurs/dimorphodon/`):
 its chatter, the shrill warning cry that rallies the flock, the hiss as it rears up, the snap (a threat call pitched up
 and cut short), hurt and death cries, and the chicks' cheeps (its calls pitched up); wingbeats and the rush of the dive
 are the Mutadon's, footsteps the step sound of what it scrambles over.
@@ -3030,7 +3163,7 @@ crescent fluke.
 | Colours | **Lagoon** (the film: slate blue-grey, a darker mottled back flecked pale, a white belly, pale eyes), **Maastricht** (a near-black back over umber flanks and a cream belly - the fossil melanin of mosasaurs shows them dark above, pale below), **Abyssal** (a deep navy back, slate-blue flanks spotted pale) and **Tiger** (olive-bronze barred dark like a tiger shark). The young take a parent's colours. Jade shows the colours, what it holds in its jaws, whether it is stranded and its breath. |
 | Keeping one | Give it a big pool: a lagoon, a lake, the sea. |
 
-**Sounds:** Dinopark's Mosasaurus recordings from the sound library (`tools/sound_library/dinosaurs/mosasaurus/`), whole:
+**Sounds:** the Mosasaurus recordings from the sound library (`tools/sound_library/dinosaurs/mosasaurus/`), whole:
 five idle rumbles, two roars, the mate call (rolling through the water while it is in love), five bites, three hurt
 cries and the death cry; the young one's squeaks are its idle calls pitched up, and the blow at the surface is an idle
 call slowed and muffled. Out of the water it slaps the ground (vanilla flop).
@@ -3073,7 +3206,7 @@ tall shark-like dorsal fin and a heterocercal tail (the upper lobe the bigger on
 | Colours | **Monsters** (*Walking with Monsters*: an olive-bronze, pitted bony shield over a dusky, mottled body and a pale belly), **Cleveland** (countershaded steel-blue and silver like a tuna), **Grouper** (an ambusher's mottled browns, spotted pale) and **Barred** (olive, barred dark like a barracuda). The armour is painted as bone: pitted, with sutures between the plates, worn paler on the snout. The young take a parent's colours. Jade shows the colours, whether it is lying in wait and whether it is digesting (it will cough up the bones), and whether it is stranded. |
 | Keeping one | Give it a lake or the sea. |
 
-**Sounds:** Dinopark's Dunkleosteus recordings from the sound library (`tools/sound_library/dinosaurs/dunkleosteus/`):
+**Sounds:** the Dunkleosteus recordings from the sound library (`tools/sound_library/dinosaurs/dunkleosteus/`):
 two idle grunts, the threat call, two hurt and two death cries, whole; the jaw snap is the start of the threat call and
 of a hurt call, quicker; the fry squeak with the idle calls pitched up, and the gulp (swallowing, coughing up a bolus)
 is an idle call slowed and muffled. Out of the water it slaps the ground (vanilla flop).
@@ -3112,7 +3245,7 @@ tail, cold and warm carriage, basking, the sail display, legs spread flat when i
 | Sexes | Male and female. A well-fed pair lays leathery, rust-red eggs mottled dark brown. Lab formula: **Frog + Armadillo + Hoglin**. Never tameable. |
 | Colours | **Dominion** (the film look: dull greenish brown, a paler underside, a red-orange sail barred dark grey), **Red Beds** (the rust-red of the Texas Permian, dark saddles, an ochre sail ringed brown), **Bromacker** (the German *Dimetrodon teutonis*: mottled olive-grey, a dark olive sail with rows of pale spots) and **Ember** (charcoal, a fiery orange-to-crimson display sail barred black). A hatchling takes a parent's colours, and its sail is still low. |
 
-**Sounds:** Dinopark's two Dimetrodon recordings (`tools/sound_library/dinosaurs/dimetrodon/`): its idle call and its
+**Sounds:** the two Dimetrodon recordings (`tools/sound_library/dinosaurs/dimetrodon/`): its idle call and its
 roar, whole or their opening moments at other pitches and filtered for the growl, the roar, the hiss of the display,
 the bite, hurt and death cries, a hatchling's squeak and the basking rumble; the eerie amber-mine call is the idle call
 with a cave echo; light padding footsteps from the shared stomp recordings.
@@ -3189,6 +3322,7 @@ off); `camo.py` paints the chromatophore camouflage skin (`camouflage.png`) of t
 | Vastatosaurus rex | `geometry_vrex.py` | biped (the shared rig) | 3 |
 | Indoraptor | `geometry_indoraptor.py` | biped (the shared rig) | 1 |
 | Mutadon | `geometry_Mutadon.py` | biped (the shared rig) | 1 |
+| Spinoraptor | `geometry_spinoraptor.py` | biped (the shared rig) + SpinoraptorPoser | 4 (+ sail flush, Lux glow) |
 | Tyrannosaurus rex | `geometry_trex.py` | biped (the shared rig) | 6 |
 | Giganotosaurus | `geometry_giga.py` | biped (the shared rig) | 4 |
 | Spinosaurus | `geometry_spinosaurus.py` | biped (the shared rig) | 4 |
@@ -3221,6 +3355,7 @@ off); `camo.py` paints the chromatophore camouflage skin (`camouflage.png`) of t
 | Lambeosaurus | `geometry_lambeosaurus.py` | hadrosaur | 4 |
 | Brachiosaurus | `geometry_brachiosaurus.py` | quadruped + sauropod layer | 4 |
 | Diplodocus | `geometry_diplodocus.py` | quadruped + sauropod layer | 4 |
+| Ankylodocus | `geometry_ankylodocus.py` | quadruped + sauropod layer + `AnkylodocusPoser` | 4 |
 | Apatosaurus | `geometry_apatosaurus.py` | quadruped + sauropod layer | 4 |
 | Mamenchisaurus | `geometry_mamenchisaurus.py` | quadruped + sauropod layer | 4 |
 | Camarasaurus | `geometry_camarasaurus.py` | quadruped + sauropod layer | 4 |
@@ -3269,6 +3404,9 @@ python emit_java.py out_ovi/parts.pkl ../../src/main/java/com/prehistoricreborn/
 # Velociraptor (writes slate, fern, dune, ember: copy them and their _glow.png to textures/entity/velociraptor/ first)
 PR_GEOM=geometry_velociraptor python build.py out_raptor
 python emit_java.py out_raptor/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/VelociraptorModel.java IndominusRexModel.java.tpl VelociraptorModel velociraptor
+# Spinoraptor (writes evolution, arid, lux and marsh + _glow.png and _flush.png: copy them to textures/entity/spinoraptor/ first)
+PR_GEOM=geometry_spinoraptor python build.py out_spinor
+python emit_java.py out_spinor/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/SpinoraptorModel.java IndominusRexModel.java.tpl SpinoraptorModel spinoraptor
 # Baryonyx (writes fallen_kingdom, riverine, sandbar and umber: copy them and their _glow.png to textures/entity/baryonyx/ first)
 PR_GEOM=geometry_baryonyx python build.py out_bary
 python emit_java.py out_bary/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/BaryonyxModel.java IndominusRexModel.java.tpl BaryonyxModel baryonyx
@@ -3381,6 +3519,11 @@ python emit_java.py out_brachio/parts.pkl ../../src/main/java/com/prehistoricreb
 # textures/entity/diplodocus/ first); its whip crack and neck sweep are laid on in DiplodocusRenderer.Posed
 PR_GEOM=geometry_diplodocus python build.py out_diplo
 python emit_java.py out_diplo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/DiplodocusModel.java QuadrupedModel.java.tpl DiplodocusModel diplodocus
+# Ankylodocus - the same (writes wu, game, ironclad, rust: copy them and their _glow.png to textures/entity/ankylodocus/
+# first); its tail-club swing is laid on by AnkylodocusPoser (AnkylodocusRenderer.Posed). AnkylodocusClub holds the
+# tail's rest geometry from geometry_ankylodocus.py (tail_rest()): update it if the tail changes
+PR_GEOM=geometry_ankylodocus python build.py out_ankydoc
+python emit_java.py out_ankydoc/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/AnkylodocusModel.java QuadrupedModel.java.tpl AnkylodocusModel ankylodocus
 # Mamenchisaurus - the same (writes sorna, sichuan, bamboo, monsoon: copy them and their _glow.png to
 # textures/entity/mamenchisaurus/ first); its long reach and club swing are laid on in MamenchisaurusRenderer.Posed
 PR_GEOM=geometry_mamenchisaurus python build.py out_mamen
@@ -3435,11 +3578,11 @@ Changing the geometry changes the UV layout, so always regenerate the textures a
 Source code: **https://github.com/navin-hariharan/prehistoric-reborn** · Releases: **https://github.com/navin-hariharan/prehistoric-reborn/releases** · Issues and ideas: **https://github.com/navin-hariharan/prehistoric-reborn/issues**
 
 ## Credits and licences
-- **The mod:** All Rights Reserved. See [`LICENSE.md`](LICENSE.md).
+- **The mod:** [MIT License](LICENSE.md#mit-license): anyone may use, copy, modify, share and sell it, as long as the licence notice stays with it. A few third-party parts keep their own licences (the Citadel-derived code, the Pixabay sounds, the Fira Sans lettering and the recordings that still need clearing); [`LICENSE.md`](LICENSE.md#exceptions-third-party-parts-under-their-own-licences) lists them.
 - **Citadel** by Alexthe666 (https://github.com/AlexModGuy/Citadel), LGPL-3.0-only. Selected classes were copied and ported into `com.prehistoricreborn.lib.citadel`, and that package stays under the LGPL. Every file keeps its attribution header. [`LICENSE.md`](LICENSE.md#citadel-alexthe666--alexmodguy) has the file-by-file mapping and, in its appendices, the full LGPL-3.0 and GPL-3.0 texts. The build packs it into the jar as `META-INF/licenses/LICENSE.md`.
 - **Standalone:** the mod has no dependency on Citadel and does not bundle its jar. If a player also runs Citadel for another mod, nothing clashes. The classes are relocated, and the copied code registers no mod id, network channel, mixin, registry or event listener.
-- **Sounds:** most voices and footsteps are made from the sound library supplied for the mod (`tools/sound_library/`: Dinopark's recordings of 88 animals and four stomps); the heartbeat and some T. rex and V-Rex sounds from Pixabay recordings ("dinosaur-heart-beat-70443", and dffdv, Dragon Studio and gsmsea); the breathing, quill, crunch, claw-tap, laser, wingbeat, trill and clicker sounds are synthesised. Some Indominus, Scorpios, Distortus, Indoraptor, Dilophosaurus, Mutadon and Oviraptor sounds come from recordings of unknown origin (the Oviraptor's voice is from "JWD and Primal Carnage Oviraptor Sounds" by leekebumr34 on the Steam Workshop, https://steamcommunity.com/sharedfiles/filedetails/?id=3795371524, which gives no reuse licence). The [third-party notices in `LICENSE.md`](LICENSE.md#third-party-notices) list every file and its source, and which ones still need their origin and licence cleared.
-- **Not affiliated** with Universal Pictures, Amblin Entertainment or the *Jurassic World* / *King Kong* franchises. This is an unofficial fan-made mod.
+- **Sounds:** most voices and footsteps are made from the sound library supplied for the mod (`tools/sound_library/`: the author's own recordings of 88 animals and four stomps, MIT like the rest of the mod); the heartbeat and some T. rex and V-Rex sounds from Pixabay recordings ("dinosaur-heart-beat-70443", and dffdv, Dragon Studio and gsmsea); the breathing, quill, crunch, claw-tap, laser, wingbeat, trill and clicker sounds are synthesised. Some Indominus, Scorpios, Distortus, Indoraptor, Dilophosaurus, Mutadon and Oviraptor sounds come from recordings of unknown origin (the Oviraptor's voice is from "JWD and Primal Carnage Oviraptor Sounds" by leekebumr34 on the Steam Workshop, https://steamcommunity.com/sharedfiles/filedetails/?id=3795371524, which gives no reuse licence). The [third-party notices in `LICENSE.md`](LICENSE.md#third-party-notices) list every file and its source, and which ones still need their origin and licence cleared.
+- **Not affiliated** with Universal Pictures, Amblin Entertainment, Studio Wildcard or the *Jurassic World* / *King Kong* / *ARK: Survival Evolved* franchises. This is an unofficial fan-made mod.
 
 ---
 

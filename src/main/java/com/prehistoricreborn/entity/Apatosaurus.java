@@ -600,7 +600,7 @@ public class Apatosaurus extends SauropodDinosaur implements CalfRing.Holder {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Apatosaurus)
+    // =========================================================================== sounds (the Apatosaurus recordings)
 
     @Override
     protected SoundEvent callSound() {

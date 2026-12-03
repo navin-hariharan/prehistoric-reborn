@@ -882,7 +882,7 @@ public class Smilodon extends IndominusRex {
         if (tag.contains("SmiloDuskRoar")) this.lastDuskRoar = tag.getLong("SmiloDuskRoar");
     }
 
-    // =========================================================================== sounds (Dinopark's Smilodon)
+    // =========================================================================== sounds (the Smilodon recordings)
 
     @Override
     @Nullable

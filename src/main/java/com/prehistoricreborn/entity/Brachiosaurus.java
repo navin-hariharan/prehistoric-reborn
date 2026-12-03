@@ -199,7 +199,7 @@ public class Brachiosaurus extends SauropodDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Brachiosaurus)
+    // =========================================================================== sounds (the Brachiosaurus recordings)
 
     @Override
     protected SoundEvent callSound() {

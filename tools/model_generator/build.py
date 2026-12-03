@@ -53,7 +53,8 @@ MAMEN = G.__name__ == "geometry_mamenchisaurus"   # sauropod (quadruped rig + th
 CAMARA = G.__name__ == "geometry_camarasaurus"   # sauropod (Brachiosaurus recipe, boxy); brachio_skin + diplo_skin
 NIGER = G.__name__ == "geometry_nigersaurus"     # small sauropod, head down (quadruped rig + sauropod layer); brachio_skin + diplo_skin + niger_skin
 DREAD = G.__name__ == "geometry_dreadnoughtus"   # titanosaur (quadruped rig + the sauropod layer); brachio_skin + diplo_skin + dread_skin
-SAURO = BRACHIO or DIPLO or MAMEN or CAMARA or NIGER or DREAD   # the sauropods: neck bands / giraffe patches (brachio_skin), the low knobs / spines down the back
+ANKYDOC = G.__name__ == "geometry_ankylodocus"   # lab hybrid sauropod (quadruped rig + the sauropod layer): brachio_skin + diplo_skin + ankydoc_skin (its armour, horns, spikes, club)
+SAURO = BRACHIO or DIPLO or MAMEN or CAMARA or NIGER or DREAD or ANKYDOC   # the sauropods: neck bands / giraffe patches (brachio_skin), the low knobs / spines down the back
 ANKY = G.__name__ == "geometry_ankylosaurus"     # quadruped rig; osteoderms, horns and the tail club painted by anky_skin()
 SAUROPOD = BRACHIO or APATO or CAMARA or NIGER or DREAD    # the long-necked giants: brachio_skin() paints the neck bands, patches and the pale throat
 SUCHO = G.__name__ == "geometry_suchomimus"     # the Baryonyx's frame; its low back ridge painted by spinosaurus_sail()
@@ -62,6 +63,11 @@ SMILO = G.__name__ == "geometry_smilodon"   # quadruped rig: the sabre-toothed c
 DIMORPH = G.__name__ == "geometry_dimorphodon"   # the Pteranodon's pterosaur rig (membranes: pteranodon_skin); face, fuzz & tail vane: dimorphodon_skin()
 DIMETRO = G.__name__ == "geometry_dimetrodon"   # quadruped rig (sprawling); the sail painted by dimetro_sail() + its warm flush
 #                                                 overlay (<variant>_flush.png, faded in by the renderer as it warms in the sun)
+SPINOR = G.__name__ == "geometry_spinoraptor"   # the Velociraptor's frame (painted like it: RAPTOR) + the Spinosaurus' sail and
+#                                                 tail fin (spinosaurus_sail), its display flush (<variant>_flush.png) and the Lux
+#                                                 skin's bioluminescence in the glow texture (spinor_lux_glow)
+RAPTOR = RAPTOR or SPINOR
+RAPHUS = G.__name__ == "geometry_raphusrex"   # the T. rex frame with a dodo's head: bare skin, feather coat, beak & wings by raphus_skin()
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 os.makedirs(OUT, exist_ok=True)
@@ -122,6 +128,13 @@ USED_H = y + shelf
 TEX_H = int(math.ceil(USED_H / 16.0) * 16)
 
 def report():
+    if RAPHUS:
+        print("head top", round(24 - wpt("head", (0, -12, -10))[1], 1), "px | beak tip z", round(wpt("head", (0, 0, -45))[2], 1),
+              "| hook point y", round(wpt("head", (0, 9, -42))[1], 1), "| tail tip z", round(wpt("tail10", (0, 0, 11))[2], 1))
+        for nm in ("leftFoot", "rightFoot"):
+            print(nm, "sole y =", round(wpt(nm, (0, 3.5, 0))[1], 2), "(ground = 24)")
+        print("cubes", len(CUBES), "parts", len(G.PARTS), "| UV", TEX_W, "x", USED_H, "-> declared", TEX_W, "x", TEX_H)
+        return
     if QUETZ:
         tip = wpt("head", (0, 0, -69.5)); top = wpt("crestBone", (0, -8.75, 2.0))
         print("beak tip", [round(v, 1) for v in tip], "| crest top", [round(v, 1) for v in top],
@@ -1814,6 +1827,42 @@ DREAD_VARIANTS = {
 }
 if DREAD:
     VARIANTS = DREAD_VARIANTS
+# Ankylodocus (the lab hybrid): the game looks and two of the lab's own. The hide is a diplodocid's (saddles = dark
+# crossbands over the back and down the tail; dapple = pale spots), the armour an ankylosaur's: osteo = (osteoderm
+# root, worn keel), spike_l / spike_d = the keratin of the spikes and horns (worn point, root), club = (bone, pitting).
+ANKYDOC_VARIANTS = {
+    # Wu (Jurassic World Evolution: Secrets of Dr. Wu): a grey-olive hide, dark brown saddles, brown armour with pale keels
+    "wu": dict(base=(118, 116, 94), stripe=(82, 76, 60), belly=(192, 182, 152), accent=(104, 100, 82),
+               back=(88, 84, 68), back_amt=0.6, spike_l=(212, 198, 166), spike_d=(76, 64, 50),
+               claw0=(38, 34, 30), claw1=(118, 110, 96), ring=(64, 58, 48), iris=((206, 162, 70), (124, 84, 26)),
+               stripe_amt=0.3, blotch_amt=0.55, eye_glow=50, scute=(82, 72, 58), wrinkles=True, wrinkle_amt=0.26,
+               saddles=((72, 60, 46), 0.75), osteo=((80, 68, 54), (198, 182, 150)), club=((184, 168, 136), (88, 76, 60)),
+               beak=((40, 36, 32), (110, 100, 86))),
+    # Game (Jurassic World: The Game): a green body - leaf green, a darker back, olive armour with straw keels, a cream belly
+    "game": dict(base=(92, 124, 66), stripe=(56, 82, 40), belly=(210, 206, 158), accent=(80, 110, 58),
+                 back=(60, 88, 44), back_amt=0.7, spike_l=(214, 204, 156), spike_d=(66, 70, 40),
+                 claw0=(36, 34, 26), claw1=(110, 106, 84), ring=(52, 70, 38), iris=((214, 186, 70), (132, 104, 24)),
+                 stripe_amt=0.3, blotch_amt=0.6, eye_glow=50, scute=(70, 84, 48), wrinkles=True, wrinkle_amt=0.22,
+                 dapple=((168, 182, 118), 0.4), osteo=((66, 80, 44), (204, 198, 150)), club=((192, 184, 140), (82, 86, 54)),
+                 beak=((36, 38, 30), (104, 102, 82))),
+    # Ironclad (the lab's own): charcoal grey, near-black armour with bone-white keels, spikes and club
+    "ironclad": dict(base=(80, 80, 82), stripe=(54, 54, 58), belly=(164, 162, 156), accent=(70, 70, 74),
+                     back=(58, 58, 62), back_amt=0.6, spike_l=(226, 220, 206), spike_d=(42, 42, 44),
+                     claw0=(28, 28, 30), claw1=(100, 100, 104), ring=(42, 42, 46), iris=((220, 126, 50), (130, 60, 18)),
+                     stripe_amt=0.3, blotch_amt=0.5, eye_glow=55, scute=(52, 52, 56), wrinkles=True, wrinkle_amt=0.26,
+                     saddles=((44, 44, 48), 0.5), osteo=((44, 44, 48), (224, 218, 204)), club=((226, 218, 202), (98, 94, 88)),
+                     beak=((30, 30, 32), (96, 96, 100))),
+    # Rust (the lab's own, after the nodosaur Borealopelta's countershading): a reddish-brown back fading to a buff belly,
+    # dark rust bands down the tail, rust-brown armour with sandy keels
+    "rust": dict(base=(150, 98, 66), stripe=(104, 62, 40), belly=(220, 192, 154), accent=(130, 84, 56),
+                 back=(112, 64, 42), back_amt=0.75, spike_l=(218, 190, 152), spike_d=(88, 50, 32),
+                 claw0=(42, 32, 26), claw1=(124, 100, 80), ring=(86, 52, 34), iris=((214, 160, 60), (132, 80, 22)),
+                 stripe_amt=0.25, blotch_amt=0.5, eye_glow=50, scute=(118, 70, 46), wrinkles=True, wrinkle_amt=0.24,
+                 saddles=((96, 52, 34), 0.7), osteo=((112, 64, 42), (206, 168, 126)), club=((198, 164, 126), (110, 70, 46)),
+                 beak=((46, 34, 28), (122, 100, 80))),
+}
+if ANKYDOC:
+    VARIANTS = ANKYDOC_VARIANTS
 
 # Smilodon (a mammal: a coat of short fur, no scales). "diego" - the Ice Age look (Diego: a warm orange-tan coat, dark
 # brown stripes down the back and the tail, a cream muzzle, chest and belly, green eyes); and three natural coats for a
@@ -1847,6 +1896,84 @@ SMILO_VARIANTS = {
 }
 if SMILO:
     VARIANTS = SMILO_VARIANTS
+# Spinoraptor (Jurassic World Evolution): "evolution" - the Secrets of Dr. Wu look (slate-grey with dark tiger bands, a
+# pale belly, a burnt-orange band from the eye along the flank, a rust sail barred dark); "arid" - Evolution's Arid
+# Pattern (sand and ochre with brown bands); "lux" - Evolution 2's bioluminescent Lux skin (a deep blue-black hide with
+# a cyan band, cyan spots on the sail and dots on the head that glow in the dark: lux = the glow colour); "marsh" - an
+# original wetland scheme (olive with black bands, a pale yellow belly, an olive sail with yellow bars)
+SPINOR_VARIANTS = {
+    "evolution": dict(base=(122, 126, 124), stripe=(36, 38, 42), belly=(206, 202, 190), accent=(94, 98, 102),
+                      spike_l=(170, 166, 156), spike_d=(52, 52, 56), claw0=(22, 22, 24), claw1=(104, 100, 96),
+                      ring=(40, 40, 44), iris=((250, 196, 60), (190, 104, 18)), stripe_amt=0.85, blotch_amt=0.35,
+                      dorsal_stripes=True, eye_glow=120,
+                      gold=((196, 96, 40), (226, 128, 58), (128, 56, 24)), band_width=1.2,
+                      sail=((104, 104, 106), (176, 82, 46), (92, 36, 26)), sail_bands=(56, 30, 24), sail_spots=False,
+                      rib=((214, 200, 176), (86, 70, 60)), flush=(240, 90, 40)),
+    "arid": dict(base=(184, 150, 100), stripe=(98, 66, 38), belly=(232, 216, 182), accent=(160, 126, 82),
+                 spike_l=(212, 190, 150), spike_d=(92, 64, 40), claw0=(26, 22, 18), claw1=(112, 96, 76),
+                 ring=(80, 56, 34), iris=((246, 196, 70), (176, 100, 22)), stripe_amt=0.85, blotch_amt=0.45,
+                 dorsal_stripes=True, eye_glow=120,
+                 gold=((122, 80, 46), (148, 98, 58), (86, 56, 32)), band_width=1.0,
+                 sail=((176, 140, 92), (204, 150, 80), (150, 70, 36)), sail_bands=(110, 68, 36), sail_spots=False,
+                 rib=((234, 218, 186), (116, 88, 58)), flush=(232, 96, 44)),
+    "lux": dict(base=(52, 60, 80), stripe=(18, 20, 30), belly=(118, 126, 142), accent=(40, 46, 66),
+                spike_l=(96, 108, 128), spike_d=(18, 20, 28), claw0=(14, 14, 18), claw1=(84, 92, 104),
+                ring=(14, 16, 24), iris=((140, 236, 255), (40, 150, 210)), stripe_amt=0.7, blotch_amt=0.4,
+                dorsal_stripes=True, eye_glow=170,
+                gold=((70, 200, 214), (120, 232, 240), (36, 120, 140)), solid_band=True, band_width=0.9,
+                sail=((40, 46, 62), (30, 60, 92), (14, 22, 40)), sail_bands=(16, 20, 30), sail_spots=True,
+                rib=((120, 150, 170), (30, 40, 60)), flush=(60, 220, 255), lux=(90, 240, 255)),
+    "marsh": dict(base=(98, 106, 66), stripe=(34, 38, 24), belly=(204, 196, 132), accent=(80, 88, 52),
+                  spike_l=(170, 168, 120), spike_d=(40, 44, 28), claw0=(22, 22, 18), claw1=(100, 100, 80),
+                  ring=(34, 38, 26), iris=((224, 214, 80), (140, 140, 30)), stripe_amt=0.9, blotch_amt=0.6,
+                  dorsal_stripes=True, eye_glow=120,
+                  gold=((58, 62, 38), (78, 82, 52), (36, 40, 24)), band_width=0.9,
+                  sail=((92, 100, 64), (112, 120, 66), (56, 62, 36)), sail_bands=(200, 190, 100), sail_spots=True,
+                  rib=((192, 186, 140), (66, 70, 46)), flush=(226, 120, 40)),
+}
+if SPINOR:
+    VARIANTS = SPINOR_VARIANTS
+
+# Raphus rex (the DodoRex, ARK: Survival Evolved): the bare skin (base / stripe / belly / accent: the face, the front of
+# the neck, the belly and the tail, wrinkled), the feather coat painted over the body (coat: dark feather centre, mid,
+# pale underside, fringe; rust: the "rusted gold" patches and how much of the coat they cover), the plumes (feather:
+# root, tip), the bare face round the eyes (face), the scaly dodo legs and the little hand (legs), the beak (beak: base,
+# hook) and the wing quills (flight: vane, bars, tip). "ark" - ARK's DodoRex: brown and dark-brown feathers, rusted gold
+# in places, grey bare skin, orange eyes; "white_dodo" - the legendary white dodo of Reunion: ivory plumage, a pink face,
+# a yellow beak and legs; "slate" - the real dodo of Mauritius: blue-grey plumage, a white tail tuft, a greenish-yellow
+# hooked beak, yellow legs; "nightfall" - a dusky night hunter: near-black plumage with a green-violet sheen, a dark
+# red-violet face and ember-orange eyes. tuft = the tail tuft's own plumes (root, tip), when it differs.
+RAPHUS_VARIANTS = {
+    "ark":        dict(base=(122, 110, 104), stripe=(88, 78, 74), belly=(156, 142, 132), accent=(108, 96, 90),
+                       stripe_amt=0.25, blotch_amt=0.35, ring=(70, 54, 44), iris=((248, 176, 52), (186, 96, 18)), eye_glow=110,
+                       claw0=(30, 26, 22), claw1=(118, 104, 86), spike_l=(150, 132, 104), spike_d=(80, 70, 60),
+                       coat=((60, 40, 26), (106, 72, 44), (148, 112, 76), (176, 132, 82)), rust=((196, 146, 58), 0.34),
+                       feather=((112, 76, 46), (52, 34, 22)), face=((168, 146, 132), (140, 116, 104)), legs=(168, 140, 86),
+                       beak=((146, 136, 116), (204, 176, 92)), flight=((84, 56, 32), (212, 166, 90), (236, 210, 156)),
+                       tuft=((222, 190, 120), (150, 104, 54))),
+    "white_dodo": dict(base=(196, 178, 172), stripe=(170, 150, 146), belly=(214, 200, 194), accent=(186, 168, 162),
+                       stripe_amt=0.15, blotch_amt=0.25, ring=(150, 118, 110), iris=((236, 196, 80), (170, 118, 30)), eye_glow=110,
+                       claw0=(52, 46, 40), claw1=(178, 166, 146), spike_l=(214, 196, 160), spike_d=(150, 136, 110),
+                       coat=((206, 200, 188), (228, 224, 214), (244, 242, 234), (252, 250, 244)), rust=((226, 204, 146), 0.16),
+                       feather=((236, 232, 222), (196, 190, 176)), face=((222, 176, 166), (196, 150, 140)), legs=(214, 184, 92),
+                       beak=((214, 200, 160), (236, 196, 76)), flight=((214, 208, 194), (168, 160, 144), (252, 250, 244))),
+    "slate":      dict(base=(118, 116, 120), stripe=(92, 90, 96), belly=(146, 144, 146), accent=(108, 106, 112),
+                       stripe_amt=0.2, blotch_amt=0.3, ring=(70, 68, 72), iris=((240, 214, 110), (176, 150, 50)), eye_glow=110,
+                       claw0=(36, 34, 32), claw1=(140, 130, 112), spike_l=(150, 146, 140), spike_d=(86, 84, 88),
+                       coat=((62, 68, 78), (104, 110, 120), (150, 152, 156), (174, 176, 180)), rust=((168, 156, 114), 0.1),
+                       feather=((116, 122, 132), (60, 64, 74)), face=((158, 148, 146), (132, 122, 122)), legs=(196, 168, 66),
+                       beak=((150, 160, 128), (208, 200, 86)), flight=((58, 62, 72), (150, 154, 160), (222, 222, 220)),
+                       tuft=((236, 234, 228), (196, 194, 188))),
+    "nightfall":  dict(base=(72, 64, 74), stripe=(48, 42, 52), belly=(96, 86, 96), accent=(64, 56, 68),
+                       stripe_amt=0.25, blotch_amt=0.3, ring=(38, 28, 34), iris=((250, 128, 46), (190, 52, 18)), eye_glow=170,
+                       claw0=(18, 16, 18), claw1=(92, 84, 80), spike_l=(96, 88, 92), spike_d=(40, 36, 42),
+                       coat=((24, 22, 30), (48, 44, 60), (76, 70, 86), (70, 104, 104)), rust=((112, 78, 120), 0.22),
+                       feather=((54, 48, 66), (20, 18, 26)), face=((118, 70, 88), (90, 52, 70)), legs=(84, 76, 68),
+                       beak=((70, 66, 66), (150, 124, 72)), flight=((22, 20, 28), (64, 104, 106), (110, 140, 138)),
+                       tuft=((92, 124, 122), (34, 36, 50))),
+}
+if RAPHUS:
+    VARIANTS = RAPHUS_VARIANTS
 
 TOOTH0, TOOTH1 = np.array((186, 168, 138)), np.array((246, 240, 224))
 GUM, GUM_DARK = np.array((178, 70, 78)), np.array((104, 26, 36))
@@ -2498,6 +2625,28 @@ def anky_skin(T, F, V, skin):
     return col
 
 
+def ankydoc_skin(T, F, V, skin, edge):
+    """Ankylodocus (after brachio_skin and diplo_skin): an ankylosaur's armour on a diplodocid. The osteoderms (the
+    keeled plates over the back, the hips, the neck's half-rings and the tail) dark at the root with a pale keel worn
+    smooth on top; the skull-roof plates and brows plain and dark; the tall back spikes, the flank and tail spikes and
+    the horns keratin-sheathed - the armour's colour at the root, a pale worn point - and the TAIL CLUB pale, pitted
+    bone (anky_skin)."""
+    L, N, mat, pid, g = T["L"], T["N"], T["mat"], T["part"], T["g"]
+    Mt = lambda m: mat == MATS.index(m)
+    col = skin.copy()
+    sc = Mt("scute")
+    hs = sc & (pid == PART_INDEX["head"])
+    od = sc & ~hs
+    col[od] = mix(col[od] * 0.75 + C(V["osteo"][0]) * 0.35, C(V["osteo"][1]) * (0.88 + 0.16 * F["ID"][od])[:, None],
+                  sstep(0.35, 1.0, g[od])[:, None] * 0.75)
+    col[hs] = mix(col[hs], C(V["scute"]) * (0.86 + 0.18 * F["ID"][hs])[:, None], 0.7)
+    sp = Mt("spike") | Mt("horn")
+    grain = 0.9 + 0.12 * (0.5 + 0.5 * np.sin(L[sp, 0] * 5.0 + L[sp, 2] * 4.0 + F["m3"][sp] * 5.0))
+    col[sp] = mix(C(V["osteo"][0]), C(V["spike_l"]), sstep(0.1, 1.0, g[sp])) * grain[:, None] \
+        * (0.88 + 0.12 * edge[sp])[:, None] * (0.94 + 0.1 * F["ID"][sp])[:, None]
+    return anky_skin(T, F, V, col)
+
+
 def hadrosaur_skin(T, F, V, skin):
     """Hadrosaur rig species: the keratin BILL (dark, worn paler toward the cutting edge at the front) and the CREST
     (parts crest1..N) in its display colours, by position along it (u 0 at the skull .. 1 at the tip): "bands" (dark
@@ -3062,6 +3211,8 @@ def compute_fields(T):
     W, reg = T["W"], T["reg"]
     fine = np.isin(reg, [REGIONS.index(r) for r in ("head", "foot", "arm")])
     cell = np.where(fine, 0.85, 1.2) if VREX or GIGA or ALLO or CERATO else np.where(fine, 0.75, 1.05) if INDO or HERRERA or DILO or TEMP or OVI or RAPTOR or BARY or SUCHO or SPINO or CARNO or COMPY or MICRO or GALLI or HYPSI or PACHY or THERI or PTERO or DIMORPH or CERATOPSID or STEGO or MOSA or DUNK or HADRO or SAURO or SAUROPOD or ANKY or MICROCERA or SMILO or DIMETRO else np.where(fine, 1.15, 1.75)    # small pebbly scales
+    if RAPHUS:      # (the T. rex frame: the same pebbly scales on the bare skin)
+        cell = np.where(fine, 0.85, 1.2)
     F = {}
     F["F1"], F["F2"], F["ID"], FP = chunked(lambda P: brick_cells(P), W / cell[:, None])
     F["CP"] = FP * cell[:, None]                     # brick centre in model space (pattern is sampled here)
@@ -3174,6 +3325,142 @@ def microceratus_skin(T, F, V, col, shade, edge):
         col[sc] = mix(col[sc] * 0.88, C(V["scute"]) * (0.9 + 0.15 * F["ID"][sc])[:, None], sstep(0.3, 1.0, T["g"][sc]) * 0.45)
     return col
 
+def raphus_skin(T, F, V, col):
+    """The Raphus rex (DodoRex): the feather coat painted over the body - each cell of the surface one contour feather
+    (a dark centre, a paler fringe on its trailing edge, paler underneath), with patches of "rusted gold" - over the
+    back and flanks, the back and sides of the neck, the crown and nape, the thighs, the wings and the root of the tail;
+    bare, wrinkled skin on the face, the front of the neck, the belly and the rest of the tail (ARK); the bare face round
+    the eyes and back to the beak; the dodo's scaly legs and the little hand; the plumes and the tail tuft; the beak -
+    horn at the base to the swollen, hooked tip, a fine grain along it, the cutting edge and its "fangs" paler; the wing
+    quills barred, with pale tips."""
+    L, W, N, reg, mat, pid = T["L"], T["W"], T["N"], T["reg"], T["mat"], T["part"]
+    n = len(L)
+    Mt = lambda m: mat == MATS.index(m)
+    names = np.array([p["name"] for p in G.PARTS])
+    pname = names[pid]
+    isp = lambda *nm: np.isin(pname, list(nm))
+    has = lambda frag: np.char.find(pname, frag) >= 0
+    skinm = Mt("skin")
+    jit = 2.5 * (F["m3"] - 0.5) + 1.2 * (F["px"] - 0.5) * 0.5
+    # ---------------- where the feathers grow (0 = bare .. 1 = feathered), the borders ragged
+    fw = np.zeros(n)
+    trunk = isp("hips", "body")
+    fw = np.where(trunk, 1.0 - sstep(0.2, 0.75, N[:, 1] + 0.15 * jit), fw)
+    fw = np.where(isp("ribcage"), 1.0 - sstep(-0.15, 0.45, N[:, 1] + 0.15 * jit), fw)
+    neck = isp("neck1", "neck2", "neck3")
+    fw = np.where(neck, 1.0 - sstep(0.5, 5.0, L[:, 1] + jit), fw)                     # the front of the neck is bare
+    hood = np.maximum(sstep(-9.5, -5.0, L[:, 2] + jit) * (1.0 - sstep(-3.0, 1.5, L[:, 1] + jit)),              # the nape and
+                      sstep(-16.0, -12.5, L[:, 2] + jit) * (1.0 - sstep(-10.0, -8.0, L[:, 1] + 0.5 * jit)))      # the crown: a hood
+    fw = np.where(isp("head"), hood, fw)
+    fw = np.where(has("Thigh") | has("UpperArm") | has("Forearm"), 1.0, fw)
+    t1 = isp("tail1"); t2 = isp("tail2")
+    fw = np.where(t1, (1.0 - sstep(-0.2, 0.55, N[:, 1] + 0.1 * jit)) * (1.0 - sstep(5.0, 11.0, L[:, 2] + jit)), fw)
+    fw = np.where(t2, (1.0 - sstep(-0.5, 0.2, N[:, 1] + 0.1 * jit)) * (1.0 - sstep(0.0, 6.0, L[:, 2] + jit)) * 0.9, fw)
+    fw = np.clip(fw, 0.0, 1.0) * skinm
+    # ---------------- the contour feathers: feather-sized cells, longer along the body than across it
+    c0, c1, c2, c3 = (C(c) for c in V["coat"])
+    SC = np.array([2.4, 2.4, 3.4])
+    F1, F2, ID, FP = chunked(lambda P: brick_cells(P, 7), W / SC[None])
+    edge = 1.0 - sstep(0.0, 0.13, F2 - F1)
+    tn = F1 / np.maximum(0.5 * (F1 + F2), 1e-3)
+    off = W / SC[None] - FP
+    trail = sstep(-0.05, 0.35, off[:, 2] * 0.8 + off[:, 1] * 0.45)                 # each overlaps the one behind it
+    edge = edge * trail
+    base_dark = 1.0 - sstep(-0.4, 0.3, off[:, 2] * 0.8 + off[:, 1] * 0.45)
+    ventral = sstep(0.3, 0.95, N[:, 1])
+    bar = 0.5 + 0.5 * np.sin(W[:, 2] * 0.35 + F["m1"] * 4.0)
+    core = mix(c0[None].repeat(n, 0), c1, np.clip(0.4 * ID + 0.3 * bar + 0.25 * F["m1"], 0, 1))
+    core = mix(core, c2, ventral * 0.7)
+    # "rusted gold in places": broad patches of gold-tipped feathers
+    gc, gamt = C(V["rust"][0]), V["rust"][1]
+    fe_any = fw > 0.3
+    gfield = F["m1"] + 0.35 * F["m2"]
+    thr = np.quantile(gfield[fe_any], 1.0 - gamt) if fe_any.any() else 9.0
+    gold = sstep(thr - 0.02, thr + 0.05, gfield)
+    core = mix(core, gc * (0.75 + 0.3 * ID)[:, None], gold * 0.55)
+    fringe = mix(c3[None].repeat(n, 0), mix(c3, gc, 0.7), gold)
+    core = core * (1.0 - 0.2 * base_dark)[:, None]
+    coat = mix(core, fringe, np.clip(edge * (0.55 + 0.35 * sstep(0.2, 0.9, tn)), 0, 1))
+    coat = mix(coat, fringe, (1 - sstep(0.0, 0.25, tn)) * 0.22)                   # the shaft down each feather
+    coat = coat * (0.86 + 0.18 * sstep(-0.4, 0.8, -N[:, 1]))[:, None]
+    col = mix(col, coat, fw)
+    # ---------------- the bare face: round the eyes, the cheeks and forward to the beak; the jaw joint
+    face = (isp("head", "jaw") & skinm) | Mt("lid")
+    f0, f1 = (C(c) for c in V["face"])
+    fcol = mix(f0[None].repeat(n, 0), f1, np.clip(0.5 * F["ID"] + 0.5 * F["m3"], 0, 1))
+    fcol = fcol * (0.88 + 0.12 * sstep(0.0, 0.08, F["F2"] - F["F1"]))[:, None] * wrinkle_shade(T, F, 0.3)[:, None]
+    around = np.zeros(n)
+    for e in EYES:
+        de = np.sqrt((((L - e) * np.array([0.8, 1.0, 0.85])) ** 2).sum(1))
+        around = np.maximum(around, 1 - sstep(1.8, 3.4, de))
+    fcol = mix(fcol, C(V["ring"]), around * 0.55)
+    keep_face = face & (fw < 0.98)
+    col[keep_face] = mix(col[keep_face], fcol[keep_face], (1.0 - fw[keep_face]) * 0.92)
+    # ---------------- the dodo's scaly legs (shins, feet, toes) and the little hand
+    legs = skinm & (has("Shin") | has("Meta") | has("Foot") | has("Toe") | has("Hand") | has("Finger"))
+    lg = C(V["legs"]) * (0.78 + 0.22 * sstep(0.0, 0.07, F["F2"] - F["F1"]))[:, None] * (0.9 + 0.18 * F["ID"])[:, None]
+    col[legs] = mix(col[legs], lg[legs], 0.88)
+    # ---------------- the scutes down the shins and the tail: horn-coloured, worn paler on the keel
+    sc = Mt("scute")
+    if sc.any():
+        onleg = has("legScute")
+        root = np.where(onleg[:, None], C(V["legs"]) * 0.8, col * 0.95)
+        keel = np.where(onleg[:, None], C(V["legs"]) * 1.12, mix(col, C(V["legs"]), 0.35) * 1.08)
+        scol = mix(root, keel, sstep(0.25, 1.0, T["g"])[:, None]) * (0.9 + 0.14 * F["ID"])[:, None]
+        col[sc] = scol[sc]
+    # ---------------- plumes: root to tip, gold-tipped on a share of them; the tail tuft; the head tuft
+    fe = Mt("feather")
+    if fe.any():
+        r0, r1 = (C(c) for c in V["feather"])
+        u = g = T["g"]
+        pc = mix(r0[None].repeat(n, 0), r1, sstep(0.25, 1.0, u) * 0.85)
+        strand = 0.84 + 0.28 * (0.5 + 0.5 * np.sin(L[:, 0] * 8.0 + F["m3"] * 6.0))
+        pc = pc * strand[:, None] * (0.9 + 0.14 * F["ID"])[:, None]
+        pk = (pid * 0.6180339887) % 1.0                                          # one draw per plume
+        gp = (pk < gamt * 1.2)[:, None] * sstep(0.45, 1.0, u)[:, None]
+        pc = mix(pc, gc * (0.8 + 0.25 * F["ID"])[:, None], gp * 0.75)
+        if V.get("tuft"):
+            parents = np.array([G.BYNAME[nm]["parent"] or "" for nm in names])[pid]
+            tf = np.isin(parents, ["tail1", "tail2"])
+            t0, t1c = (C(c) for c in V["tuft"])
+            pc[tf] = mix(t0[None].repeat(tf.sum(), 0), t1c, sstep(0.3, 1.0, u[tf]) * 0.6) * strand[tf][:, None]
+        col[fe] = pc[fe]
+    # ---------------- the wing quills: barred vanes, pale tips, a light shaft
+    fl = Mt("flight") | Mt("shaft")
+    if fl.any():
+        d0, d1, d2 = (C(c) for c in V["flight"])
+        length = np.array([max(c["d"] for c in G.BYNAME[nm]["cubes"]) for nm in pname[fl]])
+        u = np.clip(L[fl, 2] / np.maximum(length, 1.0), 0, 1)
+        barring = sstep(0.55, 0.8, 0.5 + 0.5 * np.sin(u * 16.0 + F["m3"][fl] * 2.0))
+        vcol = mix(d0[None].repeat(fl.sum(), 0), d1, np.clip(0.4 * F["ID"][fl] + 0.3 * u, 0, 1))
+        vcol = mix(vcol, d1, barring * 0.6)                                            # the barring: a wing bar on each quill
+        vcol = mix(vcol, d2, sstep(0.82, 0.98, u) * 0.85)
+        sh = Mt("shaft")[fl]
+        vcol = np.where(sh[:, None], mix(vcol, d2, 0.5), vcol)
+        col[fl] = vcol * (0.9 + 0.12 * F["px"][fl])[:, None]
+    # ---------------- the beak: horn at the base, the swollen tip and the hook in the hook colour; a grain along it
+    bk = Mt("beak")
+    if bk.any():
+        b0, b1 = (C(c) for c in V["beak"])
+        zz = np.where(isp("jaw"), L[:, 2] - 14.0, L[:, 2])
+        zz = np.where(has("tooth"), -30.0, zz)
+        t = sstep(-33.0, -41.0, zz)                                                     # the horn base, the swollen tip
+        bc = mix(b0[None].repeat(n, 0), b1, t)
+        bc = bc * (1.0 - 0.2 * (1.0 - sstep(0.8, 2.2, np.abs(zz + 35.25))))[:, None]      # a darker groove where the tip swells
+        hook = isp("head") & (L[:, 2] < -43.0) & (L[:, 1] > -5.5)
+        bc = np.where(hook[:, None], mix(bc, b1 * 0.82, sstep(-2.0, 7.0, L[:, 1])[:, None]), bc)
+        grain = 0.95 + 0.05 * np.sin(L[:, 1] * 2.6 + F["m3"] * 4.0) + 0.06 * (F["px"] - 0.5)
+        bc = bc * grain[:, None]
+        cere = isp("head") & (zz > -18.0)                                             # the fold where it meets the face
+        bc = np.where(cere[:, None], bc * 0.82, bc)
+        top = sstep(0.4, 0.95, -N[:, 1])
+        bc = bc * (1.0 + 0.08 * top)[:, None]
+        edge_cut = (has("tooth") | (isp("head") & (L[:, 1] > -1.0))) & ~hook
+        bc = np.where(edge_cut[:, None], mix(bc, C((228, 216, 186)), 0.3), bc)
+        col[bk] = bc[bk]
+    return col
+
+
 def paint(T, F, V):
     n = len(T["W"])
     W, N, L, reg, mat, g = T["W"], T["N"], T["L"], T["reg"], T["mat"], T["g"]
@@ -3251,6 +3538,8 @@ def paint(T, F, V):
         col = oviraptor_skin(T, F, V, skin)
     if SPINO or SUCHO:
         col = spinosaurus_sail(T, F, V, col)
+    if SPINOR:
+        col = spinosaurus_sail(T, F, V, col)
     if SUCHO and V.get("feet"):     # Chaos Theory's glossy black feet (and toes)
         fts = np.isin(T["part"], [i for nm, i in PART_INDEX.items() if "Foot" in nm or "Toe" in nm]) & Mt("skin")
         col[fts] = mix(col[fts], C(V["feet"]) * (0.85 + 0.3 * edge[fts])[:, None] * (0.9 + 0.15 * F["ID"][fts])[:, None], 0.88)
@@ -3301,6 +3590,8 @@ def paint(T, F, V):
         col = dread_skin(T, F, V, col)
     if MAMEN:
         col = mamen_skin(T, F, V, col)
+    if ANKYDOC:
+        col = diplo_skin(T, F, V, col)
     if APATO:
         col = apato_skin(T, F, V, col)
     if ANKY:
@@ -3439,6 +3730,8 @@ def paint(T, F, V):
         pl = sc & np.isin(T["part"], [i for nm, i in PART_INDEX.items() if nm.startswith("plate")])
         pc, amt = V["plates"]
         col[pl] = mix(col[pl] * 0.86, C(pc) * (0.88 + 0.18 * F["ID"][pl])[:, None], np.minimum(1.0, (0.35 + 0.65 * sstep(0.15, 0.9, g[pl])) * amt * 1.4))
+    if ANKYDOC:
+        col = ankydoc_skin(T, F, V, col, edge)
     # ---------------- feather tufts: light at the root, darker barred tips, fine filament streaks
     fe = Mt("feather")
     if fe.any():
@@ -3498,19 +3791,110 @@ def paint(T, F, V):
     gl = side & (r <= 1.0) & ~pupil
     # (the eyes() render type adds the colour: a faint eye-shine needs darker colours, not a lower alpha)
     glow[gl, :3] = iris[gl] * (V["eye_glow"] / 255.0 if "eye_glow" in V else 1.0); glow[gl, 3] = V.get("eye_glow", 230)
+    if SPINOR and V.get("lux"):
+        glow = spinor_lux_glow(T, F, V, glow)
 
     if MICRO:
         col = microraptor_skin(T, F, V, col)
+    if RAPHUS:
+        col = raphus_skin(T, F, V, col)
     # ---------------- baked occlusion + grain
     ao = F["ao"]
     if DIST or VREX or INDO or DILO or TEMP or OVI or RAPTOR or BARY or SUCHO or GIGA or SPINO or CARNO or ALLO or CERATO or HERRERA or COMPY or MICRO or GALLI or HYPSI or PACHY or THERI or PTERO or DIMORPH or CERATOPSID or STEGO or MOSA or DUNK or HADRO or SAURO or SAUROPOD or ANKY or MICROCERA or SMILO or DIMETRO:   # the voxel ellipsoids leave thin ledges between slabs: don't let them bake to black lines
         thin = (T["fw"] < 0.6) | (T["fh"] < 0.6)
         ao = np.where(thin | Mt("dome"), np.maximum(ao, np.where(thin, 0.8, 0.45)), ao)
+    if RAPHUS:      # (thin plumes and quills: no black ledges baked between them)
+        thin = (T["fw"] < 0.6) | (T["fh"] < 0.6)
+        ao = np.where(thin, np.maximum(ao, 0.8), ao)
     keep = ey | tt | mo | to | Mt("plate") | (Mt("sail") if DIMETRO else False) | Mt("frill") | Mt("frillrib") | Mt("flight") | Mt("shaft")
     if TEMP or PTERO or DIMORPH:   # the membranes are never in the shade of the body they are baked next to at rest
         ao = np.where(Mt("membrane"), 1.0, ao)
     col = col * np.where(keep, 0.7 + 0.3 * ao, 0.55 + 0.45 * ao)[:, None] * (0.985 + 0.03 * F["px"])[:, None]
     return np.clip(col, 0, 255), glow
+
+def spinor_sail_frac(T):
+    """Spinoraptor: height up the sail (0 at the back .. 1 at the top edge) and up the tail fin, per texel - the same
+    measure spinosaurus_sail paints by; zero off the sail and the fin."""
+    W, L, mat, pid = T["W"], T["L"], T["mat"], T["part"]
+    on = (mat == MATS.index("sail")) | (mat == MATS.index("sailrib"))
+    names = np.array([p["name"] for p in G.PARTS])
+    on_tail = np.char.startswith(names[pid], "tail")
+    Zh = W[:, 2] - 8.0
+    Yh = W[:, 1] + 21.75
+    H = np.array([G.sail_height(z) for z in Zh])
+    frac = np.clip((G.sail_root(Zh) + 1.0 - Yh) / np.maximum(H, 1.0), 0, 1)
+    half = np.zeros(len(W))
+    for i, h in enumerate(G.TAIL_H):
+        half = np.where(names[pid] == f"tail{i + 1}", h / 2.0, half)
+    frac = np.where(on_tail, np.clip((-L[:, 1] - half) / 3.0, 0, 1), frac)
+    return np.where(on, frac, 0.0), on, on_tail
+
+def spinor_stripe_dist(T):
+    """Distance (in band widths) of each texel from the STRIPE polyline (mirrored to both flanks)."""
+    W = T["W"]
+    pts = np.array([wpt(pn, lp) for pn, lp in G.STRIPE])
+    P = np.stack([np.abs(W[:, 0]), W[:, 1], W[:, 2]], 1)
+    ws = np.array(getattr(G, "STRIPE_W", [1.0] * len(pts)), float)
+    dist = np.full(len(W), 99.0)
+    for i, (a, b) in enumerate(zip(pts[:-1], pts[1:])):
+        ab = b - a
+        t = np.clip(((P - a) @ ab) / max(1e-6, ab @ ab), 0, 1)
+        d = np.linalg.norm(P - (a + t[:, None] * ab[None]), axis=1)
+        dist = np.minimum(dist, d / (ws[i] + (ws[i + 1] - ws[i]) * t))
+    return dist
+
+def spinor_lux_glow(T, F, V, glow):
+    """The Lux skin's bioluminescence (Evolution 2's glowing hybrids), into the glow texture (the renderer fades it in
+    at night): the band along the flank, a row of spots along the sail's top edge and the spine tips, the tail fin's
+    edge, and a line of dots over the brow and down the snout."""
+    out = glow.copy()
+    lux = C(V["lux"])
+    N, L = T["N"], T["L"]
+    skinish = np.isin(T["mat"], [MATS.index("skin"), MATS.index("lip")])
+    side = sstep(0.15, 0.5, np.abs(N[:, 0]))
+    dist = spinor_stripe_dist(T)
+    width = (1.55 + 0.9 * (F["m1"] - 0.5)) * V.get("band_width", 1.0)
+    core = (1 - sstep(width * 0.3, width * 0.6, dist + 0.4 * (F["m2"] - 0.5))) * side * skinish
+    dots = (dist < width * 1.6) & (dist > width * 0.75) & (F["ID"] > 0.86) & skinish & (side > 0.3)
+    a = np.maximum(core * 210.0, dots * 170.0)
+    frac, on, on_tail = spinor_sail_frac(T)
+    sr = T["mat"] == MATS.index("sailrib")
+    edge = on & ~on_tail & (frac > 0.72) & ((F["ID"] > 0.55) | sr)
+    fin = on & on_tail & (frac > 0.55) & (F["ID"] > 0.45)
+    a = np.where(edge, np.maximum(a, 200.0 * sstep(0.72, 0.95, frac)), a)
+    a = np.where(fin, np.maximum(a, 150.0), a)
+    hd = (T["part"] == PART_INDEX["head"]) & skinish
+    brow = hd & (np.abs(np.abs(L[:, 0]) - 2.25) < 0.6) & (L[:, 1] < -4.5) & (L[:, 2] > -30.0) & (L[:, 2] < -6.0) \
+        & (np.mod(L[:, 2], 2.5) < 1.0)
+    a = np.where(brow, np.maximum(a, 190.0), a)
+    lit = a > 1.0
+    col = lux[None] * (0.75 + 0.3 * F["ID"])[:, None]
+    # (the eyes() render type adds the colour, its alpha unused: the strength is in the colour; the alpha stays at the
+    # level of painted markings - it only sets how strongly the pictures in the docs show it)
+    keep = out[:, 3] > 0
+    put = lit & ~keep
+    out[put, :3] = np.clip(col[put] * np.minimum(1.0, a[put] / 210.0)[:, None], 0, 255)
+    out[put, 3] = np.minimum(100.0, a[put] * 100.0 / 210.0)
+    return out
+
+def spinor_flush(T, F, V):
+    """The sail display overlay (<variant>_flush.png, drawn translucent over the hide while it shows its sail): blood
+    flushing the sail's skin (the Lux skin: a bright cyan pulse), strongest toward the top edge and in the veins, the
+    spines only faintly; the tail fin a little."""
+    frac, on, on_tail = spinor_sail_frac(T)
+    out = np.zeros((len(T["L"]), 4))
+    if not on.any():
+        return out
+    fl = C(V.get("flush", (236, 96, 40)))
+    vein = 1 - sstep(0.03, 0.14, np.abs(np.sin(frac * 24.0 + F["m3"] * 5.0)))
+    c = fl[None] * (0.85 + 0.2 * F["ID"])[:, None]
+    c = mix(c, fl * 0.7, np.clip(vein * 0.5, 0, 1))
+    out[on, :3] = c[on]
+    a = 255.0 * sstep(0.05, 0.45, frac) * (0.7 + 0.3 * np.clip(vein + sstep(0.85, 1.0, frac), 0, 1))
+    a = np.where(T["mat"] == MATS.index("sailrib"), a * 0.4, a)
+    a = np.where(on_tail, a * 0.6, a)
+    out[on, 3] = a[on]
+    return np.clip(out, 0, 255)
 
 def paint_gold_stripe(T, F, skin, shade, V):
     """The Indoraptor's broken golden stripe: within reach of the STRIPE polyline (left side; |x| for the right),
@@ -3694,6 +4078,10 @@ if __name__ == "__main__":
             render(Image.alpha_composite(im, fl), gl, f"{OUT}/preview_{vn}_flushed.png", yaw=0.9)
         if DIMETRO:      # the sail's warm flush overlay (basking), and a preview with it composited on
             _, fl = to_images(T, col, dimetro_flush(T, F, VARIANTS[vn]))
+            fl.save(f"{OUT}/{vn}_flush.png")
+            render(Image.alpha_composite(im, fl), gl, f"{OUT}/preview_{vn}_flushed.png", yaw=0.9)
+        if SPINOR:       # the sail display's flush overlay, and a preview with it composited on
+            _, fl = to_images(T, col, spinor_flush(T, F, VARIANTS[vn]))
             fl.save(f"{OUT}/{vn}_flush.png")
             render(Image.alpha_composite(im, fl), gl, f"{OUT}/preview_{vn}_flushed.png", yaw=0.9)
         if CORY or EDMONTO:     # the breeding male's crest (comb) display overlay, and a preview with it composited on

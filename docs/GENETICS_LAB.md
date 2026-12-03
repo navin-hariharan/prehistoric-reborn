@@ -6,14 +6,14 @@
 
 # The Genetics Lab
 
-Dinopark's genetics, rebuilt for Prehistoric Reborn: draw blood from living creatures, sequence their DNA, combine and
+The original genetics lab, rebuilt for Prehistoric Reborn: draw blood from living creatures, sequence their DNA, combine and
 hybridize it into dinosaur DNA, grow an embryo, calcify it into an egg and incubate it. There is no world generation
 (no fossils, amber or ores): every dinosaur starts from the DNA of Minecraft animals. The machines need no power; a
 redstone signal pauses one.
 
 <img src="images/lab/machines.png" alt="The seven lab machines" width="100%">
 
-<sub>Dinopark's machine models with the lab's new textures, rendered by `tools/lab_art/tabula.py --preview` (not in-game
+<sub>The lab machine models with their new textures, rendered by `tools/lab_art/tabula.py --preview` (not in-game
 screenshots).</sub>
 
 ## The chain
@@ -36,7 +36,7 @@ Optional, to raise quality (better DNA makes a bigger, stronger, healthier, fast
 | DNA Sequencer (3 lanes) | Blood Sample + a disc of the same creature | the disc, +10-25 % (an empty disc gives a new 2-50 % disc) |
 | DNA Combinator (same block, mode button) | two discs of one creature | one disc, qualities added (max 100 %) |
 
-The times are Dinopark's. Extra copies of a formula's disc in the Hybridizer are allowed (they count towards the
+The times are the original ones. Extra copies of a formula's disc in the Hybridizer are allowed (they count towards the
 average). Nest eggs from bred dinosaurs can go straight into the Incubator (their DNA counts as 100 %).
 
 ## Operator commands
@@ -48,9 +48,10 @@ Permission level 2 (server operators, or single player with cheats on):
 
 ## Formulas
 
-All 49 animals, in three tiers: **stage 1** (26) needs only Minecraft animals; **stage 2** (18) adds
-the DNA of an animal you have hatched (so hatch that one first); the five **hybrids**
-(the film monsters) mix lab animals' DNA - the T. rex's, the Oviraptor's, the Indominus rex's - with Minecraft animals'.
+All 52 animals, in three tiers: **stage 1** (26) needs only Minecraft animals; **stage 2** (18) adds
+the DNA of an animal you have hatched (so hatch that one first); the eight **hybrids**
+(the film and game monsters) mix lab animals' DNA - the T. rex's, the Oviraptor's, the Indominus rex's - with Minecraft
+animals', or two lab animals' (the Spinoraptor and the Ankylodocus).
 
 | Stage | Creature | DNA (any quality) |
 |---|---|---|
@@ -103,6 +104,9 @@ the DNA of an animal you have hatched (so hatch that one first); the five **hybr
 | Hybrid | Scorpios rex | T. rex + Spider + Cave Spider |
 | Hybrid | Distortus rex | T. rex + Spider + Ravager |
 | Hybrid | Mutadon | Oviraptor + Phantom + Bat |
+| Hybrid | Raphus rex | T. rex + Chicken |
+| Hybrid · two lab animals | Spinoraptor | Spinosaurus + Velociraptor |
+| Hybrid | Ankylodocus | Ankylosaurus + Diplodocus |
 
 The discs in the Hybridizer must be the formula's creatures and no others (extra copies of one are fine). The table lives in
 `src/main/java/com/prehistoricreborn/genetics/HybridFormulas.java`; `tools/lab_art/check.py` checks that every
@@ -110,7 +114,7 @@ formula can be reached in order.
 
 ## Genes
 
-Every animal carries Dinopark's genes (`genetics/DinosaurGenes.java`):
+Every animal carries genes (`genetics/DinosaurGenes.java`):
 
 - **Size, damage, health and speed** multipliers: size 0.8-1.2; damage and health 0.8-1.2 scaled with size; speed
   0.8-1.0, slower for big ones. Lab hatchlings roll them by DNA quality: the higher the quality, the closer to the top
@@ -122,14 +126,14 @@ Every animal carries Dinopark's genes (`genetics/DinosaurGenes.java`):
 - **New animals** (lab hatchlings, spawn eggs, and wild spawns a datapack adds) roll fresh values. Animals from older saves get genes
   when they are next loaded.
 - **Genetic code and DNA quality** go with the DNA from the blood sample to the hatchling (a sample of one of your
-  dinosaurs carries its code). The DNA items' tooltips show species, quality, code and sex, as in Dinopark.
+  dinosaurs carries its code). The DNA items' tooltips show species, quality, code and sex.
 - **Wild:** every hatchling is wild, lab-grown or not, and nobody owns it: a hunter hunts like any other, its maker
   included. To own one, tame it: the six small pets (Oviraptor, Compsognathus, Microraptor, Protoceratops,
   Hypsilophodon, Microceratus) by hand-feeding their favourite food, the Pteranodon by hatching it yourself or with
   fish. A Velociraptor imprints on the player beside it when it hatches (partly tame), and the plant-eaters' calves
   imprint on whoever hatches or first feeds them (they follow you, but nobody owns them).
 
-Two Dinopark bugs are fixed: offspring codes copied one letter thirty times, and health mutations were capped at the
+Two bugs of the original are fixed: offspring codes copied one letter thirty times, and health mutations were capped at the
 speed limit.
 
 ## Sexes
@@ -170,11 +174,11 @@ comparators (Incubator). JEI shows every recipe, every machine step and every fo
 
 ## Art, sound and tools
 
-- **Machine models:** Dinopark's own (its Tabula files, kept in `tools/lab_art/dinopark_models/`), shape for shape.
+- **Machine models:** the original lab machine models (their Tabula files, kept in `tools/lab_art/lab_models/`), shape for shape.
   `tools/lab_art/tabula.py` turns them into Java model code (`client/lab/LabMachineModels.java`, so their free
-  rotations survive) that `LabMachineRenderer` draws in the world and in the inventory. The incubator keeps Dinopark's
+  rotations survive) that `LabMachineRenderer` draws in the world and in the inventory. The incubator keeps the original's
   height (about 2.5 blocks) but takes up one block.
-- **Machine textures:** new. Each cube is painted from scratch at its place in Dinopark's UV layout, in brass, copper,
+- **Machine textures:** new. Each cube is painted from scratch at its place in the original UV layout, in brass, copper,
   iron, oak, glass, parchment readouts and ivory keys (white parts became brass, grey iron, blue oak, orange copper);
   no pixel of the old textures is used.
 - **Animations** (`tools/lab_art/machine_anim.py`): while a machine works, the extractor's glass lid lifts over its
@@ -188,13 +192,13 @@ comparators (Incubator). JEI shows every recipe, every machine step and every fo
 
 <img src="images/lab/animations.png" alt="The machines mid-motion" width="100%">
 
-- **Sounds:** Dinopark's machines had none, so the lab keeps its own synthesised ones (`tools/sound_tools/lab_sounds.py`).
+- **Sounds:** the original machines had none, so the lab keeps its own synthesised ones (`tools/sound_tools/lab_sounds.py`).
 - **Menus** (`tools/lab_art/menus.py`, laid out by `tools/lab_art/layout.py`): a jungle research station's - dark
   olive steel, a jungle-green title bar over hazard stripes, sunken slots (amber rims for outputs, straw rims for the
   incubator's eggs), amber progress arrows and a green status screen that shows the time left, what to put in, or
   what is wrong. Empty slots show a faint outline of what goes in. The Combinator / Hybridizer switches with the
   button in its title bar.
-- **Item icons** (`tools/lab_art/icons.py`): 32 x 32 pixel art, shaded and outlined; the Petri Dish is Dinopark's own.
+- **Item icons** (`tools/lab_art/icons.py`): 32 x 32 pixel art, shaded and outlined; the Petri Dish is the original texture.
 - The JEI panel and the handbook art are the lab's own.
 
 Regenerate with:
@@ -203,7 +207,7 @@ Regenerate with:
 python tools/lab_art/layout.py      # menu layout -> LabLayouts.java
 python tools/lab_art/menus.py       # menu art (after icons.py: the slot outlines come from the icons)
 python tools/lab_art/icons.py       # lab item icons
-python tools/lab_art/tabula.py      # Dinopark models -> Java (with machine_anim.py's motions), textures, blockstates
+python tools/lab_art/tabula.py      # lab machine models -> Java (with machine_anim.py's motions), textures, blockstates
 python tools/lab_art/items3d.py     # the handbook's 3D model (textures: handbook_art.py; preview: render_model.py)
 python tools/lab_art/handbook_preview.py --out DIR   # render + check every handbook page
 python tools/lab_art/gui.py         # JEI panel, handbook art

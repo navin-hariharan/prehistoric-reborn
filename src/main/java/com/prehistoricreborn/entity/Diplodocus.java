@@ -691,7 +691,7 @@ public class Diplodocus extends SauropodDinosaur {
         return IndominusRex.checkIndominusSpawnRules(type, level, spawnType, pos, random);
     }
 
-    // =========================================================================== sounds (Dinopark's Diplodocus)
+    // =========================================================================== sounds (the Diplodocus recordings)
 
     @Override
     protected SoundEvent callSound() {

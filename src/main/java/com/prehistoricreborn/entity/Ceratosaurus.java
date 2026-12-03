@@ -791,7 +791,7 @@ public class Ceratosaurus extends IndominusRex {
         this.lurkCooldown = tag.getInt("CeratoLurkCooldown");
     }
 
-    // =========================================================================== sounds (Dinopark's Ceratosaurus)
+    // =========================================================================== sounds (the Ceratosaurus recordings)
 
     @Override
     @Nullable
