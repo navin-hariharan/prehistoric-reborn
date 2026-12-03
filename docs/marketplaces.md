@@ -110,7 +110,7 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 
 ## Roadmap
 
-49 of 83 planned animals are in - see the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md).
+49 of 125 planned animals are in - see the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md).
 
 *Unofficial fan-made mod. Not affiliated with Universal Pictures, Amblin Entertainment or the Jurassic World / King Kong franchises.*
 Modrinth description
@@ -508,4 +508,4 @@ Every animal has its own model, skins, sounds and behaviour, and they all share 
 
 ## 🗺️ Roadmap
 
-49 of 83 planned animals are in - see the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md).
+49 of 125 planned animals are in - see the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md).

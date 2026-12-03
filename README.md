@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=for-the-badge" alt="Minecraft 1.21.1">
 <img src="https://img.shields.io/badge/NeoForge-21.1.1%2B-e04e14?style=for-the-badge" alt="NeoForge 21.1.1+">
 <img src="https://img.shields.io/badge/Java-21-b07219?style=for-the-badge" alt="Java 21">
-<a href="docs/Dinosaurs-list.md"><img src="https://img.shields.io/badge/animals-49%20of%2083-f0a500?style=for-the-badge" alt="49 of 83 planned animals"></a>
+<a href="docs/Dinosaurs-list.md"><img src="https://img.shields.io/badge/animals-49%20of%20125-f0a500?style=for-the-badge" alt="49 of 125 planned animals"></a>
 
 <img src="docs/images/lineup.png" alt="All 49 animals side by side at their true in-game sizes" width="100%">
 
@@ -378,7 +378,7 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 </tr>
 </table>
 
-More pictures of every animal (side, front, head and every skin) are in [`docs/`](docs/README.md). The full plan of 83 animals is in the [roadmap](docs/Dinosaurs-list.md).
+More pictures of every animal (side, front, head and every skin) are in [`docs/`](docs/README.md). The full plan of 125 animals is in the [roadmap](docs/Dinosaurs-list.md).
 
 ## In motion
 
@@ -3426,7 +3426,7 @@ Changing the geometry changes the UV layout, so always regenerate the textures a
 | [`docs/README.md`](docs/README.md) | The pictures of every animal and how to re-render them |
 | [`docs/GENETICS_LAB.md`](docs/GENETICS_LAB.md) | The genetics lab: the machines, every formula, genes and sexes |
 | [`tools/sound_library/README.md`](tools/sound_library/README.md) | The sound library the animals' voices are made from |
-| [`docs/Dinosaurs-list.md`](docs/Dinosaurs-list.md) | The roadmap: all 83 planned animals (generated) |
+| [`docs/Dinosaurs-list.md`](docs/Dinosaurs-list.md) | The roadmap: all 125 planned animals (generated) |
 | [`docs/branding/`](docs/branding) | The logo, every icon size, the banner, the Dilophosaurus emblem, the wordmark and the GitHub social preview (see [`docs/README.md`](docs/README.md#branding)) |
 | [`LICENSE.md`](LICENSE.md) | Licence, third-party notices and the full LGPL-3.0 / GPL-3.0 texts |
 | [`.github/workflows/`](.github/workflows) | The build check and the automatic release |

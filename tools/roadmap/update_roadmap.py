@@ -20,25 +20,43 @@ LAB = [  # (name, first seen in)
     ('Mutadon', '*Jurassic World Rebirth* (2025)'),
     ('Scorpios rex', '*Jurassic World: Camp Cretaceous* (2020)'),
     ('Vastatosaurus rex (V-Rex)', '*King Kong* (2005)'),
+    ('Ankylodocus', '*Jurassic World: The Game* (2015)'),
+    ('Raphusrex', '*Source to confirm*'),
+    ('Spinoraptor', '*Jurassic World Evolution* (2018)'),
 ]
-HERBIVORES = ['Alamosaurus', 'Amargasaurus', 'Ankylosaurus', 'Apatosaurus', 'Aquilops', 'Brachiosaurus', 'Brontosaurus',
-              'Camarasaurus', 'Corythosaurus', 'Diplodocus', 'Dreadnoughtus', 'Edmontosaurus', 'Heterodontosaurus',
-              'Hypsilophodon', 'Iguanodon', 'Kentrosaurus', 'Lambeosaurus', 'Lesothosaurus', 'Mamenchisaurus', 'Microceratus',
-              'Nasutoceratops', 'Nigersaurus', 'Ouranosaurus', 'Pachycephalosaurus', 'Pachyrhinosaurus',
-              'Parasaurolophus', 'Plateosaurus', 'Protoceratops', 'Shunosaurus', 'Sinoceratops', 'Stegosaurus',
-              'Styracosaurus', 'Stygimoloch', 'Therizinosaurus', 'Titanosaurus', 'Torosaurus', 'Triceratops']
+HERBIVORES = ['Alamosaurus', 'Amargasaurus', 'Ankylosaurus', 'Apatosaurus', 'Aquilops', 'Brachiosaurus',
+              'Brontosaurus', 'Camarasaurus', 'Chasmosaurus', 'Chilesaurus', 'Corythosaurus', 'Diplodocus',
+              'Dreadnoughtus', 'Edmontosaurus', 'Heterodontosaurus', 'Hypsilophodon', 'Iguanodon', 'Kentrosaurus',
+              'Lambeosaurus', 'Leaellynasaura', 'Lesothosaurus', 'Maiasaura', 'Mamenchisaurus', 'Microceratus',
+              'Mussaurus', 'Nasutoceratops', 'Nigersaurus', 'Othnielia', 'Ouranosaurus', 'Pachycephalosaurus',
+              'Pachyrhinosaurus', 'Parasaurolophus', 'Patagotitan', 'Plateosaurus', 'Protoceratops', 'Shunosaurus',
+              'Sinoceratops', 'Stegosaurus', 'Stygimoloch', 'Styracosaurus', 'Therizinosaurus', 'Titanosaurus',
+              'Torosaurus', 'Triceratops', 'Vectipelta']
 # (added to the original lists at the user's request, as small pets: Microraptor (carnivore), Hypsilophodon (herbivore))
-CARNIVORES = ['Abelisaurus', 'Allosaurus', 'Atrociraptor', 'Baryonyx', 'Becklespinax', 'Carnotaurus', 'Ceratosaurus',
-              'Compsognathus', 'Dilophosaurus', 'Elaphrosaurus', 'Giganotosaurus', 'Herrerasaurus', 'Megalosaurus',
-              'Microraptor', 'Monolophosaurus', 'Moros intrepidus', 'Pyroraptor', 'Segisaurus', 'Spinosaurus', 'Stenonychosaurus',
-              'Suchomimus', 'Tarbosaurus', 'Tyrannosaurus rex', 'Utahraptor', 'Velociraptor']
-OMNIVORES = ['Gallimimus', 'Oviraptor']
+# (added from tools/sound_library at the user's request: every animal with sounds there that is not in the mod yet)
+CARNIVORES = ['Abelisaurus', 'Achillobator', 'Allosaurus', 'Alvarezsaurus', 'Atrociraptor', 'Baryonyx',
+              'Becklespinax', 'Carcharodontosaurus', 'Carnotaurus', 'Ceratosaurus', 'Coelurus', 'Compsognathus',
+              'Dilophosaurus', 'Elaphrosaurus', 'Giganotosaurus', 'Guanlong', 'Herrerasaurus', 'Majungasaurus',
+              'Megalosaurus', 'Metriacanthosaurus', 'Microraptor', 'Monolophosaurus', 'Moros intrepidus',
+              'Proceratosaurus', 'Pyroraptor', 'Rugops', 'Segisaurus', 'Spinosaurus', 'Stenonychosaurus',
+              'Suchomimus', 'Tarbosaurus', 'Troodon', 'Tyrannosaurus rex', 'Utahraptor', 'Velociraptor']
+OMNIVORES = ['Gallimimus', 'Ornithomimus', 'Oviraptor']
 OTHERS = [  # (name, group)
-    ('Dimorphodon', '🪽 Flying reptile'), ('Dimetrodon', '🦎 Synapsid'), ('Dunkleosteus', '🐟 Prehistoric fish'),
-    ('Ichthyosaurus', '🌊 Marine reptile'), ('Liopleurodon', '🌊 Marine reptile'), ('Lystrosaurus', '🦎 Synapsid'),
-    ('Mosasaurus', '🌊 Marine reptile'), ('Nothosaurus', '🌊 Marine reptile'), ('Plesiosaurus', '🌊 Marine reptile'),
-    ('Pteranodon', '🪽 Flying reptile'), ('Pterodactylus', '🪽 Flying reptile'), ('Quetzalcoatlus', '🪽 Flying reptile'),
-    ('Smilodon', '🐾 Prehistoric mammal'),
+    ('Arsinoitherium', '🐾 Prehistoric mammal'), ('Beelzebufo', '🐸 Prehistoric amphibian'),
+    ('Cearadactylus', '🪽 Flying reptile'), ('Deinosuchus', '🐊 Crocodile relative'),
+    ('Deinotherium', '🐾 Prehistoric mammal'), ('Dimetrodon', '🦎 Synapsid'), ('Dimorphodon', '🪽 Flying reptile'),
+    ('Dodo', '🪶 Prehistoric bird'), ('Dunkleosteus', '🐟 Prehistoric fish'),
+    ('Elasmotherium', '🐾 Prehistoric mammal'), ('Hyaenodon', '🐾 Prehistoric mammal'),
+    ('Ichthyosaurus', '🌊 Marine reptile'), ('Kairuku', '🪶 Prehistoric bird'),
+    ('Leptictidium', '🐾 Prehistoric mammal'), ('Liopleurodon', '🌊 Marine reptile'),
+    ('Livyatan', '🐋 Prehistoric whale'), ('Ludodactylus', '🪽 Flying reptile'), ('Lystrosaurus', '🦎 Synapsid'),
+    ('Mammoth', '🐾 Prehistoric mammal'), ('Megatherium', '🐾 Prehistoric mammal'),
+    ('Moganopterus', '🪽 Flying reptile'), ('Mosasaurus', '🌊 Marine reptile'), ('Nothosaurus', '🌊 Marine reptile'),
+    ('Paraceratherium', '🐾 Prehistoric mammal'), ('Plesiosaurus', '🌊 Marine reptile'),
+    ('Postosuchus', '🐊 Crocodile relative'), ('Pteranodon', '🪽 Flying reptile'),
+    ('Pterodactylus', '🪽 Flying reptile'), ('Quetzalcoatlus', '🪽 Flying reptile'),
+    ('Smilodon', '🐾 Prehistoric mammal'), ('Titanis', '🪶 Prehistoric bird'), ('Tropeognathus', '🪽 Flying reptile'),
+    ('Zhenyuanopterus', '🪽 Flying reptile'),
 ]
 # one-line highlights under each animal's picture card (an added animal without one gets a plain card)
 HIGHLIGHTS = {

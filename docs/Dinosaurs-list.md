@@ -7,8 +7,8 @@
 
 **Every dinosaur and prehistoric animal planned for the mod, and how far along each one is.**
 
-![Added](https://img.shields.io/badge/added-49%20of%2083-2ea44f?style=for-the-badge)
-![Progress](https://img.shields.io/badge/progress-59%25-f0a500?style=for-the-badge)
+![Added](https://img.shields.io/badge/added-49%20of%20125-2ea44f?style=for-the-badge)
+![Progress](https://img.shields.io/badge/progress-39%25-f0a500?style=for-the-badge)
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=for-the-badge)
 ![NeoForge](https://img.shields.io/badge/NeoForge-21.1-e04e14?style=for-the-badge)
 
@@ -24,12 +24,12 @@
 
 | Category | Added | Total | Progress |
 |:--|:--:|:--:|:--|
-| 🧬 Lab-made (hybrids / genetically engineered) | 6 | 6 | `██████████` 100% |
-| 🌿 Herbivores | 21 | 37 | `█████░░░░░` 57% |
-| 🥩 Carnivores | 13 | 25 | `█████░░░░░` 52% |
-| 🍖 Omnivores | 2 | 2 | `██████████` 100% |
-| 🌊 Prehistoric creatures (not dinosaurs) | 7 | 13 | `█████░░░░░` 54% |
-| **Total** | **49** | **83** | `█████░░░░░` **59%** |
+| 🧬 Lab-made (hybrids / genetically engineered) | 6 | 9 | `██████░░░░` 67% |
+| 🌿 Herbivores | 21 | 45 | `████░░░░░░` 47% |
+| 🥩 Carnivores | 13 | 35 | `███░░░░░░░` 37% |
+| 🍖 Omnivores | 2 | 3 | `██████░░░░` 67% |
+| 🌊 Prehistoric creatures (not dinosaurs) | 7 | 33 | `██░░░░░░░░` 21% |
+| **Total** | **49** | **125** | `███░░░░░░░` **39%** |
 
 **Legend:** ✅ Added (crossed out in the lists below) · ⬜ Pending
 
@@ -292,14 +292,14 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
-<p><img src="images/dimorphodon/card.png" alt="Dimorphodon" width="100%"></p>
-<p><b>Dimorphodon</b></p>
-<p><sub>Climbs trees and cliffs · short flights · swarms · guards its nest</sub></p>
-</td>
-<td align="center" valign="top" width="50%">
 <p><img src="images/dimetrodon/card.png" alt="Dimetrodon" width="100%"></p>
 <p><b>Dimetrodon</b></p>
 <p><sub>Sail-backed synapsid · basks to warm up · slow when cold · bank ambush</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/dimorphodon/card.png" alt="Dimorphodon" width="100%"></p>
+<p><b>Dimorphodon</b></p>
+<p><sub>Climbs trees and cliffs · short flights · swarms · guards its nest</sub></p>
 </td>
 </tr>
 <tr>
@@ -350,6 +350,9 @@ Animations, skins and close-ups for each animal are in [`images/`](images/).
 | 4 | ~~Mutadon~~ | *Jurassic World Rebirth* (2025) | ✅ |
 | 5 | ~~Scorpios rex~~ | *Jurassic World: Camp Cretaceous* (2020) | ✅ |
 | 6 | ~~Vastatosaurus rex (V-Rex)~~ | *King Kong* (2005) | ✅ |
+| 7 | Ankylodocus | *Jurassic World: The Game* (2015) | ⬜ |
+| 8 | Raphusrex | *Source to confirm* | ⬜ |
+| 9 | Spinoraptor | *Jurassic World Evolution* (2018) | ⬜ |
 
 ---
 
@@ -359,50 +362,60 @@ Animations, skins and close-ups for each animal are in [`images/`](images/).
 
 | # | Animal | Status | | # | Animal | Status |
 |:--:|:--|:--:|:--:|:--:|:--|:--:|
-| 1 | Alamosaurus | ⬜ | | 20 | ~~Microceratus~~ | ✅ |
-| 2 | Amargasaurus | ⬜ | | 21 | Nasutoceratops | ⬜ |
-| 3 | ~~Ankylosaurus~~ | ✅ | | 22 | ~~Nigersaurus~~ | ✅ |
-| 4 | ~~Apatosaurus~~ | ✅ | | 23 | Ouranosaurus | ⬜ |
-| 5 | Aquilops | ⬜ | | 24 | ~~Pachycephalosaurus~~ | ✅ |
-| 6 | ~~Brachiosaurus~~ | ✅ | | 25 | Pachyrhinosaurus | ⬜ |
-| 7 | Brontosaurus | ⬜ | | 26 | ~~Parasaurolophus~~ | ✅ |
-| 8 | ~~Camarasaurus~~ | ✅ | | 27 | Plateosaurus | ⬜ |
-| 9 | ~~Corythosaurus~~ | ✅ | | 28 | ~~Protoceratops~~ | ✅ |
-| 10 | ~~Diplodocus~~ | ✅ | | 29 | Shunosaurus | ⬜ |
-| 11 | ~~Dreadnoughtus~~ | ✅ | | 30 | ~~Sinoceratops~~ | ✅ |
-| 12 | ~~Edmontosaurus~~ | ✅ | | 31 | ~~Stegosaurus~~ | ✅ |
-| 13 | Heterodontosaurus | ⬜ | | 32 | ~~Styracosaurus~~ | ✅ |
-| 14 | ~~Hypsilophodon~~ | ✅ | | 33 | Stygimoloch | ⬜ |
-| 15 | Iguanodon | ⬜ | | 34 | ~~Therizinosaurus~~ | ✅ |
-| 16 | Kentrosaurus | ⬜ | | 35 | Titanosaurus | ⬜ |
-| 17 | ~~Lambeosaurus~~ | ✅ | | 36 | Torosaurus | ⬜ |
-| 18 | Lesothosaurus | ⬜ | | 37 | ~~Triceratops~~ | ✅ |
-| 19 | ~~Mamenchisaurus~~ | ✅ | | | | |
+| 1 | Alamosaurus | ⬜ | | 24 | ~~Microceratus~~ | ✅ |
+| 2 | Amargasaurus | ⬜ | | 25 | Mussaurus | ⬜ |
+| 3 | ~~Ankylosaurus~~ | ✅ | | 26 | Nasutoceratops | ⬜ |
+| 4 | ~~Apatosaurus~~ | ✅ | | 27 | ~~Nigersaurus~~ | ✅ |
+| 5 | Aquilops | ⬜ | | 28 | Othnielia | ⬜ |
+| 6 | ~~Brachiosaurus~~ | ✅ | | 29 | Ouranosaurus | ⬜ |
+| 7 | Brontosaurus | ⬜ | | 30 | ~~Pachycephalosaurus~~ | ✅ |
+| 8 | ~~Camarasaurus~~ | ✅ | | 31 | Pachyrhinosaurus | ⬜ |
+| 9 | Chasmosaurus | ⬜ | | 32 | ~~Parasaurolophus~~ | ✅ |
+| 10 | Chilesaurus | ⬜ | | 33 | Patagotitan | ⬜ |
+| 11 | ~~Corythosaurus~~ | ✅ | | 34 | Plateosaurus | ⬜ |
+| 12 | ~~Diplodocus~~ | ✅ | | 35 | ~~Protoceratops~~ | ✅ |
+| 13 | ~~Dreadnoughtus~~ | ✅ | | 36 | Shunosaurus | ⬜ |
+| 14 | ~~Edmontosaurus~~ | ✅ | | 37 | ~~Sinoceratops~~ | ✅ |
+| 15 | Heterodontosaurus | ⬜ | | 38 | ~~Stegosaurus~~ | ✅ |
+| 16 | ~~Hypsilophodon~~ | ✅ | | 39 | Stygimoloch | ⬜ |
+| 17 | Iguanodon | ⬜ | | 40 | ~~Styracosaurus~~ | ✅ |
+| 18 | Kentrosaurus | ⬜ | | 41 | ~~Therizinosaurus~~ | ✅ |
+| 19 | ~~Lambeosaurus~~ | ✅ | | 42 | Titanosaurus | ⬜ |
+| 20 | Leaellynasaura | ⬜ | | 43 | Torosaurus | ⬜ |
+| 21 | Lesothosaurus | ⬜ | | 44 | ~~Triceratops~~ | ✅ |
+| 22 | Maiasaura | ⬜ | | 45 | Vectipelta | ⬜ |
+| 23 | ~~Mamenchisaurus~~ | ✅ | | | | |
 
 ### 🥩 Carnivores
 
 | # | Animal | Status | | # | Animal | Status |
 |:--:|:--|:--:|:--:|:--:|:--|:--:|
-| 1 | Abelisaurus | ⬜ | | 14 | ~~Microraptor~~ | ✅ |
-| 2 | ~~Allosaurus~~ | ✅ | | 15 | Monolophosaurus | ⬜ |
-| 3 | Atrociraptor | ⬜ | | 16 | Moros intrepidus | ⬜ |
-| 4 | ~~Baryonyx~~ | ✅ | | 17 | Pyroraptor | ⬜ |
-| 5 | Becklespinax | ⬜ | | 18 | Segisaurus | ⬜ |
-| 6 | ~~Carnotaurus~~ | ✅ | | 19 | ~~Spinosaurus~~ | ✅ |
-| 7 | ~~Ceratosaurus~~ | ✅ | | 20 | Stenonychosaurus | ⬜ |
-| 8 | ~~Compsognathus~~ | ✅ | | 21 | ~~Suchomimus~~ | ✅ |
-| 9 | ~~Dilophosaurus~~ | ✅ | | 22 | Tarbosaurus | ⬜ |
-| 10 | Elaphrosaurus | ⬜ | | 23 | ~~Tyrannosaurus rex~~ | ✅ |
-| 11 | ~~Giganotosaurus~~ | ✅ | | 24 | Utahraptor | ⬜ |
-| 12 | ~~Herrerasaurus~~ | ✅ | | 25 | ~~Velociraptor~~ | ✅ |
-| 13 | Megalosaurus | ⬜ | | | | |
+| 1 | Abelisaurus | ⬜ | | 19 | Megalosaurus | ⬜ |
+| 2 | Achillobator | ⬜ | | 20 | Metriacanthosaurus | ⬜ |
+| 3 | ~~Allosaurus~~ | ✅ | | 21 | ~~Microraptor~~ | ✅ |
+| 4 | Alvarezsaurus | ⬜ | | 22 | Monolophosaurus | ⬜ |
+| 5 | Atrociraptor | ⬜ | | 23 | Moros intrepidus | ⬜ |
+| 6 | ~~Baryonyx~~ | ✅ | | 24 | Proceratosaurus | ⬜ |
+| 7 | Becklespinax | ⬜ | | 25 | Pyroraptor | ⬜ |
+| 8 | Carcharodontosaurus | ⬜ | | 26 | Rugops | ⬜ |
+| 9 | ~~Carnotaurus~~ | ✅ | | 27 | Segisaurus | ⬜ |
+| 10 | ~~Ceratosaurus~~ | ✅ | | 28 | ~~Spinosaurus~~ | ✅ |
+| 11 | Coelurus | ⬜ | | 29 | Stenonychosaurus | ⬜ |
+| 12 | ~~Compsognathus~~ | ✅ | | 30 | ~~Suchomimus~~ | ✅ |
+| 13 | ~~Dilophosaurus~~ | ✅ | | 31 | Tarbosaurus | ⬜ |
+| 14 | Elaphrosaurus | ⬜ | | 32 | Troodon | ⬜ |
+| 15 | ~~Giganotosaurus~~ | ✅ | | 33 | ~~Tyrannosaurus rex~~ | ✅ |
+| 16 | Guanlong | ⬜ | | 34 | Utahraptor | ⬜ |
+| 17 | ~~Herrerasaurus~~ | ✅ | | 35 | ~~Velociraptor~~ | ✅ |
+| 18 | Majungasaurus | ⬜ | | | | |
 
 ### 🍖 Omnivores
 
 | # | Animal | Status |
 |:--:|:--|:--:|
 | 1 | ~~Gallimimus~~ | ✅ |
-| 2 | ~~Oviraptor~~ | ✅ |
+| 2 | Ornithomimus | ⬜ |
+| 3 | ~~Oviraptor~~ | ✅ |
 
 ---
 
@@ -410,16 +423,36 @@ Animations, skins and close-ups for each animal are in [`images/`](images/).
 
 | # | Animal | Group | Status |
 |:--:|:--|:--|:--:|
-| 1 | ~~Dimorphodon~~ | 🪽 Flying reptile | ✅ |
-| 2 | ~~Dimetrodon~~ | 🦎 Synapsid | ✅ |
-| 3 | ~~Dunkleosteus~~ | 🐟 Prehistoric fish | ✅ |
-| 4 | Ichthyosaurus | 🌊 Marine reptile | ⬜ |
-| 5 | Liopleurodon | 🌊 Marine reptile | ⬜ |
-| 6 | Lystrosaurus | 🦎 Synapsid | ⬜ |
-| 7 | ~~Mosasaurus~~ | 🌊 Marine reptile | ✅ |
-| 8 | Nothosaurus | 🌊 Marine reptile | ⬜ |
-| 9 | Plesiosaurus | 🌊 Marine reptile | ⬜ |
-| 10 | ~~Pteranodon~~ | 🪽 Flying reptile | ✅ |
-| 11 | Pterodactylus | 🪽 Flying reptile | ⬜ |
-| 12 | ~~Quetzalcoatlus~~ | 🪽 Flying reptile | ✅ |
-| 13 | ~~Smilodon~~ | 🐾 Prehistoric mammal | ✅ |
+| 1 | Arsinoitherium | 🐾 Prehistoric mammal | ⬜ |
+| 2 | Beelzebufo | 🐸 Prehistoric amphibian | ⬜ |
+| 3 | Cearadactylus | 🪽 Flying reptile | ⬜ |
+| 4 | Deinosuchus | 🐊 Crocodile relative | ⬜ |
+| 5 | Deinotherium | 🐾 Prehistoric mammal | ⬜ |
+| 6 | ~~Dimetrodon~~ | 🦎 Synapsid | ✅ |
+| 7 | ~~Dimorphodon~~ | 🪽 Flying reptile | ✅ |
+| 8 | Dodo | 🪶 Prehistoric bird | ⬜ |
+| 9 | ~~Dunkleosteus~~ | 🐟 Prehistoric fish | ✅ |
+| 10 | Elasmotherium | 🐾 Prehistoric mammal | ⬜ |
+| 11 | Hyaenodon | 🐾 Prehistoric mammal | ⬜ |
+| 12 | Ichthyosaurus | 🌊 Marine reptile | ⬜ |
+| 13 | Kairuku | 🪶 Prehistoric bird | ⬜ |
+| 14 | Leptictidium | 🐾 Prehistoric mammal | ⬜ |
+| 15 | Liopleurodon | 🌊 Marine reptile | ⬜ |
+| 16 | Livyatan | 🐋 Prehistoric whale | ⬜ |
+| 17 | Ludodactylus | 🪽 Flying reptile | ⬜ |
+| 18 | Lystrosaurus | 🦎 Synapsid | ⬜ |
+| 19 | Mammoth | 🐾 Prehistoric mammal | ⬜ |
+| 20 | Megatherium | 🐾 Prehistoric mammal | ⬜ |
+| 21 | Moganopterus | 🪽 Flying reptile | ⬜ |
+| 22 | ~~Mosasaurus~~ | 🌊 Marine reptile | ✅ |
+| 23 | Nothosaurus | 🌊 Marine reptile | ⬜ |
+| 24 | Paraceratherium | 🐾 Prehistoric mammal | ⬜ |
+| 25 | Plesiosaurus | 🌊 Marine reptile | ⬜ |
+| 26 | Postosuchus | 🐊 Crocodile relative | ⬜ |
+| 27 | ~~Pteranodon~~ | 🪽 Flying reptile | ✅ |
+| 28 | Pterodactylus | 🪽 Flying reptile | ⬜ |
+| 29 | ~~Quetzalcoatlus~~ | 🪽 Flying reptile | ✅ |
+| 30 | ~~Smilodon~~ | 🐾 Prehistoric mammal | ✅ |
+| 31 | Titanis | 🪶 Prehistoric bird | ⬜ |
+| 32 | Tropeognathus | 🪽 Flying reptile | ⬜ |
+| 33 | Zhenyuanopterus | 🪽 Flying reptile | ⬜ |
