@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "hatch=0": {
+      "model": "prehistoricreborn:block/compsognathus_egg"
+    },
+    "hatch=1": {
+      "model": "prehistoricreborn:block/compsognathus_egg_hatch1"
+    },
+    "hatch=2": {
+      "model": "prehistoricreborn:block/compsognathus_egg_hatch2"
+    }
+  }
+}

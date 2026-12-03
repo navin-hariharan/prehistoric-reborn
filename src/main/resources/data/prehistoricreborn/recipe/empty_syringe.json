@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " N ",
+    " T ",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "T": {
+      "item": "prehistoricreborn:empty_test_tube"
+    }
+  },
+  "result": {
+    "id": "prehistoricreborn:empty_syringe",
+    "count": 1
+  }
+}

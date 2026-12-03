@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "prehistoricreborn:blocks/embryonic_machine",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricreborn:embryonic_machine"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

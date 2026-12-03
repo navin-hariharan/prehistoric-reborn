@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "prehistoricreborn:dna_extractor",
+    "prehistoricreborn:dna_sequencer",
+    "prehistoricreborn:dna_combinator_hybridizer",
+    "prehistoricreborn:dna_synthesizer",
+    "prehistoricreborn:embryonic_machine",
+    "prehistoricreborn:embryo_calcification_machine",
+    "prehistoricreborn:incubator"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "prehistoricreborn:blocks/embryo_calcification_machine",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricreborn:embryo_calcification_machine"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

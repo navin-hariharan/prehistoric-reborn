@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "prehistoricreborn:blocks/incubator",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricreborn:incubator"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

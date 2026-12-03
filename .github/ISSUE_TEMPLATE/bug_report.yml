@@ -1,0 +1,116 @@
+name: 🐞 Bug report
+description: Something in Prehistoric Reborn isn't working right
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <img src="https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/branding/banner.png" alt="Prehistoric Reborn" width="100%">
+
+        Thanks for helping make the mod better! Please fill in as much as you can.
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+      description: From the jar name or the in-game mod list, e.g. 1.0.0
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: neoforge
+    attributes:
+      label: NeoForge version
+      placeholder: 21.1.xx
+    validations:
+      required: true
+  - type: dropdown
+    id: animal
+    attributes:
+      label: Which animal or feature?
+      options:
+        - Indominus rex
+        - Scorpios rex
+        - Distortus rex
+        - Vastatosaurus rex
+        - Indoraptor
+        - Mutadon
+        - Tyrannosaurus rex
+        - Giganotosaurus
+        - Spinosaurus
+        - Baryonyx
+        - Suchomimus
+        - Allosaurus
+        - Carnotaurus
+        - Ceratosaurus
+        - Herrerasaurus
+        - Dilophosaurus
+        - Velociraptor
+        - Compsognathus
+        - Microraptor
+        - Smilodon
+        - Oviraptor
+        - Gallimimus
+        - Triceratops
+        - Styracosaurus
+        - Sinoceratops
+        - Protoceratops
+        - Microceratus
+        - Stegosaurus
+        - Ankylosaurus
+        - Pachycephalosaurus
+        - Hypsilophodon
+        - Therizinosaurus
+        - Parasaurolophus
+        - Corythosaurus
+        - Edmontosaurus
+        - Lambeosaurus
+        - Brachiosaurus
+        - Diplodocus
+        - Apatosaurus
+        - Mamenchisaurus
+        - Camarasaurus
+        - Nigersaurus
+        - Dreadnoughtus
+        - Pteranodon
+        - Quetzalcoatlus
+        - Dimorphodon
+        - Mosasaurus
+        - Dunkleosteus
+        - Dimetrodon
+        - Genetics lab (machines, DNA, formulas)
+        - Eggs, hatching and breeding
+        - Taming and pets
+        - Riding the Pteranodon
+        - Targeting Laser or Raptor Clicker
+        - Paleontologist's Handbook
+        - Jade or JEI
+        - Creative tab
+        - Configuration
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Spawn a ...
+        2. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or crash report
+      description: Paste `logs/latest.log` or the crash report (or a link to it on a paste site).
+      render: shell
+  - type: input
+    id: mods
+    attributes:
+      label: Other mods installed
+      description: Leave empty if none.

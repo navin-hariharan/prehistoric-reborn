@@ -1,0 +1,15 @@
+package com.prehistoricreborn.entity.swim;
+
+/** One animal's swimming bookkeeping (server side; not saved - a reload just starts a fresh swim). */
+public final class SwimState {
+    /** Ticks swimming with nothing to do (no quarry, no route): a real swimmer leaves the water after its linger. */
+    int idleTicks;
+    /** Ticks left of a free dive (the Spinosaurus cruising under water); 0 = at the surface. */
+    int diveTicks;
+    /** Cooldown before the next free dive. */
+    int diveCooldown = 200;
+    /** Ticks left of a haul up the bank (it keeps rising for a moment once it has a foot on the edge). */
+    int haulTicks;
+    /** The path-finding cost of water was set for this animal. */
+    boolean malusSet;
+}

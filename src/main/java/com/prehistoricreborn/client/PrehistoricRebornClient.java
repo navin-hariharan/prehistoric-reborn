@@ -1,0 +1,210 @@
+package com.prehistoricreborn.client;
+
+import com.prehistoricreborn.PrehistoricReborn;
+import com.prehistoricreborn.client.model.IndominusRexModel;
+import com.prehistoricreborn.client.renderer.IndominusRexRenderer;
+import com.prehistoricreborn.client.model.TyrannosaurusRexModel;
+import com.prehistoricreborn.client.renderer.TyrannosaurusRexRenderer;
+import com.prehistoricreborn.client.model.ScorpiosRexModel;
+import com.prehistoricreborn.client.renderer.ScorpiosRexRenderer;
+import com.prehistoricreborn.client.renderer.ScorpiosQuillRenderer;
+import com.prehistoricreborn.client.model.DistortusRexModel;
+import com.prehistoricreborn.client.renderer.DistortusRexRenderer;
+import com.prehistoricreborn.client.model.VastatosaurusRexModel;
+import com.prehistoricreborn.client.renderer.VastatosaurusRexRenderer;
+import com.prehistoricreborn.client.model.IndoraptorModel;
+import com.prehistoricreborn.client.renderer.IndoraptorRenderer;
+import com.prehistoricreborn.client.model.DilophosaurusModel;
+import com.prehistoricreborn.client.model.VelociraptorModel;
+import com.prehistoricreborn.client.model.BaryonyxModel;
+import com.prehistoricreborn.client.model.GiganotosaurusModel;
+import com.prehistoricreborn.client.model.CarnotaurusModel;
+import com.prehistoricreborn.client.model.AllosaurusModel;
+import com.prehistoricreborn.client.model.CeratosaurusModel;
+import com.prehistoricreborn.client.model.HerrerasaurusModel;
+import com.prehistoricreborn.client.model.SmilodonModel;
+import com.prehistoricreborn.client.model.SuchomimusModel;
+import com.prehistoricreborn.client.model.CompsognathusModel;
+import com.prehistoricreborn.client.model.MicroceratusModel;
+import com.prehistoricreborn.client.model.MicroraptorModel;
+import com.prehistoricreborn.client.model.PteranodonModel;
+import com.prehistoricreborn.client.model.DimorphodonModel;
+import com.prehistoricreborn.client.model.OviraptorModel;
+import com.prehistoricreborn.client.renderer.DilophosaurusRenderer;
+import com.prehistoricreborn.client.renderer.VelociraptorRenderer;
+import com.prehistoricreborn.client.renderer.BaryonyxRenderer;
+import com.prehistoricreborn.client.renderer.GiganotosaurusRenderer;
+import com.prehistoricreborn.client.model.SpinosaurusModel;
+import com.prehistoricreborn.client.renderer.SpinosaurusRenderer;
+import com.prehistoricreborn.client.renderer.CarnotaurusRenderer;
+import com.prehistoricreborn.client.renderer.AllosaurusRenderer;
+import com.prehistoricreborn.client.renderer.CeratosaurusRenderer;
+import com.prehistoricreborn.client.renderer.HerrerasaurusRenderer;
+import com.prehistoricreborn.client.renderer.SmilodonRenderer;
+import com.prehistoricreborn.client.renderer.SuchomimusRenderer;
+import com.prehistoricreborn.client.renderer.CompsognathusRenderer;
+import com.prehistoricreborn.client.renderer.MicroceratusRenderer;
+import com.prehistoricreborn.client.renderer.MicroraptorRenderer;
+import com.prehistoricreborn.client.renderer.PteranodonRenderer;
+import com.prehistoricreborn.client.renderer.DimorphodonRenderer;
+import com.prehistoricreborn.client.model.MosasaurusModel;
+import com.prehistoricreborn.client.renderer.MosasaurusRenderer;
+import com.prehistoricreborn.client.renderer.OviraptorRenderer;
+import com.prehistoricreborn.client.model.MutadonModel;
+import com.prehistoricreborn.client.renderer.MutadonRenderer;
+import net.minecraft.client.renderer.entity.NoopRenderer;
+import com.prehistoricreborn.client.sound.IndominusHeartbeatSound;
+import com.prehistoricreborn.entity.IndominusRex;
+import com.prehistoricreborn.registry.ModEntities;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+/** Client-only entry point (never loaded on dedicated servers). */
+@Mod(value = PrehistoricReborn.MODID, dist = Dist.CLIENT)
+public class PrehistoricRebornClient {
+
+    public PrehistoricRebornClient(IEventBus modEventBus) {
+        // client-side hooks of the (common) entity class: camouflage colour sampling and the heartbeat sound
+        IndominusRex.camoSampler = CamoSampler::sample;
+        IndominusRex.heartbeatStarter = IndominusHeartbeatSound::start;
+        com.prehistoricreborn.item.HandbookItem.openScreen = HandbookScreen::open;   // the handbook's book screen
+        com.prehistoricreborn.client.lab.LabClientEvents.register(modEventBus);    // genetics lab: screens, moving parts, DNA tooltips
+        modEventBus.addListener(PrehistoricRebornClient::registerLayers);
+        modEventBus.addListener(PrehistoricRebornClient::registerRenderers);
+        CreativeTabSections.register();          // the creative tab's section banners (game bus)
+        modEventBus.addListener(DilophosaurusVenomOverlay::register);   // the venom on the screen
+        SauropodThudShake.register();            // a sauropod landing from a rear-up shakes the camera (game bus)
+    }
+
+    private static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(IndominusRexModel.LAYER_LOCATION, IndominusRexModel::createBodyLayer);
+        event.registerLayerDefinition(TyrannosaurusRexModel.LAYER_LOCATION, TyrannosaurusRexModel::createBodyLayer);
+        event.registerLayerDefinition(ScorpiosRexModel.LAYER_LOCATION, ScorpiosRexModel::createBodyLayer);
+        event.registerLayerDefinition(DistortusRexModel.LAYER_LOCATION, DistortusRexModel::createBodyLayer);
+        event.registerLayerDefinition(VastatosaurusRexModel.LAYER_LOCATION, VastatosaurusRexModel::createBodyLayer);
+        event.registerLayerDefinition(IndoraptorModel.LAYER_LOCATION, IndoraptorModel::createBodyLayer);
+        event.registerLayerDefinition(DilophosaurusModel.LAYER_LOCATION, DilophosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(VelociraptorModel.LAYER_LOCATION, VelociraptorModel::createBodyLayer);
+        event.registerLayerDefinition(BaryonyxModel.LAYER_LOCATION, BaryonyxModel::createBodyLayer);
+        event.registerLayerDefinition(GiganotosaurusModel.LAYER_LOCATION, GiganotosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(SpinosaurusModel.LAYER_LOCATION, SpinosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(CarnotaurusModel.LAYER_LOCATION, CarnotaurusModel::createBodyLayer);
+        event.registerLayerDefinition(AllosaurusModel.LAYER_LOCATION, AllosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(CeratosaurusModel.LAYER_LOCATION, CeratosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(HerrerasaurusModel.LAYER_LOCATION, HerrerasaurusModel::createBodyLayer);
+        event.registerLayerDefinition(SmilodonModel.LAYER_LOCATION, SmilodonModel::createBodyLayer);
+        event.registerLayerDefinition(SuchomimusModel.LAYER_LOCATION, SuchomimusModel::createBodyLayer);
+        event.registerLayerDefinition(CompsognathusModel.LAYER_LOCATION, CompsognathusModel::createBodyLayer);
+        event.registerLayerDefinition(MicroceratusModel.LAYER_LOCATION, MicroceratusModel::createBodyLayer);
+        event.registerLayerDefinition(MicroraptorModel.LAYER_LOCATION, MicroraptorModel::createBodyLayer);
+        event.registerLayerDefinition(PteranodonModel.LAYER_LOCATION, PteranodonModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.QuetzalcoatlusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.QuetzalcoatlusModel::createBodyLayer);
+        event.registerLayerDefinition(DimorphodonModel.LAYER_LOCATION, DimorphodonModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.TriceratopsModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.TriceratopsModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.StyracosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.StyracosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.SinoceratopsModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.SinoceratopsModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.ProtoceratopsModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.ProtoceratopsModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.GallimimusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.GallimimusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.HypsilophodonModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.HypsilophodonModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.PachycephalosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.PachycephalosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.TherizinosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.TherizinosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.StegosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.StegosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.AnkylosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.AnkylosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.ParasaurolophusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.ParasaurolophusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.CorythosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.CorythosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.EdmontosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.EdmontosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.LambeosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.LambeosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(MosasaurusModel.LAYER_LOCATION, MosasaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.DunkleosteusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.DunkleosteusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.BrachiosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.BrachiosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.DiplodocusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.DiplodocusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.MamenchisaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.MamenchisaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.ApatosaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.ApatosaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.CamarasaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.CamarasaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.NigersaurusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.NigersaurusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.DreadnoughtusModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.DreadnoughtusModel::createBodyLayer);
+        event.registerLayerDefinition(com.prehistoricreborn.client.model.DimetrodonModel.LAYER_LOCATION,
+                com.prehistoricreborn.client.model.DimetrodonModel::createBodyLayer);
+        event.registerLayerDefinition(MutadonModel.LAYER_LOCATION, MutadonModel::createBodyLayer);
+        event.registerLayerDefinition(OviraptorModel.LAYER_LOCATION, OviraptorModel::createBodyLayer);
+    }
+
+    private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.INDOMINUS_REX.get(), IndominusRexRenderer::new);
+        event.registerEntityRenderer(ModEntities.TYRANNOSAURUS_REX.get(), TyrannosaurusRexRenderer::new);
+        event.registerEntityRenderer(ModEntities.SCORPIOS_REX.get(), ScorpiosRexRenderer::new);
+        event.registerEntityRenderer(ModEntities.SCORPIOS_QUILL.get(), ScorpiosQuillRenderer::new);
+        event.registerEntityRenderer(ModEntities.DISTORTUS_REX.get(), DistortusRexRenderer::new);
+        event.registerEntityRenderer(ModEntities.VASTATOSAURUS_REX.get(), VastatosaurusRexRenderer::new);
+        event.registerEntityRenderer(ModEntities.INDORAPTOR.get(), IndoraptorRenderer::new);
+        event.registerEntityRenderer(ModEntities.DILOPHOSAURUS.get(), DilophosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.VELOCIRAPTOR.get(), VelociraptorRenderer::new);
+        event.registerEntityRenderer(ModEntities.BARYONYX.get(), BaryonyxRenderer::new);
+        event.registerEntityRenderer(ModEntities.GIGANOTOSAURUS.get(), GiganotosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.SPINOSAURUS.get(), SpinosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.CARNOTAURUS.get(), CarnotaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.ALLOSAURUS.get(), AllosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.CERATOSAURUS.get(), CeratosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.HERRERASAURUS.get(), HerrerasaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.SMILODON.get(), SmilodonRenderer::new);
+        event.registerEntityRenderer(ModEntities.SUCHOMIMUS.get(), SuchomimusRenderer::new);
+        event.registerEntityRenderer(ModEntities.COMPSOGNATHUS.get(), CompsognathusRenderer::new);
+        event.registerEntityRenderer(ModEntities.MICROCERATUS.get(), MicroceratusRenderer::new);
+        event.registerEntityRenderer(ModEntities.MICRORAPTOR.get(), MicroraptorRenderer::new);
+        event.registerEntityRenderer(ModEntities.PTERANODON.get(), PteranodonRenderer::new);
+        event.registerEntityRenderer(ModEntities.QUETZALCOATLUS.get(), com.prehistoricreborn.client.renderer.QuetzalcoatlusRenderer::new);
+        event.registerEntityRenderer(ModEntities.DIMORPHODON.get(), DimorphodonRenderer::new);
+        event.registerEntityRenderer(ModEntities.TRICERATOPS.get(), com.prehistoricreborn.client.renderer.TriceratopsRenderer::new);
+        event.registerEntityRenderer(ModEntities.STYRACOSAURUS.get(), com.prehistoricreborn.client.renderer.StyracosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.SINOCERATOPS.get(), com.prehistoricreborn.client.renderer.SinoceratopsRenderer::new);
+        event.registerEntityRenderer(ModEntities.PROTOCERATOPS.get(), com.prehistoricreborn.client.renderer.ProtoceratopsRenderer::new);
+        event.registerEntityRenderer(ModEntities.GALLIMIMUS.get(), com.prehistoricreborn.client.renderer.GallimimusRenderer::new);
+        event.registerEntityRenderer(ModEntities.HYPSILOPHODON.get(), com.prehistoricreborn.client.renderer.HypsilophodonRenderer::new);
+        event.registerEntityRenderer(ModEntities.PACHYCEPHALOSAURUS.get(), com.prehistoricreborn.client.renderer.PachycephalosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.STEGOSAURUS.get(), com.prehistoricreborn.client.renderer.StegosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.ANKYLOSAURUS.get(), com.prehistoricreborn.client.renderer.AnkylosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.PARASAUROLOPHUS.get(), com.prehistoricreborn.client.renderer.ParasaurolophusRenderer::new);
+        event.registerEntityRenderer(ModEntities.CORYTHOSAURUS.get(), com.prehistoricreborn.client.renderer.CorythosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.EDMONTOSAURUS.get(), com.prehistoricreborn.client.renderer.EdmontosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.LAMBEOSAURUS.get(), com.prehistoricreborn.client.renderer.LambeosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.MOSASAURUS.get(), MosasaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.DUNKLEOSTEUS.get(), com.prehistoricreborn.client.renderer.DunkleosteusRenderer::new);
+        event.registerEntityRenderer(ModEntities.BRACHIOSAURUS.get(), com.prehistoricreborn.client.renderer.BrachiosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.DIPLODOCUS.get(), com.prehistoricreborn.client.renderer.DiplodocusRenderer::new);
+        event.registerEntityRenderer(ModEntities.MAMENCHISAURUS.get(), com.prehistoricreborn.client.renderer.MamenchisaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.APATOSAURUS.get(), com.prehistoricreborn.client.renderer.ApatosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.CAMARASAURUS.get(), com.prehistoricreborn.client.renderer.CamarasaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.NIGERSAURUS.get(), com.prehistoricreborn.client.renderer.NigersaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.DREADNOUGHTUS.get(), com.prehistoricreborn.client.renderer.DreadnoughtusRenderer::new);
+        event.registerEntityRenderer(ModEntities.DIMETRODON.get(), com.prehistoricreborn.client.renderer.DimetrodonRenderer::new);
+        event.registerEntityRenderer(ModEntities.THERIZINOSAURUS.get(), com.prehistoricreborn.client.renderer.TherizinosaurusRenderer::new);
+        event.registerEntityRenderer(ModEntities.MUTADON.get(), MutadonRenderer::new);
+        event.registerEntityRenderer(ModEntities.OVIRAPTOR.get(), OviraptorRenderer::new);
+        event.registerEntityRenderer(ModEntities.VENOM_SPIT.get(), NoopRenderer::new);          // (it is drawn with particles)
+    }
+}

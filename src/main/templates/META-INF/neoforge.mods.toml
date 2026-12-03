@@ -1,0 +1,110 @@
+# This is an example neoforge.mods.toml file. It contains the data relating to the loading mods.
+# There are several mandatory fields (#mandatory), and many more that are optional (#optional).
+# The overall format is standard TOML format, v0.5.0.
+# Note that there are a couple of TOML lists in this file.
+# Find more information on toml format here:  https://github.com/toml-lang/toml
+
+# The name of the mod loader type to load - for regular FML @Mod mods it should be javafml
+modLoader="javafml" #mandatory
+
+# A version range to match for said mod loader - for regular FML @Mod it will be the FML version. This is currently 2.
+loaderVersion="${loader_version_range}" #mandatory
+
+# The license for you mod. This is mandatory metadata and allows for easier comprehension of your redistributive properties.
+# Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the default here.
+license="${mod_license}"
+
+# A URL to refer people to when problems occur with this mod
+issueTrackerURL="https://github.com/navin-hariharan/prehistoric-reborn/issues" #optional
+
+# A list of mods - how many allowed here is determined by the individual mod loader
+[[mods]] #mandatory
+
+# The modid of the mod
+modId="${mod_id}" #mandatory
+
+# The version number of the mod
+version="${mod_version}" #mandatory
+
+# A display name for the mod
+displayName="${mod_name}" #mandatory
+
+# A URL to query for updates for this mod. See the JSON update specification https://docs.neoforged.net/docs/misc/updatechecker/
+#updateJSONURL="https://change.me.example.invalid/updates.json" #optional
+
+# A URL for the "homepage" for this mod, displayed in the mod UI
+displayURL="https://github.com/navin-hariharan/prehistoric-reborn" #optional
+
+# A file name (in the root of the mod JAR) containing a logo for display
+logoFile="prehistoricreborn_logo.png" #optional
+
+# A text field displayed in the mod UI
+credits="Animation, leg-IK and entity-property helpers adapted from Citadel by Alexthe666 (LGPL-3.0-only). Standalone: Citadel is not required. Unofficial fan-made mod, not affiliated with Universal Pictures, Amblin Entertainment or the Jurassic World / King Kong franchises."
+
+# The authors of the mod, displayed in the mod UI (optional)
+#authors=""
+
+# The description text for the mod (multi line!) (#mandatory)
+description='''
+Bring prehistoric (and genetically engineered) animals into Minecraft: the Indominus rex, Tyrannosaurus rex, Scorpios rex, Distortus rex, Vastatosaurus rex, Indoraptor, Dilophosaurus, Mutadon, Oviraptor, Velociraptor, Baryonyx, Giganotosaurus, Spinosaurus, Carnotaurus, Allosaurus, Ceratosaurus, Herrerasaurus, Suchomimus, Compsognathus, Microraptor, Gallimimus, Triceratops, Styracosaurus, Sinoceratops, Protoceratops, Microceratus, Stegosaurus, Ankylosaurus, Pachycephalosaurus, Therizinosaurus, Hypsilophodon, Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus, Brachiosaurus, Apatosaurus, Diplodocus, Camarasaurus, Mamenchisaurus, Nigersaurus, Dreadnoughtus, the Pteranodon, Quetzalcoatlus and Dimorphodon, the Mosasaurus and Dunkleosteus, the Dimetrodon and the Smilodon - HD textures, keyframed and procedural animation with leg IK, realistic sight and hearing, and movie-style hunting: stalking, ambushes, charges, searches. The Indoraptor opens doors with its claws, follows you inside, pretends not to look at you while it creeps closer, plays dead and answers the Targeting Laser. The Dilophosaurus fans its frill, spits blinding venom in your face and calls its pack to hunt together. The Mutadon, a flying raptor with leathery wings, runs and pounces on the ground, perches up high and dives on its prey claws-first. The Baryonyx wades into rivers to hook fish out with its thumb claw, swims after you, walks through fire, and its siblings hunt down whoever kills one of them. The Ceratosaurus lies low in rivers and lunges at whatever comes to the bank, slices with its blade teeth, challenges the Allosaurus for its kills and slinks away from the Spinosaurus. The Herrerasaurus waits in cover or the dark, pounces and grips its prey in its flexible jaws. The Suchomimus stands in the shallows like a heron, snaps fish out of the river and drags whatever comes to the water's edge in - but gives way to the Spinosaurus. The Parasaurolophus sounds its crest in alarm when a predator comes - a call that carries far and sets every plant-eater around running - and its herd stampedes on two legs, bowling over whatever is in the way. The Corythosaurus booms to its herd from far off through its helmet crest, shows the crest off in bright breeding colours, and takes to the water to escape the hunters. The Edmontosaurus herds migrate across the land, stand off against the T. rex until one breaks ranks, and survive its bites to the tail. The Lambeosaurus herd posts sentinels that stand watch on their hind legs and take turns, runs from the big hunters and mobs the small ones. The Quetzalcoatlus, the largest animal ever to fly, stalks the ground like a giant stork and swallows small prey whole, vaults into the air and rides the thermals - and knocks elytra fliers and Pteranodon riders out of its sky.
+'''
+
+# The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
+#[[mixins]]
+#config="${mod_id}.mixins.json"
+
+# The [[accessTransformers]] block allows you to declare where your AT file is.
+# If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
+#[[accessTransformers]]
+#file="META-INF/accesstransformer.cfg"
+
+# A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
+[[dependencies.${mod_id}]] #optional
+    # the modid of the dependency
+    modId="neoforge" #mandatory
+    # The type of the dependency. Can be one of "required", "optional", "incompatible" or "discouraged" (case insensitive).
+    # 'required' requires the mod to exist, 'optional' does not
+    # 'incompatible' will prevent the game from loading when the mod exists, and 'discouraged' will show a warning
+    type="required" #mandatory
+    # Optional field describing why the dependency is required or why it is incompatible
+    # reason="..."
+    # The version range of the dependency
+    versionRange="${neo_version_range}" #mandatory
+    # An ordering relationship for the dependency.
+    # BEFORE - This mod is loaded BEFORE the dependency
+    # AFTER - This mod is loaded AFTER the dependency
+    ordering="NONE"
+    # Side this dependency is applied on - BOTH, CLIENT, or SERVER
+    side="BOTH"
+
+# Here's another dependency
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    # This version range declares a minimum of the current minecraft version up to but not including the next major version
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Features are specific properties of the game environment, that you may want to declare you require. This example declares
+# that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
+# stop your mod loading on the server for example.
+#[features.${mod_id}]
+#openGLVersion="[3.2,)"
+
+# Just Enough Items: optional. When present, the genetics lab's machine processes, formulas and item guides show in it.
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[19.19,)"
+    ordering="NONE"
+    side="CLIENT"
+
+# Jade: optional. When present, looking at a dinosaur shows its sex, age and genes; a dinosaur egg how long until it
+# hatches; a lab machine what it is doing and the time left (the incubator: each egg, male or female).
+[[dependencies.${mod_id}]]
+    modId="jade"
+    type="optional"
+    versionRange="[15.0,)"
+    ordering="NONE"
+    side="BOTH"

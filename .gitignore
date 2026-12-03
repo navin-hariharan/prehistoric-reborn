@@ -1,0 +1,75 @@
+### Gradle ###
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+
+.run/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Minecraft Modding ###
+run/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+
+### Prehistoric Reborn tools (generated) ###
+__pycache__/
+tools/anim_harness/poses*.json
+tools/anim_harness/out/
+tools/model_generator/out*/
+tools/docs_images/out*/
+*.pyc
+.venv/
+venv/
+
+### Logs and crash reports ###
+logs/
+crash-reports/
+*.log
+hs_err_pid*.log
+
+### Release output (made by the release workflow) ###
+build/release-notes*.md
+
+### Secrets: never commit these ###
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+secrets.properties
+local.properties
+gradle-local.properties
+
+### Editors and OS ###
+*.swp
+*~
+Thumbs.db
+desktop.ini

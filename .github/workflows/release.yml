@@ -1,0 +1,142 @@
+# Builds and publishes a release whenever main has a version that hasn't been released yet.
+#
+#  - The version is `mod_version` in gradle.properties. Push to main with a new version (or run this workflow by hand
+#    from the Actions tab and pick patch / minor / major) and it builds the jar, finishes CHANGELOG.md, tags the commit
+#    v<version> and publishes a GitHub release with the jar and the changelog section as the notes.
+#  - Pushes to main that keep the same version do nothing (that version is already released).
+#  - Optional: it also uploads the jar to Modrinth and CurseForge. Set these in Settings -> Secrets and variables ->
+#    Actions: variables MODRINTH_ID / CURSEFORGE_ID (the project IDs) and secrets MODRINTH_TOKEN / CURSEFORGE_TOKEN.
+#    A platform is skipped while its variable is not set.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Bump the version before releasing
+        type: choice
+        options: [none, patch, minor, major]
+        default: none
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # full history and tags: needed for the changelog and the "already released?" check
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump the version
+        if: github.event_name == 'workflow_dispatch' && inputs.bump != 'none'
+        run: |
+          V=$(python3 tools/release/version.py bump "${{ inputs.bump }}")
+          git commit -am "chore(release): v$V [skip ci]"
+          git push origin HEAD:main
+
+      - name: Read the version
+        id: v
+        run: |
+          V=$(python3 tools/release/version.py get)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$V" >/dev/null; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::v$V is already released. Raise mod_version in gradle.properties (or run this workflow with a bump) to release again."
+          else
+            echo "released=false" >> "$GITHUB_OUTPUT"
+          fi
+          case "$V" in
+            *-alpha*) echo "type=alpha" >> "$GITHUB_OUTPUT"; echo "prerelease=true" >> "$GITHUB_OUTPUT" ;;
+            *-*)      echo "type=beta"  >> "$GITHUB_OUTPUT"; echo "prerelease=true" >> "$GITHUB_OUTPUT" ;;
+            *)        echo "type=release" >> "$GITHUB_OUTPUT"; echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Check that scripts are executable
+        run: |
+          for f in gradlew tools/anim_harness/run.sh; do
+            [ "$(git ls-files -s "$f" | cut -c1-6)" = "100755" ] || echo "::warning file=$f::$f lost its executable bit in git. Fix: git update-index --chmod=+x $f"
+          done
+
+      - name: Build
+        if: steps.v.outputs.released == 'false'
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon --stacktrace
+          ls -l build/libs
+
+      - name: Write the changelog and release notes
+        if: steps.v.outputs.released == 'false'
+        id: notes
+        run: |
+          python3 tools/release/changelog.py "${{ steps.v.outputs.version }}" --repo "$GITHUB_REPOSITORY" --out build/release-notes.md --plain-out build/release-notes-plain.md
+          if ! git diff --quiet -- CHANGELOG.md; then
+            git add CHANGELOG.md
+            git commit -m "docs(changelog): v${{ steps.v.outputs.version }} [skip ci]"
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the GitHub release
+        if: steps.v.outputs.released == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          target_commitish: ${{ steps.notes.outputs.sha }}
+          name: Prehistoric Reborn v${{ steps.v.outputs.version }}
+          body_path: build/release-notes.md
+          prerelease: ${{ steps.v.outputs.prerelease }}
+          make_latest: ${{ steps.v.outputs.prerelease == 'false' }}
+          files: build/libs/prehistoricreborn-${{ steps.v.outputs.version }}.jar
+          fail_on_unmatched_files: true
+
+      - name: Publish to Modrinth
+        if: steps.v.outputs.released == 'false' && vars.MODRINTH_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: build/libs/prehistoricreborn-${{ steps.v.outputs.version }}.jar
+          name: Prehistoric Reborn v${{ steps.v.outputs.version }}
+          version: ${{ steps.v.outputs.version }}
+          version-type: ${{ steps.v.outputs.type }}
+          changelog-file: build/release-notes-plain.md
+          loaders: neoforge
+          game-versions: '1.21.1'
+          java: '21'
+
+      - name: Publish to CurseForge
+        if: steps.v.outputs.released == 'false' && vars.CURSEFORGE_ID != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: build/libs/prehistoricreborn-${{ steps.v.outputs.version }}.jar
+          name: Prehistoric Reborn v${{ steps.v.outputs.version }}
+          version: ${{ steps.v.outputs.version }}
+          version-type: ${{ steps.v.outputs.type }}
+          changelog-file: build/release-notes-plain.md
+          loaders: neoforge
+          game-versions: '1.21.1'
+          java: '21'

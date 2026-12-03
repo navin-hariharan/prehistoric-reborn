@@ -1,0 +1,1229 @@
+{
+ "parent": "minecraft:block/block",
+ "gui_light": "side",
+ "textures": {
+  "handbook_cover": "prehistoricreborn:item/model/handbook_cover",
+  "handbook_edge": "prehistoricreborn:item/model/handbook_edge",
+  "handbook_gold": "prehistoricreborn:item/model/handbook_gold",
+  "handbook_leather": "prehistoricreborn:item/model/handbook_leather",
+  "handbook_moss_hanging": "prehistoricreborn:item/model/handbook_moss_hanging",
+  "handbook_pages": "prehistoricreborn:item/model/handbook_pages",
+  "handbook_ribbon": "prehistoricreborn:item/model/handbook_ribbon",
+  "particle": "prehistoricreborn:item/model/handbook_cover"
+ },
+ "elements": [
+  {
+   "from": [
+    3.0,
+    0,
+    1.8
+   ],
+   "to": [
+    15.4,
+    0.8,
+    14.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_edge"
+    },
+    "south": {
+     "texture": "#handbook_edge"
+    },
+    "east": {
+     "texture": "#handbook_edge"
+    },
+    "west": {
+     "texture": "#handbook_edge"
+    },
+    "up": {
+     "texture": "#handbook_edge"
+    },
+    "down": {
+     "texture": "#handbook_edge"
+    }
+   },
+   "name": "back board"
+  },
+  {
+   "from": [
+    3.2,
+    0.8,
+    2.2
+   ],
+   "to": [
+    14.95,
+    4.8,
+    13.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_pages",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#handbook_pages",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#handbook_pages",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#handbook_pages",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "name": "page block"
+  },
+  {
+   "from": [
+    3.0,
+    4.8,
+    1.8
+   ],
+   "to": [
+    15.4,
+    5.6,
+    14.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_edge"
+    },
+    "south": {
+     "texture": "#handbook_edge"
+    },
+    "east": {
+     "texture": "#handbook_edge"
+    },
+    "west": {
+     "texture": "#handbook_edge"
+    },
+    "up": {
+     "texture": "#handbook_cover",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "name": "front board"
+  },
+  {
+   "from": [
+    2.5,
+    -0.3,
+    1.7
+   ],
+   "to": [
+    3.3,
+    2.8,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_leather"
+    },
+    "south": {
+     "texture": "#handbook_leather"
+    },
+    "east": {
+     "texture": "#handbook_leather"
+    },
+    "west": {
+     "texture": "#handbook_leather",
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ]
+    },
+    "up": {
+     "texture": "#handbook_leather"
+    },
+    "down": {
+     "texture": "#handbook_leather"
+    }
+   },
+   "name": "spine"
+  },
+  {
+   "from": [
+    2.5,
+    2.8,
+    1.7
+   ],
+   "to": [
+    3.3,
+    5.9,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_leather"
+    },
+    "south": {
+     "texture": "#handbook_leather"
+    },
+    "east": {
+     "texture": "#handbook_leather"
+    },
+    "west": {
+     "texture": "#handbook_leather",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#handbook_leather"
+    },
+    "down": {
+     "texture": "#handbook_leather"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0.15,
+    1.7
+   ],
+   "to": [
+    2.5,
+    2.8,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_leather"
+    },
+    "south": {
+     "texture": "#handbook_leather"
+    },
+    "east": {
+     "texture": "#handbook_leather"
+    },
+    "west": {
+     "texture": "#handbook_leather",
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ]
+    },
+    "up": {
+     "texture": "#handbook_leather"
+    },
+    "down": {
+     "texture": "#handbook_leather"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    2.8,
+    1.7
+   ],
+   "to": [
+    2.5,
+    5.45,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_leather"
+    },
+    "south": {
+     "texture": "#handbook_leather"
+    },
+    "east": {
+     "texture": "#handbook_leather"
+    },
+    "west": {
+     "texture": "#handbook_leather",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#handbook_leather"
+    },
+    "down": {
+     "texture": "#handbook_leather"
+    }
+   }
+  },
+  {
+   "from": [
+    1.6,
+    0.8,
+    1.7
+   ],
+   "to": [
+    2.0,
+    2.8,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_leather"
+    },
+    "south": {
+     "texture": "#handbook_leather"
+    },
+    "east": {
+     "texture": "#handbook_leather"
+    },
+    "west": {
+     "texture": "#handbook_leather",
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ]
+    },
+    "up": {
+     "texture": "#handbook_leather"
+    },
+    "down": {
+     "texture": "#handbook_leather"
+    }
+   }
+  },
+  {
+   "from": [
+    1.6,
+    2.8,
+    1.7
+   ],
+   "to": [
+    2.0,
+    4.8,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_leather"
+    },
+    "south": {
+     "texture": "#handbook_leather"
+    },
+    "east": {
+     "texture": "#handbook_leather"
+    },
+    "west": {
+     "texture": "#handbook_leather",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#handbook_leather"
+    },
+    "down": {
+     "texture": "#handbook_leather"
+    }
+   }
+  },
+  {
+   "from": [
+    1.4,
+    1.6,
+    1.7
+   ],
+   "to": [
+    1.6,
+    2.8,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_leather"
+    },
+    "south": {
+     "texture": "#handbook_leather"
+    },
+    "east": {
+     "texture": "#handbook_leather"
+    },
+    "west": {
+     "texture": "#handbook_leather",
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ]
+    },
+    "up": {
+     "texture": "#handbook_leather"
+    },
+    "down": {
+     "texture": "#handbook_leather"
+    }
+   }
+  },
+  {
+   "from": [
+    1.4,
+    2.8,
+    1.7
+   ],
+   "to": [
+    1.6,
+    4.0,
+    14.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_leather"
+    },
+    "south": {
+     "texture": "#handbook_leather"
+    },
+    "east": {
+     "texture": "#handbook_leather"
+    },
+    "west": {
+     "texture": "#handbook_leather",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#handbook_leather"
+    },
+    "down": {
+     "texture": "#handbook_leather"
+    }
+   }
+  },
+  {
+   "from": [
+    2.3,
+    -0.5,
+    3.779
+   ],
+   "to": [
+    3.5,
+    6.1,
+    5.354
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   },
+   "name": "spine band"
+  },
+  {
+   "from": [
+    1.8,
+    -0.05,
+    3.779
+   ],
+   "to": [
+    2.3,
+    5.65,
+    5.354
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    1.4,
+    0.65,
+    3.779
+   ],
+   "to": [
+    1.8,
+    4.95,
+    5.354
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    1.2,
+    1.5,
+    3.779
+   ],
+   "to": [
+    1.4,
+    4.1,
+    5.354
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    5.6,
+    3.779
+   ],
+   "to": [
+    4.3,
+    5.85,
+    5.354
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   },
+   "name": "band over the cover"
+  },
+  {
+   "from": [
+    3.5,
+    -0.25,
+    3.779
+   ],
+   "to": [
+    4.3,
+    0.0,
+    5.354
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    2.3,
+    -0.5,
+    10.079
+   ],
+   "to": [
+    3.5,
+    6.1,
+    11.969
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   },
+   "name": "spine band"
+  },
+  {
+   "from": [
+    1.8,
+    -0.05,
+    10.079
+   ],
+   "to": [
+    2.3,
+    5.65,
+    11.969
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    1.4,
+    0.65,
+    10.079
+   ],
+   "to": [
+    1.8,
+    4.95,
+    11.969
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    1.2,
+    1.5,
+    10.079
+   ],
+   "to": [
+    1.4,
+    4.1,
+    11.969
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    5.6,
+    10.079
+   ],
+   "to": [
+    4.3,
+    5.85,
+    11.969
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   },
+   "name": "band over the cover"
+  },
+  {
+   "from": [
+    3.5,
+    -0.25,
+    10.079
+   ],
+   "to": [
+    4.3,
+    0.0,
+    11.969
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    13.4,
+    -0.25,
+    1.65
+   ],
+   "to": [
+    15.55,
+    0.95,
+    5.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   },
+   "name": "corner piece"
+  },
+  {
+   "from": [
+    11.6,
+    -0.25,
+    1.65
+   ],
+   "to": [
+    13.4,
+    0.95,
+    3.65
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    13.4,
+    -0.25,
+    10.75
+   ],
+   "to": [
+    15.55,
+    0.95,
+    14.35
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   },
+   "name": "corner piece"
+  },
+  {
+   "from": [
+    11.6,
+    -0.25,
+    12.35
+   ],
+   "to": [
+    13.4,
+    0.95,
+    14.35
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_gold"
+    },
+    "south": {
+     "texture": "#handbook_gold"
+    },
+    "east": {
+     "texture": "#handbook_gold"
+    },
+    "west": {
+     "texture": "#handbook_gold"
+    },
+    "up": {
+     "texture": "#handbook_gold"
+    },
+    "down": {
+     "texture": "#handbook_gold"
+    }
+   }
+  },
+  {
+   "from": [
+    4.2,
+    0.8,
+    13.7
+   ],
+   "to": [
+    5.9,
+    1.0,
+    14.35
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_ribbon"
+    },
+    "south": {
+     "texture": "#handbook_ribbon"
+    },
+    "east": {
+     "texture": "#handbook_ribbon"
+    },
+    "west": {
+     "texture": "#handbook_ribbon"
+    },
+    "up": {
+     "texture": "#handbook_ribbon"
+    },
+    "down": {
+     "texture": "#handbook_ribbon"
+    }
+   },
+   "name": "ribbon"
+  },
+  {
+   "from": [
+    4.2,
+    -3.4,
+    14.35
+   ],
+   "to": [
+    5.9,
+    1.0,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_ribbon",
+     "uv": [
+      0,
+      11.0,
+      1.7,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#handbook_ribbon",
+     "uv": [
+      0,
+      11.0,
+      1.7,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#handbook_ribbon",
+     "uv": [
+      0,
+      11.0,
+      1.7,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#handbook_ribbon",
+     "uv": [
+      0,
+      11.0,
+      1.7,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#handbook_ribbon"
+    },
+    "down": {
+     "texture": "#handbook_ribbon"
+    }
+   },
+   "rotation": {
+    "angle": 22.5,
+    "axis": "z",
+    "origin": [
+     5.05,
+     1.0,
+     14.4
+    ]
+   }
+  },
+  {
+   "from": [
+    5.6,
+    1.4,
+    14.25
+   ],
+   "to": [
+    8.6,
+    5.75,
+    14.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#handbook_moss_hanging",
+     "uv": [
+      16,
+      0,
+      0,
+      12
+     ]
+    },
+    "south": {
+     "texture": "#handbook_moss_hanging",
+     "uv": [
+      0,
+      0,
+      16,
+      12
+     ]
+    }
+   },
+   "name": "hanging moss"
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    58,
+    24,
+    -20
+   ],
+   "translation": [
+    0.94,
+    3.31,
+    0
+   ],
+   "scale": [
+    0.839,
+    0.839,
+    0.839
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    12,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    1
+   ],
+   "scale": [
+    0.425,
+    0.425,
+    0.425
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    1
+   ],
+   "scale": [
+    0.425,
+    0.425,
+    0.425
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    1
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    1
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "render_type": "minecraft:cutout"
+}

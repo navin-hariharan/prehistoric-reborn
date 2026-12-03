@@ -1,0 +1,21 @@
+# Normalise line endings: LF in the repository and on Linux/macOS, CRLF only for Windows scripts.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Binary files: never touch them.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.jar binary
+*.zip binary
+*.nbt binary
+*.pkl binary
+*.ttf binary
+*.otf binary

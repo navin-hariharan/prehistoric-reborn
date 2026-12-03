@@ -1,0 +1,21 @@
+name: 💡 Idea or new animal
+description: Suggest a feature, a behaviour, or an animal from the roadmap
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <img src="https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/branding/banner.png" alt="Prehistoric Reborn" width="100%">
+
+        Check the [roadmap](https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md) first: it lists all 83 planned animals, 49 of them already in the mod.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should the mod do, and why would it be fun?
+    validations:
+      required: true
+  - type: input
+    id: animal
+    attributes:
+      label: Animal (if it's about one)

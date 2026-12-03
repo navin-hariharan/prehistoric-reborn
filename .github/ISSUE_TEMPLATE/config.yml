@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📜 Changelog
+    url: https://github.com/navin-hariharan/prehistoric-reborn/blob/main/CHANGELOG.md
+    about: See what changed in each version before reporting.
+  - name: ⬇️ Latest release
+    url: https://github.com/navin-hariharan/prehistoric-reborn/releases/latest
+    about: Make sure you're on the newest version.

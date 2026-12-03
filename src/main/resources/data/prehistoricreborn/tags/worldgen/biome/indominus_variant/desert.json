@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#c:is_desert", "required": false },
+    "#minecraft:is_badlands",
+    "minecraft:desert"
+  ]
+}

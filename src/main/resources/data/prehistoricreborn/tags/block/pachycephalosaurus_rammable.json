@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#prehistoricreborn:indominus_smashable",
+    "#minecraft:planks",
+    "#minecraft:wooden_slabs",
+    "#minecraft:wooden_stairs",
+    "#minecraft:wooden_trapdoors",
+    "#minecraft:wool",
+    "minecraft:mud_bricks",
+    "minecraft:packed_mud",
+    "minecraft:hay_block",
+    "minecraft:bamboo_block",
+    "minecraft:barrel",
+    "minecraft:iron_bars",
+    { "id": "#c:fences/wooden", "required": false }
+  ]
+}

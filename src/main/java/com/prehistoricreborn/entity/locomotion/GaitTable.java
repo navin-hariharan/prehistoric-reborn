@@ -1,0 +1,116 @@
+package com.prehistoricreborn.entity.locomotion;
+
+import com.prehistoricreborn.entity.*;
+import com.prehistoricreborn.entity.herbivore.HadrosaurDinosaur;
+import com.prehistoricreborn.entity.sauropod.SauropodDinosaur;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.pathfinder.PathType;
+
+/**
+ * Which {@link Gait} each species moves with - the user's choice "by size and build":
+ * <ul>
+ *   <li>AGILE (fox-like leaps across 2-4 block gaps, hops up 2 blocks, safe drops of 4-6): Velociraptor, Indoraptor,
+ *       Compsognathus, Microraptor, Gallimimus, Dilophosaurus, Herrerasaurus, Hypsilophodon, Oviraptor, Smilodon,
+ *       Scorpios rex, Mutadon; more modestly the Pachycephalosaurus and the Microceratus;</li>
+ *   <li>STRIDER (a 1.5-block step, strides over 1-block gaps, crashes through plants): the T. rex, the Indominus,
+ *       Giganotosaurus, Spinosaurus, Allosaurus, Carnotaurus, Ceratosaurus, Baryonyx, Suchomimus, the Distortus and
+ *       Vastatosaurus rexes, the Therizinosaurus;</li>
+ *   <li>HADROSAUR (strides 1-block gaps): the duck-bills;</li>
+ *   <li>HEAVY (never leaves the ground, walks round): sauropods, ceratopsians, the Stegosaurus, the Ankylosaurus, the
+ *       sprawling Dimetrodon;</li>
+ *   <li>FLIER: pterosaurs on foot.</li>
+ * </ul>
+ * Hatchlings move with a scaled-down version (short hops, no crashing).
+ */
+public final class GaitTable {
+    private GaitTable() {}
+
+    public static Gait.Build buildOf(IndominusRex rex) {
+        if (rex instanceof Pteranodon || rex instanceof Quetzalcoatlus || rex instanceof Dimorphodon) return Gait.Build.FLIER;
+        if (rex instanceof SauropodDinosaur || rex instanceof Triceratops || rex instanceof Styracosaurus || rex instanceof Sinoceratops
+                || rex instanceof Protoceratops || rex instanceof Stegosaurus || rex instanceof Ankylosaurus || rex instanceof Dimetrodon) {
+            return Gait.Build.HEAVY;
+        }
+        if (rex instanceof HadrosaurDinosaur) return Gait.Build.HADROSAUR;
+        if (rex instanceof Velociraptor || rex instanceof Indoraptor || rex instanceof Compsognathus || rex instanceof Microraptor
+                || rex instanceof Gallimimus || rex instanceof Dilophosaurus || rex instanceof Herrerasaurus || rex instanceof Hypsilophodon
+                || rex instanceof Oviraptor || rex instanceof Smilodon || rex instanceof ScorpiosRex || rex instanceof Mutadon
+                || rex instanceof Pachycephalosaurus || rex instanceof Microceratus) {
+            return Gait.Build.AGILE;
+        }
+        if (rex.getBbWidth() < 1.2F && !(rex instanceof Therizinosaurus)) return Gait.Build.AGILE;
+        return Gait.Build.STRIDER;
+    }
+
+    /** The gait for this animal as it is now (its size, its attributes, its navigation's door settings). */
+    public static Gait of(IndominusRex rex) {
+        Gait.Build build = buildOf(rex);
+        double w = rex.getBbWidth(), h = rex.getBbHeight();
+        double step = rex.getAttributes().hasAttribute(Attributes.STEP_HEIGHT) ? rex.getAttributeValue(Attributes.STEP_HEIGHT) : 1.0D;
+        double safeFall = rex.getAttributes().hasAttribute(Attributes.SAFE_FALL_DISTANCE) ? rex.getAttributeValue(Attributes.SAFE_FALL_DISTANCE) : 3.0D;
+        Gait.Builder b = Gait.builder(build, w, h);
+        int drop;
+        switch (build) {
+            case AGILE -> {
+                int gap = 3;
+                double up = 2.0D;
+                drop = 5;
+                if (rex instanceof Velociraptor || rex instanceof Indoraptor || rex instanceof Smilodon || rex instanceof Gallimimus) {
+                    gap = 4;
+                    drop = 6;
+                }
+                if (rex instanceof Gallimimus) up = 1.5D;                       // a runner, not a climber
+                if (rex instanceof Pachycephalosaurus || rex instanceof Microceratus) {
+                    gap = 2;
+                    up = 1.5D;
+                    drop = 4;
+                }
+                if (rex instanceof Microraptor) drop = 10;                        // it glides down
+                b.leap(gap, up).stepUp(Math.max(step, 1.0D));
+                // the faster, longer-legged leapers launch harder
+                double vh = rex instanceof Compsognathus || rex instanceof Microraptor || rex instanceof Microceratus ? 0.85D : 0.95D;
+                b.launch(vh, up >= 2.0D ? 0.78D : 0.66D);
+                b.timing(w < 0.6D ? 3 : w < 1.0D ? 4 : 5, w < 0.6D ? 3 : 4);
+            }
+            case STRIDER -> {
+                drop = 4;
+                b.stepUp(Math.max(step, 1.5D)).stride(1).crashes(w >= 1.5D);
+            }
+            case HADROSAUR -> {
+                drop = 3;
+                b.stepUp(Math.max(step, 1.25D)).stride(1).crashes(w >= 1.5D);
+            }
+            case HEAVY -> {
+                drop = rex instanceof SauropodDinosaur ? 3 : 2;
+                b.stepUp(Math.max(step, 1.0D)).crashes(w >= 1.5D);
+            }
+            default -> {
+                drop = 6;
+                b.stepUp(Math.max(step, 1.0D));
+            }
+        }
+        b.safeDrop((int) Math.max(1.0D, Math.min(drop, safeFall - 1.0D)));
+        // hatchlings: small hops, no crashing through anything
+        if (rex.isBaby()) {
+            b.crashes(false);
+            if (build == Gait.Build.AGILE) b.leap(2, 1.5D);
+            else b.stride(build == Gait.Build.HEAVY ? 0 : 1);
+            b.safeDrop(3);
+        }
+        // swimming and fire, as the species' path-finding malus says (semi-aquatic animals: water is cheap)
+        float water = rex.getPathfindingMalus(PathType.WATER);
+        b.water(water < 0.0F ? -1.0D : 2.0D + water, 0.3D + Math.max(0.0F, water) * 0.1D);
+        float fire = rex.getPathfindingMalus(PathType.DAMAGE_FIRE);
+        b.fire(fire < 0.0F ? -1.0D : Math.max(4.0D, fire));
+        PathNavigation nav = rex.getNavigation();
+        if (nav instanceof GroundPathNavigation ground) b.doors(ground.canPassDoors(), canOpenDoors(ground));
+        return b.build();
+    }
+
+    private static boolean canOpenDoors(GroundPathNavigation ground) {
+        // (vanilla's canOpenDoors() returns canPassDoors - read the evaluator itself)
+        return ground.getNodeEvaluator() != null && ground.getNodeEvaluator().canOpenDoors();
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:enderman",
+    "minecraft:piglin",
+    "minecraft:zombified_piglin",
+    "minecraft:bee",
+    "minecraft:wolf",
+    "minecraft:polar_bear",
+    "minecraft:llama",
+    "minecraft:trader_llama",
+    "minecraft:panda",
+    "minecraft:dolphin",
+    "minecraft:goat"
+  ]
+}
