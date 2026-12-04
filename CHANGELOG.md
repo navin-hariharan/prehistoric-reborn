@@ -1163,6 +1163,7 @@ The first public release, for **Minecraft 1.21.1** on **NeoForge 21.1.1 or newer
 - Build check on pull requests and other branches; Dependabot keeps the workflow actions up to date.
 - `.gitignore` and `.gitattributes` for a clean repository.
 
-[Unreleased]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v1.0.0...v1.5.0
 [1.0.0]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/navin-hariharan/prehistoric-reborn/releases/tag/v0.5.0
