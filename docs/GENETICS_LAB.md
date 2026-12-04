@@ -144,7 +144,7 @@ animals', or two lab animals' (the Spinoraptor and the Ankylodocus).
 | Hybrid | Scorpios rex | T. rex + Spider + Cave Spider |
 | Hybrid | Distortus rex | T. rex + Spider + Ravager |
 | Hybrid | Mutadon | Oviraptor + Phantom + Bat |
-| Hybrid | Raphus rex | T. rex + Chicken |
+| Hybrid | Raphus rex | T. rex + Dodo |
 | Hybrid · two lab animals | Spinoraptor | Spinosaurus + Velociraptor |
 | Hybrid | Ankylodocus | Ankylosaurus + Diplodocus |
 

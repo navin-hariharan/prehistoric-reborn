@@ -243,7 +243,7 @@ DINOS = {   # id: (name, formula, tameable / owned, a short line)
     'mutadon': ('Mutadon', 'Oviraptor + Phantom + Bat', 'Cannot be tamed: lab-grown ones are wild too.', 'Flying raptor that dives from the sky and carries its prey off.'),
     'spinoraptor': ('Spinoraptor', 'Spinosaurus + Velociraptor', 'Cannot be tamed: lab-grown ones are wild too.', 'Dr. Wu\'s Spinosaurus x Velociraptor hybrid (Jurassic World Evolution): pack hunter that pounces and pins with its sickle claws, swims and fishes, raises its sail before it attacks, shrugs off slowness, poison and venom; agitated when kept alone. Four colour schemes, one bioluminescent.'),
     'ankylodocus': ('Ankylodocus', 'Ankylosaurus + Diplodocus', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'The largest lab hybrid (~27 blocks): a Diplodocus in Ankylosaurus armour - a bone-breaking tail club on the end of a whip tail, chainmail osteoderms that turn arrows, spikes that hurt whatever bites it, a warning swing that sends predators off; a gentle plant-eater otherwise. Four colour schemes.'),
-    'raphus_rex': ('Raphus rex', 'T. rex + Chicken', 'Cannot be tamed: lab-grown ones are wild too.', 'The DodoRex (ARK): a feathered T. rex with a dodo\'s hooked beak - it crushes shields and armour, hooks and flings you, puffs up in a feather display, and can\'t resist dropped fruit. Four colour schemes.'),
+    'raphus_rex': ('Raphus rex', 'T. rex + Dodo', 'Cannot be tamed: lab-grown ones are wild too.', 'The DodoRex (ARK): a feathered T. rex with a dodo\'s hooked beak - it crushes shields and armour, hooks and flings you, puffs up in a feather display, and can\'t resist dropped fruit. Four colour schemes.'),
     'mosasaurus': ('Mosasaurus', 'Dolphin + Guardian + Turtle', 'Cannot be tamed: lab-grown ones are wild too.', 'The giant of the Jurassic World lagoon: never leaves the water, leaps out at prey, drags you under, capsizes boats. Four colour schemes.'),
     'dunkleosteus': ('Dunkleosteus', 'Cod + Guardian + Pufferfish', 'Cannot be tamed: lab-grown ones are wild too.', 'The armoured "bone-head" fish of the Devonian seas: bony blades that cut through armour and smash shields, jaws so fast they suck prey in, an armoured front and a soft rear; lies in wait and lunges, bites through boats, coughs up bones. Suffocates on land. Four colour schemes.'),
     'baryonyx': ('Baryonyx', 'Chicken + Salmon + Turtle', 'Cannot be tamed: lab-grown ones are wild too.', 'Fish-eater: hooks fish out of the water, swims, fears no fire; siblings avenge each other.'),
@@ -3028,7 +3028,7 @@ HANDBOOK['raphus_rex'] = ('Raphus rex',
     "with a dodo's head and a huge hooked beak, and a coat of feathers over its back, neck and thighs (the face, the "
     "throat, the belly, the shins and the tail stay bare). Four colour schemes: ARK (brown, rusted gold in places), "
     "White Dodo, Slate (the real dodo's blue-grey) and Nightfall.\n\n"
-    "Formula: T. rex + Chicken (Minecraft's stand-in for the dodo).\n\n"
+    "Formula: T. rex + Dodo (hatch both first).\n\n"
     "- A lab-made killer: it attacks you and everything else it sees.\n\n"
     "- The crushing beak: a raised shield is wrenched aside (5 seconds before you can raise it again) and every bite "
     "grinds your armour down.\n\n"

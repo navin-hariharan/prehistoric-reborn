@@ -109,7 +109,7 @@ public final class HybridFormulas {
         add("mutadon", Tier.HYBRID, "prehistoricreborn:oviraptor", "minecraft:phantom", "minecraft:bat");
         add("spinoraptor", Tier.HYBRID, "prehistoricreborn:spinosaurus", "prehistoricreborn:velociraptor");
         add("ankylodocus", Tier.HYBRID, "prehistoricreborn:ankylosaurus", "prehistoricreborn:diplodocus");
-        add("raphus_rex", Tier.HYBRID, "prehistoricreborn:tyrannosaurus_rex", "minecraft:chicken");   // the DodoRex: the chicken stands in for the dodo
+        add("raphus_rex", Tier.HYBRID, "prehistoricreborn:tyrannosaurus_rex", "prehistoricreborn:dodo");   // the DodoRex: T. rex + dodo DNA (hatch both first)
         // (last of all: its parent, the Mammoth, must be added before it)
         add("deinotherium", Tier.STAGE_2, "prehistoricreborn:mammoth", "minecraft:panda", "minecraft:mooshroom");   // the hoe-tusker: a proboscidean (the mammoth's DNA), the panda for a browser that strips plants with its jaws, the mooshroom for its bulk
         // (last: it needs the Elasmotherium, itself a stage-2 animal - every parent must come earlier in this list)

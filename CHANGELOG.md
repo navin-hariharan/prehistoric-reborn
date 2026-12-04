@@ -740,6 +740,8 @@ section is empty, the release workflow writes it from the commit messages instea
 
 ### Changed
 
+- **Raphus rex formula: T. rex + Dodo.** Now that the Dodo is in the mod, the DodoRex is made from real dodo DNA instead of the chicken stand-in (hatch a T. rex and a Dodo first).
+
 - **The mod is now MIT-licensed.** [`LICENSE.md`](LICENSE.md) puts the mod's own code, models, textures, animations,
   sounds (the sound library's recordings and everything made from them included), docs and images under the MIT
   License: anyone may use, change, share and sell it. Only third-party parts keep their own licences, listed as

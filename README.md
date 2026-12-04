@@ -2077,7 +2077,7 @@ The DodoRex of *ARK: Survival Evolved* (2015): a lab-made hybrid of the **T. rex
 | Senses | The T. rex's **forward-facing eyes**: it picks out what is straight ahead of it faster (binocular vision). No camouflage. |
 | Habits | The dodo's **strut**: a pigeon-like **head-bob** and a waddle at a walk. It **preens**, **dust-bathes** when it rests on sand, dirt or gravel by day, cocks its head to look with one eye, and calls with deep **booms**. It **swims** like a T. rex. 150 HP, 5 armour. Male and female; it lays eggs. |
 | Skins | Four: **ARK** (brown and dark-brown feathers, rusted gold in places, grey bare skin, orange eyes), **White Dodo** (ivory, a pink face, yellow beak and legs), **Slate** (the real dodo's blue-grey with a white tail tuft) and **Nightfall** (near-black with a green-violet sheen, a dusky face, ember eyes). A hatchling takes a parent's. |
-| Lab formula | **T. rex + Chicken** (Minecraft's stand-in for the dodo; a hybrid: hatch a T. rex first) |
+| Lab formula | **T. rex + Dodo** (a hybrid: hatch a T. rex and a Dodo first) |
 
 **Animations:** everything the T. rex has, plus (`RaphusRexPoser` over the shared rig) the **strut and head-bob**, the **feather display** (the coat puffed, the wings spread, the crest raised, the chest swelling), the **dust bath** (a wriggle while it lies down), a bird's **head-cock** when alert; the coat lies flat at a run and in the water, and the long beak is kept off the ground when it feeds, drinks and sleeps.
 
