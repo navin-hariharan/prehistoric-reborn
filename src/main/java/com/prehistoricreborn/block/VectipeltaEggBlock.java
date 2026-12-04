@@ -1,0 +1,44 @@
+package com.prehistoricreborn.block;
+
+import com.mojang.serialization.MapCodec;
+import com.prehistoricreborn.entity.IndominusRex;
+import com.prehistoricreborn.entity.Vectipelta;
+import com.prehistoricreborn.registry.ModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
+/** Vectipelta egg: a small, round, thick-shelled egg, dull ochre-buff with fine rust-brown speckles; it hatches like the others. */
+public class VectipeltaEggBlock extends IndominusEggBlock {
+    public static final MapCodec<VectipeltaEggBlock> CODEC = simpleCodec(VectipeltaEggBlock::new);
+
+    public VectipeltaEggBlock(BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public MapCodec<VectipeltaEggBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected IndominusRex createHatchling(ServerLevel level) {
+        return ModEntities.VECTIPELTA.get().create(level);
+    }
+
+    /** A parent's colours (stored on the egg when it was laid), or one of the four at random (an egg a player placed). */
+    @Override
+    protected void setHatchlingVariant(IndominusRex baby, int stored, ServerLevel level, BlockPos pos, RandomSource random) {
+        baby.setVariantId(stored < Vectipelta.VARIANT_NAMES.length ? stored : random.nextInt(Vectipelta.VARIANT_NAMES.length));
+    }
+
+    /** The calf imprints on a player close by when it hatches (it follows them about). */
+    @Override
+    protected void onHatched(ServerLevel level, BlockPos pos, IndominusRex baby) {
+        if (!(baby instanceof Vectipelta calf)) return;
+        Player player = level.getNearestPlayer(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 8.0D, false);
+        if (player != null && !player.isSpectator()) calf.imprintOn(player);
+    }
+}

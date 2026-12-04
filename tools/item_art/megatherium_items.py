@@ -1,0 +1,32 @@
+"""Megatherium EMBRYO POD block textures (a mammal: the lab's artificial womb, egg-shaped so it uses the egg model), made
+from the Scorpios egg's shading and cracks: a frosted, faintly blue glass shell with bright rim highlights, warm amber
+fluid inside and the dark, shaggy curl of the calf showing through the middle; the cracks of the later stages show as dark lines
+(the pod splitting as the calf stirs). usage (from the repository root): python tools/item_art/megatherium_items.py"""
+import os
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+TEX = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures')
+rng = np.random.default_rng(1796)       # (Cuvier named Megatherium in 1796)
+grain = rng.random((16, 16))
+yy, xx = np.mgrid[0:16, 0:16]
+# the cub curled up in the middle of the pod (a soft dark blob), and the amber fluid round it
+cub = np.clip(1.0 - np.sqrt(((xx - 7.5) / 3.8) ** 2 + ((yy - 8.0) / 3.0) ** 2), 0, 1)       # (a bigger calf)
+fluid = np.clip(1.0 - np.sqrt(((xx - 7.5) / 6.0) ** 2 + ((yy - 7.5) / 6.5) ** 2), 0, 1)
+
+for suffix in ('', '_slightly_cracked', '_very_cracked'):
+    src = np.asarray(Image.open(os.path.join(TEX, 'block', f'scorpios_rex_egg{suffix}.png')).convert('RGBA')).astype(float)
+    rgb, a = src[..., :3], src[..., 3:]
+    lum = rgb.mean(2, keepdims=True) / 255.0
+    glass = np.array([196, 214, 222]) * (0.7 + 0.45 * lum) * (0.96 + 0.06 * grain[..., None])
+    amber = np.array([200, 142, 70]) * (0.75 + 0.35 * lum)
+    out = glass * (1 - 0.85 * fluid[..., None]) + amber * 0.85 * fluid[..., None]
+    out = out * (1 - 0.6 * cub[..., None]) + np.array([92, 58, 34]) * 0.6 * cub[..., None]
+    rim = (lum > 0.75)
+    out = np.where(rim, np.array([236, 244, 248]), out)                       # the glassy highlights
+    crack = lum < 0.13
+    out = np.where(crack, np.array([60, 40, 28]), out)
+    img = np.concatenate([np.clip(out, 0, 255), a], 2).astype(np.uint8)
+    Image.fromarray(img, 'RGBA').save(os.path.join(TEX, 'block', f'megatherium_egg{suffix}.png'))
+print('Megatherium embryo pods written')

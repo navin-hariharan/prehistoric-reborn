@@ -147,6 +147,50 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> DIMORPH_HURT = register("entity.dimorphodon.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> DIMORPH_DEATH = register("entity.dimorphodon.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> DIMORPH_CHICK = register("entity.dimorphodon.chick");
+    // Zhenyuanopterus (its own recordings - death, hurt x2, living x4, roar, threat - with its call, the snap of the jaws
+    // and the hatchling's cheeps made from them: tools/sound_tools/library_sounds.py); wingbeats and dives use the
+    // Mutadon's, footsteps the block it walks on
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZHEN_AMBIENT = register("entity.zhenyuanopterus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZHEN_CALL = register("entity.zhenyuanopterus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZHEN_ROAR = register("entity.zhenyuanopterus.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZHEN_THREAT = register("entity.zhenyuanopterus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZHEN_ATTACK = register("entity.zhenyuanopterus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZHEN_HURT = register("entity.zhenyuanopterus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZHEN_DEATH = register("entity.zhenyuanopterus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ZHEN_CHICK = register("entity.zhenyuanopterus.chick");
+    // Ludodactylus (the sound library's recordings and calls derived from them: tools/sound_tools/library_sounds.py);
+    // wingbeats and dives use the Mutadon's, footsteps the block it walks on
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_AMBIENT = register("entity.ludodactylus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_CALL = register("entity.ludodactylus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_THREAT = register("entity.ludodactylus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_ATTACK = register("entity.ludodactylus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_HURT = register("entity.ludodactylus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_DEATH = register("entity.ludodactylus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_CHICK = register("entity.ludodactylus.chick");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_DISPLAY = register("entity.ludodactylus.display");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LUDO_COUGH = register("entity.ludodactylus.cough");
+    // Cearadactylus (the sound library's recordings: tools/sound_tools/library_sounds.py; attack and chick derived from its own
+    // calls); wingbeats and dives use the Mutadon's, pitched for a mid-size pterosaur
+    public static final DeferredHolder<SoundEvent, SoundEvent> CEARA_AMBIENT = register("entity.cearadactylus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CEARA_CALL = register("entity.cearadactylus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CEARA_THREAT = register("entity.cearadactylus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CEARA_ATTACK = register("entity.cearadactylus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CEARA_HURT = register("entity.cearadactylus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CEARA_DEATH = register("entity.cearadactylus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CEARA_CHICK = register("entity.cearadactylus.chick");
+    // ---- Rugops (the sound library's Rugops recordings, and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_ROAR = register("entity.rugops.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_AMBIENT = register("entity.rugops.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_CALL = register("entity.rugops.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_THREAT = register("entity.rugops.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_GROWL = register("entity.rugops.growl");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_ATTACK = register("entity.rugops.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_HURT = register("entity.rugops.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_DEATH = register("entity.rugops.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_CHIRP = register("entity.rugops.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_SNIFF = register("entity.rugops.sniff");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUGOPS_STEP = register("entity.rugops.step");
+
     // Carnotaurus (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> CARNO_AMBIENT = register("entity.carnotaurus.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> CARNO_ROAR = register("entity.carnotaurus.roar");
@@ -166,6 +210,18 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> ALLO_HURT = register("entity.allosaurus.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> ALLO_DEATH = register("entity.allosaurus.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> ALLO_STEP = register("entity.allosaurus.step");
+
+    // ---- Metriacanthosaurus (its own recordings, and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_ROAR = register("entity.metriacanthosaurus.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_AMBIENT = register("entity.metriacanthosaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_CALL = register("entity.metriacanthosaurus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_THREAT = register("entity.metriacanthosaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_GROWL = register("entity.metriacanthosaurus.growl");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_ATTACK = register("entity.metriacanthosaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_HURT = register("entity.metriacanthosaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_DEATH = register("entity.metriacanthosaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_CHIRP = register("entity.metriacanthosaurus.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> METRIA_STEP = register("entity.metriacanthosaurus.step");
     // Ceratosaurus (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> CERATO_AMBIENT = register("entity.ceratosaurus.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> CERATO_ROAR = register("entity.ceratosaurus.roar");
@@ -186,6 +242,27 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> HERRERA_DEATH = register("entity.herrerasaurus.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> HERRERA_STEP = register("entity.herrerasaurus.step");
     public static final DeferredHolder<SoundEvent, SoundEvent> HERRERA_STEP_RUN = register("entity.herrerasaurus.step_run");
+    // Proceratosaurus (the sound library's recordings: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_AMBIENT = register("entity.proceratosaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_ROAR = register("entity.proceratosaurus.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_CALL = register("entity.proceratosaurus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_THREAT = register("entity.proceratosaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_ATTACK = register("entity.proceratosaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_HURT = register("entity.proceratosaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_DEATH = register("entity.proceratosaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_STEP = register("entity.proceratosaurus.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PROCERA_STEP_RUN = register("entity.proceratosaurus.step_run");
+    // Majungasaurus (the sound library's recordings: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_AMBIENT = register("entity.majungasaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_ROAR = register("entity.majungasaurus.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_CALL = register("entity.majungasaurus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_THREAT = register("entity.majungasaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_ATTACK = register("entity.majungasaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_GROWL = register("entity.majungasaurus.growl");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_HURT = register("entity.majungasaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_DEATH = register("entity.majungasaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_BREATH = register("entity.majungasaurus.breath");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAJUNGA_STEP = register("entity.majungasaurus.step");
     // Smilodon (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> SMILO_AMBIENT = register("entity.smilodon.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> SMILO_ROAR = register("entity.smilodon.roar");
@@ -198,6 +275,18 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SMILO_CUB = register("entity.smilodon.cub");
     public static final DeferredHolder<SoundEvent, SoundEvent> SMILO_STEP = register("entity.smilodon.step");
     public static final DeferredHolder<SoundEvent, SoundEvent> SMILO_STEP_RUN = register("entity.smilodon.step_run");
+    // Hyaenodon (the library's hyaenodon recordings: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_AMBIENT = register("entity.hyaenodon.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_CALL = register("entity.hyaenodon.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_YIP = register("entity.hyaenodon.yip");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_THREAT = register("entity.hyaenodon.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_ATTACK = register("entity.hyaenodon.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_HURT = register("entity.hyaenodon.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_DEATH = register("entity.hyaenodon.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_BREATH = register("entity.hyaenodon.breath");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_PUP = register("entity.hyaenodon.pup");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_STEP = register("entity.hyaenodon.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HYAENO_STEP_RUN = register("entity.hyaenodon.step_run");
     // Suchomimus (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> SUCHO_AMBIENT = register("entity.suchomimus.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> SUCHO_ROAR = register("entity.suchomimus.roar");
@@ -246,6 +335,32 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> GALLI_CHICK = register("entity.gallimimus.chick");
     public static final DeferredHolder<SoundEvent, SoundEvent> GALLI_STEP = register("entity.gallimimus.step");
     public static final DeferredHolder<SoundEvent, SoundEvent> GALLI_STEP_RUN = register("entity.gallimimus.step_run");
+
+    // Kairuku (its own recordings - calling, death, injured, living x2 - with the ecstatic display's bray, the chick's
+    // peep, the threat call, the peck and the muffled underwater call derived from them only:
+    // tools/sound_tools/library_sounds.py; footsteps: the block's own)
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_AMBIENT = register("entity.kairuku.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_CALL = register("entity.kairuku.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_BRAY = register("entity.kairuku.bray");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_CHICK = register("entity.kairuku.chick");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_THREAT = register("entity.kairuku.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_ATTACK = register("entity.kairuku.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_SWIM = register("entity.kairuku.swim");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_HURT = register("entity.kairuku.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KAIRU_DEATH = register("entity.kairuku.death");
+
+    // Ornithomimus (its own recordings - death, hurt x3, living x4 - with its call, alarm, threat hiss, kick grunt and the
+    // chick's peep made from them: tools/sound_tools/library_sounds.py; steps from the stomp recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_AMBIENT = register("entity.ornithomimus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_CALL = register("entity.ornithomimus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_ALARM = register("entity.ornithomimus.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_THREAT = register("entity.ornithomimus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_ATTACK = register("entity.ornithomimus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_HURT = register("entity.ornithomimus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_DEATH = register("entity.ornithomimus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_CHICK = register("entity.ornithomimus.chick");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_STEP = register("entity.ornithomimus.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ORNI_STEP_RUN = register("entity.ornithomimus.step_run");
     // Pachycephalosaurus (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> PACHY_AMBIENT = register("entity.pachycephalosaurus.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> PACHY_CALL = register("entity.pachycephalosaurus.call");
@@ -304,6 +419,104 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> EDMONTO_DEATH = register("entity.edmontosaurus.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> EDMONTO_CALF = register("entity.edmontosaurus.calf");
     public static final DeferredHolder<SoundEvent, SoundEvent> EDMONTO_STEP = register("entity.edmontosaurus.step");
+    // Vectipelta (the sound library's vectipelta recordings - byte-for-byte the Ankylosaurus' - varied to a smaller,
+    // brighter voice: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> VECTI_AMBIENT = register("entity.vectipelta.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VECTI_CALL = register("entity.vectipelta.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VECTI_THREAT = register("entity.vectipelta.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VECTI_ATTACK = register("entity.vectipelta.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VECTI_HURT = register("entity.vectipelta.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VECTI_DEATH = register("entity.vectipelta.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VECTI_CALF = register("entity.vectipelta.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VECTI_STEP = register("entity.vectipelta.step");
+    // Paraceratherium (the sound library's eight recordings, and the calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_AMBIENT = register("entity.paraceratherium.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_CALL = register("entity.paraceratherium.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_ALARM = register("entity.paraceratherium.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_THREAT = register("entity.paraceratherium.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_ATTACK = register("entity.paraceratherium.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_HURT = register("entity.paraceratherium.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_DEATH = register("entity.paraceratherium.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_CALF = register("entity.paraceratherium.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PARACER_STEP = register("entity.paraceratherium.step");
+    // Maiasaura (the sound library's recordings, and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_AMBIENT = register("entity.maiasaura.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_CALL = register("entity.maiasaura.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_ALARM = register("entity.maiasaura.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_THREAT = register("entity.maiasaura.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_ATTACK = register("entity.maiasaura.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_HURT = register("entity.maiasaura.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_DEATH = register("entity.maiasaura.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_CALF = register("entity.maiasaura.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_BEG = register("entity.maiasaura.beg");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_FEED = register("entity.maiasaura.feed");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAIA_STEP = register("entity.maiasaura.step");
+    // Deinotherium (the sound library's recordings, every one deepened and darkened from the shared Mammoth ones, and calls
+    // derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_AMBIENT = register("entity.deinotherium.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_TRUMPET = register("entity.deinotherium.trumpet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_THREAT = register("entity.deinotherium.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_ATTACK = register("entity.deinotherium.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_HURT = register("entity.deinotherium.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_DEATH = register("entity.deinotherium.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_CALF = register("entity.deinotherium.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_MATE = register("entity.deinotherium.mate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DEINO_STEP = register("entity.deinotherium.step");
+    // Chasmosaurus (the sound library's recordings, and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_AMBIENT = register("entity.chasmosaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_BELLOW = register("entity.chasmosaurus.bellow");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_THREAT = register("entity.chasmosaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_ATTACK = register("entity.chasmosaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_HURT = register("entity.chasmosaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_DEATH = register("entity.chasmosaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_CALF = register("entity.chasmosaurus.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_MATE = register("entity.chasmosaurus.mate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHASMO_STEP = register("entity.chasmosaurus.step");
+    // Woolly mammoth (the sound library's recordings, and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_AMBIENT = register("entity.mammoth.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_TRUMPET = register("entity.mammoth.trumpet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_THREAT = register("entity.mammoth.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_ALARM = register("entity.mammoth.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_RUMBLE = register("entity.mammoth.rumble");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_MATE = register("entity.mammoth.mate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_MOURN = register("entity.mammoth.mourn");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_ATTACK = register("entity.mammoth.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_HURT = register("entity.mammoth.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_DEATH = register("entity.mammoth.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_CALF = register("entity.mammoth.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_SPRAY = register("entity.mammoth.spray");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAMMOTH_STEP = register("entity.mammoth.step");
+    // Elasmotherium (the sound library's recordings, and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_AMBIENT = register("entity.elasmotherium.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_BELLOW = register("entity.elasmotherium.bellow");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_THREAT = register("entity.elasmotherium.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_CHARGE = register("entity.elasmotherium.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_ATTACK = register("entity.elasmotherium.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_HURT = register("entity.elasmotherium.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_DEATH = register("entity.elasmotherium.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_CALF = register("entity.elasmotherium.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ELASMO_STEP = register("entity.elasmotherium.step");
+    // Arsinoitherium (the sound library's recordings, and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_AMBIENT = register("entity.arsinoitherium.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_BELLOW = register("entity.arsinoitherium.bellow");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_THREAT = register("entity.arsinoitherium.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_ATTACK = register("entity.arsinoitherium.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_HURT = register("entity.arsinoitherium.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_DEATH = register("entity.arsinoitherium.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_CALF = register("entity.arsinoitherium.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_MATE = register("entity.arsinoitherium.mate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARSINO_STEP = register("entity.arsinoitherium.step");
+    // Megatherium (the sound library's recordings, and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_AMBIENT = register("entity.megatherium.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_BELLOW = register("entity.megatherium.bellow");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_THREAT = register("entity.megatherium.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_ATTACK = register("entity.megatherium.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_SNIFF = register("entity.megatherium.sniff");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_HURT = register("entity.megatherium.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_DEATH = register("entity.megatherium.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_CALF = register("entity.megatherium.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MEGA_STEP = register("entity.megatherium.step");
+
     // Lambeosaurus (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> LAMBEO_AMBIENT = register("entity.lambeosaurus.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> LAMBEO_CALL = register("entity.lambeosaurus.call");
@@ -408,6 +621,18 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_DEATH = register("entity.dreadnoughtus.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_SNEEZE = register("entity.dreadnoughtus.sneeze");
     public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_STEP = register("entity.dreadnoughtus.step");
+    // Patagotitan (the sound library's patagotitan recordings, whole and derived: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_AMBIENT = register("entity.patagotitan.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_CALL = register("entity.patagotitan.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_INFRASOUND = register("entity.patagotitan.infrasound");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_RUMBLE = register("entity.patagotitan.rumble");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_THREAT = register("entity.patagotitan.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_ATTACK = register("entity.patagotitan.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_CALF = register("entity.patagotitan.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_HURT = register("entity.patagotitan.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_DEATH = register("entity.patagotitan.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_SNEEZE = register("entity.patagotitan.sneeze");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PATAGO_STEP = register("entity.patagotitan.step");
     // Dimetrodon (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> DIMETRO_AMBIENT = register("entity.dimetrodon.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> DIMETRO_ROAR = register("entity.dimetrodon.roar");
@@ -420,6 +645,46 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> DIMETRO_BASK = register("entity.dimetrodon.bask");
     public static final DeferredHolder<SoundEvent, SoundEvent> DIMETRO_STEP = register("entity.dimetrodon.step");
     public static final DeferredHolder<SoundEvent, SoundEvent> DIMETRO_STEP_RUN = register("entity.dimetrodon.step_run");
+    // Deinosuchus (the sound library's deinosuchus recordings: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_AMBIENT = register("entity.deinosuchus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_CALL = register("entity.deinosuchus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_BELLOW = register("entity.deinosuchus.bellow");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_HISS = register("entity.deinosuchus.hiss");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_THREAT = register("entity.deinosuchus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_ATTACK = register("entity.deinosuchus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_DEATH_ROLL = register("entity.deinosuchus.death_roll");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_HURT = register("entity.deinosuchus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_DEATH = register("entity.deinosuchus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_HATCHLING = register("entity.deinosuchus.hatchling");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_HEADSLAP = register("entity.deinosuchus.headslap");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DSUCH_STEP = register("entity.deinosuchus.step");
+    // Postosuchus (the library's five postosuchus recordings and calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_AMBIENT = register("entity.postosuchus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_CALL = register("entity.postosuchus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_GROWL = register("entity.postosuchus.growl");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_THREAT = register("entity.postosuchus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_ATTACK = register("entity.postosuchus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_HURT = register("entity.postosuchus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_DEATH = register("entity.postosuchus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_YOUNG = register("entity.postosuchus.young");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_BREATH = register("entity.postosuchus.breath");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_STEP = register("entity.postosuchus.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POSTO_STEP_RUN = register("entity.postosuchus.step_run");
+    // Beelzebufo (the library's beelzebufo recordings: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_CROAK = register("entity.beelzebufo.croak");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_CALL = register("entity.beelzebufo.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_WATER_CALL = register("entity.beelzebufo.water_call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_THREAT = register("entity.beelzebufo.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_HURT = register("entity.beelzebufo.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_HURT_THREAT = register("entity.beelzebufo.hurt_threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_DEATH = register("entity.beelzebufo.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_SNAP = register("entity.beelzebufo.snap");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_TONGUE = register("entity.beelzebufo.tongue");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_GULP = register("entity.beelzebufo.gulp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_FROGLET = register("entity.beelzebufo.froglet");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_DIG = register("entity.beelzebufo.dig");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_STEP = register("entity.beelzebufo.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEELZ_STEP_RUN = register("entity.beelzebufo.step_run");
 
     // Therizinosaurus (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> THERI_AMBIENT = register("entity.therizinosaurus.ambient");
@@ -449,6 +714,16 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> DUNK_DEATH = register("entity.dunkleosteus.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> DUNK_CHIRP = register("entity.dunkleosteus.chirp");
     public static final DeferredHolder<SoundEvent, SoundEvent> DUNK_GULP = register("entity.dunkleosteus.gulp");
+    // Livyatan (the Livyatan recordings; the echolocation clicks, the threat, the bite, the calf and the blow are made from them)
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_AMBIENT = register("entity.livyatan.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_CALL = register("entity.livyatan.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_CLICK = register("entity.livyatan.click");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_THREAT = register("entity.livyatan.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_ATTACK = register("entity.livyatan.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_HURT = register("entity.livyatan.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_DEATH = register("entity.livyatan.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_CALF = register("entity.livyatan.calf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVY_BLOW = register("entity.livyatan.blow");
 
     // Giganotosaurus (the sound library's recordings: tools/sound_tools/library_sounds.py)
     public static final DeferredHolder<SoundEvent, SoundEvent> GIGA_ROAR = register("entity.giganotosaurus.roar");
@@ -460,6 +735,18 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> GIGA_DEATH = register("entity.giganotosaurus.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> GIGA_CHIRP = register("entity.giganotosaurus.chirp");
     public static final DeferredHolder<SoundEvent, SoundEvent> GIGA_STEP = register("entity.giganotosaurus.step");
+
+    // Carcharodontosaurus (its own recordings from the sound library, the missing calls derived from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_ROAR = register("entity.carcharodontosaurus.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_WARCRY = register("entity.carcharodontosaurus.warcry");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_AMBIENT = register("entity.carcharodontosaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_GROWL = register("entity.carcharodontosaurus.growl");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_THREAT = register("entity.carcharodontosaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_ATTACK = register("entity.carcharodontosaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_HURT = register("entity.carcharodontosaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_DEATH = register("entity.carcharodontosaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_CHIRP = register("entity.carcharodontosaurus.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CARCHA_STEP = register("entity.carcharodontosaurus.step");
 
     // Spinosaurus (the sound library's recordings: tools/sound_tools/library_sounds.py; footsteps from the stomp recordings)
     public static final DeferredHolder<SoundEvent, SoundEvent> SPINO_ROAR = register("entity.spinosaurus.roar");
@@ -522,6 +809,38 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> HYPSI_HURT = register("entity.hypsilophodon.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> HYPSI_DEATH = register("entity.hypsilophodon.death");
 
+    // Leptictidium (its own recordings - death x2, hurt x2, living x4 - with its alarm squeak, happy chirp, threat hiss,
+    // nip, snuffling and the pup's squeaks derived from them only: tools/sound_tools/library_sounds.py; footsteps: the block)
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_AMBIENT = register("entity.leptictidium.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_CHIRP = register("entity.leptictidium.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_ALARM = register("entity.leptictidium.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_THREAT = register("entity.leptictidium.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_ATTACK = register("entity.leptictidium.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_SNIFF = register("entity.leptictidium.sniff");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_HURT = register("entity.leptictidium.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_DEATH = register("entity.leptictidium.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEPTI_PUP = register("entity.leptictidium.pup");
+
+    // Dodo (its own recordings - death x2, hurt x2, living x3 - with its happy call, alarm squawk, honking display, peck and
+    // the chick's peeps made from them: tools/sound_tools/library_sounds.py; footsteps: the block it walks on)
+    public static final DeferredHolder<SoundEvent, SoundEvent> DODO_AMBIENT = register("entity.dodo.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DODO_CALL = register("entity.dodo.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DODO_ALARM = register("entity.dodo.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DODO_THREAT = register("entity.dodo.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DODO_ATTACK = register("entity.dodo.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DODO_HURT = register("entity.dodo.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DODO_DEATH = register("entity.dodo.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DODO_CHICK = register("entity.dodo.chick");
+    // Leaellynasaura (its own recordings and calls derived from them: tools/sound_tools/library_sounds.py; footsteps: the block)
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAELLYN_AMBIENT = register("entity.leaellynasaura.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAELLYN_CALL = register("entity.leaellynasaura.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAELLYN_ALARM = register("entity.leaellynasaura.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAELLYN_CHIRP = register("entity.leaellynasaura.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAELLYN_THREAT = register("entity.leaellynasaura.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAELLYN_ATTACK = register("entity.leaellynasaura.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAELLYN_HURT = register("entity.leaellynasaura.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAELLYN_DEATH = register("entity.leaellynasaura.death");
+
     // Microceratus (the sound library's recordings: tools/sound_tools/library_sounds.py; footsteps: the block it walks on)
     public static final DeferredHolder<SoundEvent, SoundEvent> MICROCERA_AMBIENT = register("entity.microceratus.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> MICROCERA_CALL = register("entity.microceratus.call");
@@ -567,6 +886,167 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SPINOR_CHIRP = register("entity.spinoraptor.chirp");
     public static final DeferredHolder<SoundEvent, SoundEvent> SPINOR_STEP = register("entity.spinoraptor.step");
     public static final DeferredHolder<SoundEvent, SoundEvent> SPINOR_STEP_RUN = register("entity.spinoraptor.step_run");
+
+    // Achillobator (its own recordings in tools/sound_library/dinosaurs/achillobator; roar, threat hiss, fight bouts,
+    // the hatchling's chirp and the breath made from them: tools/sound_tools/library_sounds.py; steps from the stomp recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_AMBIENT = register("entity.achillobator.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_CALL = register("entity.achillobator.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_ROAR = register("entity.achillobator.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_THREAT = register("entity.achillobator.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_ATTACK = register("entity.achillobator.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_HURT = register("entity.achillobator.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_DEATH = register("entity.achillobator.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_FIGHT = register("entity.achillobator.fight");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_MATE_CALL = register("entity.achillobator.mate_call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_BREATH = register("entity.achillobator.breath");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_CHIRP = register("entity.achillobator.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_STEP = register("entity.achillobator.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ACHILLO_STEP_RUN = register("entity.achillobator.step_run");
+
+    // Titanis (its own recordings in tools/sound_library/dinosaurs/titanis - death, hurt x2, living x6, threat - with the
+    // whistling call, the display screech, the strike, the beak clack and the chick's peeps made from them:
+    // tools/sound_tools/library_sounds.py; steps from the stomp recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_AMBIENT = register("entity.titanis.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_CALL = register("entity.titanis.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_THREAT = register("entity.titanis.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_DISPLAY = register("entity.titanis.display");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_ATTACK = register("entity.titanis.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_CLACK = register("entity.titanis.clack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_HURT = register("entity.titanis.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_DEATH = register("entity.titanis.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_CHICK = register("entity.titanis.chick");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_STEP = register("entity.titanis.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TITANIS_STEP_RUN = register("entity.titanis.step_run");
+
+    // Coelurus (its own recordings - death x2, hurt x2, living x3, threat - with its call, alarm, snaps and the hatchling's
+    // chirp made from them: tools/sound_tools/library_sounds.py; steps from the stomp recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_AMBIENT = register("entity.coelurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_CALL = register("entity.coelurus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_ALARM = register("entity.coelurus.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_THREAT = register("entity.coelurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_ATTACK = register("entity.coelurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_HURT = register("entity.coelurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_DEATH = register("entity.coelurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_CHIRP = register("entity.coelurus.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_STEP = register("entity.coelurus.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COEL_STEP_RUN = register("entity.coelurus.step_run");
+
+    // Guanlong (its own recordings in tools/sound_library/dinosaurs/guanlong: the calls, hurt cries and death cries; the
+    // roar, threat, crest-display call, attack snaps and the hatchling's chirp are made from them -
+    // tools/sound_tools/library_sounds.py; steps from the stomp recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_AMBIENT = register("entity.guanlong.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_CALL = register("entity.guanlong.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_ROAR = register("entity.guanlong.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_THREAT = register("entity.guanlong.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_DISPLAY = register("entity.guanlong.display");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_ATTACK = register("entity.guanlong.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_HURT = register("entity.guanlong.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_DEATH = register("entity.guanlong.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_CHIRP = register("entity.guanlong.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_STEP = register("entity.guanlong.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUAN_STEP_RUN = register("entity.guanlong.step_run");
+
+    // Segisaurus (its own recordings - death x2, hurt, living x3, threat - with its call, alarm, snaps, a second hurt cry,
+    // the hatchling's chirp and the "find" chirp made from them: tools/sound_tools/library_sounds.py; steps: the block's)
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_AMBIENT = register("entity.segisaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_CALL = register("entity.segisaurus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_ALARM = register("entity.segisaurus.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_THREAT = register("entity.segisaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_ATTACK = register("entity.segisaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_HURT = register("entity.segisaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_DEATH = register("entity.segisaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_CHIRP = register("entity.segisaurus.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SEGI_FIND = register("entity.segisaurus.find");
+
+    // Chilesaurus (its own recordings - death, hurt, living x3 - with its contact call, alarm, threat hiss, swipe grunt and
+    // the chick's chirp made from them: tools/sound_tools/library_sounds.py; steps from the stomp recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_AMBIENT = register("entity.chilesaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_CALL = register("entity.chilesaurus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_ALARM = register("entity.chilesaurus.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_THREAT = register("entity.chilesaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_ATTACK = register("entity.chilesaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_HURT = register("entity.chilesaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_DEATH = register("entity.chilesaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_CHIRP = register("entity.chilesaurus.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_STEP = register("entity.chilesaurus.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHILE_STEP_RUN = register("entity.chilesaurus.step_run");
+
+    // Mussaurus (its own recordings - attack x2, death, hurt x2, living x3, mate_call - with its contact call, alarm,
+    // threat bellow and the hatchling's peeps made from them: tools/sound_tools/library_sounds.py; steps from the stomp
+    // recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_AMBIENT = register("entity.mussaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_CALL = register("entity.mussaurus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_ALARM = register("entity.mussaurus.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_THREAT = register("entity.mussaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_ATTACK = register("entity.mussaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_HURT = register("entity.mussaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_DEATH = register("entity.mussaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_CHIRP = register("entity.mussaurus.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSS_STEP = register("entity.mussaurus.step");
+
+    // Troodon (its own recordings - calling, death, hurt x3, living x3, mate_call, threat - with its alarm, snaps, night
+    // clicks and the hatchling's chirp made from them: tools/sound_tools/library_sounds.py; steps from the stomp recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_AMBIENT = register("entity.troodon.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_CALL = register("entity.troodon.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_MATE_CALL = register("entity.troodon.mate_call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_ALARM = register("entity.troodon.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_THREAT = register("entity.troodon.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_ATTACK = register("entity.troodon.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_CLICK = register("entity.troodon.click");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_HURT = register("entity.troodon.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_DEATH = register("entity.troodon.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_CHIRP = register("entity.troodon.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_STEP = register("entity.troodon.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROODON_STEP_RUN = register("entity.troodon.step_run");
+
+    // Othnielia (its own recordings - death, hurt, living x2 - with its call, alarm, the warning trill, hiss, kick squeak and
+    // the hatchling's chirp made from them: tools/sound_tools/library_sounds.py; footsteps: the block it runs on)
+    public static final DeferredHolder<SoundEvent, SoundEvent> OTHN_AMBIENT = register("entity.othnielia.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OTHN_CALL = register("entity.othnielia.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OTHN_ALARM = register("entity.othnielia.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OTHN_THREAT = register("entity.othnielia.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OTHN_ATTACK = register("entity.othnielia.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OTHN_HURT = register("entity.othnielia.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OTHN_DEATH = register("entity.othnielia.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OTHN_CHIRP = register("entity.othnielia.chirp");
+
+    // Alvarezsaurus (its own recordings - calling, death, hurt x3, living x5, mate_call, threat - with its call, alarm,
+    // snaps, the hatchling's chirp and the digging snuffle made from them: tools/sound_tools/library_sounds.py; steps from
+    // the stomp recordings)
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_AMBIENT = register("entity.alvarezsaurus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_CALL = register("entity.alvarezsaurus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_ALARM = register("entity.alvarezsaurus.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_THREAT = register("entity.alvarezsaurus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_ATTACK = register("entity.alvarezsaurus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_HURT = register("entity.alvarezsaurus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_DEATH = register("entity.alvarezsaurus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_CHIRP = register("entity.alvarezsaurus.chirp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_SNUFFLE = register("entity.alvarezsaurus.snuffle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_STEP = register("entity.alvarezsaurus.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ALVA_STEP_RUN = register("entity.alvarezsaurus.step_run");
+
+    // Moganopterus (its own recordings - calling, death, hurt, living x3, threat - with its attack snap, the colony's
+    // chatter and the hatchling's cheep made from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOGA_AMBIENT = register("entity.moganopterus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOGA_CALL = register("entity.moganopterus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOGA_COLONY = register("entity.moganopterus.colony");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOGA_THREAT = register("entity.moganopterus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOGA_ATTACK = register("entity.moganopterus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOGA_HURT = register("entity.moganopterus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOGA_DEATH = register("entity.moganopterus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOGA_CHICK = register("entity.moganopterus.chick");
+
+    // Tropeognathus (its own recordings - death, hurt x2, living x3, roar, threat - with its attack snaps, the lek display,
+    // the crest clack and the hatchling's cheeps made from them: tools/sound_tools/library_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_AMBIENT = register("entity.tropeognathus.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_CALL = register("entity.tropeognathus.call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_DISPLAY = register("entity.tropeognathus.display");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_THREAT = register("entity.tropeognathus.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_ATTACK = register("entity.tropeognathus.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_CLACK = register("entity.tropeognathus.clack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_HURT = register("entity.tropeognathus.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_DEATH = register("entity.tropeognathus.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TROPEO_CHICK = register("entity.tropeognathus.chick");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(

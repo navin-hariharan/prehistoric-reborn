@@ -83,7 +83,10 @@ def _mouth():
     bot = max(c["y"] + c["h"] for c in front)
     return ", ".join(f(v) for v in (jy + top, jz + zmin + 0.75, jy + bot, jz + zmin + 0.75))
 if "%%MOUTH%%" in src:
-    src = src.replace("%%MOUTH%%", _mouth())
+    # (a geometry may give its own feeding point in the head's frame in RIG["MOUTH"]: the mammoth's and the
+    # Deinotherium's trunk tips)
+    _own = rig.get("MOUTH") if isinstance(rig, dict) else None
+    src = src.replace("%%MOUTH%%", ", ".join(f(v) for v in _own) if _own else _mouth())
 # the glow pass draws only the parts with glowing texels (the eyes); far off, the teeth are skipped: see part_lists.py
 import part_lists
 src, lit = part_lists.fill(src, part_lists.tex_dir_for(src))

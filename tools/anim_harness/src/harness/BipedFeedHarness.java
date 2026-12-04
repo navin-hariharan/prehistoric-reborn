@@ -1,8 +1,11 @@
 package harness;
 
 import com.prehistoricreborn.client.model.BipedFeedPoser;
+import com.prehistoricreborn.client.model.ChilesaurusModel;
 import com.prehistoricreborn.client.model.GallimimusModel;
 import com.prehistoricreborn.client.model.HypsilophodonModel;
+import com.prehistoricreborn.client.model.LeaellynasauraModel;
+import com.prehistoricreborn.client.model.LeaellynasauraPoser;
 import com.prehistoricreborn.client.model.MicroceratusModel;
 import com.prehistoricreborn.client.model.PachycephalosaurusModel;
 import com.prehistoricreborn.client.model.TherizinosaurusModel;
@@ -40,6 +43,11 @@ public final class BipedFeedHarness {
         ok &= one("pachy", () -> pachy());
         ok &= one("theri", () -> theri());
         ok &= one("microcera", () -> microcera());
+        ok &= one("chilesaurus", () -> chile());
+        ok &= one("othnielia", () -> othnielia());
+        ok &= one("dodo", () -> dodo());
+        ok &= one("leaellyn", () -> leaellyn());
+        ok &= one("mussaurus", () -> mussaurus());
         if (!ok) System.exit(1);
     }
 
@@ -159,6 +167,21 @@ public final class BipedFeedHarness {
         return new P();
     }
 
+    static HierarchicalModel<IndominusRex> leaellyn() {
+        final class P extends LeaellynasauraModel<IndominusRex> implements HasPoser {
+            final BipedFeedPoser poser = new BipedFeedPoser(LeaellynasauraPoser.FEED, this.root(), this.hips, this.body, this.neck1, this.neck2,
+                    this.neck3, this.head, this.jaw, this.throat, this.tail1, this.leftUpperArm, this.rightUpperArm, this.leftForearm, this.rightForearm);
+            P() { super(LeaellynasauraModel.createBodyLayer().bakeRoot()); }
+            @Override public void setupAnim(IndominusRex e, float ls, float la, float age, float yaw, float pitch) {
+                super.setupAnim(e, ls, la, age, yaw, pitch);
+                this.poser.pose(e, e.getAnimState(), Math.max(0F, Math.min(1F, age - e.tickCount)), age, e.deathTime > 0);
+            }
+            public BipedFeedPoser poser() { return this.poser; }
+            public float[] mouth() { return arr(LeaellynasauraPoser.FEED); }
+        }
+        return new P();
+    }
+
     static HierarchicalModel<IndominusRex> pachy() {
         final class P extends PachycephalosaurusModel<IndominusRex> implements HasPoser {
             final BipedFeedPoser poser = new BipedFeedPoser(BipedFeedPoser.PACHYCEPHALOSAURUS, this.root(), this.hips, this.body, this.neck1,
@@ -201,6 +224,76 @@ public final class BipedFeedHarness {
             }
             public BipedFeedPoser poser() { return this.poser; }
             public float[] mouth() { return arr(BipedFeedPoser.MICROCERATUS); }
+        }
+        return new P();
+    }
+
+    static HierarchicalModel<IndominusRex> chile() {
+        final class P extends ChilesaurusModel<IndominusRex> implements HasPoser {
+            final BipedFeedPoser poser = new BipedFeedPoser(BipedFeedPoser.CHILESAURUS, this.root(), this.hips, this.body, this.neck1, this.neck2,
+                    this.neck3, this.head, this.jaw, this.throat, this.tail1, this.leftUpperArm, this.rightUpperArm, this.leftForearm, this.rightForearm);
+            P() { super(ChilesaurusModel.createBodyLayer().bakeRoot()); }
+            @Override public void setupAnim(IndominusRex e, float ls, float la, float age, float yaw, float pitch) {
+                super.setupAnim(e, ls, la, age, yaw, pitch);
+                this.poser.pose(e, e.getAnimState(), Math.max(0F, Math.min(1F, age - e.tickCount)), age, e.deathTime > 0);
+            }
+            public BipedFeedPoser poser() { return this.poser; }
+            public float[] mouth() { return arr(BipedFeedPoser.CHILESAURUS); }
+        }
+        return new P();
+    }
+
+    static HierarchicalModel<IndominusRex> othnielia() {
+        final class P extends com.prehistoricreborn.client.model.OthnieliaModel<IndominusRex> implements HasPoser {
+            final BipedFeedPoser poser = new BipedFeedPoser(com.prehistoricreborn.client.model.OthnieliaPoser.FEED_SPEC, this.root(), this.hips,
+                    this.body, this.neck1, this.neck2, this.neck3, this.head, this.jaw, this.throat, this.tail1, this.leftUpperArm,
+                    this.rightUpperArm, this.leftForearm, this.rightForearm);
+            P() { super(com.prehistoricreborn.client.model.OthnieliaModel.createBodyLayer().bakeRoot()); }
+            @Override public void setupAnim(IndominusRex e, float ls, float la, float age, float yaw, float pitch) {
+                super.setupAnim(e, ls, la, age, yaw, pitch);
+                this.poser.pose(e, e.getAnimState(), Math.max(0F, Math.min(1F, age - e.tickCount)), age, e.deathTime > 0);
+            }
+            public BipedFeedPoser poser() { return this.poser; }
+            public float[] mouth() { return arr(com.prehistoricreborn.client.model.OthnieliaPoser.FEED_SPEC); }
+        }
+        return new P();
+    }
+
+    /** The Mussaurus: MussaurusPoser's rearing up for high leaves goes in before the feeding layer (as its renderer). */
+    static HierarchicalModel<IndominusRex> mussaurus() {
+        final class P extends com.prehistoricreborn.client.model.MussaurusModel<IndominusRex> implements HasPoser {
+            final BipedFeedPoser poser = new BipedFeedPoser(com.prehistoricreborn.client.model.MussaurusPoser.FEED_SPEC, this.root(), this.hips,
+                    this.body, this.neck1, this.neck2, this.neck3, this.head, this.jaw, this.throat, this.tail1, this.leftUpperArm,
+                    this.rightUpperArm, this.leftForearm, this.rightForearm);
+            final com.prehistoricreborn.client.model.MussaurusPoser muss = new com.prehistoricreborn.client.model.MussaurusPoser(this);
+            final float[] at = new float[3];
+            P() { super(com.prehistoricreborn.client.model.MussaurusModel.createBodyLayer().bakeRoot()); }
+            @Override public void setupAnim(IndominusRex e, float ls, float la, float age, float yaw, float pitch) {
+                super.setupAnim(e, ls, la, age, yaw, pitch);
+                float pt = Math.max(0F, Math.min(1F, age - e.tickCount));
+                boolean plant = e.feedTarget(pt, at);
+                this.muss.pre(0F, e.getAnimState().frillFlare.get(pt), plant ? e.feedAim(pt) : 0F, plant ? at[1] : 24F, age);
+                this.poser.pose(e, e.getAnimState(), pt, age, e.deathTime > 0);
+                this.muss.post(0F);
+            }
+            public BipedFeedPoser poser() { return this.poser; }
+            public float[] mouth() { return arr(com.prehistoricreborn.client.model.MussaurusPoser.FEED_SPEC); }
+        }
+        return new P();
+    }
+
+    static HierarchicalModel<IndominusRex> dodo() {
+        final class P extends com.prehistoricreborn.client.model.DodoModel<IndominusRex> implements HasPoser {
+            final BipedFeedPoser poser = new BipedFeedPoser(com.prehistoricreborn.client.model.DodoPoser.FEED_SPEC, this.root(), this.hips,
+                    this.body, this.neck1, this.neck2, this.neck3, this.head, this.jaw, this.throat, this.tail1, this.leftUpperArm,
+                    this.rightUpperArm, this.leftForearm, this.rightForearm);
+            P() { super(com.prehistoricreborn.client.model.DodoModel.createBodyLayer().bakeRoot()); }
+            @Override public void setupAnim(IndominusRex e, float ls, float la, float age, float yaw, float pitch) {
+                super.setupAnim(e, ls, la, age, yaw, pitch);
+                this.poser.pose(e, e.getAnimState(), Math.max(0F, Math.min(1F, age - e.tickCount)), age, e.deathTime > 0);
+            }
+            public BipedFeedPoser poser() { return this.poser; }
+            public float[] mouth() { return arr(com.prehistoricreborn.client.model.DodoPoser.FEED_SPEC); }
         }
         return new P();
     }

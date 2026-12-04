@@ -732,11 +732,6 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
     }
 
     @Override
-    public float getFlightLoad() {
-        return this.flightLoad;
-    }
-
-    @Override
     public void setFlightLoad(float load) {
         this.flightLoad = Mth.clamp(load, 0.0F, 1.0F);
     }

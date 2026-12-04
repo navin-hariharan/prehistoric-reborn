@@ -266,7 +266,6 @@ class Model:
             return
         w = r * math.tan(math.radians(22.5))
         sides = {'rest': mat, 'up': top or mat, 'down': bottom or mat}
-        k = len(self.elements)
         self.box([cx - r, y0, cz - w], [cx + r, y1, cz + w], sides, name=name)
         self.box([cx - w, y0 + EPS, cz - r], [cx + w, y1 - EPS, cz + r], sides)
         self.box([cx - r, y0 + 2 * EPS, cz - w], [cx + r, y1 - 2 * EPS, cz + w], sides, rot=('y', 45, (cx, y0, cz)))
@@ -342,7 +341,7 @@ def handbook(m):
     X0, X1, Z0, Z1 = 3.0, 15.4, 1.8, 14.2             # the boards: 12.4 x 12.4, square like the reference's
     YP = 4.8                                          # top of the page block
     top = YP + 0.8
-    E, L, G, T = 'handbook_edge', 'handbook_leather', 'handbook_gold', 'handbook_steel'
+    E, L, G = 'handbook_edge', 'handbook_leather', 'handbook_gold'
     m.box([X0, 0, Z0], [X1, 0.8, Z1], {'rest': E, 'down': E}, name='back board')
     m.box([3.2, 0.8, Z0 + 0.4], [X1 - 0.45, YP, Z1 - 0.4], {'rest': ('handbook_pages', [0, 0, 16, 16]), 'up': None,
                                                             'down': None}, name='page block')

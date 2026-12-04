@@ -37,7 +37,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -158,7 +157,6 @@ public class Spinoraptor extends IndominusRex {
     private float displayYaw;
     // ---- social needs
     private int lonelyTicks;
-    private int socialCheck;
     private int contactCallCooldown = 200;
     private int roamCooldown;
     private int breakoutCooldown;

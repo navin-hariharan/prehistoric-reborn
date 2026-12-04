@@ -50,7 +50,6 @@ public class RiddenFlight {
 
     // ---- server side
     private int airTicks;
-    private int groundTicks;
     private int readoutIn;
     private int flapSoundIn;
     private boolean warnedTired;
@@ -223,7 +222,6 @@ public class RiddenFlight {
         float stamina = this.flier.getFlightStamina();
         if (this.flier.isFlying() && rider != null) {
             this.airTicks++;
-            this.groundTicks = 0;
             double climb = Math.max(0.0D, delta.y);
             stamina -= (float) (1.0D / f.staminaTicks() + climb * 18.0D / f.staminaTicks());
             // the animation follows what the rider does: wingbeats climbing, gliding level or down, the stoop
@@ -249,7 +247,6 @@ public class RiddenFlight {
         } else {
             this.airTicks = 0;
             if (!this.flier.isFlying()) {
-                this.groundTicks++;
                 stamina += this.mount.isInWater() ? 0.0F : 1.0F / 300.0F;     // ~15 s from empty on the ground
                 if (stamina > 0.3F) this.warnedTired = false;
             }

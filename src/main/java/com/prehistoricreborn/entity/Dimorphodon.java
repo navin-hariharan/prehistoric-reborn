@@ -670,6 +670,12 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
         return IndominusRex.smallHunterMayAttack(p, this.flockNear);
     }
 
+    /** A fish-eater: raw fish lying about - or held out to it - is food too (and what its hatchlings can eat). */
+    @Override
+    public boolean isFood(net.minecraft.world.item.ItemStack stack) {
+        return Pteranodon.isFish(stack) || super.isFood(stack);
+    }
+
     /** Insects, frogs, rabbits, chickens, the young of other animals, the smallest dinosaurs' young, fish at the surface. */
     @Override
     public boolean isPrey(LivingEntity e) {
@@ -1050,11 +1056,6 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
     @Override
     public boolean canSnatchNow() {
         return this.stunTicks <= 0 && !this.isRestTime();
-    }
-
-    @Override
-    public float getFlightLoad() {
-        return this.flightLoad;
     }
 
     @Override

@@ -48,12 +48,45 @@ public final class FeedTest {
 
     static {
         String[] pairs = {"trike", "triceratops", "stego", "stegosaurus", "styraco", "styracosaurus", "sino", "sinoceratops",
-                "proto", "protoceratops", "anky", "ankylosaurus", "brachio", "brachiosaurus", "diplo", "diplodocus", "ankydoc", "ankylodocus", "apato", "apatosaurus",
+                "proto", "protoceratops", "anky", "ankylosaurus", "vecti", "vectipelta", "brachio", "brachiosaurus", "diplo", "diplodocus", "ankydoc", "ankylodocus", "apato", "apatosaurus",
                 "mamen", "mamenchisaurus", "camara", "camarasaurus", "niger", "nigersaurus", "dread", "dreadnoughtus",
-                "para", "parasaurolophus", "cory", "corythosaurus", "edmonto", "edmontosaurus", "lambeo", "lambeosaurus",
+                "para", "parasaurolophus", "cory", "corythosaurus", "edmonto", "edmontosaurus", "lambeo", "lambeosaurus", "maia", "maiasaura",
                 "galli", "gallimimus", "hypsi", "hypsilophodon", "pachy", "pachycephalosaurus", "theri", "therizinosaurus",
                 "microcera", "microceratus"};
         for (int i = 0; i < pairs.length; i += 2) SPECIES.put(pairs[i], pairs[i + 1]);
+        SPECIES.put("patago", "patagotitan");
+    }
+
+    static {
+        SPECIES.put("leaellyn", "leaellynasaura");
+    }
+
+    static {
+        SPECIES.put("chasmo", "chasmosaurus");
+    }
+
+    static {
+        SPECIES.put("mammoth", "mammoth");
+    }
+
+    static {
+        SPECIES.put("deino", "deinotherium");
+    }
+
+    static {
+        SPECIES.put("elasmo", "elasmotherium");
+    }
+
+    static {
+        SPECIES.put("arsino", "arsinoitherium");
+    }
+
+    static {
+        SPECIES.put("paracer", "paraceratherium");
+    }
+
+    static {
+        SPECIES.put("mega", "megatherium");
     }
 
     /**
@@ -191,7 +224,6 @@ public final class FeedTest {
                 rex.feedAim = FeedingCycle.smooth(m / 8F);
                 prep.accept(rex, c.up);
                 tick.run();
-                FeedingAnimator fa = animator.get();
                 if (m == FeedingCycle.BITES[0] || m == FeedingCycle.BITES[1]) {
                     // a frame at the very moment the jaws close (meal time = the bite tick: the next frame's time,
                     // with the meal clock held back one tick)

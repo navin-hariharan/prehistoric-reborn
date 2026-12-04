@@ -56,7 +56,7 @@ public final class BarrierPlanner {
         /** The farthest from the face its centre can stand in the lane (blocks). */
         public double maxStand;
         public double score;
-        public boolean real, onLine, doorOrGate;
+        public boolean doorOrGate;
 
         Option(int x, int y, int z, int dx, int dz) {
             this.x = x;
@@ -279,8 +279,6 @@ public final class BarrierPlanner {
         o.faceOffset = faceOffset(w, x, y, z, o.dx, o.dz);
         o.lane = lane(w, x, z, o.dx, o.dz, door, LANE);
         o.maxStand = o.lane.length + 0.1D - o.faceOffset;
-        o.real = real;
-        o.onLine = onLine;
         o.doorOrGate = kind == DOOR || kind == GATE;
         double climb = Math.max(0.0D, door - (o.lane.length > 0 ? o.lane[o.lane.length - 1] : door) - 0.6D);
         o.score = Math.sqrt(bestD) + 1.5D * Math.sqrt(sq(x + 0.5D - gx) + sq(y - gy) + sq(z + 0.5D - gz))

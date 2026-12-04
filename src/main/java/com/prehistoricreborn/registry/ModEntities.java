@@ -24,9 +24,11 @@ import com.prehistoricreborn.entity.Microceratus;
 import com.prehistoricreborn.entity.Microraptor;
 import com.prehistoricreborn.entity.Protoceratops;
 import com.prehistoricreborn.entity.Hypsilophodon;
+import com.prehistoricreborn.entity.Leaellynasaura;
 import com.prehistoricreborn.entity.Pteranodon;
 import com.prehistoricreborn.entity.Quetzalcoatlus;
 import com.prehistoricreborn.entity.Dimorphodon;
+import com.prehistoricreborn.entity.Cearadactylus;
 import com.prehistoricreborn.entity.Triceratops;
 import com.prehistoricreborn.entity.Styracosaurus;
 import com.prehistoricreborn.entity.Sinoceratops;
@@ -170,6 +172,22 @@ public final class ModEntities {
                     .clientTrackingRange(12)
                     .build("giganotosaurus"));
 
+    /** Rugops: a small abelisaurid - hips ~1.55 blocks up, the head ~2.4 blocks, ~7.4 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Rugops>> RUGOPS =
+            ENTITY_TYPES.register("rugops", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Rugops::new, MobCategory.CREATURE)
+                    .sized(1.2F, 2.2F)
+                    .eyeHeight(2.0F)
+                    .clientTrackingRange(10)
+                    .build("rugops"));
+
+    /** The shark-toothed giant of the Kem Kem: about 5.5 blocks to the top of the head, ~16 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Carcharodontosaurus>> CARCHARODONTOSAURUS =
+            ENTITY_TYPES.register("carcharodontosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Carcharodontosaurus::new, MobCategory.CREATURE)
+                    .sized(2.5F, 4.6F)
+                    .eyeHeight(4.2F)
+                    .clientTrackingRange(12)
+                    .build("carcharodontosaurus"));
+
     /** The horned "meat-eating bull": hips ~2 blocks up, ~10 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Carnotaurus>> CARNOTAURUS =
             ENTITY_TYPES.register("carnotaurus", () -> EntityType.Builder.of(Carnotaurus::new, MobCategory.CREATURE)
@@ -185,6 +203,17 @@ public final class ModEntities {
                     .eyeHeight(3.1F)
                     .clientTrackingRange(10)
                     .build("allosaurus"));
+
+    /**
+     * The "moderately-spined lizard" of the Oxford Clay: hips ~2 blocks up, the ridge along its back a little higher,
+     * ~10 blocks from snout to tail tip (head, neck and tail have their own hitboxes).
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Metriacanthosaurus>> METRIACANTHOSAURUS =
+            ENTITY_TYPES.register("metriacanthosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Metriacanthosaurus::new, MobCategory.CREATURE)
+                    .sized(1.7F, 3.2F)
+                    .eyeHeight(2.9F)
+                    .clientTrackingRange(10)
+                    .build("metriacanthosaurus"));
 
     /** The horned river hunter: hips ~1.9 blocks up, ~9 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Ceratosaurus>> CERATOSAURUS =
@@ -202,6 +231,31 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build("herrerasaurus"));
 
+    /** The small crested tyrannosauroid: hips ~0.7 blocks up, ~3.6 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Proceratosaurus>> PROCERATOSAURUS =
+            ENTITY_TYPES.register("proceratosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Proceratosaurus::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.05F)
+                    .eyeHeight(0.95F)
+                    .clientTrackingRange(10)
+                    .build("proceratosaurus"));
+
+    /** The Madagascan abelisaurid: hips ~1.7 blocks up, ~8.5 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Majungasaurus>> MAJUNGASAURUS =
+            ENTITY_TYPES.register("majungasaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Majungasaurus::new, MobCategory.CREATURE)
+                    .sized(1.5F, 2.6F)
+                    .eyeHeight(2.35F)
+                    .clientTrackingRange(10)
+                    .build("majungasaurus"));
+
+    /** The woolly mammoth (a mammal): a bull ~3.3 blocks to the top of the hump, ~5 blocks from the tusk tips to the tail
+     *  (head, neck and tail have their own hitboxes); a cow is smaller (its model; the hitbox is the bull's). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Mammoth>> MAMMOTH =
+            ENTITY_TYPES.register("mammoth", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Mammoth::new, MobCategory.CREATURE)
+                    .sized(2.4F, 3.2F)
+                    .eyeHeight(2.7F)
+                    .clientTrackingRange(10)
+                    .build("mammoth"));
+
     /** The sabre-toothed cat (a mammal): ~1.15 blocks at the shoulder, ~2.9 from nose to tail tip (head and neck have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Smilodon>> SMILODON =
             ENTITY_TYPES.register("smilodon", () -> EntityType.Builder.of(Smilodon::new, MobCategory.CREATURE)
@@ -209,6 +263,14 @@ public final class ModEntities {
                     .eyeHeight(1.5F)
                     .clientTrackingRange(10)
                     .build("smilodon"));
+
+    /** The giant hyaenodont (a mammal): ~1.05 blocks at the shoulder, ~2.7 from nose to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Hyaenodon>> HYAENODON =
+            ENTITY_TYPES.register("hyaenodon", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Hyaenodon::new, MobCategory.CREATURE)
+                    .sized(0.95F, 1.25F)
+                    .eyeHeight(1.15F)
+                    .clientTrackingRange(10)
+                    .build("hyaenodon"));
 
     /** The "crocodile mimic": hips ~2.7 blocks up, ~12 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Suchomimus>> SUCHOMIMUS =
@@ -225,6 +287,64 @@ public final class ModEntities {
                     .eyeHeight(0.45F)
                     .clientTrackingRange(8)
                     .build("compsognathus"));
+
+    /** Segisaurus: goose-sized - hips ~0.36 blocks up, ~1.15 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Segisaurus>> SEGISAURUS =
+            ENTITY_TYPES.register("segisaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Segisaurus::new, MobCategory.CREATURE)
+                    .sized(0.4F, 0.6F)
+                    .eyeHeight(0.52F)
+                    .clientTrackingRange(8)
+                    .build("segisaurus"));
+
+    /** Coelurus: a light, long-legged runner - hips ~0.67 blocks up, ~2.4 blocks from snout to tail tip, its head ~1.1 blocks up (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Coelurus>> COELURUS =
+            ENTITY_TYPES.register("coelurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Coelurus::new, MobCategory.CREATURE)
+                    .sized(0.5F, 1.05F)
+                    .eyeHeight(0.95F)
+                    .clientTrackingRange(10)
+                    .build("coelurus"));
+
+    /** Chilesaurus: a 3 m herd plant-eater on a theropod's frame - hips ~0.86 blocks up, ~3.3 blocks from beak to tail tip, its head ~1.5 blocks up (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Chilesaurus>> CHILESAURUS =
+            ENTITY_TYPES.register("chilesaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Chilesaurus::new, MobCategory.CREATURE)
+                    .sized(0.8F, 1.4F)
+                    .eyeHeight(1.3F)
+                    .clientTrackingRange(10)
+                    .build("chilesaurus"));
+
+    /** Mussaurus: a 6 m, one-ton early sauropodomorph on two legs - hips ~1.6 blocks up, ~6.3 blocks from snout to tail tip, its head ~2.5 blocks up (head, neck and tail have their own hitboxes); a hatchling is ~0.16 of that and grows continuously (Mussaurus#getAgeScale). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Mussaurus>> MUSSAURUS =
+            ENTITY_TYPES.register("mussaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Mussaurus::new, MobCategory.CREATURE)
+                    .sized(1.4F, 2.1F)
+                    .eyeHeight(2.0F)
+                    .clientTrackingRange(10)
+                    .build("mussaurus"));
+
+    /** Troodon: a long-legged, big-eyed night hunter - hips ~0.77 blocks up, ~2.4 blocks from snout to tail tip, its head ~1.2 blocks up (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Troodon>> TROODON =
+            ENTITY_TYPES.register("troodon", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Troodon::new, MobCategory.CREATURE)
+                    .sized(0.55F, 1.15F)
+                    .eyeHeight(1.05F)
+                    .clientTrackingRange(10)
+                    .build("troodon"));
+
+    /** Tropeognathus: the great ornithocheirid sea soarer - ~1.0 block at the hips on all fours, ~2.3 blocks to the top of
+     *  the keel, ~8.3 blocks of wingspan (a female ~88 %); the long neck and the head have their own hitboxes. Not
+     *  tameable, not a mount. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Tropeognathus>> TROPEOGNATHUS =
+            ENTITY_TYPES.register("tropeognathus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Tropeognathus::new, MobCategory.CREATURE)
+                    .sized(1.35F, 1.75F)
+                    .eyeHeight(1.6F)
+                    .clientTrackingRange(14)
+                    .build("tropeognathus"));
+
+    /** Alvarezsaurus: a tiny, long-legged runner - hips ~0.41 blocks up, ~1.3 blocks from snout to tail tip, its head ~0.6 blocks up (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Alvarezsaurus>> ALVAREZSAURUS =
+            ENTITY_TYPES.register("alvarezsaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Alvarezsaurus::new, MobCategory.CREATURE)
+                    .sized(0.35F, 0.65F)
+                    .eyeHeight(0.58F)
+                    .clientTrackingRange(8)
+                    .build("alvarezsaurus"));
 
     /** Microraptor: crow-sized - hips ~0.19 blocks up, ~0.8 blocks from snout to tail tip; four feathered wings (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Microraptor>> MICRORAPTOR =
@@ -250,6 +370,42 @@ public final class ModEntities {
                     .eyeHeight(0.78F)
                     .clientTrackingRange(8)
                     .build("hypsilophodon"));
+
+    /** Othnielia: a light, long-tailed little runner of the Morrison - hips ~0.48 blocks up, ~2.1 blocks from beak to tail
+     *  tip (the head, neck and tail have their own hitboxes). A tameable companion. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Othnielia>> OTHNIELIA =
+            ENTITY_TYPES.register("othnielia", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Othnielia::new, MobCategory.CREATURE)
+                    .sized(0.5F, 0.75F)
+                    .eyeHeight(0.68F)
+                    .clientTrackingRange(8)
+                    .build("othnielia"));
+
+    /** Leptictidium: the little hopping insectivore MAMMAL of Messel - ~0.8 blocks from nose to tail tip (more than half of it
+     *  tail), the hips ~0.14 blocks up (the head, neck and tail have their own hitboxes). A tameable companion. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Leptictidium>> LEPTICTIDIUM =
+            ENTITY_TYPES.register("leptictidium", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Leptictidium::new, MobCategory.CREATURE)
+                    .sized(0.3F, 0.3F)
+                    .eyeHeight(0.22F)
+                    .clientTrackingRange(8)
+                    .build("leptictidium"));
+
+    /** Dodo: the flightless giant pigeon of Mauritius - ~0.7 blocks tall to the crown, the hips ~0.34 up, a round body
+     *  (the head, neck and tail tuft have their own hitboxes). A tameable companion (the gardener). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Dodo>> DODO =
+            ENTITY_TYPES.register("dodo", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Dodo::new, MobCategory.CREATURE)
+                    .sized(0.5F, 0.7F)
+                    .eyeHeight(0.62F)
+                    .clientTrackingRange(8)
+                    .build("dodo"));
+
+    /** Leaellynasaura: the small polar ornithopod - hips ~0.4 blocks up, ~2 blocks from beak to tail tip, three quarters
+     *  of it tail (the head, neck and tail have their own hitboxes). A tameable companion. */
+    public static final DeferredHolder<EntityType<?>, EntityType<Leaellynasaura>> LEAELLYNASAURA =
+            ENTITY_TYPES.register("leaellynasaura", () -> EntityType.Builder.of(Leaellynasaura::new, MobCategory.CREATURE)
+                    .sized(0.45F, 0.65F)
+                    .eyeHeight(0.58F)
+                    .clientTrackingRange(8)
+                    .build("leaellynasaura"));
 
     /** Microceratus: the tiniest ceratopsian - about 60 cm (0.6 blocks) from beak to tail tip, hips ~0.2 blocks up (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Microceratus>> MICROCERATUS =
@@ -287,6 +443,43 @@ public final class ModEntities {
                     .clientTrackingRange(8)
                     .build("dimorphodon"));
 
+    /** Zhenyuanopterus: the boreopterid lake fisher - ~4 blocks of wingspan, ~1.2 blocks to the top of its head on all fours,
+     *  the long needle-toothed snout ~0.55 blocks (head, neck and tail have their own hitboxes). Not tameable, not a mount. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Zhenyuanopterus>> ZHENYUANOPTERUS =
+            ENTITY_TYPES.register("zhenyuanopterus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Zhenyuanopterus::new, MobCategory.CREATURE)
+                    .sized(0.8F, 1.0F)
+                    .eyeHeight(0.9F)
+                    .clientTrackingRange(10)
+                    .build("zhenyuanopterus"));
+
+    /** The big fishing pterosaur with the needle head: ~1 block at the hips on all fours, ~2.3 blocks to the top of its
+     *  head, ~7 blocks of wingspan (a female ~90 %); the long neck and the head have their own hitboxes. Not tameable,
+     *  not a mount. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Moganopterus>> MOGANOPTERUS =
+            ENTITY_TYPES.register("moganopterus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Moganopterus::new, MobCategory.CREATURE)
+                    .sized(1.1F, 1.6F)
+                    .eyeHeight(1.45F)
+                    .clientTrackingRange(12)
+                    .build("moganopterus"));
+
+    /** The toothed, crested pterosaur of the Crato Formation: ~0.6 blocks at the hips on all fours, ~4 blocks of
+     *  wingspan (the long snout and crest have their own hitbox). Not tameable. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Ludodactylus>> LUDODACTYLUS =
+            ENTITY_TYPES.register("ludodactylus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Ludodactylus::new, MobCategory.CREATURE)
+                    .sized(0.75F, 0.9F)
+                    .eyeHeight(0.8F)
+                    .clientTrackingRange(10)
+                    .build("ludodactylus"));
+
+    /** The toothed fish-grabbing pterosaur: ~0.7 blocks at the hips on all fours, ~4.6 blocks of wingspan, the long
+     *  jaws with their rosette of fangs ~0.55 blocks (the head and neck have their own hitboxes). Not tameable. */
+    public static final DeferredHolder<EntityType<?>, EntityType<Cearadactylus>> CEARADACTYLUS =
+            ENTITY_TYPES.register("cearadactylus", () -> EntityType.Builder.of(Cearadactylus::new, MobCategory.CREATURE)
+                    .sized(0.85F, 1.05F)
+                    .eyeHeight(0.95F)
+                    .clientTrackingRange(10)
+                    .build("cearadactylus"));
+
     /** The three-horned herbivore: ~3.5 blocks to the top of the back, ~10.5 blocks from beak to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Triceratops>> TRICERATOPS =
             ENTITY_TYPES.register("triceratops", () -> EntityType.Builder.of(Triceratops::new, MobCategory.CREATURE)
@@ -313,6 +506,51 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build("sinoceratops"));
 
+    /** The long-frilled chasmosaurine, a little smaller than a Styracosaurus: ~2.0 blocks to the top of the hips, ~2.6 to
+     *  the frill's back edge, ~6.6 blocks from the beak to the tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Chasmosaurus>> CHASMOSAURUS =
+            ENTITY_TYPES.register("chasmosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Chasmosaurus::new, MobCategory.CREATURE)
+                    .sized(1.75F, 2.3F)
+                    .eyeHeight(1.45F)
+                    .clientTrackingRange(10)
+                    .build("chasmosaurus"));
+
+    /** The hoe-tusker (a proboscidean mammal), one of the largest land mammals: ~4.6 blocks at the shoulder, ~7.5 blocks from
+     *  the trunk to the tail (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Deinotherium>> DEINOTHERIUM =
+            ENTITY_TYPES.register("deinotherium", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Deinotherium::new, MobCategory.CREATURE)
+                    .sized(2.6F, 4.6F)
+                    .eyeHeight(3.7F)
+                    .clientTrackingRange(12)
+                    .build("deinotherium"));
+
+    /** The "Siberian unicorn", a giant woolly rhinoceros (true scale: 2 m+ at the shoulder, 4.5 m long): ~2.8 blocks to the
+     *  top of the hump, ~6.2 blocks from the lips to the rump (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Elasmotherium>> ELASMOTHERIUM =
+            ENTITY_TYPES.register("elasmotherium", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Elasmotherium::new, MobCategory.CREATURE)
+                    .sized(2.2F, 2.7F)
+                    .eyeHeight(1.6F)
+                    .clientTrackingRange(10)
+                    .build("elasmotherium"));
+
+    /** The two-horned embrithopod (a mammal), true scale: ~2.5 blocks to the top of the withers, ~4.3 blocks from the
+     *  nose to the rump (the head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Arsinoitherium>> ARSINOITHERIUM =
+            ENTITY_TYPES.register("arsinoitherium", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Arsinoitherium::new, MobCategory.CREATURE)
+                    .sized(1.8F, 2.4F)
+                    .eyeHeight(1.75F)
+                    .clientTrackingRange(10)
+                    .build("arsinoitherium"));
+
+    /** The giant ground sloth (a mammal): ~2.6 blocks to the top of the rump, ~6 blocks from nose to tail tip, ~4 blocks
+     *  tall reared up on its hind legs and tail (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Megatherium>> MEGATHERIUM =
+            ENTITY_TYPES.register("megatherium", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Megatherium::new, MobCategory.CREATURE)
+                    .sized(1.8F, 2.5F)
+                    .eyeHeight(1.5F)
+                    .clientTrackingRange(10)
+                    .build("megatherium"));
+
     /** The ostrich dinosaur: hips ~1.7 blocks up, the head ~3.3 blocks up, ~6.7 blocks from beak to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Gallimimus>> GALLIMIMUS =
             ENTITY_TYPES.register("gallimimus", () -> EntityType.Builder.of(Gallimimus::new, MobCategory.CREATURE)
@@ -320,6 +558,23 @@ public final class ModEntities {
                     .eyeHeight(2.2F)
                     .clientTrackingRange(10)
                     .build("gallimimus"));
+
+    /** The "bird mimic", smaller than the Gallimimus: hips ~1.3 blocks up, the head ~2.5 blocks up, ~4.7 blocks from beak to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Ornithomimus>> ORNITHOMIMUS =
+            ENTITY_TYPES.register("ornithomimus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Ornithomimus::new, MobCategory.CREATURE)
+                    .sized(0.8F, 1.8F)
+                    .eyeHeight(1.65F)
+                    .clientTrackingRange(10)
+                    .build("ornithomimus"));
+
+    /** Kairuku: the giant penguin of Oligocene New Zealand - ~1.3 blocks tall standing, upright on its webbed feet (the head
+     *  and tail have their own hitboxes). A colony seabird that flies under water. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Kairuku>> KAIRUKU =
+            ENTITY_TYPES.register("kairuku", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Kairuku::new, MobCategory.CREATURE)
+                    .sized(0.7F, 1.3F)
+                    .eyeHeight(1.15F)
+                    .clientTrackingRange(10)
+                    .build("kairuku"));
 
     /** The dome-head: hips ~1.4 blocks up, the top of the dome ~2.2 blocks up, ~4.8 blocks from beak to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Pachycephalosaurus>> PACHYCEPHALOSAURUS =
@@ -349,6 +604,28 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build("ankylosaurus"));
 
+    /** The small spiky ankylosaur of the Isle of Wight: ~1.25 blocks to the top of the back, ~1.6 to the tips of the shoulder
+     *  spikes, ~4.2 blocks from the beak to the tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Vectipelta>> VECTIPELTA =
+            ENTITY_TYPES.register("vectipelta", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Vectipelta::new, MobCategory.CREATURE)
+                    .sized(1.4F, 1.3F)
+                    .eyeHeight(0.6F)
+                    .clientTrackingRange(10)
+                    .build("vectipelta"));
+
+    /**
+     * Paraceratherium - the largest land mammal ever, a giant hornless rhino (a mammal) at the true scale: ~4.8 blocks to
+     * the withers, the head carried ~6.5-7 blocks up on its long neck, ~8 blocks from the lip to the rump. The hitbox is
+     * the body on its long legs (2.8 wide, 5.0 to the withers); the neck, the head and the tail have their own hitboxes.
+     * Tracked from far off: you see its head over the trees.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Paraceratherium>> PARACERATHERIUM =
+            ENTITY_TYPES.register("paraceratherium", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Paraceratherium::new, MobCategory.CREATURE)
+                    .sized(2.8F, 5.0F)
+                    .eyeHeight(4.8F)
+                    .clientTrackingRange(16)
+                    .build("paraceratherium"));
+
     /** The crested duck-bill: ~2.65 blocks at the hip, ~11 blocks from bill to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Parasaurolophus>> PARASAUROLOPHUS =
             ENTITY_TYPES.register("parasaurolophus", () -> EntityType.Builder.of(Parasaurolophus::new, MobCategory.CREATURE)
@@ -372,6 +649,14 @@ public final class ModEntities {
                     .eyeHeight(3.05F)
                     .clientTrackingRange(10)
                     .build("edmontosaurus"));
+
+    /** The "good mother" duck-bill of the Egg Mountain colonies: ~2.6 blocks at the hip, ~10.5 blocks from bill to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Maiasaura>> MAIASAURA =
+            ENTITY_TYPES.register("maiasaura", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Maiasaura::new, MobCategory.CREATURE)
+                    .sized(2.2F, 3.4F)
+                    .eyeHeight(2.6F)
+                    .clientTrackingRange(10)
+                    .build("maiasaura"));
 
     /** The hatchet-crested duck-bill, the biggest of them: ~2.9 blocks at the hip, ~11 blocks from bill to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Lambeosaurus>> LAMBEOSAURUS =
@@ -477,6 +762,18 @@ public final class ModEntities {
                     .clientTrackingRange(16)
                     .build("dreadnoughtus"));
 
+    /**
+     * Patagotitan - the "giant of Patagonia", an Early Cretaceous titanosaur, the BIGGEST animal in the mod, at the true
+     * scale: ~34 blocks from nose to tail tip, the hips ~5.7 blocks up, the back ~8, a long body ~4.6 blocks wide, the long
+     * neck carried out low ahead; the neck and tail have their own hitboxes (entity/sauropod). Tracked from far off.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Patagotitan>> PATAGOTITAN =
+            ENTITY_TYPES.register("patagotitan", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Patagotitan::new, MobCategory.CREATURE)
+                    .sized(4.6F, 7.0F)
+                    .eyeHeight(6.4F)
+                    .clientTrackingRange(16)
+                    .build("patagotitan"));
+
     /** Dimetrodon, the sail-backed synapsid (not a dinosaur): low and sprawling - hips ~0.45 blocks up, the top of the
      *  sail ~1.65 blocks up, ~3.3 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Dimetrodon>> DIMETRODON =
@@ -485,6 +782,32 @@ public final class ModEntities {
                     .eyeHeight(0.55F)
                     .clientTrackingRange(10)
                     .build("dimetrodon"));
+
+    /** Deinosuchus, the "terror crocodile" (a giant alligatoroid, not a dinosaur): long and low - the back ~1.7 blocks up,
+     *  ~12.5 blocks from snout to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Deinosuchus>> DEINOSUCHUS =
+            ENTITY_TYPES.register("deinosuchus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Deinosuchus::new, MobCategory.CREATURE)
+                    .sized(2.2F, 1.7F)
+                    .eyeHeight(1.5F)
+                    .clientTrackingRange(12)
+                    .build("deinosuchus"));
+
+    /** The rauisuchian (a croc-line archosaur): ~1.15 blocks at the hips, ~4.6 from the snout to the tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Postosuchus>> POSTOSUCHUS =
+            ENTITY_TYPES.register("postosuchus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Postosuchus::new, MobCategory.CREATURE)
+                    .sized(1.35F, 1.55F)
+                    .eyeHeight(1.35F)
+                    .clientTrackingRange(10)
+                    .build("postosuchus"));
+
+    /** Beelzebufo, the "devil frog" (an amphibian): ~0.8 blocks across, ~1.1 from snout to rump, ~0.5 tall sitting (the head
+     *  has its own hitbox; the others sit inside the round body). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Beelzebufo>> BEELZEBUFO =
+            ENTITY_TYPES.register("beelzebufo", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Beelzebufo::new, MobCategory.CREATURE)
+                    .sized(0.8F, 0.55F)
+                    .eyeHeight(0.5F)
+                    .clientTrackingRange(10)
+                    .build("beelzebufo"));
 
     /** The scythe-clawed giant: hips ~2.6 blocks up, the head ~5.4 blocks up, ~8.5 blocks from beak to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Therizinosaurus>> THERIZINOSAURUS =
@@ -517,6 +840,17 @@ public final class ModEntities {
                     .clientTrackingRange(12)
                     .build("dunkleosteus"));
 
+    /**
+     * The raptorial sperm whale (a swimmer: entity/marine, a whale - it breathes air): the hitbox is its deep, rounded
+     * trunk (3.2 wide, 3.2 deep), ~16 blocks from snout to flukes - the great head and the tail have their own hitboxes.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Livyatan>> LIVYATAN =
+            ENTITY_TYPES.register("livyatan", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Livyatan::new, MobCategory.CREATURE)
+                    .sized(3.2F, 3.2F)
+                    .eyeHeight(2.1F)
+                    .clientTrackingRange(16)
+                    .build("livyatan"));
+
     /** Small and bird-like: hips ~0.8 blocks up, ~3.5 blocks from beak to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Oviraptor>> OVIRAPTOR =
             ENTITY_TYPES.register("oviraptor", () -> EntityType.Builder.of(Oviraptor::new, MobCategory.CREATURE)
@@ -543,6 +877,39 @@ public final class ModEntities {
                     .eyeHeight(2.0F)
                     .clientTrackingRange(12)
                     .build("spinoraptor"));
+
+    /**
+     * Achillobator, the giant Mongolian dromaeosaur: the raptor frame built robust - hips ~1.45 blocks up, ~5.4 blocks
+     * from snout to tail tip (head, neck and tail have their own hitboxes).
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Achillobator>> ACHILLOBATOR =
+            ENTITY_TYPES.register("achillobator", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Achillobator::new, MobCategory.CREATURE)
+                    .sized(1.0F, 1.8F)
+                    .eyeHeight(1.6F)
+                    .clientTrackingRange(10)
+                    .build("achillobator"));
+
+    /**
+     * Titanis, the North American terror bird: a flightless predatory bird ~2 m tall - hips ~1.06 blocks up, the crown
+     * ~1.95 blocks up, ~2 blocks from the hook of the beak to the tail plumes (head, neck and tail have their own hitboxes).
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Titanis>> TITANIS =
+            ENTITY_TYPES.register("titanis", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Titanis::new, MobCategory.CREATURE)
+                    .sized(0.85F, 1.9F)
+                    .eyeHeight(1.75F)
+                    .clientTrackingRange(10)
+                    .build("titanis"));
+
+    /**
+     * The crowned dragon, a small early tyrannosauroid (~3 m): hips ~0.85 blocks up, the crest ~1.45 blocks up, ~3.3
+     * blocks from snout to tail tip (head, neck and tail have their own hitboxes).
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Guanlong>> GUANLONG =
+            ENTITY_TYPES.register("guanlong", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Guanlong::new, MobCategory.CREATURE)
+                    .sized(0.7F, 1.25F)
+                    .eyeHeight(1.15F)
+                    .clientTrackingRange(10)
+                    .build("guanlong"));
 
     /**
      * Longer than the T. rex but a little lighter: the hitbox covers the body (~5.7 blocks to the top of the sail), ~16 blocks from snout to tail

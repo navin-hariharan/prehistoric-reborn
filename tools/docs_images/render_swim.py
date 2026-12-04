@@ -37,7 +37,12 @@ SPECIES = {
     'ankylosaurus':     ('geometry_ankylosaurus', 'nublar', 'anky', None),
     'protoceratops':    ('geometry_protoceratops', 'flaming_cliffs', 'proto', None),
     'smilodon':         ('geometry_smilodon', 'diego', 'smilo', 'SMILODON'),
+    'hyaenodon':        ('geometry_hyaenodon', 'land_of_giants', 'hyaeno', 'HYAENODON'),
+    'postosuchus':      ('geometry_postosuchus', 'new_blood', 'posto', 'POSTOSUCHUS'),
     'dimetrodon':       ('geometry_dimetrodon', 'dominion', 'dimetro', 'DIMETRODON'),
+    'deinosuchus':      ('geometry_deinosuchus', 'olive', 'deinosuchus', 'DEINOSUCHUS'),
+    'beelzebufo':       ('geometry_beelzebufo', 'ceratophrys', 'beelz', 'BEELZEBUFO'),
+    'zhenyuanopterus':  ('geometry_zhenyuanopterus', 'jehol', 'zhen', 'ZHENYUANOPTERUS'),
 }
 # (pose, file name, yaw, pitch)
 SHOTS = [('swim_cruise', 'cruise_side', -1.5708, 0.05), ('swim_cruise', 'cruise_34', -0.75, 0.30),

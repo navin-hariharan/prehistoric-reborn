@@ -22,9 +22,11 @@ import com.prehistoricreborn.block.MicroceratusEggBlock;
 import com.prehistoricreborn.block.MicroraptorEggBlock;
 import com.prehistoricreborn.block.ProtoceratopsEggBlock;
 import com.prehistoricreborn.block.HypsilophodonEggBlock;
+import com.prehistoricreborn.block.LeaellynasauraEggBlock;
 import com.prehistoricreborn.block.PteranodonEggBlock;
 import com.prehistoricreborn.block.QuetzalcoatlusEggBlock;
 import com.prehistoricreborn.block.DimorphodonEggBlock;
+import com.prehistoricreborn.block.CearadactylusEggBlock;
 import com.prehistoricreborn.block.TriceratopsEggBlock;
 import com.prehistoricreborn.block.StyracosaurusEggBlock;
 import com.prehistoricreborn.block.SinoceratopsEggBlock;
@@ -147,9 +149,25 @@ public final class ModBlocks {
                     .randomTicks()
                     .noOcclusion()));
 
+    public static final DeferredBlock<com.prehistoricreborn.block.CarcharodontosaurusEggBlock> CARCHARODONTOSAURUS_EGG = BLOCKS.register("carcharodontosaurus_egg",
+            () -> new com.prehistoricreborn.block.CarcharodontosaurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
     public static final DeferredBlock<SpinosaurusEggBlock> SPINOSAURUS_EGG = BLOCKS.register("spinosaurus_egg",
             () -> new SpinosaurusEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.RugopsEggBlock> RUGOPS_EGG = BLOCKS.register("rugops_egg",
+            () -> new com.prehistoricreborn.block.RugopsEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
                     .strength(0.5F)
                     .sound(SoundType.METAL)
                     .randomTicks()
@@ -171,6 +189,14 @@ public final class ModBlocks {
                     .randomTicks()
                     .noOcclusion()));
 
+    public static final DeferredBlock<com.prehistoricreborn.block.MetriacanthosaurusEggBlock> METRIACANTHOSAURUS_EGG = BLOCKS.register("metriacanthosaurus_egg",
+            () -> new com.prehistoricreborn.block.MetriacanthosaurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
     public static final DeferredBlock<CeratosaurusEggBlock> CERATOSAURUS_EGG = BLOCKS.register("ceratosaurus_egg",
             () -> new CeratosaurusEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_GREEN)
@@ -187,10 +213,44 @@ public final class ModBlocks {
                     .randomTicks()
                     .noOcclusion()));
 
+    public static final DeferredBlock<com.prehistoricreborn.block.ProceratosaurusEggBlock> PROCERATOSAURUS_EGG = BLOCKS.register("proceratosaurus_egg",
+            () -> new com.prehistoricreborn.block.ProceratosaurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.MajungasaurusEggBlock> MAJUNGASAURUS_EGG = BLOCKS.register("majungasaurus_egg",
+            () -> new com.prehistoricreborn.block.MajungasaurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** The Woolly Mammoth's embryo pod (a mammal: the lab's artificial womb, as the Smilodon's - it "hatches" like an egg). */
+    public static final DeferredBlock<com.prehistoricreborn.block.MammothEggBlock> MAMMOTH_EGG = BLOCKS.register("mammoth_egg",
+            () -> new com.prehistoricreborn.block.MammothEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
+                    .randomTicks()
+                    .noOcclusion()));
+
     /** The Smilodon's embryo pod (a mammal: the lab's artificial womb - it "hatches" like an egg). */
     public static final DeferredBlock<SmilodonEggBlock> SMILODON_EGG = BLOCKS.register("smilodon_egg",
             () -> new SmilodonEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** The Hyaenodon's embryo pod (a mammal, like the Smilodon: the lab's artificial womb - it "hatches" like an egg). */
+    public static final DeferredBlock<com.prehistoricreborn.block.HyaenodonEggBlock> HYAENODON_EGG = BLOCKS.register("hyaenodon_egg",
+            () -> new com.prehistoricreborn.block.HyaenodonEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
                     .strength(0.5F)
                     .sound(SoundType.GLASS)
                     .randomTicks()
@@ -206,6 +266,47 @@ public final class ModBlocks {
 
     public static final DeferredBlock<CompsognathusEggBlock> COMPSOGNATHUS_EGG = BLOCKS.register("compsognathus_egg",
             () -> new CompsognathusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.3F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.CoelurusEggBlock> COELURUS_EGG = BLOCKS.register("coelurus_egg",
+            () -> new com.prehistoricreborn.block.CoelurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.3F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.SegisaurusEggBlock> SEGISAURUS_EGG = BLOCKS.register("segisaurus_egg",
+            () -> new com.prehistoricreborn.block.SegisaurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.3F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.TroodonEggBlock> TROODON_EGG = BLOCKS.register("troodon_egg",
+            () -> new com.prehistoricreborn.block.TroodonEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.3F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** Tropeognathus: a pliable, leathery pterosaur egg, sea-grey speckled with sand. */
+    public static final DeferredBlock<com.prehistoricreborn.block.TropeognathusEggBlock> TROPEOGNATHUS_EGG = BLOCKS.register("tropeognathus_egg",
+            () -> new com.prehistoricreborn.block.TropeognathusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.4F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.AlvarezsaurusEggBlock> ALVAREZSAURUS_EGG = BLOCKS.register("alvarezsaurus_egg",
+            () -> new com.prehistoricreborn.block.AlvarezsaurusEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_WHITE)
                     .strength(0.3F)
                     .sound(SoundType.METAL)
@@ -231,6 +332,38 @@ public final class ModBlocks {
 
     public static final DeferredBlock<HypsilophodonEggBlock> HYPSILOPHODON_EGG = BLOCKS.register("hypsilophodon_egg",
             () -> new HypsilophodonEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.4F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.OthnieliaEggBlock> OTHNIELIA_EGG = BLOCKS.register("othnielia_egg",
+            () -> new com.prehistoricreborn.block.OthnieliaEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.4F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.LeptictidiumEggBlock> LEPTICTIDIUM_EGG = BLOCKS.register("leptictidium_egg",
+            () -> new com.prehistoricreborn.block.LeptictidiumEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.4F)
+                    .sound(SoundType.GLASS)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.DodoEggBlock> DODO_EGG = BLOCKS.register("dodo_egg",
+            () -> new com.prehistoricreborn.block.DodoEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.4F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<LeaellynasauraEggBlock> LEAELLYNASAURA_EGG = BLOCKS.register("leaellynasaura_egg",
+            () -> new LeaellynasauraEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_WHITE)
                     .strength(0.4F)
                     .sound(SoundType.METAL)
@@ -271,6 +404,42 @@ public final class ModBlocks {
                     .randomTicks()
                     .noOcclusion()));
 
+    /** Two soft, leathery eggs in a scrape of sand by a lake shore. */
+    public static final DeferredBlock<com.prehistoricreborn.block.ZhenyuanopterusEggBlock> ZHENYUANOPTERUS_EGG = BLOCKS.register("zhenyuanopterus_egg",
+            () -> new com.prehistoricreborn.block.ZhenyuanopterusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** Moganopterus: a pliable, leathery pterosaur egg. */
+    public static final DeferredBlock<com.prehistoricreborn.block.MoganopterusEggBlock> MOGANOPTERUS_EGG = BLOCKS.register("moganopterus_egg",
+            () -> new com.prehistoricreborn.block.MoganopterusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** Two soft, leathery eggs in a sandy scrape on a coastal crag. */
+    public static final DeferredBlock<com.prehistoricreborn.block.LudodactylusEggBlock> LUDODACTYLUS_EGG = BLOCKS.register("ludodactylus_egg",
+            () -> new com.prehistoricreborn.block.LudodactylusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** Two pale, leathery eggs in a scrape on a cliff ledge or a treetop platform (the Cearadactylus' colony). */
+    public static final DeferredBlock<CearadactylusEggBlock> CEARADACTYLUS_EGG = BLOCKS.register("cearadactylus_egg",
+            () -> new CearadactylusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
     public static final DeferredBlock<TriceratopsEggBlock> TRICERATOPS_EGG = BLOCKS.register("triceratops_egg",
             () -> new TriceratopsEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_WHITE)
@@ -303,6 +472,22 @@ public final class ModBlocks {
                     .randomTicks()
                     .noOcclusion()));
 
+    public static final DeferredBlock<com.prehistoricreborn.block.KairukuEggBlock> KAIRUKU_EGG = BLOCKS.register("kairuku_egg",
+            () -> new com.prehistoricreborn.block.KairukuEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.4F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.OrnithomimusEggBlock> ORNITHOMIMUS_EGG = BLOCKS.register("ornithomimus_egg",
+            () -> new com.prehistoricreborn.block.OrnithomimusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
     public static final DeferredBlock<PachycephalosaurusEggBlock> PACHYCEPHALOSAURUS_EGG = BLOCKS.register("pachycephalosaurus_egg",
             () -> new PachycephalosaurusEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_WHITE)
@@ -322,6 +507,15 @@ public final class ModBlocks {
     public static final DeferredBlock<AnkylosaurusEggBlock> ANKYLOSAURUS_EGG = BLOCKS.register("ankylosaurus_egg",
             () -> new AnkylosaurusEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_GRAY)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** A small, round, thick-shelled ankylosaur egg: dull ochre-buff, finely speckled rust-brown (the Wessex Formation's colours). */
+    public static final DeferredBlock<com.prehistoricreborn.block.VectipeltaEggBlock> VECTIPELTA_EGG = BLOCKS.register("vectipelta_egg",
+            () -> new com.prehistoricreborn.block.VectipeltaEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_YELLOW)
                     .strength(0.5F)
                     .sound(SoundType.METAL)
                     .randomTicks()
@@ -350,6 +544,60 @@ public final class ModBlocks {
                     .mapColor(MapColor.STONE)
                     .strength(0.5F)
                     .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** An oval hadrosaur egg the size of an ostrich's, one end a little pointed: pale grey-buff, finely pitted (Egg Mountain). */
+    public static final DeferredBlock<com.prehistoricreborn.block.MaiasauraEggBlock> MAIASAURA_EGG = BLOCKS.register("maiasaura_egg",
+            () -> new com.prehistoricreborn.block.MaiasauraEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** The Deinotherium's embryo pod (a mammal: the lab's artificial womb - it "hatches" like an egg). */
+    public static final DeferredBlock<com.prehistoricreborn.block.DeinotheriumEggBlock> DEINOTHERIUM_EGG = BLOCKS.register("deinotherium_egg",
+            () -> new com.prehistoricreborn.block.DeinotheriumEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** A round, chalky ceratopsian egg: warm cream, blotched rust-brown. */
+    public static final DeferredBlock<com.prehistoricreborn.block.ChasmosaurusEggBlock> CHASMOSAURUS_EGG = BLOCKS.register("chasmosaurus_egg",
+            () -> new com.prehistoricreborn.block.ChasmosaurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** The Elasmotherium EMBRYO POD (a mammal: the lab grows the calf in an egg-shaped artificial womb, like the Smilodon's). */
+    public static final DeferredBlock<com.prehistoricreborn.block.ElasmotheriumEggBlock> ELASMOTHERIUM_EGG = BLOCKS.register("elasmotherium_egg",
+            () -> new com.prehistoricreborn.block.ElasmotheriumEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** The Arsinoitherium EMBRYO POD (a mammal, as the Smilodon's): frosted glass, murky mangrove-green fluid, the grey calf curled inside. */
+    public static final DeferredBlock<com.prehistoricreborn.block.ArsinoitheriumEggBlock> ARSINOITHERIUM_EGG = BLOCKS.register("arsinoitherium_egg",
+            () -> new com.prehistoricreborn.block.ArsinoitheriumEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** The Megatherium's embryo pod (a mammal: the lab's artificial womb - it "hatches" like an egg). */
+    public static final DeferredBlock<com.prehistoricreborn.block.MegatheriumEggBlock> MEGATHERIUM_EGG = BLOCKS.register("megatherium_egg",
+            () -> new com.prehistoricreborn.block.MegatheriumEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
                     .randomTicks()
                     .noOcclusion()));
 
@@ -434,11 +682,65 @@ public final class ModBlocks {
                     .randomTicks()
                     .noOcclusion()));
 
+    /** A big round titanosaur egg, chalky cream-grey, pitted and earth-stained (laid in a scraped pit under the trees). */
+    public static final DeferredBlock<com.prehistoricreborn.block.PatagotitanEggBlock> PATAGOTITAN_EGG = BLOCKS.register("patagotitan_egg",
+            () -> new com.prehistoricreborn.block.PatagotitanEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** A big, hard-shelled, oblong white egg stained with the mud and rotting plants of the nest mound (a crocodilian's). */
+    public static final DeferredBlock<com.prehistoricreborn.block.DeinosuchusEggBlock> DEINOSUCHUS_EGG = BLOCKS.register("deinosuchus_egg",
+            () -> new com.prehistoricreborn.block.DeinosuchusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** The Postosuchus' egg: a leathery, oblong shell, dull ochre blotched with brown (a croc-line archosaur's). */
+    public static final DeferredBlock<com.prehistoricreborn.block.PostosuchusEggBlock> POSTOSUCHUS_EGG = BLOCKS.register("postosuchus_egg",
+            () -> new com.prehistoricreborn.block.PostosuchusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
     /** A leathery, rust-red egg mottled darker (the Permian red beds). */
     public static final DeferredBlock<com.prehistoricreborn.block.DimetrodonEggBlock> DIMETRODON_EGG = BLOCKS.register("dimetrodon_egg",
             () -> new com.prehistoricreborn.block.DimetrodonEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_RED)
                     .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** Beelzebufo spawn: a low clutch of big jelly-coated frog eggs, laid in the water (waterlogged, like the swimmers' eggs). */
+    public static final DeferredBlock<com.prehistoricreborn.block.BeelzebufoEggBlock> BEELZEBUFO_EGG = BLOCKS.register("beelzebufo_egg",
+            () -> new com.prehistoricreborn.block.BeelzebufoEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                    .strength(0.3F)
+                    .sound(SoundType.SLIME_BLOCK)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** A medium, elongate egg, pale buff speckled brown (Chilesaurus: a herd animal of southern Chile). */
+    public static final DeferredBlock<com.prehistoricreborn.block.ChilesaurusEggBlock> CHILESAURUS_EGG = BLOCKS.register("chilesaurus_egg",
+            () -> new com.prehistoricreborn.block.ChilesaurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.4F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** A small, oval, chalky off-white egg, hen-sized (Mussaurus: the communal nesting ground of Laguna Colorada). */
+    public static final DeferredBlock<com.prehistoricreborn.block.MussaurusEggBlock> MUSSAURUS_EGG = BLOCKS.register("mussaurus_egg",
+            () -> new com.prehistoricreborn.block.MussaurusEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.3F)
                     .sound(SoundType.METAL)
                     .randomTicks()
                     .noOcclusion()));
@@ -470,6 +772,15 @@ public final class ModBlocks {
                     .randomTicks()
                     .noOcclusion()));
 
+    /** A soft, leathery egg that can lie under water (waterloggable): the lab's Livyatan calf hatches in the water. */
+    public static final DeferredBlock<com.prehistoricreborn.block.LivyatanEggBlock> LIVYATAN_EGG = BLOCKS.register("livyatan_egg",
+            () -> new com.prehistoricreborn.block.LivyatanEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
+                    .randomTicks()
+                    .noOcclusion()));
+
     /** A clutch in a twig nest: no collision, so a parent can stand in it to brood. */
     public static final DeferredBlock<OviraptorEggBlock> OVIRAPTOR_EGG = BLOCKS.register("oviraptor_egg",
             () -> new OviraptorEggBlock(BlockBehaviour.Properties.of()
@@ -493,6 +804,39 @@ public final class ModBlocks {
                     .mapColor(MapColor.COLOR_GRAY)
                     .strength(0.5F)
                     .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.AchillobatorEggBlock> ACHILLOBATOR_EGG = BLOCKS.register("achillobator_egg",
+            () -> new com.prehistoricreborn.block.AchillobatorEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.TitanisEggBlock> TITANIS_EGG = BLOCKS.register("titanis_egg",
+            () -> new com.prehistoricreborn.block.TitanisEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    public static final DeferredBlock<com.prehistoricreborn.block.GuanlongEggBlock> GUANLONG_EGG = BLOCKS.register("guanlong_egg",
+            () -> new com.prehistoricreborn.block.GuanlongEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.METAL)
+                    .randomTicks()
+                    .noOcclusion()));
+
+    /** The Paraceratherium's embryo pod (a mammal: the lab's artificial womb - it "hatches" like an egg). */
+    public static final DeferredBlock<com.prehistoricreborn.block.ParaceratheriumEggBlock> PARACERATHERIUM_EGG = BLOCKS.register("paraceratherium_egg",
+            () -> new com.prehistoricreborn.block.ParaceratheriumEggBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
                     .randomTicks()
                     .noOcclusion()));
 

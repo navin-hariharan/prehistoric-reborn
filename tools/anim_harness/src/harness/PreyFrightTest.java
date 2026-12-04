@@ -43,19 +43,28 @@ public final class PreyFrightTest {
 
     public static void main(String[] args) {
         // ---- the policy table
-        for (String id : new String[] {"hypsilophodon", "gallimimus", "parasaurolophus", "corythosaurus", "edmontosaurus", "lambeosaurus",
+        for (String id : new String[] {"hypsilophodon", "othnielia", "gallimimus", "parasaurolophus", "corythosaurus", "edmontosaurus", "lambeosaurus", "maiasaura",
                 "protoceratops", "microceratus", "oviraptor", "compsognathus"}) {
             species(id, false, SoundResponse.PREY_FLEE);
             species(id, true, SoundResponse.PREY_FLEE);
         }
         for (String id : new String[] {"triceratops", "styracosaurus", "sinoceratops", "ankylosaurus", "stegosaurus", "therizinosaurus",
                 "pachycephalosaurus", "brachiosaurus", "diplodocus", "ankylodocus", "apatosaurus", "mamenchisaurus", "camarasaurus", "nigersaurus",
-                "dreadnoughtus"}) {
+                "dreadnoughtus", "vectipelta"}) {
             species(id, true, SoundResponse.STAND_GROUND);
         }
         for (String id : new String[] {"indominus_rex", "tyrannosaurus_rex", "velociraptor", "microraptor", "dimorphodon", "spinosaurus"}) {
             species(id, false, SoundResponse.INVESTIGATE);
         }
+        species("dodo", true, SoundResponse.INVESTIGATE);           // a plant-eater, but fearless and curious: it goes to look
+        species("patagotitan", true, SoundResponse.STAND_GROUND);
+        species("chasmosaurus", true, SoundResponse.STAND_GROUND);
+        species("mammoth", true, SoundResponse.STAND_GROUND);
+        species("deinotherium", true, SoundResponse.STAND_GROUND);
+        species("elasmotherium", true, SoundResponse.STAND_GROUND);
+        species("arsinoitherium", true, SoundResponse.STAND_GROUND);
+        species("paraceratherium", true, SoundResponse.STAND_GROUND);
+        species("megatherium", true, SoundResponse.STAND_GROUND);
         species("some_new_herbivore", true, SoundResponse.STAND_GROUND);
         species("some_new_hunter", false, SoundResponse.INVESTIGATE);
         int walkers = 0;

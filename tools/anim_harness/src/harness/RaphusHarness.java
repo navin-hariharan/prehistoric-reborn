@@ -5,7 +5,6 @@ import com.prehistoricreborn.client.model.RaphusRexPoser;
 import com.prehistoricreborn.entity.IndominusAction;
 import com.prehistoricreborn.entity.IndominusRex;
 import com.prehistoricreborn.entity.IndominusState;
-import com.prehistoricreborn.entity.anim.IndominusAnimState;
 import net.minecraft.client.model.geom.ModelPart;
 
 import java.io.FileWriter;

@@ -37,6 +37,7 @@ body:
         - Spinoraptor
         - Tyrannosaurus rex
         - Giganotosaurus
+        - Carcharodontosaurus
         - Spinosaurus
         - Baryonyx
         - Suchomimus
@@ -44,13 +45,25 @@ body:
         - Carnotaurus
         - Ceratosaurus
         - Herrerasaurus
+        - Coelurus
+        - Segisaurus
+        - Troodon
+        - Alvarezsaurus
+        - Tropeognathus
+        - Mussaurus
         - Dilophosaurus
         - Velociraptor
+        - Achillobator
+        - Titanis
         - Compsognathus
         - Microraptor
         - Smilodon
+        - Hyaenodon
+        - Postosuchus
+        - Paraceratherium
         - Oviraptor
         - Gallimimus
+        - Ornithomimus
         - Triceratops
         - Styracosaurus
         - Sinoceratops
@@ -58,13 +71,22 @@ body:
         - Microceratus
         - Stegosaurus
         - Ankylosaurus
+        - Vectipelta
         - Pachycephalosaurus
         - Hypsilophodon
+        - Othnielia
+        - Leaellynasaura
         - Therizinosaurus
         - Parasaurolophus
         - Corythosaurus
         - Edmontosaurus
         - Lambeosaurus
+        - Maiasaura
+        - Chasmosaurus
+        - Deinotherium
+        - Elasmotherium
+        - Arsinoitherium
+        - Megatherium
         - Brachiosaurus
         - Diplodocus
         - Apatosaurus
@@ -72,12 +94,21 @@ body:
         - Camarasaurus
         - Nigersaurus
         - Dreadnoughtus
+        - Patagotitan
         - Pteranodon
         - Quetzalcoatlus
         - Dimorphodon
+        - Zhenyuanopterus
+        - Moganopterus
         - Mosasaurus
         - Dunkleosteus
+        - Livyatan
         - Dimetrodon
+        - Deinosuchus
+        - Beelzebufo
+        - Leptictidium
+        - Dodo
+        - Kairuku
         - Genetics lab (machines, DNA, formulas)
         - Eggs, hatching and breeding
         - Taming and pets

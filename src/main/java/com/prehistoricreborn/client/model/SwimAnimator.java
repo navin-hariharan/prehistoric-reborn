@@ -558,7 +558,7 @@ public final class SwimAnimator {
 
     /** The hadrosaur rig (HadrosaurModel.java.tpl). */
     public static final class Hadro {
-        private final ModelPart hips, body, head, jaw;
+        private final ModelPart hips, head;
         private final ModelPart[] neck, tail;
         private final ModelPart leftThigh, leftShin, leftMeta, leftFoot, rightThigh, rightShin, rightMeta, rightFoot;
         private final ModelPart leftUpperArm, leftForearm, leftHand, rightUpperArm, rightForearm, rightHand;
@@ -572,10 +572,8 @@ public final class SwimAnimator {
                      ModelPart leftUpperArm, ModelPart leftForearm, ModelPart leftHand,
                      ModelPart rightUpperArm, ModelPart rightForearm, ModelPart rightHand) {
             this.hips = hips;
-            this.body = body;
             this.neck = neck;
             this.head = head;
-            this.jaw = jaw;
             this.tail = tail;
             this.leftThigh = leftThigh;
             this.leftShin = leftShin;

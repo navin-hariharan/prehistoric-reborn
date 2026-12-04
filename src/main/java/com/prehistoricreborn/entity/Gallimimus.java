@@ -328,12 +328,33 @@ public class Gallimimus extends HerbivoreDinosaur {
             veer = (this.random.nextFloat() - 0.5F) * 30.0F;
         } else {
             this.veerSign = -this.veerSign;                            // the flock wheels one way, then the other
-            veer = this.veerSign * (20.0F + this.random.nextFloat() * 30.0F);
+            veer = this.veerSign * this.veerDegrees();
             if (blocked) veer = this.veerSign * 80.0F;
         }
         this.heading = away.yRot(veer * Mth.DEG_TO_RAD).normalize();
-        this.headingTimer = 25 + this.random.nextInt(25);
+        this.headingTimer = this.headingTicks();
         if (this.getHerdLeader() == null && this.random.nextInt(3) == 0 && !this.isActionLocked()) this.playAction(IndominusAction.CHIRP);
+        if (this.heading != null && veer != 0.0F) this.onSwerve(veer);
+    }
+
+    /** How long the flock holds a heading before it wheels again (ticks; a smaller, nimbler runner jinks sooner). */
+    protected int headingTicks() {
+        return 25 + this.random.nextInt(25);
+    }
+
+    /** How hard it swerves when the flock wheels (degrees off the line straight away from the danger). */
+    protected float veerDegrees() {
+        return 20.0F + this.random.nextFloat() * 30.0F;
+    }
+
+    /** It has just swerved onto a new heading (veer: degrees, + = one way, - = the other): a hook for its kin. */
+    protected void onSwerve(float veer) {
+    }
+
+    /** The heading it runs now (null when it is not stampeding): for its kin's own escape tricks. */
+    @Nullable
+    protected Vec3 currentHeading() {
+        return this.heading;
     }
 
     public void setRunning(boolean running) {

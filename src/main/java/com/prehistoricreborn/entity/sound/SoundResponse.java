@@ -31,20 +31,37 @@ public enum SoundResponse {
     private static final Map<String, SoundResponse> TABLE = Map.ofEntries(
             // small / mid prey: they run
             Map.entry("hypsilophodon", PREY_FLEE),
+            Map.entry("othnielia", PREY_FLEE),
+            Map.entry("leaellynasaura", PREY_FLEE),
+            Map.entry("kairuku", PREY_FLEE),
+            Map.entry("leptictidium", PREY_FLEE),
             Map.entry("gallimimus", PREY_FLEE),
+            Map.entry("chilesaurus", PREY_FLEE),
+            Map.entry("ornithomimus", PREY_FLEE),
             Map.entry("parasaurolophus", PREY_FLEE),
             Map.entry("corythosaurus", PREY_FLEE),
             Map.entry("edmontosaurus", PREY_FLEE),
             Map.entry("lambeosaurus", PREY_FLEE),
+            Map.entry("maiasaura", PREY_FLEE),          // (adults tending eggs or nestlings stand their ground: Maiasaura#soundResponse)
             Map.entry("protoceratops", PREY_FLEE),
             Map.entry("microceratus", PREY_FLEE),
             Map.entry("oviraptor", PREY_FLEE),
             Map.entry("compsognathus", PREY_FLEE),
+            Map.entry("segisaurus", PREY_FLEE),
+            Map.entry("zhenyuanopterus", PREY_FLEE),     // (a fish-eater: it listens, never goes over; a blast flushes it - Zhenyuanopterus#onHeard)
             // the big, armed plant-eaters: they face it
             Map.entry("triceratops", STAND_GROUND),
             Map.entry("styracosaurus", STAND_GROUND),
             Map.entry("sinoceratops", STAND_GROUND),
+            Map.entry("paraceratherium", STAND_GROUND),      // (the biggest land mammal: it turns to face it, ears up; its calf runs under it)
+            Map.entry("chasmosaurus", STAND_GROUND),         // (a big, horned herd animal: it faces it, frill up)
+            Map.entry("mammoth", STAND_GROUND),              // (a big herd animal: it faces it, ears out, trunk up; the calves to the middle)
+            Map.entry("deinotherium", STAND_GROUND),         // (a 10-tonne proboscidean: it turns to face it, ears spread)
+            Map.entry("elasmotherium", STAND_GROUND),        // (a 3.5 t horned rhino: it turns to face it, snorting)
+            Map.entry("arsinoitherium", STAND_GROUND),       // (a big, horned herd animal: it turns its horns on it)
+            Map.entry("megatherium", STAND_GROUND),          // (the giant ground sloth never runs: it rears up to face it)
             Map.entry("ankylosaurus", STAND_GROUND),
+            Map.entry("vectipelta", STAND_GROUND),       // (small, but armoured: it faces a noise and crouches, it doesn't run)
             Map.entry("stegosaurus", STAND_GROUND),
             Map.entry("therizinosaurus", STAND_GROUND),
             Map.entry("pachycephalosaurus", STAND_GROUND),
@@ -56,10 +73,27 @@ public enum SoundResponse {
             Map.entry("camarasaurus", STAND_GROUND),
             Map.entry("nigersaurus", STAND_GROUND),
             Map.entry("dreadnoughtus", STAND_GROUND),
+            Map.entry("patagotitan", STAND_GROUND),
+            Map.entry("mussaurus", STAND_GROUND),       // (its hatchlings and juveniles run: Mussaurus#soundResponse)
+            Map.entry("deinosuchus", INVESTIGATE),      // (an ambush hunter: a splash or a call at the water may be a meal)
             // hunters, even small ones: they still skulk over to look (the Microraptor; the Dimorphodon flushes into the
             // air at a blast - Dimorphodon#onHeard - but otherwise hunts by sound like the others)
             Map.entry("microraptor", INVESTIGATE),
-            Map.entry("dimorphodon", INVESTIGATE));
+            Map.entry("coelurus", INVESTIGATE),
+            Map.entry("guanlong", INVESTIGATE),                        // a small hunter in families: it comes to look
+            Map.entry("troodon", INVESTIGATE),
+            Map.entry("dodo", INVESTIGATE),                            // fearless and curious (why it died out): it comes to look
+            Map.entry("alvarezsaurus", INVESTIGATE),
+            Map.entry("beelzebufo", STAND_GROUND),                    // a sit-and-wait frog: it holds still (the chorus falls silent), puffs up if it comes
+            Map.entry("hyaenodon", INVESTIGATE),                      // a scavenger: a noise may be a kill to take
+            Map.entry("titanis", INVESTIGATE),                        // a curious, bold hunter (and a kill thief): it comes to look
+            Map.entry("postosuchus", INVESTIGATE),                    // an ambush hunter: it comes to look (and rears up to see over cover)
+            // a wary fish-eater (15 kg): it bolts from a loud noise - and launches into the air (Cearadactylus#onHeard)
+            Map.entry("cearadactylus", PREY_FLEE),
+            Map.entry("ludodactylus", INVESTIGATE),                    // a colony fisher: it comes (or flies over) to look
+            Map.entry("dimorphodon", INVESTIGATE),
+            // a colonial fisher (no hunter of what it hears): it faces the sound from where it stands, by its nest
+            Map.entry("moganopterus", STAND_GROUND));
 
     /**
      * The species' response ({@code id}: the entity type's id path, e.g. "gallimimus"). Not in the table: a plant-eater

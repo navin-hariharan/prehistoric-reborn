@@ -193,12 +193,10 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
     private boolean variantFromData;
     private float alertValue;
     private int actionLock;
-    private int stateTicks;
     // hearing / alert
     @Nullable
     private Vec3 soundPos;
     private int alertTicks;
-    private int soundCount;
     private boolean investigate;
     private int snapCooldown;
     private int startleCooldown;
@@ -815,7 +813,6 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
         if (state != this.getBehaviourState()) {
             if (!this.level().isClientSide() && ModLog.tracing()) ModLog.debug("{} state {} -> {}", ModLog.who(this), this.getBehaviourState(), state);
             this.entityData.set(DATA_STATE, (byte) state.ordinal());
-            this.stateTicks = 0;
         }
         // whoever sets a state owns it this tick (the watchdog below only clears states no goal has claimed lately)
         this.lastStateClaim = this.tickCount;
@@ -2635,7 +2632,6 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
         if (this.level() instanceof ServerLevel sl) this.dailyReproduction(sl);
         super.customServerAiStep();
         this.locomotion().tick();                 // leaps, getting unstuck, crashing through plants (before the move control)
-        this.stateTicks++;
         if (this.actionLock > 0) this.actionLock--;
         if (this.snapCooldown > 0) this.snapCooldown--;
         if (this.startleCooldown > 0) this.startleCooldown--;
@@ -2706,7 +2702,6 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
             } else if (--this.alertTicks <= 0) {
                 this.setBehaviourState(IndominusState.IDLE);
                 this.setAlertLevel(0.0F);
-                this.soundCount = 0;
                 this.investigate = false;
                 this.endSearch();
                 this.playAction(IndominusAction.CALM_SETTLE);
@@ -2800,6 +2795,21 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
         if (HearingRules.isFoodAnimal(victim)) {
             this.killSpot = victim.position();                   // goes back to feed on the carcass (IndominusEatGoal)
             this.killSpotTicks = 2400;
+            this.shareKillWithYoung(victim.position());
+        }
+    }
+
+    /**
+     * A hatchling can't hunt ({@link #canHunt}): the wild young of its kind nearby come to feed at the kill
+     * (IndominusEatGoal, as on their own kill) - as well as on the meat the prey dropped.
+     */
+    private void shareKillWithYoung(Vec3 carcass) {
+        if (this.isBaby() || this.isHerbivore()) return;
+        for (IndominusRex young : this.level().getEntitiesOfClass(IndominusRex.class, this.getBoundingBox().inflate(24.0D),
+                r -> r.isBaby() && r.isAlive() && this.isSameSpecies(r) && r.getKillSpot() == null
+                        && !com.prehistoricreborn.entity.ecology.FoodChain.isOwned(r))) {
+            young.scavengeAt(carcass);
+            ModLog.debug("{} comes to feed at {}'s kill", ModLog.who(young), ModLog.who(this));
         }
     }
 
@@ -2812,6 +2822,12 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
     public void scavengeAt(Vec3 carcass) {
         this.killSpot = carcass;
         this.killSpotTicks = 1800;
+    }
+
+    /** Driven off its kill (a Hyaenodon pack's mobbing): it gives the carcass up and stops going back to it. */
+    public void abandonKill() {
+        this.killSpot = null;
+        this.killSpotTicks = 0;
     }
 
     /** Fed on a kill: hunger gone, and a big heal (a hurt Indominus hunts for exactly this). */
@@ -3339,7 +3355,6 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
             this.snarlCooldown = 80;
         }
 
-        this.soundCount++;
         if (familiar) {
             // another Indominus: a glance, no investigation
             if (this.getBehaviourState() != IndominusState.ALERT) {
@@ -3515,7 +3530,6 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
         this.searchTicks = 900;
         this.soundPos = lastKnown;
         this.investigate = true;
-        this.soundCount = 2;
         this.alertTicks = Math.max(this.alertTicks, 400);
         this.setAlertLevel(1.0F);
         this.setBehaviourState(IndominusState.ALERT);

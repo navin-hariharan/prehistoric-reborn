@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,7 +33,8 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li>At the ground: grass and ferns (tall grass is cropped down to short grass), flowers, ripe crops (cropped back to
  *       a seedling), berry bushes (picked), moss, hay bales, melons and pumpkins, the grass itself (sometimes leaving
- *       bare dirt) - and water plants (seagrass, kelp, lily pads) by an animal standing at or in the water.</li>
+ *       bare dirt; under a thin snow cover too, the snow pawed away) - and water plants (seagrass, kelp, lily pads) by
+ *       an animal standing at or in the water.</li>
  *   <li>Mid height: shrubs and bushes (azaleas - a flowering one loses its flowers -, dead bushes), cocoa pods, low
  *       leaves.</li>
  *   <li>High: the leaves of the trees, and tall plants - bamboo and sugar cane (the top of the stem is bitten off),
@@ -97,9 +99,17 @@ public final class PlantFood {
         if (s.is(Blocks.MELON) || s.is(Blocks.PUMPKIN)) return Kind.GOURD;
         if (s.is(Blocks.MOSS_CARPET)) return Kind.GRASS;
         if (s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.MOSS_BLOCK)) {
-            return level.getBlockState(pos.above()).isAir() ? Kind.LAWN : null;       // (bare turf with nothing growing on it)
+            // bare turf with nothing growing on it - or under a thin snow cover (pawed and swept away: the cold-climate
+            // grazers' winter fare)
+            BlockState above = level.getBlockState(pos.above());
+            return above.isAir() || thinSnow(above) ? Kind.LAWN : null;
         }
         return null;
+    }
+
+    /** A snow layer thin enough (two layers or less) for a grazer to get at the grass under it. */
+    private static boolean thinSnow(BlockState s) {
+        return s.is(Blocks.SNOW) && s.getValue(SnowLayerBlock.LAYERS) <= 2;
     }
 
     private static boolean lowerHalf(BlockState s) {
@@ -227,7 +237,9 @@ public final class PlantFood {
                 return level.setBlock(pos, low, 3);
             }
             case LAWN -> {
-                if (eater.getRandom().nextInt(3) != 0) return false;           // grazed short; now and then down to the dirt
+                boolean snow = thinSnow(level.getBlockState(pos.above()));
+                if (snow) level.destroyBlock(pos.above(), false, eater);        // the snow pawed away first
+                if (eater.getRandom().nextInt(3) != 0) return snow;            // grazed short; now and then down to the dirt
                 level.levelEvent(2001, pos, Block.getId(s));
                 return level.setBlock(pos, Blocks.DIRT.defaultBlockState(), 2);
             }

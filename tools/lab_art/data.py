@@ -11,6 +11,7 @@ Sequencer and the DNA Combinator raise a disc's quality.
 """
 import json
 import os
+import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 RES = os.path.join(ROOT, 'src/main/resources')
@@ -201,9 +202,13 @@ DINOS = {   # id: (name, formula, tameable / owned, a short line)
     'scorpios_rex': ('Scorpios rex', 'T. rex + Spider + Cave Spider', 'Cannot be tamed: lab-grown ones are wild too.', 'Feral; venom quills (milk cures them).'),
     'distortus_rex': ('Distortus rex', 'T. rex + Spider + Ravager', 'Cannot be tamed: lab-grown ones are wild too.', 'Grabs its prey; drawn to light (drop a torch to escape).'),
     'velociraptor': ('Velociraptor', 'Chicken + Wolf + Fox', 'Partly tameable: be close when it hatches and it imprints on you; train it with a Raptor Clicker.', 'Pack hunter: flanks its prey, pounces, opens doors. Four colour schemes.'),
+    'rugops': ('Rugops', 'Carnotaurus + Fox + Armadillo', 'Cannot be tamed: lab-grown ones are wild too.', 'The "wrinkle face": a scavenger that smells blood from afar, steals kills from bigger predators, flushes its face crest to intimidate, and goes for the wounded - but sizes up a strong foe first. Four colour schemes.'),
+    'achillobator': ('Achillobator', 'Velociraptor + Polar Bear + Parrot', 'Cannot be tamed: lab-grown ones are wild too.', 'The giant Mongolian raptor: a heavy pounce that knocks down prey twice its size, a talon kick, sickle claws that bleed; hunts in packs and leads the Velociraptors; feather displays, mate calls and ritual dominance fights. Four colour schemes.'),
     'carnotaurus': ('Carnotaurus', 'Chicken + Goat + Wolf', 'Cannot be tamed: lab-grown ones are wild too.', 'The horned bull: charges and rams, chameleon skin by night, hunts in pairs. Four colour schemes.'),
     'allosaurus': ('Allosaurus', 'Chicken + Wolf + Hoglin', 'Cannot be tamed: lab-grown ones are wild too.', 'Jurassic apex hunter: hatchet bite that bleeds, hunts giants in loose groups, raids camps at night. Four colour schemes.'),
+    'metriacanthosaurus': ('Metriacanthosaurus', 'Allosaurus + Fox + Goat', 'Cannot be tamed: lab-grown ones are wild too.', 'The "moderately-spined lizard" of Jurassic England (Jurassic World Evolution): a low ridge of spines along its back that it raises and flushes in display, territorial - alone or in pairs, rivals settled in head-shoving contests -, leaps from forest cover onto its prey, hunts from dusk through the night. Four colour schemes.'),
     'herrerasaurus': ('Herrerasaurus', 'Chicken + Fox + Cat', 'Cannot be tamed: lab-grown ones are wild too.', 'One of the first dinosaurs: a lone Triassic ambusher - waits in cover or the dark, pounces, grips its prey in its flexible jaws and grasping hands. Four colour schemes.'),
+    'guanlong': ('Guanlong', 'Chicken + Parrot + Wolf', 'Cannot be tamed: lab-grown ones are wild too.', 'The "crowned dragon", an early tyrannosaur: a small, long-legged family hunter with a tall, thin, fragile crest - males duel and court by crest display, never by head-butting; leaps at its prey. Four colour schemes.'),
     'smilodon': ('Smilodon', 'Ocelot + Wolf + Polar Bear', 'Cannot be tamed: lab-grown ones are wild too (one named Diego leaves players alone).', 'The sabre-toothed cat (a mammal, grown in an embryo pod): stalks and ambushes from cover, pounces, pins its prey and stabs with its sabres, hunts big game with its pride, cares for its wounded. Four coats.'),
     'suchomimus': ('Suchomimus', 'Baryonyx + Cod + Frog', 'Cannot be tamed: lab-grown ones are wild too.', 'The "crocodile mimic": stands in the shallows like a heron, snaps fish out of the river and drags whatever comes to the water\'s edge in; sickle thumb claws that bleed; rival of the Baryonyx, gives way to the Spinosaurus. Four colour schemes.'),
     'ceratosaurus': ('Ceratosaurus', 'Chicken + Fox + Hoglin', 'Cannot be tamed: lab-grown ones are wild too.', 'Horned river hunter: lurks in the water and lunges, catches fish, blade teeth that bleed, rival of the Allosaurus, fears the Spinosaurus and lava. Four colour schemes.'),
@@ -243,6 +248,143 @@ DINOS = {   # id: (name, formula, tameable / owned, a short line)
     'dunkleosteus': ('Dunkleosteus', 'Cod + Guardian + Pufferfish', 'Cannot be tamed: lab-grown ones are wild too.', 'The armoured "bone-head" fish of the Devonian seas: bony blades that cut through armour and smash shields, jaws so fast they suck prey in, an armoured front and a soft rear; lies in wait and lunges, bites through boats, coughs up bones. Suffocates on land. Four colour schemes.'),
     'baryonyx': ('Baryonyx', 'Chicken + Salmon + Turtle', 'Cannot be tamed: lab-grown ones are wild too.', 'Fish-eater: hooks fish out of the water, swims, fears no fire; siblings avenge each other.'),
 }
+DINOS['proceratosaurus'] = ('Proceratosaurus', 'Chicken + Fox + Parrot', 'Cannot be tamed: lab-grown ones are wild too.', 'An early tyrannosaur with a nasal crest: fast scissor bites, leaps, hunts in small groups, flushes its crest in display - and runs from the big predators. Four colour schemes.')
+DINOS['carcharodontosaurus'] = ('Carcharodonto- saurus', 'Allosaurus + Ravager + Wolf', 'Cannot be tamed: lab-grown ones are wild too.', 'The "shark-toothed lizard" of the Kem Kem (~16 blocks): serrated blade teeth whose bites bleed and won\'t close, Bloodrage and a killing frenzy after every kill, a war cry that rallies its mate, a tail sweep; follows the blood trail, challenges the Spinosaurus. Four colour schemes.')
+DINOS['segisaurus'] = ('Segisaurus', 'Dilophosaurus + Rabbit + Camel', 'Tameable: hand-feed it raw rabbit or chicken (about 1 in 3; spider eyes and other meat less often).',
+                       'A goose-sized desert runner of the Early Jurassic dunes: hunts small prey and insects, shelters from the '
+                       'midday heat, sand-bathes; a pet is a Dune Scout - it excavates suspicious sand, digs up finds and warns '
+                       'you of unseen mobs. Four colour schemes.')
+DINOS['othnielia'] = ('Othnielia', 'Hypsilophodon + Rabbit + Parrot', 'Tameable: hand-feed it ferns or wheat seeds (about 1 in 3; other seeds, wheat and carrots less often).',
+                      'The little runner of the Morrison that lives in the giants\' shadow: keeps to the sauropods, gleans round their feet, '
+                      'hops out from under them, and its sentinel\'s alarm warns the whole herd - the giants too; zig-zag dashes. '
+                      'A pet that warns you of danger, rallies your giants and keeps watch while you sleep. Four colour schemes.')
+DINOS['ornithomimus'] = ('Ornithomimus', 'Gallimimus + Parrot + Fox', 'Cannot be tamed, but a chick imprints on whoever hatches or feeds it.',
+                         'The "bird mimic": a smaller, faster, feathered cousin of the Gallimimus - small skittish flocks, a '
+                         'swerving escape, a wing display of its feathered arms, a kick when cornered; an omnivore that pecks up '
+                         'chickens, rabbits, eggs and berries. Four colour schemes.')
+DINOS['coelurus'] = ('Coelurus', 'Compsognathus + Rabbit + Fox', 'Cannot be tamed: lab-grown ones are wild too.',
+                     'The "hollow tail" of the Morrison Formation: a light, long-legged sprinter that runs small prey down and '
+                     'snatches it on the run, picks insects out of the grass and waits at the edge of the big hunters\' kills; '
+                     'it darts away from anything big in a zig-zag and only takes on a player in a group. Four colour schemes.')
+DINOS['majungasaurus'] = ('Majungasaurus', 'Carnotaurus + Goat + Hoglin', 'Cannot be tamed: lab-grown ones are wild too.', 'The cannibal of Madagascar: a stocky abelisaurid with a horn on its forehead - lies in wait in cover, bites and holds on, hunts young sauropods, shows its horn to rivals, and eats its own kind. Four colour schemes.')
+DINOS['chilesaurus'] = ('Chilesaurus', 'Gallimimus + Fox + Goat', 'Cannot be tamed, but a chick imprints on whoever hatches or feeds it.',
+                        'The "platypus dinosaur" of Jurassic Chile: a plant-eater on a meat-eater\'s frame. It crops ferns and '
+                        'low leaves with a beaked snout and leaf-shaped teeth, lives in big herds - and bluffs small hunters, '
+                        'rearing up with its arms spread like a theropod; cornered, it swipes with its blunt claws. Four colour schemes.')
+DINOS['maiasaura'] = ('Maiasaura', 'Parasaurolophus + Chicken + Turtle', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.',
+                      'The "good mother lizard" of Egg Mountain: nests in colonies - mounds of earth heaped with plants -, its hatchlings '
+                      'stay in the nest and are fed by the adults, who stand guard and mob egg thieves (Oviraptor, Troodon, foxes, '
+                      'you breaking an egg); huge herds that migrate. Four colour schemes.')
+DINOS['troodon'] = ('Troodon', 'Velociraptor + Fox + Cave Spider', 'Tame it by hand-feeding it raw rabbit, chicken or cod.',
+                    'The big-brained, big-eyed night hunter of the Late Cretaceous: it sleeps by day and hunts in packs at '
+                    'night, eyes shining; its venomous bite slows, then paralyses - it bites and backs off while the venom '
+                    'works. The male broods the clutch. Tamed, a night watcher: Night Vision in the dark near it, and the '
+                    'monsters it spots in the dark glow. Four colour schemes.')
+DINOS['alvarezsaurus'] = ('Alvarezsaurus', 'Compsognathus + Armadillo + Silverfish', 'Cannot be tamed: lab-grown ones are wild too.',
+                          'A tiny, long-legged alvarezsaurid with one great thumb claw: it digs into the ground after insects, '
+                          'hears silverfish in infested stone and claws them out, forages by night with big eyes and owl-like ears, '
+                          'and bolts at its flock\'s alarm call. Players: only a flock, or a lone one at a hurt or sleeping player. Four colour schemes.')
+DINOS['leaellynasaura'] = ('Leaellynasaura', 'Hypsilophodon + Fox + Polar Bear',
+                           'Tameable: hand-feed it ferns, sweet berries or glow berries (about 1 in 3; other plant food less often).',
+                           'The polar dinosaur of Dinosaur Cove: huge night eyes, a tail three times its length wrapped round it '
+                           'at rest; never freezes, grazes under the snow; clans follow a matriarch with a sentry on watch; a pet '
+                           'keeps you warm and spots monsters in the dark. Four colour schemes.')
+DINOS['zhenyuanopterus'] = ('Zhenyuanopterus', 'Pteranodon + Salmon + Frog', 'Cannot be tamed: lab-grown ones are wild too.',
+                            'The boreopterid lake fisher of the Yixian: a long, low snout lined with needle teeth - a fish trap. It '
+                            'wades into the shallows or sits on the water like a duck and sweeps its open jaws sideways to trap '
+                            'fish; launches off land or water, perches on cliffs and treetops. Never hunts players. Four colour schemes.')
+DINOS['moganopterus'] = ('Moganopterus', 'Pteranodon + Salmon + Axolotl', 'Cannot be tamed (a wild fisher of the lakes) - and it is no mount.',
+                         'The big fishing pterosaur with the needle head (a ~95 cm skull, ~7 blocks of wingspan): wades into the '
+                         'shallows and snaps fish out with its comb of long needle teeth, skims low over lakes with its lower jaw '
+                         'in the water, rides the thermals, roosts and nests in colonies - and defends its nest with the gape. '
+                         'Never hunts players. Four colour schemes.')
+DINOS['tropeognathus'] = ('Tropeognathus', 'Pteranodon + Dolphin + Phantom', 'Cannot be tamed (a wild sea bird) - and it is no mount: the Pteranodon is the one flying mount.',
+                          'The great toothed sea pterosaur of Brazil (~8.3 blocks of wingspan; Walking with Dinosaurs\' "Ornithocheirus"): '
+                          'soars over the sea like an albatross with hardly a wingbeat, skims the water for fish with the keel under its '
+                          'chin, sets out on long voyages and comes home to its colony, where the males flush their keel crests red, '
+                          'display and slap their crests together for the females. Never hunts players. Four colour schemes.')
+DINOS['ludodactylus'] = ('Ludodactylus', 'Pteranodon + Axolotl + Cod', 'Cannot be tamed: lab-grown ones are wild too.',
+                         'The "toy finger" pterosaur of Cretaceous Brazil - a Pteranodon-like crest on a toothed snout: fishing '
+                         'dives, the quad launch, cliff-top perches by the water, nesting colonies that mob intruders, a clockwork '
+                         'crest display - and now and then a leaf caught in its jaws to cough up. Four colour schemes.')
+DINOS['cearadactylus'] = ('Cearadactylus', 'Dimorphodon + Salmon + Parrot', 'Cannot be tamed: lab-grown ones are wild too.',
+                          'The toothed fish-grabber of the Santana lagoons: long jaws ending in a rosette of interlocking fangs; it '
+                          'skims open water for fish, perches on cliffs and treetops, vaults into the air off all fours and snatches '
+                          'small prey in its jaws. Never hunts people - but its colony dives at anyone near its nest. Four colour schemes.')
+DINOS['mussaurus'] = ('Mussaurus', 'Brachiosaurus + Rabbit + Turtle', 'Cannot be tamed, but a chick imprints on whoever hatches or feeds it.',
+                      'The "mouse lizard" of Patagonia, an early cousin of the sauropods: its tiny hatchlings walk on all four '
+                      'legs and rise onto two as they grow. Hatchlings keep to a creche at the nesting ground, juveniles roam '
+                      'in their own cohort, adults alone or in small herds; it rears up to browse, and fights with its big '
+                      'thumb claw and its tail. Four colour schemes.')
+DINOS['chasmosaurus'] = ('Chasmosaurus', 'Triceratops + Sheep + Parrot', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.',
+                         'The long-frilled "opening lizard" of Late Cretaceous Alberta: its huge, open frill is a display, not armour - it '
+                         'flushes with colour and is tilted and waved at rivals, mates and enemies. Short horns: it bluffs first (a mock '
+                         'charge that pulls up short), bites with its sharp beak up close, rings its calves. Four colour schemes.')
+DINOS['vectipelta'] = ('Vectipelta', 'Ankylosaurus + Pufferfish + Rabbit', 'Cannot be tamed, but a calf imprints on whoever hatches or feeds it.',
+                       'A small, spiky armoured dinosaur from the Isle of Wight (named in 2023): blade-like spikes that cut whatever '
+                       'bites or claws at it, a sacral shield over its hips, no tail club - it swipes its spiked tail and throws its '
+                       'spiked flank sideways into attackers. It crouches belly-down when threatened (it can\'t be flipped then). '
+                       'Alone or in small groups. Four colour schemes.')
+DINOS['livyatan'] = ('Livyatan', 'Mosasaurus + Dolphin + Squid', 'Cannot be tamed: lab-grown ones are wild too.',
+                     'The raptorial sperm whale of the Miocene seas (~16 blocks), with the largest teeth of any animal in both '
+                     'jaws: an air-breather that surfaces to blow, echolocates its prey through murky water, stuns it with a '
+                     'click, rams boats and giants with its great forehead, grips and tears, drags you under; hunts with its '
+                     'pod, fights the Mosasaurus. Four colour schemes.')
+DINOS['mammoth'] = ('Woolly Mammoth', 'Sniffer + Polar Bear + Llama', 'Tamed by bonding: a calf imprints on whoever hatches it; that friend feeds it apples to tame it, then saddles and rides it.',
+                    'The woolly mammoth of the Ice Age steppe (a mammal, grown in an embryo pod): long spiralling tusks, a trunk that '
+                    'trumpets, fetches and sprays, a shaggy coat that never freezes. Matriarchal herds ring their calves; it mourns its dead. '
+                    'A MOUNT with two seats: a charge that throws small mobs aside, a trumpet and a stomp. Four coats.')
+DINOS['deinotherium'] = ('Deinotherium', 'Mammoth + Panda + Mooshroom', 'Cannot be tamed or ridden, but a calf imprints on whoever hatches or feeds it.',
+                         'The hoe-tusker, a giant proboscidean mammal (grown in an embryo pod): long legs, a short trunk and two '
+                         'great tusks on its lower jaw curving down and back. It browses trees with its trunk, strips bark and pulls '
+                         'down branches, hooks and shoves with its tusks, charges what threatens its herd, wallows in mud - and a bull '
+                         'in musth is best left alone. Four hides.')
+DINOS['elasmotherium'] = ('Elasmotherium', 'Goat + Horse + Polar Bear', 'Tameable: the player a calf imprinted on wins its trust by hand-feeding it (a few meals); tamed, it follows, stays when told and defends them - saddled, a grown one is ridden: a fast gallop, the jump key its horn charge.',
+                          'The "Siberian unicorn" (a mammal, grown in an embryo pod): a giant woolly rhinoceros with one huge horn. It '
+                          'paws, snorts and CHARGES in a long straight gallop - the faster, the harder the gore. Bulls duel with '
+                          'their horns, mothers charge without warning; it sweeps snow aside to graze. Four woolly coats.')
+DINOS['arsinoitherium'] = ('Arsinoitherium', 'Elasmotherium + Goat + Turtle', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.',
+                           'The great two-horned embrithopod of the Eocene mangroves (a mammal, grown in an embryo pod): a rhino-sized browser '
+                           'with a huge pair of hollow horns over the nose. It fights up close - a horn butt that shoves you back - holds horn '
+                           'contests, bellows over its territory, drums the ground in alarm, wades, wallows and swims. Four colourings.')
+DINOS['paraceratherium'] = ('Paraceratherium', 'Horse + Camel + Llama', 'Tamed by hand-feeding: a calf imprints on whoever hatches or first feeds it, and when they have fed it enough it is theirs - saddled, a grown one is the biggest mount (two seats; the jump key stomps, kicks or swings its neck).',
+                            'The largest land mammal ever - a giant hornless rhino (grown in an embryo pod), ~4.8 blocks at the '
+                            'withers, its head 7 up: it browses the tree tops with its prehensile lip, takes dust baths, drinks '
+                            'rarely; a calf shelters under its mother, who guards it fiercely; males fight by necking; it stomps, '
+                            'kicks and swings its neck. Four coats.')
+DINOS['leptictidium'] = ('Leptictidium', 'Rabbit + Fox + Armadillo',
+                         'Tameable: hand-feed it spider eyes (about 1 in 3; raw rabbit, chicken or fish, then berries, less often).',
+                         'A tiny hopping insect-eater of the Messel rainforest (a mammal, grown in an embryo pod): a long twitching '
+                         'snout, big ears, long hind legs and a very long tail. Skittish prey for everything bigger - it freezes, '
+                         'rears up to look, then bolts in zig-zag hops; always hungry, it snuffles the leaf litter for grubs. A pet '
+                         'is the Snuffler: it sniffs out hidden dangers (infested stone, tripwires, TNT, sculk, spawners) and hunts '
+                         'silverfish. Four colour schemes.')
+DINOS['megatherium'] = ('Megatherium', 'Panda + Polar Bear + Armadillo', 'Cannot be tamed (too big), but a calf imprints on whoever brings it out of its pod or feeds it.',
+                        'The giant ground sloth (a mammal, grown in an embryo pod): 6 m and 4 tonnes, it walks on its knuckles and rears '
+                        'up on its hind legs and tail to browse the tree tops and to threaten. Huge claws that make wounds bleed; a hide '
+                        'studded with bony ossicles; it stands its ground against any hunter, steals their kills and hates insects. Four coats.')
+DINOS['patagotitan'] = ('Patagotitan', 'Dreadnoughtus + Sniffer + Panda', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.',
+                        'The giant of Patagonia, the BIGGEST animal in the mod (~34 blocks): a titanosaur whose infrasound call '
+                        'carries far - its herd gathers, other sauropods answer -, herds trekking side by side, earth-shaking '
+                        'steps that scatter small animals, a titanic stomp that knocks everything round it off its feet, a '
+                        'sweeping tail; it walks through forests, guards its calves fiercely, and the calves hide under the '
+                        'trees. Four colour schemes.')
+DINOS['hyaenodon'] = ('Hyaenodon', 'Wolf + Fox + Hoglin', 'Cannot be tamed: lab-grown ones are wild too.',
+                      'The giant hyaenodont (a mammal, grown in an embryo pod): a pack hunter with a huge, long skull - a '
+                      'bone-crushing bite that goes through armour and cracks shields, a lunge; the pack flanks, whoops, '
+                      'mobs other hunters off their kills and squabbles over the carcass by rank. Four coats.')
+# Titanis (wave 5: the terror bird)
+DINOS['titanis'] = ('Titanis', 'Chicken + Wolf + Ravager', 'Cannot be tamed: lab-grown ones are wild too.',
+                    'The terror bird: a 2 m flightless predatory bird with a huge hooked beak - flurries of hatchet strikes '
+                    '(attack and retreat), small prey seized and slammed against the ground, a talon kick; one of the fastest '
+                    'runners; pairs hunt together (one flushes, one waits in ambush), ambushes from long grass, whistling '
+                    'calls, a crest-and-wing display, steals kills from smaller hunters. Four colour schemes.')
+DINOS['kairuku'] = ('Kairuku', 'Chicken + Dolphin + Salmon', 'Cannot be tamed, but a chick imprints on whoever hatches or feeds it (raw fish).',
+                    'The giant penguin of Oligocene New Zealand (~1.3 blocks tall, a long spear of a bill, the longest flippers of '
+                    'any penguin): it flies under water after fish and squid, porpoises out of the water when it flees a sea '
+                    'predator, waddles on land and toboggans on its belly over snow and ice. Colonies on the coast: the braying '
+                    'ecstatic display, mutual preening, a single egg brooded on its feet, chicks in a creche, the huddle that '
+                    'keeps you warm. Harmless: it only pecks back. Four plumages.')
 for d, (n, f, tame, line) in DINOS.items():
     INFO[d + '_spawn_egg'] = [line, f'DNA formula: {f}.', tame]
     INFO[d + '_egg'] = [f'Incubate it (Incubator, Peat Moss), or place it and let it hatch.', f'DNA formula: {f}.']
@@ -250,6 +392,8 @@ INFO['mosasaurus_egg'] = ['Incubate it, or place it in water (it can lie on the 
                           'DNA formula: Dolphin + Guardian + Turtle.']
 INFO['dunkleosteus_egg'] = ['A clutch of fish eggs: place it in water (it lies on the bottom) and let it hatch, or incubate it - the fry need water.',
                             'DNA formula: Cod + Guardian + Pufferfish.']
+INFO['livyatan_egg'] = ['An embryo pod (a whale is a mammal: the lab grows its calf in an artificial womb): place it in water (it can lie on the bottom) and let it hatch, or incubate it - the calf needs water.',
+                        'DNA formula: Mosasaurus + Dolphin + Squid (needs a hatched Mosasaurus\'s DNA).']
 
 LANG = {
     'tooltip.prehistoricreborn.dna.species': 'Species: %s',
@@ -520,6 +664,28 @@ LANG = {
     'jade.prehistoricreborn.carnotaurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.carnotaurus.paired': 'Has a hunting partner',
     'jade.prehistoricreborn.carnotaurus.camouflaged': 'Camouflaged',
+    'entity.prehistoricreborn.rugops': 'Rugops',
+    'item.prehistoricreborn.rugops_spawn_egg': 'Rugops Spawn Egg',
+    'block.prehistoricreborn.rugops_egg': 'Rugops Egg',
+    'variant.prehistoricreborn.rugops.echkar': 'Echkar',
+    'variant.prehistoricreborn.rugops.vulture': 'Vulture',
+    'variant.prehistoricreborn.rugops.sahara': 'Sahara',
+    'variant.prehistoricreborn.rugops.tegama': 'Tegama',
+    'jade.prehistoricreborn.rugops.colours': 'Colours: %s',
+    'jade.prehistoricreborn.rugops.display': 'Face display: crest swollen, face flushed',
+    'jade.prehistoricreborn.rugops.stealing': 'Stealing a kill',
+    'jade.prehistoricreborn.rugops.sizing_up': 'Sizing up its quarry',
+    'subtitles.prehistoricreborn.rugops.roar': 'Rugops roars',
+    'subtitles.prehistoricreborn.rugops.ambient': 'Rugops calls',
+    'subtitles.prehistoricreborn.rugops.call': 'Rugops calls over a carcass',
+    'subtitles.prehistoricreborn.rugops.threat': 'Rugops hisses',
+    'subtitles.prehistoricreborn.rugops.growl': 'Rugops growls',
+    'subtitles.prehistoricreborn.rugops.attack': 'Rugops bites',
+    'subtitles.prehistoricreborn.rugops.hurt': 'Rugops hurts',
+    'subtitles.prehistoricreborn.rugops.death': 'Rugops dies',
+    'subtitles.prehistoricreborn.rugops.chirp': 'Baby Rugops squeaks',
+    'subtitles.prehistoricreborn.rugops.sniff': 'Rugops sniffs',
+    'subtitles.prehistoricreborn.rugops.step': 'Footsteps',
     'subtitles.prehistoricreborn.carnotaurus.ambient': 'Carnotaurus grunts',
     'subtitles.prehistoricreborn.carnotaurus.roar': 'Carnotaurus bellows',
     'subtitles.prehistoricreborn.carnotaurus.call': 'Carnotaurus calls its partner',
@@ -548,6 +714,27 @@ LANG = {
     'subtitles.prehistoricreborn.allosaurus.hurt': 'Allosaurus roars in pain',
     'subtitles.prehistoricreborn.allosaurus.death': 'Allosaurus dies',
     'subtitles.prehistoricreborn.allosaurus.step': 'Heavy footsteps',
+    'entity.prehistoricreborn.metriacanthosaurus': 'Metriacanthosaurus',
+    'item.prehistoricreborn.metriacanthosaurus_spawn_egg': 'Metriacanthosaurus Spawn Egg',
+    'block.prehistoricreborn.metriacanthosaurus_egg': 'Metriacanthosaurus Egg',
+    'variant.prehistoricreborn.metriacanthosaurus.woodland': 'Woodland',
+    'variant.prehistoricreborn.metriacanthosaurus.vivid': 'Vivid',
+    'variant.prehistoricreborn.metriacanthosaurus.coastal': 'Coastal',
+    'variant.prehistoricreborn.metriacanthosaurus.taiga': 'Taiga',
+    'jade.prehistoricreborn.metriacanthosaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.metriacanthosaurus.display': 'Ridge raised: a warning',
+    'jade.prehistoricreborn.metriacanthosaurus.contest': 'Head-shoving contest with a rival',
+    'jade.prehistoricreborn.metriacanthosaurus.territory': 'Holds a territory',
+    'subtitles.prehistoricreborn.metriacanthosaurus.ambient': 'Metriacanthosaurus grunts',
+    'subtitles.prehistoricreborn.metriacanthosaurus.roar': 'Metriacanthosaurus roars',
+    'subtitles.prehistoricreborn.metriacanthosaurus.call': 'Metriacanthosaurus calls from its territory',
+    'subtitles.prehistoricreborn.metriacanthosaurus.threat': 'Metriacanthosaurus hisses',
+    'subtitles.prehistoricreborn.metriacanthosaurus.growl': 'Metriacanthosaurus growls low',
+    'subtitles.prehistoricreborn.metriacanthosaurus.attack': 'Metriacanthosaurus snaps',
+    'subtitles.prehistoricreborn.metriacanthosaurus.hurt': 'Metriacanthosaurus roars in pain',
+    'subtitles.prehistoricreborn.metriacanthosaurus.death': 'Metriacanthosaurus dies',
+    'subtitles.prehistoricreborn.metriacanthosaurus.chirp': 'Baby Metriacanthosaurus squeaks',
+    'subtitles.prehistoricreborn.metriacanthosaurus.step': 'Heavy footsteps',
     'entity.prehistoricreborn.ceratosaurus': 'Ceratosaurus',
     'item.prehistoricreborn.ceratosaurus_spawn_egg': 'Ceratosaurus Spawn Egg',
     'block.prehistoricreborn.ceratosaurus_egg': 'Ceratosaurus Egg',
@@ -587,6 +774,51 @@ LANG = {
     'subtitles.prehistoricreborn.herrerasaurus.death': 'Herrerasaurus dies',
     'subtitles.prehistoricreborn.herrerasaurus.step': 'Quick footsteps',
     'subtitles.prehistoricreborn.herrerasaurus.step_run': 'Running footsteps',
+    'entity.prehistoricreborn.guanlong': 'Guanlong',
+    'item.prehistoricreborn.guanlong_spawn_egg': 'Guanlong Spawn Egg',
+    'block.prehistoricreborn.guanlong_egg': 'Guanlong Egg',
+    'variant.prehistoricreborn.guanlong.wucaiwan': 'Wucaiwan',
+    'variant.prehistoricreborn.guanlong.shishugou': 'Shishugou',
+    'variant.prehistoricreborn.guanlong.crowned_dragon': 'Crowned Dragon',
+    'variant.prehistoricreborn.guanlong.steppe': 'Steppe',
+    'jade.prehistoricreborn.guanlong.colours': 'Colours: %s',
+    'jade.prehistoricreborn.guanlong.display': 'Crest display',
+    'jade.prehistoricreborn.guanlong.cracked': 'Cracked crest (it heals in a few days)',
+    'jade.prehistoricreborn.guanlong.family': 'Family: %s grown close by',
+    'subtitles.prehistoricreborn.guanlong.ambient': 'Guanlong chitters',
+    'subtitles.prehistoricreborn.guanlong.call': 'Guanlong calls its family',
+    'subtitles.prehistoricreborn.guanlong.roar': 'Guanlong screeches',
+    'subtitles.prehistoricreborn.guanlong.threat': 'Guanlong hisses',
+    'subtitles.prehistoricreborn.guanlong.display': 'Guanlong shows off its crest',
+    'subtitles.prehistoricreborn.guanlong.attack': 'Guanlong snaps',
+    'subtitles.prehistoricreborn.guanlong.hurt': 'Guanlong yelps',
+    'subtitles.prehistoricreborn.guanlong.death': 'Guanlong dies',
+    'subtitles.prehistoricreborn.guanlong.chirp': 'Baby Guanlong peeps',
+    'subtitles.prehistoricreborn.guanlong.step': 'Light footsteps',
+    'subtitles.prehistoricreborn.guanlong.step_run': 'Running footsteps',
+    'entity.prehistoricreborn.majungasaurus': 'Majungasaurus',
+    'item.prehistoricreborn.majungasaurus_spawn_egg': 'Majungasaurus Spawn Egg',
+    'block.prehistoricreborn.majungasaurus_egg': 'Majungasaurus Egg',
+    'variant.prehistoricreborn.majungasaurus.evolution': 'Evolution (the games)',
+    'variant.prehistoricreborn.majungasaurus.maevarano': 'Maevarano',
+    'variant.prehistoricreborn.majungasaurus.tsingy': 'Tsingy',
+    'variant.prehistoricreborn.majungasaurus.mahajanga': 'Mahajanga',
+    'jade.prehistoricreborn.majungasaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.majungasaurus.lurking': 'Lying in wait in cover',
+    'jade.prehistoricreborn.majungasaurus.pinning': 'Holding its prey in its jaws - hit it to break free',
+    'jade.prehistoricreborn.majungasaurus.latched': 'Holding on to its prey - it won\'t let go',
+    'jade.prehistoricreborn.majungasaurus.display': 'Horn display: head down, the horn shown',
+    'jade.prehistoricreborn.majungasaurus.cannibal': 'Hunting its own kind',
+    'subtitles.prehistoricreborn.majungasaurus.ambient': 'Majungasaurus rumbles',
+    'subtitles.prehistoricreborn.majungasaurus.roar': 'Majungasaurus roars',
+    'subtitles.prehistoricreborn.majungasaurus.call': 'Majungasaurus calls',
+    'subtitles.prehistoricreborn.majungasaurus.threat': 'Majungasaurus snarls',
+    'subtitles.prehistoricreborn.majungasaurus.attack': 'Majungasaurus snaps',
+    'subtitles.prehistoricreborn.majungasaurus.growl': 'Majungasaurus growls through clenched jaws',
+    'subtitles.prehistoricreborn.majungasaurus.hurt': 'Majungasaurus bellows in pain',
+    'subtitles.prehistoricreborn.majungasaurus.death': 'Majungasaurus dies',
+    'subtitles.prehistoricreborn.majungasaurus.breath': 'Majungasaurus breathes',
+    'subtitles.prehistoricreborn.majungasaurus.step': 'Heavy footsteps',
     'entity.prehistoricreborn.smilodon': 'Smilodon',
     'item.prehistoricreborn.smilodon_spawn_egg': 'Smilodon Spawn Egg',
     'block.prehistoricreborn.smilodon_egg': 'Smilodon Embryo Pod',
@@ -1269,7 +1501,7 @@ LANG = {
     'handbook.prehistoricreborn.contents': 'Contents',
     'handbook.prehistoricreborn.back_to_contents': 'Back to the contents',
     'handbook.prehistoricreborn.section.guide': 'The Guide',
-    'handbook.prehistoricreborn.section.small': 'Small Dinosaurs',
+    'handbook.prehistoricreborn.section.small': 'Small Animals',
     'handbook.prehistoricreborn.section.hunters': 'The Hunters',
     'handbook.prehistoricreborn.section.hybrids': 'Lab Hybrids',
     'handbook.prehistoricreborn.section.fliers': 'The Fliers',
@@ -1279,9 +1511,306 @@ LANG = {
     'handbook.prehistoricreborn.section.sea': 'The Seas',
     'handbook.prehistoricreborn.section.operators': 'For Operators',
 }
+LANG.update({
+    'entity.prehistoricreborn.segisaurus': 'Segisaurus',
+    'item.prehistoricreborn.segisaurus_spawn_egg': 'Segisaurus Spawn Egg',
+    'block.prehistoricreborn.segisaurus_egg': 'Segisaurus Eggs',
+    'variant.prehistoricreborn.segisaurus.navajo': 'Navajo',
+    'variant.prehistoricreborn.segisaurus.tsegi': 'Tsegi Canyon',
+    'variant.prehistoricreborn.segisaurus.game_gear': 'Game Gear (The Lost World)',
+    'variant.prehistoricreborn.segisaurus.ghost_dune': 'Ghost Dune',
+    'jade.prehistoricreborn.segisaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.segisaurus.flock': 'Flock of %s (a flock dares more)',
+    'jade.prehistoricreborn.segisaurus.bathing': 'Taking a sand bath',
+    'jade.prehistoricreborn.segisaurus.digging': 'Digging',
+    'jade.prehistoricreborn.segisaurus.sheltering': 'Sheltering from the midday heat',
+    'jade.prehistoricreborn.segisaurus.panting': 'Panting in the heat',
+    'message.prehistoricreborn.segisaurus.warning': '%s hears a %s to the %s, %s blocks away!',
+    'message.prehistoricreborn.segisaurus.dir.north': 'north',
+    'message.prehistoricreborn.segisaurus.dir.north_east': 'north-east',
+    'message.prehistoricreborn.segisaurus.dir.east': 'east',
+    'message.prehistoricreborn.segisaurus.dir.south_east': 'south-east',
+    'message.prehistoricreborn.segisaurus.dir.south': 'south',
+    'message.prehistoricreborn.segisaurus.dir.south_west': 'south-west',
+    'message.prehistoricreborn.segisaurus.dir.west': 'west',
+    'message.prehistoricreborn.segisaurus.dir.north_west': 'north-west',
+    'subtitles.prehistoricreborn.segisaurus.ambient': 'Segisaurus chirrups',
+    'subtitles.prehistoricreborn.segisaurus.call': 'Segisaurus calls',
+    'subtitles.prehistoricreborn.segisaurus.alarm': 'Segisaurus shrieks an alarm',
+    'subtitles.prehistoricreborn.segisaurus.threat': 'Segisaurus hisses',
+    'subtitles.prehistoricreborn.segisaurus.attack': 'Segisaurus snaps',
+    'subtitles.prehistoricreborn.segisaurus.hurt': 'Segisaurus yelps',
+    'subtitles.prehistoricreborn.segisaurus.death': 'Segisaurus dies',
+    'subtitles.prehistoricreborn.segisaurus.chirp': 'Segisaurus chick cheeps',
+    'subtitles.prehistoricreborn.segisaurus.find': 'Segisaurus chirps over a find',
+})
+
+LANG.update({
+    'entity.prehistoricreborn.troodon': 'Troodon',
+    'item.prehistoricreborn.troodon_spawn_egg': 'Troodon Spawn Egg',
+    'block.prehistoricreborn.troodon_egg': 'Troodon Eggs',
+    'variant.prehistoricreborn.troodon.evolution': 'Evolution (Jurassic World)',
+    'variant.prehistoricreborn.troodon.dinosaur_park': 'Dinosaur Park',
+    'variant.prehistoricreborn.troodon.prince_creek': 'Prince Creek',
+    'variant.prehistoricreborn.troodon.dusk': 'Dusk',
+    'jade.prehistoricreborn.troodon.colours': 'Colours: %s',
+    'jade.prehistoricreborn.troodon.nocturnal': 'Sleeping the day away (a night hunter)',
+    'jade.prehistoricreborn.troodon.brooding': 'Brooding its clutch',
+    'jade.prehistoricreborn.troodon.backing_off': 'Backing off - its venom is working',
+    'jade.prehistoricreborn.troodon.pack': 'Pack of %s',
+    'message.prehistoricreborn.troodon.watch': '%s clicks softly - it sees %s in the dark (%s in all)',
+    'subtitles.prehistoricreborn.troodon.ambient': 'Troodon trills',
+    'subtitles.prehistoricreborn.troodon.call': 'Troodon calls',
+    'subtitles.prehistoricreborn.troodon.mate_call': 'Troodon croons',
+    'subtitles.prehistoricreborn.troodon.alarm': 'Troodon shrieks in alarm',
+    'subtitles.prehistoricreborn.troodon.threat': 'Troodon hisses',
+    'subtitles.prehistoricreborn.troodon.attack': 'Troodon snaps',
+    'subtitles.prehistoricreborn.troodon.click': 'Troodon clicks',
+    'subtitles.prehistoricreborn.troodon.hurt': 'Troodon squeals',
+    'subtitles.prehistoricreborn.troodon.death': 'Troodon dies',
+    'subtitles.prehistoricreborn.troodon.chirp': 'Troodon chick cheeps',
+    'subtitles.prehistoricreborn.troodon.step': 'Light footsteps',
+    'subtitles.prehistoricreborn.troodon.step_run': 'Light footsteps patter',
+})
+LANG.update({
+    'entity.prehistoricreborn.coelurus': 'Coelurus',
+    'item.prehistoricreborn.coelurus_spawn_egg': 'Coelurus Spawn Egg',
+    'block.prehistoricreborn.coelurus_egg': 'Coelurus Eggs',
+    'variant.prehistoricreborn.coelurus.dino_rivals': 'Dino Rivals (Jurassic World)',
+    'variant.prehistoricreborn.coelurus.morrison': 'Morrison',
+    'variant.prehistoricreborn.coelurus.conifer': 'Conifer',
+    'variant.prehistoricreborn.coelurus.como_bluff': 'Como Bluff',
+    'jade.prehistoricreborn.coelurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.coelurus.darting': 'Darting away - zig-zagging',
+    'jade.prehistoricreborn.coelurus.waiting': 'Waiting at the edge of a kill',
+    'jade.prehistoricreborn.coelurus.group': 'With %s of its kind (a group dares more)',
+    'subtitles.prehistoricreborn.coelurus.ambient': 'Coelurus chirrups',
+    'subtitles.prehistoricreborn.coelurus.call': 'Coelurus calls',
+    'subtitles.prehistoricreborn.coelurus.alarm': 'Coelurus shrieks in alarm',
+    'subtitles.prehistoricreborn.coelurus.threat': 'Coelurus hisses',
+    'subtitles.prehistoricreborn.coelurus.attack': 'Coelurus snaps',
+    'subtitles.prehistoricreborn.coelurus.hurt': 'Coelurus squeals',
+    'subtitles.prehistoricreborn.coelurus.death': 'Coelurus dies',
+    'subtitles.prehistoricreborn.coelurus.chirp': 'Coelurus chick cheeps',
+    'subtitles.prehistoricreborn.coelurus.step': 'Light footsteps',
+    'subtitles.prehistoricreborn.coelurus.step_run': 'Light footsteps patter',
+})
+
+LANG.update({
+    'entity.prehistoricreborn.othnielia': 'Othnielia',
+    'item.prehistoricreborn.othnielia_spawn_egg': 'Othnielia Spawn Egg',
+    'block.prehistoricreborn.othnielia_egg': 'Othnielia Eggs',
+    'variant.prehistoricreborn.othnielia.time_of_the_titans': 'Time of the Titans (Walking with Dinosaurs)',
+    'variant.prehistoricreborn.othnielia.fern_savanna': 'Fern Savanna',
+    'variant.prehistoricreborn.othnielia.gallery_forest': 'Gallery Forest',
+    'variant.prehistoricreborn.othnielia.garden_park': 'Garden Park',
+    'jade.prehistoricreborn.othnielia.colours': 'Colours: %s',
+    'jade.prehistoricreborn.othnielia.herd': 'Herd of %s',
+    'jade.prehistoricreborn.othnielia.giants': 'Keeping near the giants',
+    'jade.prehistoricreborn.othnielia.sentinel': 'Standing sentinel for the herd',
+    'jade.prehistoricreborn.othnielia.night_watch': 'Keeping watch while you sleep',
+    'message.prehistoricreborn.othnielia.lookout': '%s shrieks a warning: %s is coming!',
+    'message.prehistoricreborn.othnielia.rally': '%s shrieks a warning: %s is coming! %s of your giants answer',
+    'message.prehistoricreborn.othnielia.wake': '%s wakes you: %s is coming!',
+    'subtitles.prehistoricreborn.othnielia.ambient': 'Othnielia chirrups',
+    'subtitles.prehistoricreborn.othnielia.call': 'Othnielia calls',
+    'subtitles.prehistoricreborn.othnielia.alarm': 'Othnielia shrieks an alarm',
+    'subtitles.prehistoricreborn.othnielia.threat': 'Othnielia hisses',
+    'subtitles.prehistoricreborn.othnielia.attack': 'Othnielia kicks',
+    'subtitles.prehistoricreborn.othnielia.hurt': 'Othnielia squeals',
+    'subtitles.prehistoricreborn.othnielia.death': 'Othnielia dies',
+    'subtitles.prehistoricreborn.othnielia.chirp': 'Othnielia chick cheeps',
+})
+
+LANG.update({
+    'entity.prehistoricreborn.ornithomimus': 'Ornithomimus',
+    'item.prehistoricreborn.ornithomimus_spawn_egg': 'Ornithomimus Spawn Egg',
+    'block.prehistoricreborn.ornithomimus_egg': 'Ornithomimus Eggs',
+    'variant.prehistoricreborn.ornithomimus.alberta': 'Alberta',
+    'variant.prehistoricreborn.ornithomimus.pied': 'Pied',
+    'variant.prehistoricreborn.ornithomimus.dusk': 'Dusk',
+    'variant.prehistoricreborn.ornithomimus.badlands': 'Badlands',
+    'jade.prehistoricreborn.ornithomimus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.ornithomimus.display': 'Spreading its wings (display)',
+    'jade.prehistoricreborn.ornithomimus.fleeing': 'Fleeing - swerving!',
+    'subtitles.prehistoricreborn.ornithomimus.ambient': 'Ornithomimus clucks',
+    'subtitles.prehistoricreborn.ornithomimus.call': 'Ornithomimus calls',
+    'subtitles.prehistoricreborn.ornithomimus.alarm': 'Ornithomimus honks an alarm',
+    'subtitles.prehistoricreborn.ornithomimus.threat': 'Ornithomimus hisses',
+    'subtitles.prehistoricreborn.ornithomimus.attack': 'Ornithomimus kicks',
+    'subtitles.prehistoricreborn.ornithomimus.hurt': 'Ornithomimus squawks',
+    'subtitles.prehistoricreborn.ornithomimus.death': 'Ornithomimus dies',
+    'subtitles.prehistoricreborn.ornithomimus.chick': 'Ornithomimus chick peeps',
+    'subtitles.prehistoricreborn.ornithomimus.step': 'Light footsteps',
+    'subtitles.prehistoricreborn.ornithomimus.step_run': 'Running footsteps',
+})
+
+LANG.update({
+    'entity.prehistoricreborn.tropeognathus': 'Tropeognathus',
+    'item.prehistoricreborn.tropeognathus_spawn_egg': 'Tropeognathus Spawn Egg',
+    'block.prehistoricreborn.tropeognathus_egg': 'Tropeognathus Egg',
+    'variant.prehistoricreborn.tropeognathus.giant_of_the_skies': 'Giant of the Skies (Walking with Dinosaurs)',
+    'variant.prehistoricreborn.tropeognathus.gannet': 'Gannet',
+    'variant.prehistoricreborn.tropeognathus.sooty': 'Sooty',
+    'variant.prehistoricreborn.tropeognathus.santana': 'Santana',
+    'jade.prehistoricreborn.tropeognathus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.tropeognathus.in_colour': 'In breeding colour (keels flushed)',
+    'jade.prehistoricreborn.tropeognathus.duel': 'Crest duel at the lek',
+    'jade.prehistoricreborn.tropeognathus.display': 'Lek display',
+    'jade.prehistoricreborn.tropeognathus.skimming': 'Skim-fishing',
+    'jade.prehistoricreborn.tropeognathus.storm': 'Sitting out the storm',
+    'jade.prehistoricreborn.tropeognathus.floating': 'Resting on the water',
+    'jade.prehistoricreborn.tropeognathus.voyage': 'On a long voyage over the sea',
+    'jade.prehistoricreborn.tropeognathus.soaring': 'Soaring over the sea',
+    'jade.prehistoricreborn.tropeognathus.gliding': 'Gliding',
+    'jade.prehistoricreborn.tropeognathus.flying': 'Flying',
+    'subtitles.prehistoricreborn.tropeognathus.ambient': 'Tropeognathus croaks',
+    'subtitles.prehistoricreborn.tropeognathus.call': 'Tropeognathus cries over the sea',
+    'subtitles.prehistoricreborn.tropeognathus.display': 'Tropeognathus chatters its display',
+    'subtitles.prehistoricreborn.tropeognathus.threat': 'Tropeognathus hisses',
+    'subtitles.prehistoricreborn.tropeognathus.attack': 'Tropeognathus snaps',
+    'subtitles.prehistoricreborn.tropeognathus.clack': 'Crests clack together',
+    'subtitles.prehistoricreborn.tropeognathus.hurt': 'Tropeognathus hurts',
+    'subtitles.prehistoricreborn.tropeognathus.death': 'Tropeognathus dies',
+    'subtitles.prehistoricreborn.tropeognathus.chick': 'Tropeognathus hatchling cheeps',
+})
+
+LANG.update({
+    'entity.prehistoricreborn.alvarezsaurus': 'Alvarezsaurus',
+    'item.prehistoricreborn.alvarezsaurus_spawn_egg': 'Alvarezsaurus Spawn Egg',
+    'block.prehistoricreborn.alvarezsaurus_egg': 'Alvarezsaurus Eggs',
+    'variant.prehistoricreborn.alvarezsaurus.barn_owl': 'Barn Owl (Prehistoric Planet)',
+    'variant.prehistoricreborn.alvarezsaurus.neuquen': 'Neuquen',
+    'variant.prehistoricreborn.alvarezsaurus.nightjar': 'Nightjar',
+    'variant.prehistoricreborn.alvarezsaurus.ochre': 'Ochre',
+    'jade.prehistoricreborn.alvarezsaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.alvarezsaurus.bolting': 'Bolting - its flock sounds the alarm',
+    'jade.prehistoricreborn.alvarezsaurus.digging': 'Digging for insects',
+    'jade.prehistoricreborn.alvarezsaurus.group': 'In a flock of %s',
+    'subtitles.prehistoricreborn.alvarezsaurus.ambient': 'Alvarezsaurus peeps',
+    'subtitles.prehistoricreborn.alvarezsaurus.call': 'Alvarezsaurus trills',
+    'subtitles.prehistoricreborn.alvarezsaurus.alarm': 'Alvarezsaurus shrieks an alarm',
+    'subtitles.prehistoricreborn.alvarezsaurus.threat': 'Alvarezsaurus hisses',
+    'subtitles.prehistoricreborn.alvarezsaurus.attack': 'Alvarezsaurus snaps',
+    'subtitles.prehistoricreborn.alvarezsaurus.hurt': 'Alvarezsaurus squeals',
+    'subtitles.prehistoricreborn.alvarezsaurus.death': 'Alvarezsaurus dies',
+    'subtitles.prehistoricreborn.alvarezsaurus.chirp': 'Alvarezsaurus chick cheeps',
+    'subtitles.prehistoricreborn.alvarezsaurus.snuffle': 'Alvarezsaurus snuffles and digs',
+    'subtitles.prehistoricreborn.alvarezsaurus.step': 'Tiny footsteps',
+    'subtitles.prehistoricreborn.alvarezsaurus.step_run': 'Tiny footsteps patter',
+})
+
+LANG.update({
+    'entity.prehistoricreborn.moganopterus': 'Moganopterus',
+    'item.prehistoricreborn.moganopterus_spawn_egg': 'Moganopterus Spawn Egg',
+    'block.prehistoricreborn.moganopterus_egg': 'Moganopterus Egg',
+    'variant.prehistoricreborn.moganopterus.yixian': 'Yixian',
+    'variant.prehistoricreborn.moganopterus.heron': 'Heron',
+    'variant.prehistoricreborn.moganopterus.gannet': 'Gannet',
+    'variant.prehistoricreborn.moganopterus.ashfall': 'Ashfall',
+    'jade.prehistoricreborn.moganopterus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.moganopterus.gaping': 'The gape - keep away from its nest',
+    'jade.prehistoricreborn.moganopterus.skimming': 'Skim-fishing',
+    'jade.prehistoricreborn.moganopterus.fishing': 'Fishing in the shallows',
+    'jade.prehistoricreborn.moganopterus.thermal': 'Riding a thermal',
+    'jade.prehistoricreborn.moganopterus.soaring': 'Soaring',
+    'jade.prehistoricreborn.moganopterus.flying': 'Flying',
+    'jade.prehistoricreborn.moganopterus.diving': 'Diving',
+    'subtitles.prehistoricreborn.moganopterus.ambient': 'Moganopterus croaks',
+    'subtitles.prehistoricreborn.moganopterus.call': 'Moganopterus calls to its colony',
+    'subtitles.prehistoricreborn.moganopterus.colony': 'Moganopterus colony chatters',
+    'subtitles.prehistoricreborn.moganopterus.threat': 'Moganopterus gapes and hisses',
+    'subtitles.prehistoricreborn.moganopterus.attack': 'Moganopterus snaps',
+    'subtitles.prehistoricreborn.moganopterus.hurt': 'Moganopterus hurts',
+    'subtitles.prehistoricreborn.moganopterus.death': 'Moganopterus dies',
+    'subtitles.prehistoricreborn.moganopterus.chick': 'Moganopterus hatchling cheeps',
+})
+
+LANG.update({
+    'entity.prehistoricreborn.proceratosaurus': 'Proceratosaurus',
+    'item.prehistoricreborn.proceratosaurus_spawn_egg': 'Proceratosaurus Spawn Egg',
+    'block.prehistoricreborn.proceratosaurus_egg': 'Proceratosaurus Egg',
+    'variant.prehistoricreborn.proceratosaurus.cotswold': 'Cotswold',
+    'variant.prehistoricreborn.proceratosaurus.oolite': 'Oolite',
+    'variant.prehistoricreborn.proceratosaurus.fernbrake': 'Fernbrake',
+    'variant.prehistoricreborn.proceratosaurus.firecrest': 'Firecrest',
+    'jade.prehistoricreborn.proceratosaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.proceratosaurus.group': 'Its group: %s together',
+    'jade.prehistoricreborn.proceratosaurus.display': 'Crest display: flushed red, bobbing its head',
+    'subtitles.prehistoricreborn.proceratosaurus.ambient': 'Proceratosaurus chirrups',
+    'subtitles.prehistoricreborn.proceratosaurus.roar': 'Proceratosaurus shrieks',
+    'subtitles.prehistoricreborn.proceratosaurus.call': 'Proceratosaurus calls',
+    'subtitles.prehistoricreborn.proceratosaurus.threat': 'Proceratosaurus hisses',
+    'subtitles.prehistoricreborn.proceratosaurus.attack': 'Proceratosaurus snaps',
+    'subtitles.prehistoricreborn.proceratosaurus.hurt': 'Proceratosaurus squeals',
+    'subtitles.prehistoricreborn.proceratosaurus.death': 'Proceratosaurus dies',
+    'subtitles.prehistoricreborn.proceratosaurus.step': 'Light footsteps',
+    'subtitles.prehistoricreborn.proceratosaurus.step_run': 'Running footsteps',
+})
+
+
+LANG.update({
+    'entity.prehistoricreborn.carcharodontosaurus': 'Carcharodontosaurus',
+    'item.prehistoricreborn.carcharodontosaurus_spawn_egg': 'Carcharodontosaurus Spawn Egg',
+    'block.prehistoricreborn.carcharodontosaurus_egg': 'Carcharodontosaurus Egg',
+    'variant.prehistoricreborn.carcharodontosaurus.kem_kem': 'Kem Kem',
+    'variant.prehistoricreborn.carcharodontosaurus.sirocco': 'Sirocco',
+    'variant.prehistoricreborn.carcharodontosaurus.tethys': 'Tethys',
+    'variant.prehistoricreborn.carcharodontosaurus.bloodrage': 'Bloodrage',
+    'jade.prehistoricreborn.carcharodontosaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.carcharodontosaurus.bloodrage': 'Bloodrage: %s / %s',
+    'jade.prehistoricreborn.carcharodontosaurus.frenzy': 'Killing frenzy!',
+    'jade.prehistoricreborn.carcharodontosaurus.following': 'Following a wounded quarry\'s blood trail',
+    'subtitles.prehistoricreborn.carcharodontosaurus.roar': 'Carcharodontosaurus roars',
+    'subtitles.prehistoricreborn.carcharodontosaurus.warcry': 'Carcharodontosaurus bellows a war cry',
+    'subtitles.prehistoricreborn.carcharodontosaurus.ambient': 'Carcharodontosaurus rumbles',
+    'subtitles.prehistoricreborn.carcharodontosaurus.growl': 'Carcharodontosaurus growls',
+    'subtitles.prehistoricreborn.carcharodontosaurus.threat': 'Carcharodontosaurus hisses',
+    'subtitles.prehistoricreborn.carcharodontosaurus.attack': 'Carcharodontosaurus snaps',
+    'subtitles.prehistoricreborn.carcharodontosaurus.hurt': 'Carcharodontosaurus bellows in pain',
+    'subtitles.prehistoricreborn.carcharodontosaurus.death': 'Carcharodontosaurus dies',
+    'subtitles.prehistoricreborn.carcharodontosaurus.chirp': 'Baby Carcharodontosaurus squeaks',
+    'subtitles.prehistoricreborn.carcharodontosaurus.step': 'Heavy footsteps',
+})
+
+
+LANG.update({
+    'entity.prehistoricreborn.achillobator': 'Achillobator',
+    'item.prehistoricreborn.achillobator_spawn_egg': 'Achillobator Spawn Egg',
+    'block.prehistoricreborn.achillobator_egg': 'Achillobator Egg',
+    'variant.prehistoricreborn.achillobator.rebirth': 'Rebirth',
+    'variant.prehistoricreborn.achillobator.gobi': 'Gobi',
+    'variant.prehistoricreborn.achillobator.eagle': 'Eagle',
+    'variant.prehistoricreborn.achillobator.goshawk': 'Goshawk',
+    'jade.prehistoricreborn.achillobator.colours': 'Colours: %s',
+    'jade.prehistoricreborn.achillobator.leader': 'Pack leader',
+    'jade.prehistoricreborn.achillobator.fighting': 'Dominance fight',
+    'jade.prehistoricreborn.achillobator.display': 'Feather display',
+    'subtitles.prehistoricreborn.achillobator.ambient': 'Achillobator chirrs',
+    'subtitles.prehistoricreborn.achillobator.call': 'Achillobator barks to its pack',
+    'subtitles.prehistoricreborn.achillobator.roar': 'Achillobator screeches',
+    'subtitles.prehistoricreborn.achillobator.threat': 'Achillobator hisses',
+    'subtitles.prehistoricreborn.achillobator.attack': 'Achillobator snaps',
+    'subtitles.prehistoricreborn.achillobator.hurt': 'Achillobator hurts',
+    'subtitles.prehistoricreborn.achillobator.death': 'Achillobator dies',
+    'subtitles.prehistoricreborn.achillobator.fight': 'Achillobators fight',
+    'subtitles.prehistoricreborn.achillobator.mate_call': 'Achillobator mate call',
+    'subtitles.prehistoricreborn.achillobator.breath': 'Achillobator breathes',
+    'subtitles.prehistoricreborn.achillobator.chirp': 'Baby Achillobator chirps',
+    'subtitles.prehistoricreborn.achillobator.step': 'Footsteps',
+    'subtitles.prehistoricreborn.achillobator.step_run': 'Footsteps run',
+})
 
 def formula_lines():
-    return '\n'.join(f'- {n} = {f}' for d, (n, f, _, _) in DINOS.items())
+    """Every formula, grouped by stage in HybridFormulas' order (the order they can be made in)."""
+    src = open(os.path.join(ROOT, 'src/main/java/com/prehistoricreborn/genetics/HybridFormulas.java')).read()
+    tiers = re.findall(r'add\("([a-z_]+)", Tier\.([A-Z_0-9]+),', src)
+    out = []
+    for tier, title in (('STAGE_1', 'Stage 1 - Minecraft animals only:'), ('STAGE_2', 'Stage 2 - adds an animal you hatched:'),
+                        ('HYBRID', 'Hybrids - lab animals mixed:')):
+        ids = [d for d, t in tiers if t == tier]
+        out.append(title + '\n' + '\n'.join(f'- {DINOS[d][0]} = {DINOS[d][1]}' for d in ids))
+    return '\n\n'.join(out)
 
 
 # the handbook (client/HandbookScreen lists the chapters in this order)
@@ -1309,16 +1838,24 @@ HANDBOOK = {
                "or not, and the hunters will attack you. Hatch them inside a strong pen."),
     'formulas': ('Formulas',
                  "Mix these discs in the Hybridizer. Minecraft animals first; later formulas need a dinosaur you hatched.\n\n"
-                 + formula_lines()),
+                 "{formulas}"),   # filled in by lang(), once every animal's DINOS entry is in
     'taming': ('Taming',
-               "- Only the small dinosaurs can be pets: the Oviraptor, the Compsognathus, the Microraptor, the Protoceratops, the Hypsilophodon and the Microceratus. Hand-feed a "
+               "- Twelve small animals can be pets: the Oviraptor, the Compsognathus, the Segisaurus, the Microraptor, the "
+               "Troodon, the Protoceratops, the Microceratus, the Hypsilophodon, the Othnielia, the Leaellynasaura, the "
+               "Dodo (a bird) and the Leptictidium (a mammal). Hand-feed a "
                "wild one its favourite food (Jade shows what it likes): each bite may win it over - hearts when it works, "
                "smoke when it doesn't; a hatchling twice as easily. Oviraptor: eggs (about 1 in 3). Compsognathus: raw "
-               "chicken or rabbit (1 in 3), other raw meat and fish less often. Microraptor: raw cod or salmon (1 in 3), "
+               "chicken or rabbit (1 in 3), other raw meat and fish less often. Segisaurus: raw rabbit or chicken (1 in 3), "
+               "spider eyes and other meat less often. Microraptor: raw cod or salmon (1 in 3), "
                "other small prey less often. Protoceratops: a dead bush, cactus or beetroot (1 in 3), grass, ferns, "
                "berries and wheat less often. Hypsilophodon: sweet berries or carrots (1 in 3), other plant food less "
-               "often - it runs from you, so sneak up on it, or hold the food out (it stays to look). Microceratus: sweet or glow berries (1 in 3), other plant food less often - "
-               "sneak up on it, or the herd scatters.\n\n"
+               "often - it runs from you, so sneak up on it, or hold the food out (it stays to look). Othnielia: ferns or "
+               "wheat seeds (1 in 3), other seeds, wheat and carrots less often. Leaellynasaura: ferns, sweet or glow "
+               "berries (1 in 3), other plant food less often. Microceratus: sweet or glow berries (1 in 3), other plant food less often - "
+               "sneak up on it, or the herd scatters. Troodon: raw rabbit, chicken or cod (1 in 4 - likelier with every "
+               "meal from the same hand), other meat, fish and eggs less often; feed it at dusk, before it sleeps. Dodo "
+               "(easily): a melon slice (1 in 2), apples and berries 1 in 4, seeds and roots less often. Leptictidium: "
+               "spider eyes (1 in 3), raw rabbit, chicken or fish, then berries, less often.\n\n"
                "- A pet: right-click it to make it sit or stand up; sneak and right-click to let it wander about where "
                "it is (or follow you again). It defends you, never hurts you, heals when you feed it, and two pets of "
                "yours fed their favourite food breed - the chicks are yours too. Name tags and leads work.\n\n"
@@ -1331,23 +1868,33 @@ HANDBOOK = {
                "hidden from you; a Protoceratops guards you (raptors back off from it), digs up finds where the ground "
                "is sand or gravel and digs out suspicious sand and gravel for you; a Hypsilophodon running at your side speeds you up, digs up roots for you and, shown a "
                "compass, leads you home; a Microceratus forages berries and mushrooms for you, warns you of danger from far "
-               "off (which way, and a burst of speed) and runs rings round your attackers to draw them off you.\n\n"
+               "off (which way, and a burst of speed) and runs rings round your attackers to draw them off you; a Troodon is "
+               "a night watcher - in the dark near it you see with its eyes (Night Vision), and the monsters it spots in "
+               "the dark round you glow - and its bite is venomous; a Segisaurus is a dune scout - it digs out suspicious sand, "
+               "digs up finds in the desert and warns you of mobs you can't see; an Othnielia warns you of danger, rallies "
+               "your giants and keeps watch while you sleep; a Leaellynasaura keeps you warm and spots monsters in the "
+               "dark; a Dodo plants the seeds and saplings lying about near you, and they sprout at once (a tamed hen lays "
+               "eggs); a Leptictidium sniffs out hidden dangers - infested stone, tripwires, TNT, sculk, spawners - and "
+               "hunts the silverfish.\n\n"
                "- Velociraptor: partly. One that hatches near you imprints on you; the Raptor Clicker calls and "
                "commands it - but never turn your back on it (see Velociraptor).\n\n"
                "- Pteranodon: the one flying mount. A hatchling bonds with the player who hatches it; a grown one is won "
                "over with fish fed by hand (it won't attack you while you hold one out). Put a saddle on a tamed adult "
                "to ride and fly it (see Pteranodon).\n\n"
-               "- Herbivore calves (Triceratops, Styracosaurus, Sinoceratops, Gallimimus, Stegosaurus, Pachycephalosaurus, Ankylosaurus, Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Therizinosaurus, Ankylodocus): not tameable, but a calf imprints on the player who hatches or first "
+               "- Ground mounts: the Woolly Mammoth, the Elasmotherium and the Paraceratherium. A calf bonds with the "
+               "player it imprinted on, who tames it by hand-feeding it (apples for the Mammoth); a tamed adult takes a "
+               "saddle and is ridden - the Mammoth and the Paraceratherium carry two (see each one).\n\n"
+               "- Plant-eaters' calves and chicks (Gallimimus, Triceratops, Ankylosaurus, Stegosaurus, Styracosaurus, Sinoceratops, Pachycephalosaurus, Parasaurolophus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Therizinosaurus, Corythosaurus, Edmontosaurus, Lambeosaurus, Ankylodocus, Ornithomimus, Chilesaurus, Maiasaura, Mussaurus, Chasmosaurus, Vectipelta, Deinotherium, Arsinoitherium, Megatherium, Patagotitan, Kairuku): not tameable, but a calf imprints on the player who hatches or first "
                "feeds it - it follows them about, loves being petted, never warns them off when grown and defends them.\n\n"
                "- Every other dinosaur hatches wild, even one grown in your lab: a T. rex or an Indominus rex from your "
                "lab will hunt you like any other. Hatch them inside a strong pen and keep your distance."),
     'breeding': ('Breeding and Genes',
                  "Well-fed adults pair up and lay eggs in a nest (one male and one female).\n\n"
-                 "- Male and female: T. rex, V-Rex, Giganotosaurus, Spinosaurus, Oviraptor, Mutadon, Spinoraptor, Baryonyx, Carnotaurus, Allosaurus, Ceratosaurus, Herrerasaurus, Suchomimus, "
-                 "Compsognathus, Microraptor, Protoceratops, Hypsilophodon, Microceratus, Pteranodon, Quetzalcoatlus, Dimorphodon, "
-                 "Triceratops, Styracosaurus, Sinoceratops, Gallimimus, Stegosaurus, Pachycephalosaurus, Ankylosaurus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Therizinosaurus, Ankylodocus, Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus, Dimetrodon, "
-                 "Mosasaurus (no eggs: it gives birth to live young in the water, as real mosasaurs did), "
-                 "Dunkleosteus (a fish: it lays its eggs on the bottom, under water), Smilodon (a mammal: no eggs - the lab grows its cub in an embryo pod, an artificial womb that hatches like an egg; a breeding pair leaves a pod at its den).\n\n"
+                 "- Male and female: every species but the six below. Most lay eggs in a nest; the Dunkleosteus (a fish) "
+                 "lays its eggs on the bottom, under water; the Mosasaurus and the Livyatan (a whale) give birth to live "
+                 "young in the water; the mammals - Smilodon, Hyaenodon, Woolly Mammoth, Elasmotherium, Paraceratherium, "
+                 "Arsinoitherium, Deinotherium, Megatherium, Leptictidium and Livyatan - have no eggs: the lab grows each "
+                 "one in an embryo pod, an artificial womb that hatches like an egg, and a breeding pair leaves a pod.\n\n"
                  "- Can change sex when a group has no partner: Dilophosaurus, Velociraptor, Indominus rex, Indoraptor.\n\n"
                  "- No sex: Scorpios rex and Distortus rex lay an egg alone now and then.\n\n"
                  "Babies take after their parents: size, strength, health and speed somewhere between theirs, sometimes "
@@ -1376,7 +1923,7 @@ HANDBOOK = {
                  "never through logs, fences or walls, and a gap between trees too narrow for their body stops them.\n\n"
                  "- Milk cures Scorpios venom and washes Dilophosaurus venom from your eyes. A shield blocks the spit.\n\n"
                  "- Drop a torch or fire a firework to lure a Distortus rex away. A firework distracts a Giganotosaurus too.\n\n"
-                 "- A Giganotosaurus bite keeps bleeding (Laceration): drink milk.\n\n"
+                 "- A Giganotosaurus or a Carcha bite keeps bleeding (Laceration): drink milk.\n\n"
                  "- Velociraptors hunt as a pack: when one comes straight at you, watch your sides. The pack splits up: one "
                  "drives you, others run wide to cut you off - the first from the side you are NOT looking at - and they "
                  "all go in at once. One that charges and veers off is a feint: look the other way.\n\n"
@@ -1475,8 +2022,8 @@ HANDBOOK = {
                   "- Hunted by size: hungry predators take vanilla animals their size allows. A Compsognathus or a "
                   "Microraptor: silverfish, endermites, chicks, tadpoles and fish. A Velociraptor or a Dilophosaurus: "
                   "chickens, rabbits, foxes, cats, pigs, sheep, goats, wolves, turtles. A Herrerasaurus, a Smilodon or a "
-                  "Dimetrodon: cows too. The big hunters (Ceratosaurus, Carnotaurus, Allosaurus, Baryonyx, Suchomimus, "
-                  "Spinosaurus, T. rex, Giganotosaurus): horses, llamas, camels, pandas, polar bears, sniffers, hoglins. "
+                  "Dimetrodon: cows too. The big hunters (Ceratosaurus, Carnotaurus, Majungasaurus, Allosaurus, Baryonyx, Suchomimus, "
+                  "Spinosaurus, Carcha, T. rex, Giganotosaurus, Postosuchus, Deinosuchus): horses, llamas, camels, pandas, polar bears, sniffers, hoglins. "
                   "The fishers take fish and squid at the water's edge. Calves, foals and piglets are small prey for anyone "
                   "big enough.\n\n"
                   "- Fought, never eaten: zombies, skeletons, spiders, illagers, witches, slimes, blazes... A predator "
@@ -1489,7 +2036,7 @@ HANDBOOK = {
                   "run. The lab hybrids (Indominus, Indoraptor, Scorpios, Distortus, V-Rex, Mutadon, Spinoraptor, Raphus rex) attack everything.\n\n"
                   "- The other way round: cows, sheep, pigs, horses, chickens, rabbits, goats, camels, fish and traders "
                   "run from a predator that could eat them, and villagers panic and flee. Wild wolves, foxes, cats and "
-                  "ocelots hunt the smallest dinosaurs (Compsognathus, Microraptor, Microceratus, Dimorphodon) and "
+                  "ocelots hunt the smallest animals under half their size (Compsognathus, Microraptor, Microceratus, Dimorphodon, Leptictidium...) and "
                   "hatchlings (never yours) - and the grown-ups of a hatchling's kind come to its defence; polar bears take the "
                   "small plant-eaters too. Iron golems go for a predator attacking a villager. "
                   "Your tamed wolves defend you against dinosaurs, as against anything.\n\n"
@@ -1499,6 +2046,11 @@ HANDBOOK = {
                   "pigs, sheep, goats, wolves, turtles, small dinosaurs. The Mutadon: a cow too. The Quetzalcoatlus: "
                   "cows and llamas. Monsters they are fighting (a zombie, a skeleton) are carried up and dropped - "
                   "never eaten. The Dimorphodon only takes chicks, kits, silverfish and the tiniest dinosaurs.\n\n"
+                  "- Something to eat for everyone: the plant-eaters graze grass, ferns, flowers, crops, berries and "
+                  "leaves - even the turf under a thin snow - so any grassy spot feeds them. The insect-eaters dig "
+                  "their food out of the ground, and the fish-eaters take raw fish lying about too. A hunter's "
+                  "hatchlings can't hunt: they come to feed at their parents' kill and eat the meat its prey drops. "
+                  "Hunger never kills - a starving animal just stops healing.\n\n"
                   "Server owners can switch each part of this off in the config (the food chain section). Datapacks "
                   "can give other mods' mobs their place in it with the mod's entity type tags (small prey, hostile "
                   "foes, dinosaur hunters, what fliers can snatch...)."),
@@ -1555,6 +2107,27 @@ HANDBOOK['spinoraptor'] = ('Spinoraptor',
     "fences, gates and glass to get out (mobGriefing). Keep two or more, behind stone.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
 
+HANDBOOK['achillobator'] = ('Achillobator',
+    "Achillobator giganticus, the giant raptor of the Late Cretaceous Gobi (Mongolia's Bayan Shireh Formation, about 95 "
+    "million years ago): 5-6 metres long and twice the length of a Velociraptor, unusually heavy-set for a raptor - a "
+    "deep, robust skull, massive thighs, built for power rather than long chases. Feathered, like its relatives. In Path "
+    "of Titans it is the biggest raptor, leading the smaller ones. About 5.5 blocks long. Four colour schemes: Rebirth "
+    "(Jurassic World: Rebirth's rust orange with a black mantle and tangerine tail plumes), Gobi, Eagle and Goshawk; a "
+    "hatchling takes a parent's.\n\n"
+    "Formula: Velociraptor + Polar Bear + Parrot (hatch a Velociraptor first).\n\n"
+    "- A wild carnivore: it attacks you on sight, and hunts animals and smaller dinosaurs when hungry. It leaves "
+    "Velociraptors alone unless one goes for it.\n\n"
+    "- A pack hunter: one barks, the others within 48 blocks bark back and come, and they flank you. As the raptors' "
+    "leader its bark brings the Velociraptors close by into the hunt too.\n\n"
+    "- The heavy pounce: from 4 to 10 blocks it leaps, sickle claws first; its weight knocks down and pins prey up to "
+    "twice its size. Close in it hops and kicks with both sickle claws. Both leave a bleeding wound (milk stops it).\n\n"
+    "- An ambusher, not a runner: it stalks close and pounces rather than running you down.\n\n"
+    "- The display: before it goes for you (or something bigger than itself) it spreads its feathered arms and tail and "
+    "hisses. One ready to breed displays the same way with its far-carrying mate call - and others ready to breed come.\n\n"
+    "- Dominance fights: now and then two adults square off - hisses, claw swipes and shoves, no real wounds. The loser "
+    "submits; the winner leads the pack, and the others keep near it.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
 HANDBOOK['baryonyx'] = ('Baryonyx',
     "The fish-eating spinosaurid: a long crocodile snout and a huge hooked thumb claw. Smaller than a T. rex, but at home "
     "in the water. Four colour schemes: Fallen Kingdom (the film's grey, flecked with turquoise), Riverine, Sandbar and "
@@ -1583,6 +2156,872 @@ HANDBOOK['giganotosaurus'] = ('Giganotosaurus',
     "- A firework (a flare) draws it away; a hard hit in the face makes it rear back.\n\n"
     "- Two of them fight for dominance, not to the death: the loser gives up.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
+
+HANDBOOK['carcharodontosaurus'] = ('Carcharodonto- saurus',
+    "Carcharodontosaurus saharicus (\"Carcha\" for short), the \"shark-toothed lizard\": the giant hunter of the Kem Kem in Cretaceous North "
+    "Africa, about 16 blocks long - nearly a match for its cousin the Giganotosaurus - and the land-bound rival of the "
+    "Spinosaurus. A very long, low skull with a rough ridge along the snout and teeth like steak knives, among the "
+    "largest of any meat-eater (Planet Dinosaur, ARK, Jurassic World Evolution). Four colour schemes: Kem Kem, Sirocco, "
+    "Tethys and Bloodrage.\n\n"
+    "Formula: Allosaurus + Ravager + Wolf (hatch an Allosaurus first).\n\n"
+    "- A natural hunter, not a mindless killer: it attacks you and villagers on sight, every big meat-eater, and "
+    "animals when it is hungry.\n\n"
+    "- The shredding bite: every bite leaves a bleeding wound (Laceration) that gets worse with each bite, and strips "
+    "Regeneration - the wound won't close. Drink milk.\n\n"
+    "- Bloodrage (ARK): every kill feeds its blood-lust - up to 20 stacks, each making its bite harder and its wounds "
+    "heal faster; it ebbs away slowly. Each kill also throws it into a 10-second killing frenzy: faster, its eyes "
+    "blazing, and nothing staggers, knocks back or slows it. Jade shows its Bloodrage: the more, the more dangerous.\n\n"
+    "- The war cry: with 6+ stacks and its mate or young about, it spends them all on a roar that makes them faster "
+    "and stronger.\n\n"
+    "- Its tail sweeps whatever stands at its flanks or behind it off its feet.\n\n"
+    "- On prey bigger than itself it bites, backs off and follows while it bleeds, then goes in for the kill. It "
+    "follows a bleeding creature's blood trail from up to 48 blocks away, out of sight - rain washes it out.\n\n"
+    "- Its eyes are made for movement: keep still and it is slow to pick you out; run and it sees you at once.\n\n"
+    "- It roars a challenge at a Spinosaurus, a Giganotosaurus or a T. rex before it fights, and hungry it comes to "
+    "take another hunter's kill. Fights with its own kind (or a Giganotosaurus) end when the loser backs down.\n\n"
+    "- A bonded pair hunt together and share what they see.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+HANDBOOK['segisaurus'] = ('Segisaurus',
+    "Segisaurus halli - \"Tsegi lizard\" - a goose-sized coelophysoid of the Early Jurassic of Arizona, about 190 million "
+    "years old: about a metre long, 4-7 kg, light and fast on long, powerful legs, with long arms and hollow bones. Max "
+    "Littlesalt found its skeleton in Tsegi Canyon in 1933, crouched like a sitting hen in the sandstone of an ancient "
+    "dune sea (the Navajo Sandstone); its \"clavicles\" turned out to be a furcula - a wishbone, like a bird's. InGen "
+    "worked on its genome for Jurassic Park, and it ran through The Lost World on the Game Gear and Jurassic World "
+    "Evolution 2. Four colour schemes: Navajo, Tsegi Canyon, Game Gear (blue with a yellow belly, scaly) and Ghost Dune.\n\n"
+    "Formula: Dilophosaurus + Rabbit + Camel.\n\n"
+    "Wild:\n\n"
+    "- A desert sprinter: quick and nimble, it jinks and leaps; small flocks keep together. A big predator close by "
+    "sends the flock off with an alarm call.\n\n"
+    "- It hunts small things: rabbits, chicks, frogs, tadpoles, silverfish and endermites, taken with a little leap. "
+    "Hungry, it snaps up insects or scratches beetles out of the sand.\n\n"
+    "- With you: a lone one keeps its distance and runs if you rush it; a flock - or a lone one when you are badly "
+    "hurt or asleep - dares to attack.\n\n"
+    "- The midday heat: in a desert, badlands or savanna it gets out of the noon sun - into the shade of an overhang "
+    "or a tree - or scrapes a hollow in the sand and hunkers down in it until the heat passes. Out in the sun it "
+    "pants, its throat fluttering.\n\n"
+    "- The sand bath: on sand, gravel or dry dirt it rolls and flicks sand through its coat, then shakes it off - it "
+    "clears whatever ails it (poison, slowness...) and soothes a scratch.\n\n"
+    "As a pet (tame it with raw rabbit or chicken) - the Dune Scout:\n\n"
+    "- It sniffs out suspicious sand and gravel near you and excavates it with its claws: the find pops out as if "
+    "brushed (with the mobGriefing rule on).\n\n"
+    "- On desert sand it now and then digs up a find - bones, string, rabbit hide, flint, nuggets, now and then a "
+    "pottery sherd - and brings it to you.\n\n"
+    "- Its ears: a monster coming for you that you can't see - over a dune, round a corner - gets an alarm call and a "
+    "warning on your screen saying which way and how far. A creeper also glows.\n\n"
+    "- It defends you, sits, follows or wanders at your word, and two of yours fed raw rabbit breed.")
+
+LANG.update({
+    'entity.prehistoricreborn.maiasaura': 'Maiasaura',
+    'item.prehistoricreborn.maiasaura_spawn_egg': 'Maiasaura Spawn Egg',
+    'block.prehistoricreborn.maiasaura_egg': 'Maiasaura Eggs',
+    'variant.prehistoricreborn.maiasaura.evolution': 'Evolution (Jurassic World Evolution)',
+    'variant.prehistoricreborn.maiasaura.egg_mountain': 'Egg Mountain',
+    'variant.prehistoricreborn.maiasaura.two_medicine': 'Two Medicine',
+    'variant.prehistoricreborn.maiasaura.teton': 'Teton',
+    'jade.prehistoricreborn.maiasaura.colours': 'Colours: %s',
+    'jade.prehistoricreborn.maiasaura.nestling': 'Nestling - stays in its nest, fed by the adults',
+    'jade.prehistoricreborn.maiasaura.guarding': "Guarding the colony's nests",
+    'jade.prehistoricreborn.maiasaura.carrying': 'Carrying food back for the young',
+    'jade.prehistoricreborn.maiasaura.feeding': 'Feeding a nestling',
+    'jade.prehistoricreborn.maiasaura.mobbing': 'Mobbing an egg thief',
+    'jade.prehistoricreborn.maiasaura.migrating': 'Migrating with its herd',
+    'subtitles.prehistoricreborn.maiasaura.ambient': 'Maiasaura grunts',
+    'subtitles.prehistoricreborn.maiasaura.call': 'Maiasaura calls',
+    'subtitles.prehistoricreborn.maiasaura.alarm': 'Maiasaura sounds the alarm',
+    'subtitles.prehistoricreborn.maiasaura.threat': 'Maiasaura honks a threat',
+    'subtitles.prehistoricreborn.maiasaura.attack': 'Maiasaura strikes',
+    'subtitles.prehistoricreborn.maiasaura.hurt': 'Maiasaura hurts',
+    'subtitles.prehistoricreborn.maiasaura.death': 'Maiasaura dies',
+    'subtitles.prehistoricreborn.maiasaura.calf': 'Maiasaura calf squeaks',
+    'subtitles.prehistoricreborn.maiasaura.beg': 'Maiasaura nestling begs',
+    'subtitles.prehistoricreborn.maiasaura.feed': 'Maiasaura feeds its young',
+    'subtitles.prehistoricreborn.maiasaura.step': 'Heavy footsteps',
+})
+
+HANDBOOK['maiasaura'] = ('Maiasaura',
+    "The \"good mother lizard\" (Horner and Makela, 1979) of the Two Medicine Formation of Montana - about 10 blocks "
+    "long, a heavily built duck-bill with a broad bill and a short, solid crest between the eyes. Its nesting "
+    "grounds at Egg Mountain were the first proof that dinosaurs cared for their young. It walks and grazes on all "
+    "fours and runs on two legs. Four colour schemes: Evolution (Jurassic World Evolution's brown, white-striped, "
+    "white-headed animal), Egg Mountain, Two Medicine and Teton; a calf takes a parent's.\n\n"
+    "Formula: Parasaurolophus + Chicken + Turtle (a Stage 2 formula: sequence a Parasaurolophus first).\n\n"
+    "- Nesting colonies: a female lays her clutch a few blocks from the other Maiasaura nests nearby, about an "
+    "adult's length apart, and builds the nest - a mound of earth under the eggs, heaped round with plants (moss). "
+    "The rotting plants keep the eggs warm: eggs with moss or leaves beside them hatch faster. Two or three "
+    "hatchlings come out of each clutch.\n\n"
+    "- Nestlings: the hatchlings can't walk far yet and stay in the nest for the first few minutes, begging when an "
+    "adult comes near. An orphan that gets really hungry finds food itself.\n\n"
+    "- Fed in the nest: a grown one with nests to tend carries mouthfuls back from grazing and brings them to a "
+    "begging nestling - head down, the food dropped in front of it. The nestling eats, heals and grows a little.\n\n"
+    "- Standing guard: adults with eggs or nestlings stay by the colony, rear up on their hind legs to watch when "
+    "something comes near and stand their ground instead of running: a hunter coming for the nests is fought.\n\n"
+    "- The colony mobs egg thieves: an Oviraptor, a Troodon, a fox or a small hunter among the nests - or a player "
+    "who breaks an egg or hurts a nestling - and the colony honks its threat call and every grown Maiasaura near goes "
+    "for it.\n\n"
+    "- Huge herds (bonebeds of thousands): with no nests to tend, a herd of three or more migrates a long way across "
+    "country every few days. The alarm call and the stampede of the duck-bills; males shove each other with their "
+    "crests in the breeding season.\n\n"
+    "- A favourite prey of the big hunters. A calf imprints on whoever hatches it or first feeds it.\n\n"
+    "Cannot be tamed: it is far too big.")
+
+HANDBOOK['troodon'] = ('Troodon',
+    "Troodon formosus (Stenonychosaurus) - \"wounding tooth\", for its many small, coarsely serrated teeth - a small "
+    "feathered theropod of the Late Cretaceous of North America (Alberta, Montana, and the Arctic of Alaska): about 2.4 m "
+    "long and 50 kg, on long, slender legs. For its size it had one of the largest brains of any dinosaur, and huge "
+    "eyes that faced partly forward - depth vision, for hunting in low light. Toe II carried a big sickle claw, held up "
+    "off the ground. Its clutches of paired eggs lie in dish-shaped nests, and the adults found on them were most "
+    "likely the males. Jurassic Park: The Game made it a venomous night hunter with glowing eyes; Jurassic World "
+    "Evolution gives it the Nocturnal trait. Four colour schemes: Evolution (the Jurassic World games' scaly grey with "
+    "a rust-red belly) and three feathered - Dinosaur Park, Prince Creek (the Arctic snow coat) and Dusk.\n\n"
+    "Formula: Velociraptor + Fox + Cave Spider.\n\n"
+    "Wild:\n\n"
+    "- A night animal: it sleeps through the day and hunts from dusk to dawn. Its eyes catch the light - a faint gleam "
+    "by day, a bright eye-shine in the dark - and the dark hides little from them.\n\n"
+    "- The venomous bite: each bite slows you more; the third in a row paralyses you for a moment and leaves you "
+    "dizzy (then you are immune for a while). A wild one bites and backs off, circling out of reach while the venom "
+    "works - then comes back in.\n\n"
+    "- A pack hunter: it creeps up low in the dark, clicking softly to its pack. A pack takes on a healthy player; a "
+    "lone one only a hurt or sleeping one. It hunts small prey - rabbits, chickens, frogs, silverfish.\n\n"
+    "- Clever: hurt one and it - and its pack - remembers you: alone it won't take you on again and keeps well out of "
+    "reach. Carry a torch or a lantern toward it in the dark and it shies away, hissing.\n\n"
+    "- The brooding male: the male (or a lone female) sits on the clutch all day and for spells at night, hissing at "
+    "whatever comes near - too near, and it bites. Brooded eggs hatch sooner; a pair of chicks hatches.\n\n"
+    "- It runs from the big predators with an alarm shriek.\n\n"
+    "As a pet (tame it with raw rabbit, chicken or cod - every meal from the same hand makes the next likelier to win "
+    "it over):\n\n"
+    "- The night watcher: in the dark near it you see with its eyes (Night Vision), and the monsters it spots in the "
+    "dark round you are marked - a soft click and they glow.\n\n"
+    "- It defends you with its venomous bite, sits, follows or wanders at your word, and two of yours fed their "
+    "favourite food breed - the chicks are yours too.")
+
+HANDBOOK['ornithomimus'] = ('Ornithomimus',
+    "Ornithomimus edmontonicus - the \"bird mimic\" of the Late Cretaceous of Alberta and Colorado (named by Marsh in "
+    "1890): about 3.8 m long and 170 kg, a smaller, lighter cousin of the Gallimimus, its hips 1.3 m up on very long "
+    "legs - one of the fastest dinosaurs. A small, pointed, toothless beak, very big eyes, a long neck and long arms "
+    "with long hands. Its fossils keep the feathers: a shaggy coat at every age, ostrich-like plumes on the tail, bare "
+    "legs from mid-thigh down - and on the adults only, wing-like fans of long feathers on the forearms, most likely for "
+    "display. Four colour schemes, all feathered: Alberta, Pied (like a cock ostrich), Dusk and Badlands.\n\n"
+    "Formula: Gallimimus + Parrot + Fox.\n\n"
+    "- Skittish flocks of up to 7. Its huge eyes see a hunter coming from further off than any other plant-eater, and "
+    "the whole flock bolts and turns together, like the Gallimimus' - leaping logs and fences, bowling over what is in "
+    "the way. Explosions, a predator's roar, fire and lava set it running too.\n\n"
+    "- The swerving escape: faster still than the Gallimimus. Its flock wheels twice as often and harder, and with a "
+    "hunter close behind each one jinks aside with a sideways hop.\n\n"
+    "- The wing display: a male courts a female by spreading and fluttering his feathered arms and calling. The chicks "
+    "have only down - no wings yet.\n\n"
+    "- Cornered - run down with nowhere left to go - it flings its wings open at the hunter and kicks, hard, then bolts "
+    "again. Otherwise it never picks a fight; hit it up close and it may kick before it runs.\n\n"
+    "- An omnivore: it grazes and eats seeds like the Gallimimus, and hungry it runs down and pecks up chickens, "
+    "rabbits, frogs, silverfish and endermites, snaps up dropped eggs, raids turtle nests and pecks the ripe berries "
+    "off sweet-berry bushes. Feed it berries, seeds, eggs or raw chicken by hand.\n\n"
+    "- Prey: every big hunter takes it when hungry.\n\n"
+    "- Chicks imprint on whoever hatches or first feeds them and follow them about.\n\n"
+    "Cannot be tamed.")
+
+LANG.update({
+    'entity.prehistoricreborn.chasmosaurus': 'Chasmosaurus',
+    'item.prehistoricreborn.chasmosaurus_spawn_egg': 'Chasmosaurus Spawn Egg',
+    'block.prehistoricreborn.chasmosaurus_egg': 'Chasmosaurus Egg',
+    'variant.prehistoricreborn.chasmosaurus.evolution': 'Evolution (Jurassic World Evolution)',
+    'variant.prehistoricreborn.chasmosaurus.belli': 'Belli',
+    'variant.prehistoricreborn.chasmosaurus.russelli': 'Russelli',
+    'variant.prehistoricreborn.chasmosaurus.red_deer': 'Red Deer',
+    'jade.prehistoricreborn.chasmosaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.chasmosaurus.horns_short': 'Short brow horns',
+    'jade.prehistoricreborn.chasmosaurus.horns_medium': 'Medium brow horns',
+    'jade.prehistoricreborn.chasmosaurus.horns_long': 'Long brow horns',
+    'jade.prehistoricreborn.chasmosaurus.display': 'Displaying - frill flushed',
+    'jade.prehistoricreborn.chasmosaurus.bluff': 'Bluff-charging!',
+    'jade.prehistoricreborn.chasmosaurus.contest': 'In a frill contest with a rival',
+    'jade.prehistoricreborn.chasmosaurus.locked': 'Locking horns with a rival',
+    'jade.prehistoricreborn.chasmosaurus.courting': 'Courting - frill flushed',
+    'jade.prehistoricreborn.chasmosaurus.ring': 'Guarding the calves in a ring',
+    'jade.prehistoricreborn.chasmosaurus.ring_calf': 'Sheltering inside the ring',
+    'jade.prehistoricreborn.chasmosaurus.mixed_herd': 'Living in a mixed herd',
+    'subtitles.prehistoricreborn.chasmosaurus.ambient': 'Chasmosaurus grunts',
+    'subtitles.prehistoricreborn.chasmosaurus.bellow': 'Chasmosaurus bellows',
+    'subtitles.prehistoricreborn.chasmosaurus.threat': 'Chasmosaurus snorts a warning',
+    'subtitles.prehistoricreborn.chasmosaurus.attack': 'Chasmosaurus strikes',
+    'subtitles.prehistoricreborn.chasmosaurus.hurt': 'Chasmosaurus hurts',
+    'subtitles.prehistoricreborn.chasmosaurus.death': 'Chasmosaurus dies',
+    'subtitles.prehistoricreborn.chasmosaurus.calf': 'Chasmosaurus calf bleats',
+    'subtitles.prehistoricreborn.chasmosaurus.mate': 'Chasmosaurus croons to its mate',
+    'subtitles.prehistoricreborn.chasmosaurus.step': 'Heavy footsteps',
+})
+
+HANDBOOK['chasmosaurus'] = ('Chasmosaurus',
+    "The \"opening lizard\" (Lambe, 1914) of the Late Cretaceous Dinosaur Park Formation of Alberta: a chasmosaurine "
+    "ceratopsian 4.5-5 m long - about 7 blocks, a little smaller than a Styracosaurus - named for the two huge openings "
+    "in its very long frill. A long, low head with a short nose horn and short brow horns (some have stubs, a few "
+    "long horns: look at their brow horns), and a frill longer than the skull, broader at the back, sweeping low over "
+    "the shoulders. In Jurassic World Evolution 1 and 2. Four colour schemes: Evolution (Jurassic World Evolution's "
+    "reddish brown, the frill faded blue streaked red), Belli, Russelli and Red Deer; a calf takes a parent's.\n\n"
+    "Formula: Triceratops + Sheep + Parrot (needs a hatched Triceratops's DNA).\n\n"
+    "- Peaceful: it grazes and browses low - grass, ferns, flowers, bushes and leaves up to 2 blocks up. Big herds "
+    "(the bonebeds), led by the oldest adult.\n\n"
+    "- The frill is a billboard, not a shield: when it displays - warning you off, facing a hunter, courting, against "
+    "a rival - the frill FLUSHES with colour and is tilted broadside and waved at whoever it is meant for.\n\n"
+    "- It bluffs before it fights: its horns are short. A hunter that isn't starving is often bluffed off by the "
+    "flushed frills (the bigger the displaying herd, the bigger the hunter). The first time it has to drive you off "
+    "it makes a BLUFF CHARGE - a head-down rush that pulls up a few blocks short, the frill flashed in your face. Come "
+    "back within a minute, or hit it, and the next charge is real.\n\n"
+    "- Weak horns, a sharp beak: its gore does little, but up close it often bites with its shearing beak - a cut "
+    "that bleeds.\n\n"
+    "- Frill contests: rival males duel with their frills, side-on, flushed and waved; the smaller show backs down. "
+    "Only an even match comes to locking horns. A male in love flushes and waves his frill at the female.\n\n"
+    "- With calves about, the herd rings them against predators, facing outward; a lone adult joins a Triceratops, "
+    "Styracosaurus or Sinoceratops herd and defends their calves. It turns to face a loud sound instead of running.\n\n"
+    "- Calves imprint on whoever hatches or first feeds them.\n\n"
+    "Cannot be tamed: it is too big.")
+
+LANG.update({
+    'entity.prehistoricreborn.mammoth': 'Woolly Mammoth',
+    'item.prehistoricreborn.mammoth_spawn_egg': 'Woolly Mammoth Spawn Egg',
+    'block.prehistoricreborn.mammoth_egg': 'Woolly Mammoth Embryo Pod',
+    'variant.prehistoricreborn.mammoth.woolly': 'Woolly (classic chestnut)',
+    'variant.prehistoricreborn.mammoth.manny': 'Manny (Ice Age)',
+    'variant.prehistoricreborn.mammoth.ginger': 'Ginger (the frozen Siberian mammoths)',
+    'variant.prehistoricreborn.mammoth.steppe': 'Steppe (pale winter coat)',
+    'jade.prehistoricreborn.mammoth.coat': 'Coat: %s',
+    'jade.prehistoricreborn.mammoth.bull': 'Bull',
+    'jade.prehistoricreborn.mammoth.cow': 'Cow',
+    'jade.prehistoricreborn.mammoth.tusks_small': 'Small, slender tusks',
+    'jade.prehistoricreborn.mammoth.tusks_long': 'Long curved tusks',
+    'jade.prehistoricreborn.mammoth.tusks_huge': 'Huge spiralling tusks',
+    'jade.prehistoricreborn.mammoth.matriarch': 'The herd\'s matriarch',
+    'jade.prehistoricreborn.mammoth.owner': 'Owner: %s',
+    'jade.prehistoricreborn.mammoth.friend': 'Imprinted on %s (feed it apples to bond)',
+    'jade.prehistoricreborn.mammoth.saddled': 'Saddled (two seats)',
+    'jade.prehistoricreborn.mammoth.staying': 'Staying put',
+    'jade.prehistoricreborn.mammoth.carrying': 'Carrying something in its trunk',
+    'jade.prehistoricreborn.mammoth.mourning': 'Mourning one of its herd',
+    'jade.prehistoricreborn.mammoth.sweeping': 'Sweeping snow off the grass',
+    'jade.prehistoricreborn.mammoth.hot': 'Suffering in the heat',
+    'jade.prehistoricreborn.mammoth.ring': 'Guarding the calves in a ring',
+    'jade.prehistoricreborn.mammoth.ring_calf': 'Sheltering inside the ring',
+    'subtitles.prehistoricreborn.mammoth.ambient': 'Mammoth snorts',
+    'subtitles.prehistoricreborn.mammoth.trumpet': 'Mammoth trumpets',
+    'subtitles.prehistoricreborn.mammoth.threat': 'Mammoth trumpets a warning',
+    'subtitles.prehistoricreborn.mammoth.alarm': 'Mammoth sounds the alarm',
+    'subtitles.prehistoricreborn.mammoth.rumble': 'Mammoth rumbles',
+    'subtitles.prehistoricreborn.mammoth.mate': 'Mammoth calls to its mate',
+    'subtitles.prehistoricreborn.mammoth.mourn': 'Mammoth mourns',
+    'subtitles.prehistoricreborn.mammoth.attack': 'Mammoth swings its tusks',
+    'subtitles.prehistoricreborn.mammoth.hurt': 'Mammoth hurts',
+    'subtitles.prehistoricreborn.mammoth.death': 'Mammoth dies',
+    'subtitles.prehistoricreborn.mammoth.calf': 'Mammoth calf squeals',
+    'subtitles.prehistoricreborn.mammoth.spray': 'Mammoth sprays from its trunk',
+    'subtitles.prehistoricreborn.mammoth.step': 'Heavy footsteps',
+    'message.prehistoricreborn.ride.tamed': '%s has bonded with you - it is yours! Put a saddle on it to ride it.',
+    'message.prehistoricreborn.ride.bond': '%s trusts you more (%s / %s)',
+    'message.prehistoricreborn.ride.not_friend': '%s only takes that from the one it imprinted on',
+    'message.prehistoricreborn.ride.saddled': 'Saddled: right-click to ride, sneak + right-click to make it stay',
+    'message.prehistoricreborn.ride.sit': '%s stays here',
+    'message.prehistoricreborn.ride.follow': '%s follows you',
+    'message.prehistoricreborn.ride.stamina': 'Stamina %s',
+    'message.prehistoricreborn.ride.exhausted': 'It is out of breath - it can only walk now',
+    'message.prehistoricreborn.ride.seat_taken': 'There is no room left on its back',
+    'message.prehistoricreborn.ride.too_young': 'It is too young to carry a saddle',
+})
+
+HANDBOOK['mammoth'] = ('Woolly Mammoth',
+    "Mammuthus primigenius, the woolly mammoth of the Pleistocene mammoth steppe - not a dinosaur but a MAMMAL, the "
+    "elephant of the Ice Age (Siberia, Beringia, Europe; the frozen calves Lyuba and Yuka). A bull stands about 3.3 m "
+    "at the shoulder hump (over 3 blocks) and weighs about 6 tonnes; a cow about 2.7 m. A high domed head, small hairy "
+    "ears, a trunk whose tip has two 'fingers', long curved tusks that spiral out and back in (a bull's 2.5 m and more, "
+    "a cow's short and slender), a fat hump over the shoulders, a short tail and a shaggy coat of long guard hairs over "
+    "thick underwool. Ice Age's Manny, Walking with Beasts' Mammoth Journey, ARK, Far Cry Primal. Four coats: Woolly, "
+    "Manny (Ice Age), Ginger (the red-orange of the frozen carcasses' fur) and Steppe (a pale winter coat).\n\n"
+    "Formula: Sniffer + Polar Bear + Llama.\n\n"
+    "- Born in the lab: a mammal lays no eggs, so the lab grows the calf in an EMBRYO POD that develops and hatches "
+    "like an egg. The calf IMPRINTS on whoever is there when it climbs out - its friend.\n\n"
+    "- Taming: only its friend can win it - hand-feed it APPLES (its favourite) until it bonds (a few, the count shows); "
+    "then it is yours. It follows you; sneak + right-click to make it stay (it lies down) or follow again.\n\n"
+    "- A MOUNT: a tamed adult takes a saddle; right-click to ride (shears take the saddle off). A second player can "
+    "climb on behind you. It walks steadily and turns slowly; SPRINT to charge - much faster, and small mobs in its "
+    "way are thrown aside - until its stamina runs out. The jump key: a tap TRUMPETS (small monsters nearby are cowed, "
+    "weakened and slowed); hold it for the rearing STOMP that tramples what is in front. It steps up over 1.5 blocks, "
+    "pushes through leaves and tramples snow aside (only if mobGriefing is on: otherwise it breaks nothing) and swims "
+    "with you, keeping your head above water.\n\n"
+    "- The tusks: the TUSK SWING sweeps everything in front aside; up close the STOMP tramples what is at its feet. "
+    "Hungry in the snow, it SWEEPS the snow off the grass with its tusks to graze (the polished wear on real tusks).\n\n"
+    "- The trunk: raised in an S to TRUMPET; a tamed one PICKS UP items lying near its owner and brings them over (not "
+    "ones its owner dropped); near water or snow it SPRAYS itself, its rider and its owner to put out fire - and itself "
+    "to cool off in the heat.\n\n"
+    "- The coat: it never freezes and walks on powder snow; but in a hot biome (deserts, badlands, savannas, the "
+    "Nether) it slows down and tires twice as fast.\n\n"
+    "- The herd is MATRIARCHAL: the oldest cow leads; bulls roam alone and come to the herd to breed (and test each "
+    "other in tusk-shoving contests). When hunters come, the adults form a RING round the calves, tusks outward. Herd "
+    "members keep in touch with low CONTACT RUMBLES; a calf that strays squeals until an adult comes for it. When one "
+    "of the herd dies, the others gather at the spot, touching it with their trunks and rumbling, before moving on.\n\n"
+    "- It is peaceful, but a herd with calves warns off players who come too close (ears out, trunk up) and charges if "
+    "they keep coming - never its friend or owner. It eats grass, hay, crops, berries, leaves and bushes.")
+
+LANG.update({
+    'entity.prehistoricreborn.elasmotherium': 'Elasmotherium',
+    'item.prehistoricreborn.elasmotherium_spawn_egg': 'Elasmotherium Spawn Egg',
+    'block.prehistoricreborn.elasmotherium_egg': 'Elasmotherium Embryo Pod',
+    'variant.prehistoricreborn.elasmotherium.woolly': 'Woolly (dark brown)',
+    'variant.prehistoricreborn.elasmotherium.grey_steppe': 'Grey Steppe',
+    'variant.prehistoricreborn.elasmotherium.ginger': 'Ginger',
+    'variant.prehistoricreborn.elasmotherium.frosted': 'Frosted',
+    'jade.prehistoricreborn.elasmotherium.coat': 'Coat: %s',
+    'jade.prehistoricreborn.elasmotherium.horn_long': "Long horn (a bull's)",
+    'jade.prehistoricreborn.elasmotherium.horn_short': "Short horn (a cow's)",
+    'jade.prehistoricreborn.elasmotherium.winding_up': 'Squaring up to charge - pawing and snorting!',
+    'jade.prehistoricreborn.elasmotherium.charging': 'CHARGING!',
+    'jade.prehistoricreborn.elasmotherium.duel': 'In a horn duel with a rival bull',
+    'jade.prehistoricreborn.elasmotherium.digging': 'Sweeping the snow aside to graze',
+    'jade.prehistoricreborn.elasmotherium.overheated': 'Overheating in its woolly coat',
+    'jade.prehistoricreborn.elasmotherium.tamed': 'Tamed by %s',
+    'jade.prehistoricreborn.elasmotherium.tamed_staying': 'Tamed by %s - staying',
+    'jade.prehistoricreborn.elasmotherium.trust': 'Trusts %s: %s / %s meals',
+    'jade.prehistoricreborn.elasmotherium.saddled': 'Saddled',
+    'message.prehistoricreborn.elasmotherium.trust': '%s trusts you a little more (%s / %s)',
+    'message.prehistoricreborn.elasmotherium.tamed': '%s is tamed! It follows you now (sneak + empty hand: stay / follow)',
+    'message.prehistoricreborn.elasmotherium.stranger': '%s eats, but only the player it imprinted on can win its trust',
+    'message.prehistoricreborn.elasmotherium.stay': '%s stays here',
+    'message.prehistoricreborn.elasmotherium.follow': '%s follows you',
+    'subtitles.prehistoricreborn.elasmotherium.ambient': 'Elasmotherium grunts',
+    'subtitles.prehistoricreborn.elasmotherium.bellow': 'Elasmotherium bellows',
+    'subtitles.prehistoricreborn.elasmotherium.threat': 'Elasmotherium snorts',
+    'subtitles.prehistoricreborn.elasmotherium.charge': 'Elasmotherium charges',
+    'subtitles.prehistoricreborn.elasmotherium.attack': 'Elasmotherium gores',
+    'subtitles.prehistoricreborn.elasmotherium.hurt': 'Elasmotherium hurts',
+    'subtitles.prehistoricreborn.elasmotherium.death': 'Elasmotherium dies',
+    'subtitles.prehistoricreborn.elasmotherium.calf': 'Elasmotherium calf bleats',
+    'subtitles.prehistoricreborn.elasmotherium.step': 'Heavy hoofbeats',
+})
+
+HANDBOOK['elasmotherium'] = ('Elasmotherium',
+    "Elasmotherium sibiricum, the \"Siberian unicorn\" - not a dinosaur but a MAMMAL, a giant rhinoceros of the "
+    "Pleistocene steppes of Eurasia, from the Black Sea to western Siberia, that lived until at least 39,000 years ago: "
+    "about 4.5 m long and over 2 m at the shoulder (~3.5 t) - about 6 blocks long and nearly 3 tall - with a long, low "
+    "head, a great dome on its forehead carrying ONE huge horn, a hump of neck muscle over the shoulders, long legs for "
+    "a rhino and a shaggy woolly coat. In Prehistoric Park, which brought one back. Four coats: Woolly (dark brown), "
+    "Grey Steppe, Ginger and Frosted; a calf takes a parent's.\n\n"
+    "Formula: Goat + Horse + Polar Bear.\n\n"
+    "- Born in the lab: a mammal lays no eggs, so the lab grows the calf in an EMBRYO POD that develops and hatches like "
+    "an egg; a breeding pair leaves one the same way.\n\n"
+    "- A grazer: it crops grass and low plants at the ground, its head carried low. In the snow it sweeps the snow "
+    "aside with its head (pawing at it first) to get at the grass beneath. Small herds led by the oldest.\n\n"
+    "- The horn CHARGE: it squares up - head down, pawing the ground twice, a snort - then thunders at you in a long, "
+    "straight gallop. The faster it is going the harder the horn hits (a charge that has built up speed can throw "
+    "you a long way) and the less it can turn: sidestep at the last moment and it thunders past and skids. Running "
+    "into a wall it staggers; leaves, glass and ice in its way are smashed. Small creatures are tossed aside.\n\n"
+    "- Bulls are territorial: come too close and a bull warns you off (the snort, the pawing) and charges if you keep "
+    "coming. A bull's horn is far longer than a cow's. Rival bulls hold ritual HORN DUELS - squaring up, then horns "
+    "crossed and fenced, shoving - until one backs off.\n\n"
+    "- A cow with a calf at foot gives no warning: come near and she charges.\n\n"
+    "- It gallops - fast for its size on open ground. Cold-adapted: it never freezes; but in a hot desert or "
+    "savanna its coat makes it overheat - running and charging tire it twice as fast.\n\n"
+    "- It turns to face a loud noise instead of running.\n\n"
+    "Taming: a calf imprints on whoever hatches or first feeds it. Only that player can win its trust - hand-feed it "
+    "(wheat, hay, apples, carrots...) a few times and it is TAMED: it follows you, stays when you sneak-click it with "
+    "an empty hand, never warns or charges you and defends you.\n\n"
+    "- A MOUNT: a tamed adult takes a saddle (right-click with it; shears take it off); right-click to ride - one "
+    "seat. It walks briskly and turns quickly for its size; SPRINT to GALLOP - fast, and small mobs in the way are "
+    "bowled aside - until its stamina runs out (twice as fast in the heat). The jump key is its HORN CHARGE: it snorts, "
+    "then rushes where you look, gathering speed - it can hardly turn once it is going - and gores and throws the first "
+    "big thing it meets (never you, your animals or a mount with a rider). A wall at full tilt stops it; it costs a "
+    "fifth of its stamina. It steps up 1.5 blocks and swims with you.")
+
+LANG.update({
+    'entity.prehistoricreborn.arsinoitherium': 'Arsinoitherium',
+    'item.prehistoricreborn.arsinoitherium_spawn_egg': 'Arsinoitherium Spawn Egg',
+    'block.prehistoricreborn.arsinoitherium_egg': 'Arsinoitherium Embryo Pod',
+    'variant.prehistoricreborn.arsinoitherium.fayum': 'Fayum',
+    'variant.prehistoricreborn.arsinoitherium.mangrove': 'Mangrove',
+    'variant.prehistoricreborn.arsinoitherium.saddle': 'Saddle',
+    'variant.prehistoricreborn.arsinoitherium.red_clay': 'Red Clay',
+    'jade.prehistoricreborn.arsinoitherium.colours': 'Colours: %s',
+    'jade.prehistoricreborn.arsinoitherium.horns_big': 'Great horns (a big male)',
+    'jade.prehistoricreborn.arsinoitherium.horns_male': 'Great horns (a male)',
+    'jade.prehistoricreborn.arsinoitherium.horns_female': 'Smaller, upright horns (a female)',
+    'jade.prehistoricreborn.arsinoitherium.contest': 'In a horn contest with a rival',
+    'jade.prehistoricreborn.arsinoitherium.clash': 'Clashing horns with a rival!',
+    'jade.prehistoricreborn.arsinoitherium.bellow': 'Bellowing over its territory',
+    'jade.prehistoricreborn.arsinoitherium.wading': 'Wading',
+    'jade.prehistoricreborn.arsinoitherium.wallowing': 'Wallowing in the mud',
+    'subtitles.prehistoricreborn.arsinoitherium.ambient': 'Arsinoitherium grunts',
+    'subtitles.prehistoricreborn.arsinoitherium.bellow': 'Arsinoitherium bellows',
+    'subtitles.prehistoricreborn.arsinoitherium.threat': 'Arsinoitherium snorts a warning',
+    'subtitles.prehistoricreborn.arsinoitherium.attack': 'Arsinoitherium butts',
+    'subtitles.prehistoricreborn.arsinoitherium.hurt': 'Arsinoitherium hurts',
+    'subtitles.prehistoricreborn.arsinoitherium.death': 'Arsinoitherium dies',
+    'subtitles.prehistoricreborn.arsinoitherium.calf': 'Arsinoitherium calf bleats',
+    'subtitles.prehistoricreborn.arsinoitherium.mate': 'Arsinoitherium calls to its mate',
+    'subtitles.prehistoricreborn.arsinoitherium.step': 'Heavy footsteps',
+})
+
+HANDBOOK['arsinoitherium'] = ('Arsinoitherium',
+    "Arsinoitherium zitteli (Beadnell, 1902), the great two-horned embrithopod of the Late Eocene and Early Oligocene "
+    "of the Fayum, Egypt (and Arabia; a bigger cousin in Ethiopia), 36-27 million years ago: a MAMMAL - a distant "
+    "relative of the elephants, hyraxes and sea cows - about 1.75 m at the shoulder and 3 m long (some 2.5 blocks "
+    "tall, 4.3 long: true scale), built like a heavy rhinoceros on pillar legs. A huge pair of horns joined at their "
+    "roots over the nose sweeps up and forward; they were HOLLOW (the sinuses run up into them) and probably sheathed "
+    "in keratin; a small pair of knobs sits behind them. Thick, hairless skin like an elephant's. It lived in the wet "
+    "lowland forests, the coastal swamps and at the edges of the mangroves - the Eocene shores of Walking with Beasts' "
+    "\"Whale Killer\" - and is in the BBC's \"Sea Monsters\" (2003), a \"gentle giant of Eocene mangrove swamps\". "
+    "A mammal lays no eggs: the lab grows it in an embryo pod. Four colourings: Fayum, Mangrove, Saddle and Red Clay; "
+    "a calf takes a parent's.\n\n"
+    "Formula: Elasmotherium + Goat + Turtle (needs a hatched Elasmotherium's DNA).\n\n"
+    "- A choosy browser: leaves, shoots and fruit up to 3 blocks up - mangrove leaves and propagules above all, then "
+    "lily pads and the water plants. Small herds behind the oldest adult.\n\n"
+    "- The horn butt and the SHOVE: its legs were built for pushing through swamp, not for a fast charge, so it "
+    "fights up close - it drives its horns into an enemy and shoves it several blocks back; a smaller creature is "
+    "bowled over. Come too close and it turns its horns on you, snorting and pawing.\n\n"
+    "- Horn contests: rival males show their horns side-on and toss them, bellowing; the smaller show backs down. An "
+    "even match CLASHES horns - head to head, shoving and twisting until one gives way.\n\n"
+    "- The territorial bellow: now and then a bull gives a deep, resonant bellow that carries far (that the hollow "
+    "horns worked as resonators is only a guess). Other herds answer, a rival bull comes to contest it, and a hunter "
+    "that isn't starving and isn't bigger than it is warned off.\n\n"
+    "- The foot-drum alarm: the one that spots a predator drums the ground with its fore feet; its ears were tuned to "
+    "low sounds, like an elephant's, and herd mates far out of sight turn to watch.\n\n"
+    "- Water: on a warm day it wades in shallow water or wallows in mud and comes out wet and muddy (the hide dries "
+    "slowly); it swims well and takes to deep water to escape land predators.\n\n"
+    "- A female's horns are smaller and more upright. Calves imprint on whoever hatches or first feeds them.\n\n"
+    "Cannot be tamed: it is too big.")
+
+LANG.update({
+    'entity.prehistoricreborn.paraceratherium': 'Paraceratherium',
+    'item.prehistoricreborn.paraceratherium_spawn_egg': 'Paraceratherium Spawn Egg',
+    'block.prehistoricreborn.paraceratherium_egg': 'Paraceratherium Embryo Pod',
+    'variant.prehistoricreborn.paraceratherium.land_of_giants': 'Land of Giants (Walking with Beasts)',
+    'variant.prehistoricreborn.paraceratherium.gobi': 'Gobi',
+    'variant.prehistoricreborn.paraceratherium.bugti': 'Bugti',
+    'variant.prehistoricreborn.paraceratherium.charcoal': 'Charcoal',
+    'jade.prehistoricreborn.paraceratherium.coat': 'Coat: %s',
+    'jade.prehistoricreborn.paraceratherium.tamed': 'Tamed',
+    'jade.prehistoricreborn.paraceratherium.tamed_by': 'Tamed by %s',
+    'jade.prehistoricreborn.paraceratherium.following': 'Following its owner',
+    'jade.prehistoricreborn.paraceratherium.staying': 'Staying put',
+    'jade.prehistoricreborn.paraceratherium.wandering': 'Wandering',
+    'jade.prehistoricreborn.paraceratherium.bond': 'Bond: hand-fed %s of %s times',
+    'jade.prehistoricreborn.paraceratherium.saddled': 'Saddled (two seats)',
+    'jade.prehistoricreborn.paraceratherium.necking': 'Necking with a rival',
+    'jade.prehistoricreborn.paraceratherium.dust_bath': 'Taking a dust bath',
+    'jade.prehistoricreborn.paraceratherium.guarding': 'Standing over her calf',
+    'jade.prehistoricreborn.paraceratherium.sheltering': 'Sheltering under its mother',
+    'jade.prehistoricreborn.paraceratherium.fury': 'In a fury: her calf was attacked',
+    'message.prehistoricreborn.paraceratherium.tamed': '%s is yours now: it will follow you (sneak + empty hand: follow / stay / wander).',
+    'message.prehistoricreborn.paraceratherium.follow': '%s follows you',
+    'message.prehistoricreborn.paraceratherium.stay': '%s stays here',
+    'message.prehistoricreborn.paraceratherium.wander': '%s wanders freely',
+    'subtitles.prehistoricreborn.paraceratherium.ambient': 'Paraceratherium grumbles',
+    'subtitles.prehistoricreborn.paraceratherium.call': 'Paraceratherium bellows',
+    'subtitles.prehistoricreborn.paraceratherium.alarm': 'Paraceratherium blasts an alarm',
+    'subtitles.prehistoricreborn.paraceratherium.threat': 'Paraceratherium snorts a warning',
+    'subtitles.prehistoricreborn.paraceratherium.attack': 'Paraceratherium strikes',
+    'subtitles.prehistoricreborn.paraceratherium.hurt': 'Paraceratherium groans',
+    'subtitles.prehistoricreborn.paraceratherium.death': 'Paraceratherium dies',
+    'subtitles.prehistoricreborn.paraceratherium.calf': 'Paraceratherium calf bleats',
+    'subtitles.prehistoricreborn.paraceratherium.step': 'Ground-shaking footsteps',
+})
+
+HANDBOOK['paraceratherium'] = ('Paraceratherium',
+    "Paraceratherium (also \"Indricotherium\" and \"Baluchitherium\") - not a dinosaur but a MAMMAL, and the largest "
+    "land mammal that ever lived: a giant hornless rhinoceros of the Oligocene of Asia, some 34-23 million years ago. "
+    "About 4.8 m at the shoulder and 7.4 m long (about 5 blocks to the withers, its head carried 7 blocks up on its long "
+    "neck), 11-20 tonnes. Long pillar legs with three-toed feet, a long, low head with no horn, a mobile, prehensile "
+    "upper lip, conical tusk-like incisors (each animal's its own size) and big ears; thick, folded grey skin. Walking "
+    "with Beasts' \"Land of Giants\"; ARK's Paracer. Four coats: Land of Giants (Walking with Beasts' grey), Gobi "
+    "(sandy desert), Bugti (reddish brown, caked in red dust) and Charcoal (a dark bull); a calf takes a parent's.\n\n"
+    "Formula: Horse + Camel + Llama.\n\n"
+    "- Born in the lab: a mammal lays no eggs - the lab grows the calf in an EMBRYO POD, which develops and hatches "
+    "like an egg; a breeding pair leaves one the same way.\n\n"
+    "- The tree-top browser: it feeds HIGH - leaves up to about 8 blocks up that nothing else reaches - plucking them "
+    "with its prehensile lip; it bends its long neck right down for grass and water too.\n\n"
+    "- Built for heat and drought: it drinks half as often as other animals, browses cactus and dead bushes when it "
+    "must, fans its big ears in the heat and takes DUST BATHS on sand, red sand or the badlands' dust (they shake off "
+    "harmful effects).\n\n"
+    "- Mother and calf: a calf keeps close to its mother, and when danger comes it runs in UNDER her, between her long "
+    "legs. She stands over it facing the hunter, warns off anyone who comes too close and goes for whatever hurts it "
+    "- harder and further than for herself. Calves grow slowly (two and a half days).\n\n"
+    "- A docile giant, deadly when attacked: the REARING STOMP on whatever is in front of it (crushing to anything "
+    "small), the hind-leg KICK at whatever gets behind it, the swing of its long neck and heavy head. Rival males fight "
+    "by NECKING, like giraffes, until one gives way.\n\n"
+    "- Taming: a calf imprints on whoever hatches or first feeds it; when that player has hand-fed it enough (8 "
+    "times, at least 5 seconds apart - leaves, apples, wheat, cactus...) it is theirs. Sneak and use an empty hand to "
+    "tell it to follow, stay or wander.\n\n"
+    "- The biggest MOUNT in the mod: a grown, tamed one takes a saddle (right-click with it; shears take it off); "
+    "right-click to climb up - five blocks above the ground - and a second player can climb on behind you. It walks "
+    "slowly and turns ponderously, but steps straight up 2 blocks; SPRINT for a heavy TROT that shoulders small mobs "
+    "aside, until its stamina runs out. The jump key: a TAP rears it up for the STOMP on whatever is in front; HOLD it "
+    "(the bar over half) and it KICKS at whatever is behind it - or, with nothing there, swings its NECK at what is in "
+    "front. Its blows never touch its riders or its owner. It wades and swims with you.")
+
+LANG.update({
+    'entity.prehistoricreborn.megatherium': 'Megatherium',
+    'item.prehistoricreborn.megatherium_spawn_egg': 'Megatherium Spawn Egg',
+    'block.prehistoricreborn.megatherium_egg': 'Megatherium Embryo Pod',
+    'variant.prehistoricreborn.megatherium.pampas': 'Pampas (Walking with Beasts)',
+    'variant.prehistoricreborn.megatherium.sid': 'Sid (Ice Age)',
+    'variant.prehistoricreborn.megatherium.bradypus': 'Bradypus (three-toed sloth)',
+    'variant.prehistoricreborn.megatherium.tawny': 'Tawny (two-toed sloth)',
+    'jade.prehistoricreborn.megatherium.coat': 'Coat: %s',
+    'jade.prehistoricreborn.megatherium.rearing': 'Reared up on its tail - a warning',
+    'jade.prehistoricreborn.megatherium.fighting': 'Reared up to fight - claws out',
+    'jade.prehistoricreborn.megatherium.claiming': 'Reared up, claiming a carcass',
+    'jade.prehistoricreborn.megatherium.stealing': 'Taking the kill of %s',
+    'jade.prehistoricreborn.megatherium.scavenging': 'Scavenging',
+    'jade.prehistoricreborn.megatherium.rage': 'Insect rage: stronger, harder to hurt',
+    'subtitles.prehistoricreborn.megatherium.ambient': 'Megatherium grunts',
+    'subtitles.prehistoricreborn.megatherium.bellow': 'Megatherium bellows',
+    'subtitles.prehistoricreborn.megatherium.threat': 'Megatherium growls a warning',
+    'subtitles.prehistoricreborn.megatherium.attack': 'Megatherium claws',
+    'subtitles.prehistoricreborn.megatherium.sniff': 'Megatherium sniffs the air',
+    'subtitles.prehistoricreborn.megatherium.hurt': 'Megatherium hurts',
+    'subtitles.prehistoricreborn.megatherium.death': 'Megatherium dies',
+    'subtitles.prehistoricreborn.megatherium.calf': 'Megatherium calf bleats',
+    'subtitles.prehistoricreborn.megatherium.step': 'Heavy footsteps',
+})
+
+HANDBOOK['megatherium'] = ('Megatherium',
+    "The giant ground sloth - not a dinosaur but a MAMMAL, a xenarthran (kin of the living sloths, anteaters and "
+    "armadillos) of the Pleistocene pampas of South America: Megatherium americanum, about 6 m from nose to tail and "
+    "some 4 tonnes - as big as an elephant, about 6 blocks long and over 4 blocks tall when it rears up. A huge pelvis, "
+    "a thick tail, a long narrow head with a grasping upper lip, a shaggy coat over a hide studded with small bony "
+    "ossicles - and three great claws on each hand. Walking with Beasts' \"Sabre Tooth\", Sid's giant relatives in "
+    "Ice Age, ARK's Megatherium. Four coats: Pampas (Walking with Beasts' reddish brown), Sid (Ice Age), Bradypus and "
+    "Tawny (after its living cousins, the three- and two-toed sloths); a calf takes a parent's.\n\n"
+    "Formula: Panda + Polar Bear + Armadillo.\n\n"
+    "- Born in the lab: a mammal lays no eggs, so the lab grows the calf in an EMBRYO POD, as it does the Smilodon's. "
+    "It develops and hatches like an egg; a breeding pair leaves a pod at its den the same way.\n\n"
+    "- It walks on its knuckles: its claws are too big to put down flat, so it plods along on its knuckles and the "
+    "outer sides of its feet, the claws folded in. Slow - but you will not push it around.\n\n"
+    "- Rears up on a tripod: up on its hind legs and its thick tail, the claws unfolded - to reach leaves up to about "
+    "3.5 blocks up (it hooks the branch down with a claw and strips it with its lip; a stick or an apple may drop), and "
+    "to threaten. Leaves, fruit, berries, cactus and above all MELONS by hand - it breeds on them too.\n\n"
+    "- It never runs: a hunter that comes close - a Smilodon, a raptor pack, even an Allosaurus - finds it reared up, "
+    "claws spread, bellowing, and backs off unless it is starving, a lab hybrid or a giant. Come too close yourself and "
+    "it warns you the same way - then comes for you.\n\n"
+    "- The claws: a sweeping SWIPE of one arm cuts deep - a bleeding wound that deepens with every blow - and knocks a "
+    "raised shield aside; against a big enemy, the STAB: both claws brought down together, huge damage, the enemy "
+    "staggered. In Walking with Beasts one kills a Smilodon with a single blow.\n\n"
+    "- A thick hide: the shaggy fur and the bony ossicles under it take the edge off blows, bites and claws, and even "
+    "more off arrows.\n\n"
+    "- The kill thief: mostly a plant-eater, but an opportunist (it may have scavenged). It smells a predator's fresh "
+    "kill from far off, lumbers over, rears up and drives the predator off its carcass - a starving one it fights for "
+    "it - and feeds on it. It eats raw meat it finds lying about too.\n\n"
+    "- It hates insects (as in ARK): spiders, cave spiders, silverfish, endermites and angry bees are attacked on "
+    "sight and clawed for extra damage; killing one sends it into a two-minute RAGE (stronger, harder to hurt).\n\n"
+    "- Solitary: a mother keeps only her calf with her. Calves imprint on whoever brings them out of the pod or "
+    "first feeds them.\n\n"
+    "Cannot be tamed: it is too big.")
+
+HANDBOOK['coelurus'] = ('Coelurus',
+    "Coelurus fragilis - \"hollow tail\", for its thin-walled, hollow vertebrae - a small coelurosaur of the Late "
+    "Jurassic Morrison Formation (Como Bluff, Wyoming; named by Marsh in 1879): about 2.4 m long, most of it a long thin "
+    "tail, 15-20 kg, its hips 0.7 m up on long, slender legs with a very long metatarsus - built to run, faster than "
+    "its neighbour Ornitholestes. Long arms with long, slender fingers and hooked claws. It shared its world with the "
+    "Allosaurus, the Ceratosaurus and the big sauropods, and ate what it could catch. Four colour schemes: Dino Rivals "
+    "(Jurassic World's white, blue-striped, red-headed Coelurus, scaly) and three in a coat of fine feathers - "
+    "Morrison, Conifer and Como Bluff.\n\n"
+    "Formula: Compsognathus + Rabbit + Fox.\n\n"
+    "- A sprinter: one of the fastest animals in the mod. It leaps gaps, drops off ledges unhurt - and, light-boned, "
+    "goes flying when you hit it.\n\n"
+    "- Small prey: rabbits, chickens, frogs, silverfish, the smallest dinosaurs and hatchlings. It runs them down and "
+    "takes them with a darting lunge on the run; small ones are gulped down whole.\n\n"
+    "- Hungry with nothing to hunt, it scratches through the grass and the leaf litter, snapping up insects.\n\n"
+    "- The kill-skulker: it shadows the big hunters. It waits at the edge of their kill, on the far side, watching - "
+    "and darts in to scavenge once the big one has gone.\n\n"
+    "- Flighty: anything much bigger that comes for it, or comes too close, sends it off in a darting zig-zag. With "
+    "the hunter on its tail it jinks aside with a sideways hop. Rush it and it runs.\n\n"
+    "- With you: a lone one keeps its distance unless you are badly hurt or asleep; a group of them dares to attack.\n\n"
+    "- It gets on with its own kind (no rivals); a male and a female lay a clutch of elongated eggs, in pairs.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+LANG.update({
+    'entity.prehistoricreborn.chilesaurus': 'Chilesaurus',
+    'item.prehistoricreborn.chilesaurus_spawn_egg': 'Chilesaurus Spawn Egg',
+    'block.prehistoricreborn.chilesaurus_egg': 'Chilesaurus Eggs',
+    'variant.prehistoricreborn.chilesaurus.toqui': 'Toqui',
+    'variant.prehistoricreborn.chilesaurus.aysen': 'Aysen',
+    'variant.prehistoricreborn.chilesaurus.ashfall': 'Ashfall',
+    'variant.prehistoricreborn.chilesaurus.bluff': 'Bluff',
+    'jade.prehistoricreborn.chilesaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.chilesaurus.bluffing': 'Bluffing - rearing up like a hunter',
+    'jade.prehistoricreborn.chilesaurus.herd': 'Herd of %s',
+    'subtitles.prehistoricreborn.chilesaurus.ambient': 'Chilesaurus grunts',
+    'subtitles.prehistoricreborn.chilesaurus.call': 'Chilesaurus calls to its herd',
+    'subtitles.prehistoricreborn.chilesaurus.alarm': 'Chilesaurus barks an alarm',
+    'subtitles.prehistoricreborn.chilesaurus.threat': 'Chilesaurus hisses',
+    'subtitles.prehistoricreborn.chilesaurus.attack': 'Chilesaurus swipes',
+    'subtitles.prehistoricreborn.chilesaurus.hurt': 'Chilesaurus squeals',
+    'subtitles.prehistoricreborn.chilesaurus.death': 'Chilesaurus dies',
+    'subtitles.prehistoricreborn.chilesaurus.chirp': 'Chilesaurus chick cheeps',
+    'subtitles.prehistoricreborn.chilesaurus.step': 'Footsteps',
+    'subtitles.prehistoricreborn.chilesaurus.step_run': 'Running footsteps',
+})
+HANDBOOK['chilesaurus'] = ('Chilesaurus',
+    "Chilesaurus diegosuarezi - named for Chile and for Diego Suarez, who found its bones at seven years old - from "
+    "the latest Jurassic Toqui Formation of Aysen, southern Chile: about 3.2 m long, its hips 0.9 m up. The \"platypus "
+    "dinosaur\": a meat-eater's body built from a plant-eater's parts - a small head with a short beak at the tip and "
+    "leaf-shaped, forward-leaning teeth, stout arms with two blunt-clawed fingers, a pubis turned backward like a "
+    "bird-hipped dinosaur's and broad, four-toed feet. Whether it was an odd theropod or an early ornithischian is "
+    "still argued. It was the commonest dinosaur of its place and time. Four colour schemes: Toqui, Aysen and Ashfall "
+    "(the last two with a fuzz of fine filaments) and Bluff.\n\n"
+    "Formula: Gallimimus + Fox + Goat.\n\n"
+    "- A plant-eater: it crops ferns, grass and the leaves of bushes and low branches with its beak, and chews them "
+    "with its leaf-shaped teeth. Feed it ferns, leaves, berries or greens by hand.\n\n"
+    "- Big herds: up to twenty keep together. The one that spots a big hunter barks the alarm and the herd runs.\n\n"
+    "- The bluff: the herbivore that looks like a predator. A small hunter - a Compsognathus, a Coelurus, a raptor, a "
+    "wolf, a fox - is met with a display: it rears up tall, spreads its arms wide, claws out, and hisses, and the "
+    "herd's adults nearby join in. Often the hunter takes them for meat-eaters, backs off and leaves the herd alone "
+    "for a while; the more of them that rear up, the likelier - a hungry hunter is harder to fool. A big hunter is "
+    "never fooled.\n\n"
+    "- Cornered - pinned against something, badly hurt, or with its bluff called - it swipes with the big blunt claw "
+    "of its first finger: a bruising shove that knocks you back and slows you. Then it runs.\n\n"
+    "- Prey for every big hunter; no danger to you unless you corner it.\n\n"
+    "Cannot be tamed, but a chick imprints on whoever hatches or feeds it.")
+
+LANG.update({
+    'entity.prehistoricreborn.mussaurus': 'Mussaurus',
+    'item.prehistoricreborn.mussaurus_spawn_egg': 'Mussaurus Spawn Egg',
+    'block.prehistoricreborn.mussaurus_egg': 'Mussaurus Eggs',
+    'variant.prehistoricreborn.mussaurus.laguna_colorada': 'Laguna Colorada',
+    'variant.prehistoricreborn.mussaurus.striped': 'Striped',
+    'variant.prehistoricreborn.mussaurus.ashbed': 'Ashbed',
+    'variant.prehistoricreborn.mussaurus.steppe': 'Steppe',
+    'jade.prehistoricreborn.mussaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.mussaurus.hatchling': 'Hatchling - walks on all fours',
+    'jade.prehistoricreborn.mussaurus.juvenile': 'Juvenile - up on two legs',
+    'jade.prehistoricreborn.mussaurus.adult': 'Adult',
+    'jade.prehistoricreborn.mussaurus.creche': 'Creche of %s hatchlings',
+    'jade.prehistoricreborn.mussaurus.cohort': 'Cohort of %s juveniles',
+    'jade.prehistoricreborn.mussaurus.herd': 'Herd of %s',
+    'jade.prehistoricreborn.mussaurus.rearing': 'Rearing up - thumb claws out',
+    'subtitles.prehistoricreborn.mussaurus.ambient': 'Mussaurus grunts',
+    'subtitles.prehistoricreborn.mussaurus.call': 'Mussaurus calls',
+    'subtitles.prehistoricreborn.mussaurus.alarm': 'Mussaurus barks an alarm',
+    'subtitles.prehistoricreborn.mussaurus.threat': 'Mussaurus bellows',
+    'subtitles.prehistoricreborn.mussaurus.attack': 'Mussaurus swipes',
+    'subtitles.prehistoricreborn.mussaurus.hurt': 'Mussaurus groans',
+    'subtitles.prehistoricreborn.mussaurus.death': 'Mussaurus dies',
+    'subtitles.prehistoricreborn.mussaurus.chirp': 'Mussaurus hatchling peeps',
+    'subtitles.prehistoricreborn.mussaurus.step': 'Footsteps',
+})
+HANDBOOK['mussaurus'] = ('Mussaurus',
+    "Mussaurus patagonicus, the \"mouse lizard\" - named in 1979 from hatchlings only about 20 cm long - from the Laguna "
+    "Colorada Formation of Santa Cruz, Patagonia, about 193 million years ago: an early sauropodomorph, a cousin of the "
+    "ancestors of the giant sauropods. An adult was about 6 m long and a ton or more, its hips 1.6 m up: a small head "
+    "with leaf-shaped teeth, a long neck, a deep barrel of a body, strong arms with a huge thumb claw, and a long tail. "
+    "Four colour schemes: Laguna Colorada, Striped, Ashbed and Steppe.\n\n"
+    "Formula: Brachiosaurus + Rabbit + Turtle.\n\n"
+    "- From four legs onto two: CT scans of its growth series (2019) showed a hatchling's weight lay so far forward - "
+    "the big head, the long neck - that it could only walk on all fours. As it grew, the weight moved back over the "
+    "hips, and by about a year old it walked on its hind legs. A hatchling here is small and slow and walks on all "
+    "fours; as it grows into a juvenile it rises onto two legs for good.\n\n"
+    "- Herds by age: a fossil site with over 80 skeletons and 100 eggs (2021) is the oldest evidence of dinosaurs "
+    "living in herds - and the herd was divided by age: eggs and hatchlings in one place, juveniles together in another, "
+    "adults alone or in pairs. Here the hatchlings stay together in a creche at the nesting ground they hatched at; "
+    "juveniles leave it and roam as their own cohort, following the oldest; adults keep alone, in pairs or small "
+    "herds.\n\n"
+    "- Communal nesting grounds: a female lays among the other Mussaurus nests near by, or back where she hatched. "
+    "Adults near the nests and the creche guard the young: hurt a hatchling and they come for you.\n\n"
+    "- A browser: leaves, ferns and grass; for leaves high up it rears up on its hind legs, the tail as a prop. Feed it "
+    "leaves, ferns, berries, apples or greens by hand.\n\n"
+    "- The thumb claw: an adult stands its ground. It rears up first - arms raised, thumb claws out, bellowing - then "
+    "rakes with the claw (a bleeding gash) and swings its tail at anything behind it. The young run from danger.\n\n"
+    "Cannot be tamed, but a chick imprints on whoever hatches or feeds it.")
+
+HANDBOOK['alvarezsaurus'] = ('Alvarezsaurus',
+    "Alvarezsaurus calvoi - named by Jose Bonaparte in 1991 after the historian Don Gregorio Alvarez - a small "
+    "alvarezsaurid of the Late Cretaceous of Patagonia (the Bajo de la Carpa Formation, Neuquen, 86-83 million years "
+    "ago): 1-1.4 m long, half of it tail, about 3 kg, on long runner's legs. Its family had tiny, powerful arms with one "
+    "great thumb claw - for tearing into termite and ant nests, like an anteater - a small, bird-like head with tiny "
+    "teeth, big eyes and a barn owl's hearing (its relative Shuvuuia hunted at night). Four colour schemes, all feathered "
+    "with an owl-like facial disc: Barn Owl (Prehistoric Planet's alvarezsaurid), Neuquen, Nightjar and Ochre.\n\n"
+    "Formula: Compsognathus + Armadillo + Silverfish.\n\n"
+    "- The insect digger: it scratches and claws into dirt, coarse dirt, podzol, rooted dirt, mud and grass, snuffling "
+    "into the hole, and eats the termites and grubs it finds. The ground is left as it was.\n\n"
+    "- The silverfish hunter: it hears silverfish inside infested stone, claws the block open (with mobGriefing on: "
+    "it turns back into plain stone) and snaps up the silverfish. It eats silverfish, endermites and tadpoles - nothing "
+    "bigger.\n\n"
+    "- A night forager: it sleeps by day and comes out at night; it sees almost as well in the dark and hears faint "
+    "sounds from half again as far as the others.\n\n"
+    "- Skittish: anything big that comes for it, or too close, sends it bolting - with a sideways hop when the hunter "
+    "is on its tail - and its alarm call sends the whole flock running.\n\n"
+    "- With you: the small hunters' rule - a flock of three takes on a healthy player, a lone one only a hurt or "
+    "sleeping one; otherwise it bolts. Corner a badly hurt one and it bites and claws back.\n\n"
+    "- It lives in small flocks; a male and a female lay a small clutch of eggs.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+LANG.update({
+    'entity.prehistoricreborn.leaellynasaura': 'Leaellynasaura',
+    'item.prehistoricreborn.leaellynasaura_spawn_egg': 'Leaellynasaura Spawn Egg',
+    'block.prehistoricreborn.leaellynasaura_egg': 'Leaellynasaura Eggs',
+    'variant.prehistoricreborn.leaellynasaura.ice_forest': 'Ice Forest (Walking with Dinosaurs)',
+    'variant.prehistoricreborn.leaellynasaura.dinosaur_cove': 'Dinosaur Cove (summer coat)',
+    'variant.prehistoricreborn.leaellynasaura.polar_night': 'Polar Night (winter coat)',
+    'variant.prehistoricreborn.leaellynasaura.hibernal': 'Hibernal (snow-white winter coat)',
+    'jade.prehistoricreborn.leaellynasaura.colours': 'Colours: %s',
+    'jade.prehistoricreborn.leaellynasaura.clan': 'Clan of %s',
+    'jade.prehistoricreborn.leaellynasaura.matriarch': 'The clan\'s matriarch - the others follow her',
+    'jade.prehistoricreborn.leaellynasaura.sentry': 'Keeping watch for the clan',
+    'message.prehistoricreborn.leaellynasaura.alarm': '%s calls the alarm: %s!',
+    'message.prehistoricreborn.leaellynasaura.night_watch': '%s sees %s in the dark (%s blocks away) - it glows for you',
+    'subtitles.prehistoricreborn.leaellynasaura.ambient': 'Leaellynasaura trills',
+    'subtitles.prehistoricreborn.leaellynasaura.call': 'Leaellynasaura calls',
+    'subtitles.prehistoricreborn.leaellynasaura.alarm': 'Leaellynasaura calls the alarm',
+    'subtitles.prehistoricreborn.leaellynasaura.chirp': 'Leaellynasaura clicks',
+    'subtitles.prehistoricreborn.leaellynasaura.threat': 'Leaellynasaura hisses',
+    'subtitles.prehistoricreborn.leaellynasaura.attack': 'Leaellynasaura kicks',
+    'subtitles.prehistoricreborn.leaellynasaura.hurt': 'Leaellynasaura squeals',
+    'subtitles.prehistoricreborn.leaellynasaura.death': 'Leaellynasaura dies',
+})
+HANDBOOK['leaellynasaura'] = ('Leaellynasaura',
+    "Leaellynasaura amicagraphica - \"Leaellyn's lizard\", named in 1989 by Tom Rich and Patricia Vickers-Rich for "
+    "their daughter - a small plant-eater of the Early Cretaceous (about 115 million years ago) from Dinosaur Cove, "
+    "Victoria, when southern Australia lay inside the Antarctic circle: months of winter darkness, frost and snow. "
+    "About 2 blocks long, three quarters of it tail (more tail bones than almost any other plant-eating dinosaur), the "
+    "hips at your shin, and a small head with enormous eyes - its braincase shows big optic lobes, for seeing in the "
+    "long polar twilight. Walking with Dinosaurs (\"Spirits of the Ice Forest\") showed a clan of them wintering in the "
+    "dark forest. Four colour schemes: Ice Forest (after the series), Dinosaur Cove (the summer coat) and two winter "
+    "coats of fuzz - Polar Night and the snow-white Hibernal.\n\n"
+    "Formula: Hypsilophodon + Fox + Polar Bear (stage 2: hatch a Hypsilophodon first).\n\n"
+    "Wild:\n\n"
+    "- The polar dinosaur: it never freezes - powder snow does nothing to it and it runs over the top of it - and it "
+    "grazes in the snow, pawing a thin snow layer aside to crop the grass under it. Ferns are its favourite; grass, "
+    "moss, flowers and ripe sweet berries too.\n\n"
+    "- Night eyes: it sees as well by night as by day. It is up and about all night; it rests at midday (and through a "
+    "snowstorm), and it spots a monster creeping up in the dark at full range.\n\n"
+    "- The clan: a wild herd follows its matriarch, the eldest (a little bigger than the rest). One of the others "
+    "keeps watch in turn, clicking softly now and then while all is clear; whoever spots a predator, a monster or a "
+    "player running at them calls the alarm - and the whole clan runs.\n\n"
+    "- The tail-wrap and the huddle: resting, it lies down with its long tail wrapped right round its body; a clan "
+    "lies down in a heap round its matriarch, and in the cold the huddle keeps them warm (they heal).\n\n"
+    "- The dodge: an alert or fleeing one springs aside from a blow - it may miss altogether.\n\n"
+    "- Shy: walk up to it and it runs. Sneak, or hold out a fern or berries, and it stays to peer at you.\n\n"
+    "- Prey for every hunter; it only kicks back when cornered alone.\n\n"
+    "As a pet - the Winter Warden (tame it with ferns, sweet berries or glow berries):\n\n"
+    "- Warmth: near it you never freeze - powder snow's frost wears off as fast as it creeps in.\n\n"
+    "- The night watch: in the dark (at night, in a cave) its night eyes find the monsters near you that you can't "
+    "see. It calls the alarm and they glow - you can see them through the dark and through walls - and it tells you "
+    "what it saw and how far off.\n\n"
+    "- It calls an alarm when a big predator comes near you.\n\n"
+    "- It sits, follows or wanders at your word, and two of yours fed ferns or berries breed (small, pale, speckled "
+    "eggs).")
+
+HANDBOOK['moganopterus'] = ('Moganopterus',
+    "Moganopterus zhuiana - named by Lu Junchang and colleagues in 2012 after the legendary swords Mo Ye and Gan Jiang - "
+    "a big fishing pterosaur of the Early Cretaceous lakes of the Yixian Formation (Liaoning, China, about 125 million "
+    "years ago). Its skull is about 95 cm long - the largest of any toothed pterosaur - with extremely long, thin, "
+    "straight jaws (11.5 times longer than tall), lined from the tip back to the long nasoantorbital opening with "
+    "about 62 long, slender, slightly recurved teeth that interlock when it shuts them: a fish trap. A tiny low crest "
+    "sits on the snout, a long low crest sweeps back from the skull, and its neck vertebrae are long and slender. Its "
+    "wingspan was first put at about 7 m (as here, ~7 blocks); later studies think it was smaller. Not a dinosaur: a "
+    "flying reptile. Four colour schemes: Yixian, Heron, Gannet and Ashfall.\n\n"
+    "Formula: Pteranodon + Salmon + Axolotl.\n\n"
+    "- The heron's way: hungry - or now and then just peckish - it walks into the shallows, draws its long neck down "
+    "over the water, the head pointing straight down, stands motionless over a fish... and strikes, flicking it out "
+    "crosswise in its needle teeth before swallowing it. A pufferfish makes it sick.\n\n"
+    "- Skim-fishing: it flies out low over a lake or river, drops its long lower jaw into the water and skims along "
+    "the surface, sweeping up the fish it meets, then climbs away for another run.\n\n"
+    "- A fish specialist: besides fish it snaps up only the smallest animals - frogs, tadpoles, chickens, rabbits, "
+    "the young of others - and it may stoop on one out in the open and carry it off in the tips of its jaws. Never "
+    "anything near its own size, never a player.\n\n"
+    "- Flight: it vaults into the air off all four limbs, rides the thermals over the warm shores by day with its wings "
+    "held still, and glides off across its lakes. A hatchling glides down from heights.\n\n"
+    "- The colony: it roosts and nests with others of its kind on high places by the water, comes back to its colony "
+    "from its flights, and the colony answers one another's calls.\n\n"
+    "- With you: it never hunts players. Come close to its eggs or its young and you get the gape - the needle-toothed "
+    "jaws thrown wide and a hiss - and then the teeth if you stay. Hurt it and it bites back; anything big that goes "
+    "for it, it flees into the air.\n\n"
+    "- A male and a female lay a single leathery egg in the colony.\n\n"
+    "Cannot be tamed, and it is no mount.")
+
+HANDBOOK['tropeognathus'] = ('Tropeognathus',
+    "Tropeognathus mesembrinus - \"keel jaw\" - named by Peter Wellnhofer in 1987, a great ornithocheirid pterosaur "
+    "of the Early Cretaceous of Brazil (the Romualdo Formation of the Araripe Basin, about 110 million years ago): with "
+    "about 8.2 m of wing the largest flier of its time south of the equator - a flying reptile, not a dinosaur. Here: "
+    "about eight blocks of wing, more than the Pteranodon, less than the Quetzalcoatlus. A long, low skull with a slender "
+    "snout spreading into a spoon at the tip, big curved teeth splayed out at the front to grip slippery fish, and two "
+    "rounded, blade-thin keel crests - a tall one on top of the snout tip and a smaller one under the chin (tall on "
+    "males, low on females). Walking with Dinosaurs' \"Giant of the Skies\" was this animal (called Ornithocheirus "
+    "there). Four colour schemes: Giant of the Skies (the series' look), Gannet, Sooty and Santana.\n\n"
+    "Formula: Pteranodon + Dolphin + Phantom.\n\n"
+    "- The ocean soarer: over the sea it flies like an albatross - a long swoop down to the waves, a wheel up into the "
+    "wind, again and again - with hardly a wingbeat, and gets its breath back on the wing. Over land it has to flap and "
+    "tires. Out at sea with no land in reach it settles on the water to rest, and launches off it again.\n\n"
+    "- Skim-fishing: hungry, it flies out over open water, drops to the surface and skims along it with its jaws open, "
+    "the keel under its chin cutting the water, and snaps up the fish it meets - cod, salmon, tropical fish and squid "
+    "near the surface. It pulls up, wheels round and makes another pass until it has eaten.\n\n"
+    "- The quad launch: it crouches on its folded wings, vaults off its arms and is up in one wingbeat - off the "
+    "ground or the water.\n\n"
+    "- The long voyage (the migration of Walking with Dinosaurs): now and then a healthy adult sets out over the sea "
+    "for a distant fishing ground, a couple of hundred blocks away, fishes there and flies home to its colony. Its "
+    "colony is the nest it hatched from.\n\n"
+    "- The lek: at their colony with others of their kind about, the grown males come into breeding colour - the keels "
+    "flush red - and display: drawn up on their folded wings, heads tossing, jaws clapping, wings mantled, calling. Two "
+    "males in colour square up and slap their keel crests together with a crack of bone, turn and turn about, until "
+    "one gives way (no wounds - it is all show). The winner takes the centre of the lek, and a female that watched "
+    "may come to him: then an egg follows.\n\n"
+    "- The snatch: hungry, it stoops on small animals out in the open - a chicken, a rabbit, a frog, a hatchling - "
+    "and carries them off in its teeth. Nothing near its own size, and never you.\n\n"
+    "- With you: a fish-eater - it never hunts people. Hit one and it bites back. It sits out thunderstorms on the "
+    "ground (as in the series), preens its fuzz, and takes to the air to escape a big predator.\n\n"
+    "Cannot be tamed, and it is no mount: the Pteranodon is the one flying mount.")
+
+LANG.update({
+    'entity.prehistoricreborn.ludodactylus': 'Ludodactylus',
+    'item.prehistoricreborn.ludodactylus_spawn_egg': 'Ludodactylus Spawn Egg',
+    'block.prehistoricreborn.ludodactylus_egg': 'Ludodactylus Eggs',
+    'variant.prehistoricreborn.ludodactylus.crato': 'Crato',
+    'variant.prehistoricreborn.ludodactylus.sibbick': 'Sibbick',
+    'variant.prehistoricreborn.ludodactylus.toy': 'Toy',
+    'variant.prehistoricreborn.ludodactylus.araripe': 'Araripe',
+    'jade.prehistoricreborn.ludodactylus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.ludodactylus.stamina': 'Flight stamina: %s%%',
+    'jade.prehistoricreborn.ludodactylus.coughing': 'Coughing up a leaf',
+    'jade.prehistoricreborn.ludodactylus.display': 'Showing off its crest',
+    'jade.prehistoricreborn.ludodactylus.diving': 'Diving',
+    'jade.prehistoricreborn.ludodactylus.flying': 'Flying',
+    'jade.prehistoricreborn.ludodactylus.soaring': 'Soaring',
+    'jade.prehistoricreborn.ludodactylus.perched': 'Perched on its lookout',
+    'jade.prehistoricreborn.ludodactylus.mobbing': 'Mobbing %s with its colony',
+    'subtitles.prehistoricreborn.ludodactylus.ambient': 'Ludodactylus croaks',
+    'subtitles.prehistoricreborn.ludodactylus.call': 'Ludodactylus screeches',
+    'subtitles.prehistoricreborn.ludodactylus.threat': 'Ludodactylus hisses',
+    'subtitles.prehistoricreborn.ludodactylus.attack': 'Ludodactylus snaps',
+    'subtitles.prehistoricreborn.ludodactylus.hurt': 'Ludodactylus squawks',
+    'subtitles.prehistoricreborn.ludodactylus.death': 'Ludodactylus dies',
+    'subtitles.prehistoricreborn.ludodactylus.chick': 'Ludodactylus chick cheeps',
+    'subtitles.prehistoricreborn.ludodactylus.display': 'Ludodactylus chatters, showing off',
+    'subtitles.prehistoricreborn.ludodactylus.cough': 'Ludodactylus coughs',
+})
+
+HANDBOOK['ludodactylus'] = ('Ludodactylus',
+    "Ludodactylus sibbicki - the \"toy finger\" - an anhanguerian pterosaur of the Early Cretaceous Crato Formation of "
+    "Brazil (about 115 million years ago), named in 2003 by Frey, Martill and Buchy (and for the palaeo-artist John "
+    "Sibbick) because its skull looked just like the old toy Pteranodons that were given teeth: a long, low snout full "
+    "of sharp, conical teeth - longer and closer together toward the tip - and a crest swept back from the back of "
+    "the skull like a Pteranodon's. About 4 blocks of wingspan - a little over half a Pteranodon. The one skull ever "
+    "found has a leaf stuck in its lower jaw; the animal may have choked on it. Four colour schemes: Crato, Sibbick, "
+    "Toy (the plastic toy it is named after) and Araripe.\n\n"
+    "Formula: Pteranodon + Axolotl + Cod.\n\n"
+    "- A fisher: its interlocking teeth were a trap for slippery fish. Hungry, it flies out over the water, plunges "
+    "at the surface and seizes a fish - and dives on fish it spots near the surface from the air.\n\n"
+    "- The quad launch: it gets airborne the way real pterosaurs did - a crouch on all fours, a spring off its folded "
+    "wings, a hard downstroke. It soars on its long, narrow wings and flaps only to climb; on the ground it walks on "
+    "all fours on its folded wings.\n\n"
+    "- Cliffs and coasts: between flights it perches high up, on open places - a cliff top or a crag by the water "
+    "first of all - and its colony comes back to the same roost.\n\n"
+    "- The crest display: a male shows off at the colony - drawn up tall, the head tipped back to show off the crest, "
+    "the toothy jaws agape and a jerky, clockwork head-bob, like a wind-up toy - to a female, or at a rival male who "
+    "answers in kind. It never comes to blows: one of them gives way and walks off.\n\n"
+    "- The leaf: now and then one snaps up a leaf by mistake (more often near trees and bushes) and has a fit of "
+    "hacking coughs and head-shaking until the leaf flies out.\n\n"
+    "- The colony: wild ones never fight each other. Attack one and it screeches - the whole colony mobs you from the "
+    "air, diving and raking with their teeth. Come near their eggs or chicks and they put on the crest display at you "
+    "and screech; stay, and they come for you. Otherwise it leaves players alone.\n\n"
+    "- The snatch, mid-sized: it can only lift what is smaller than itself - a chicken, a rabbit, a frog, a cat, a "
+    "fox, a hatchling or one of the smallest dinosaurs. Hungry, it swoops on one out in the open, carries it off in "
+    "its toothed jaws and drops it from a height, then lands to feed. Never players, never anyone's pet.\n\n"
+    "- It is prey itself: the big hunters on the ground take it if they catch it.\n\n"
+    "Cannot be tamed, and it is no mount (the Pteranodon is the one flying mount): lab-grown ones are wild too.")
 
 HANDBOOK['raphus_rex'] = ('Raphus rex',
     "The DodoRex of ARK: Survival Evolved - a lab-made hybrid of the T. rex and the dodo: from a distance a T. rex, "
@@ -1670,6 +3109,58 @@ HANDBOOK['quetzalcoatlus'] = ('Quetzalcoatlus',
     "Cannot be tamed, and it is no mount (the Pteranodon is the one flying mount). Hatch it where there is room - "
     "it will not stay in a pen.")
 
+LANG.update({
+    'entity.prehistoricreborn.zhenyuanopterus': 'Zhenyuanopterus',
+    'item.prehistoricreborn.zhenyuanopterus_spawn_egg': 'Zhenyuanopterus Spawn Egg',
+    'block.prehistoricreborn.zhenyuanopterus_egg': 'Zhenyuanopterus Eggs',
+    'variant.prehistoricreborn.zhenyuanopterus.jehol': 'Jehol',
+    'variant.prehistoricreborn.zhenyuanopterus.kingfisher': 'Kingfisher',
+    'variant.prehistoricreborn.zhenyuanopterus.heron': 'Heron',
+    'variant.prehistoricreborn.zhenyuanopterus.ashfall': 'Ashfall',
+    'jade.prehistoricreborn.zhenyuanopterus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.zhenyuanopterus.stamina': 'Flight stamina: %s%%',
+    'jade.prehistoricreborn.zhenyuanopterus.fishing': 'Fishing - sweeping its jaws through the water',
+    'jade.prehistoricreborn.zhenyuanopterus.floating': 'Sitting on the water',
+    'jade.prehistoricreborn.zhenyuanopterus.perched': 'On its perch',
+    'subtitles.prehistoricreborn.zhenyuanopterus.ambient': 'Zhenyuanopterus chatters',
+    'subtitles.prehistoricreborn.zhenyuanopterus.call': 'Zhenyuanopterus calls',
+    'subtitles.prehistoricreborn.zhenyuanopterus.roar': 'Zhenyuanopterus screeches',
+    'subtitles.prehistoricreborn.zhenyuanopterus.threat': 'Zhenyuanopterus hisses',
+    'subtitles.prehistoricreborn.zhenyuanopterus.attack': 'Zhenyuanopterus snaps its jaws',
+    'subtitles.prehistoricreborn.zhenyuanopterus.hurt': 'Zhenyuanopterus squeals',
+    'subtitles.prehistoricreborn.zhenyuanopterus.death': 'Zhenyuanopterus dies',
+    'subtitles.prehistoricreborn.zhenyuanopterus.chick': 'Zhenyuanopterus chick cheeps',
+})
+
+HANDBOOK['zhenyuanopterus'] = ('Zhenyuanopterus',
+    "Zhenyuanopterus longirostris (\"long-snouted\") - a boreopterid pterosaur of the Early Cretaceous lakes of "
+    "Liaoning, China (the Yixian Formation, about 125 million years ago; named by Lu Junchang in 2010): a flying "
+    "reptile with 3.5-4 metres of wing (about four blocks here), a 54 cm skull with a long, very low snout and some 170 "
+    "long, close-set needle teeth - longest at the front, ten times the length of the smallest - that splay out past "
+    "the jaws and interlock when they shut: a fish trap. A low rectangular crest rises halfway along the snout (taller "
+    "on a male), a small one at the back of the skull; strong wings, weak legs, tiny feet. Four colour schemes: Jehol, "
+    "Kingfisher, Heron and Ashfall.\n\n"
+    "Formula: Pteranodon + Salmon + Frog.\n\n"
+    "- The lake fisher: hungry, it goes to the nearest lake or river, wades into the shallows (or settles on the "
+    "water), lowers its head until its open jaws are just under the surface and waits, still as a heron. Then the "
+    "sweep: it swings its open jaws sideways through the water - the way a river dolphin feeds - and snaps the needle "
+    "teeth shut. More often than not there is a fish or a tadpole in the trap; a real fish in reach is caught first. "
+    "It swallows it with a toss of the head, then tries again, the next sweep the other way. Far from water, it flies "
+    "off to find some.\n\n"
+    "- At home on the water: it sits on the surface like a duck, wings folded along its sides, paddling with its "
+    "little feet, and fishes from there.\n\n"
+    "- The quad launch: it takes off from the ground or straight off the water with a spring off its folded wings and "
+    "one big downstroke - in a burst of spray from the water. From a cliff top or a treetop it simply drops off and "
+    "glides.\n\n"
+    "- Strong wings, weak legs: it is clumsy on the ground and spends its time in the air, on the water and on "
+    "perches. Toward evening it flies up to a cliff top or a treetop to roost and watch the water.\n\n"
+    "- The snatch, for what it eats: a fish flapping on the bank, a frog or a tadpole out of the water - nothing "
+    "bigger, never anyone's pet, never players.\n\n"
+    "- With you: it never hunts players. Hit it and it takes to the air (a small attacker sometimes gets a nip of the "
+    "needle teeth first); a big predator, a blast or a roar close by flushes it into the air. Come near its eggs and it "
+    "gapes its fish trap of a mouth at you and hisses.\n\n"
+    "Cannot be tamed and it is no mount: lab-grown ones are wild too.")
+
 HANDBOOK['dimorphodon'] = ('Dimorphodon',
     "The little pterosaur of the Early Jurassic Dorset coast - not a dinosaur, a flying reptile (Mary Anning dug the "
     "first one out of the cliffs at Lyme Regis in 1828): a huge, deep \"puffin\" head, two kinds of teeth - long fangs "
@@ -1719,6 +3210,28 @@ HANDBOOK['carnotaurus'] = ('Carnotaurus',
     "you it follows your scent.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
 
+HANDBOOK['rugops'] = ('Rugops',
+    "The \"wrinkle face\" of Late Cretaceous Niger (about 95 million years ago): a small abelisaurid, about 5 m "
+    "long, with a short, tall, deeply wrinkled face, rough armour-like skin over the snout and a row of seven pits down "
+    "each side of its nose - perhaps the roots of a crest or of display skin. Its bite was weak; its discoverer, Paul "
+    "Sereno, thought it may have been mostly a scavenger (Planet Dinosaur shows one living off a Spinosaurus' "
+    "leftovers). Four colour schemes: Echkar, Vulture, Sahara and Tegama.\n\n"
+    "Formula: Carnotaurus + Fox + Armadillo (hatch a Carnotaurus first).\n\n"
+    "- A scavenger's nose: when anything dies within about 64 blocks, a hungry Rugops smells the blood and comes. It "
+    "smells meat on the ground from 48 blocks and a wounded creature from 40 - and it can follow you by your blood.\n\n"
+    "- The kill thief: a bigger predator feeding on its kill draws it in. It hangs back, shows its face, then dashes "
+    "in, snatches a mouthful and runs off with it - the owner may chase it. A smaller predator it simply drives off "
+    "the carcass.\n\n"
+    "- The face display: the crest along its nose swells and its face and crest flush bright red (crimson, orange or "
+    "blue, by colour scheme); it turns its head to show them and hisses. Small creatures scatter.\n\n"
+    "- An opportunist: it attacks you on sight like the other carnivores - at once if you are hurt or unarmed and "
+    "unarmoured, and it bites the wounded harder. If you are well armoured or armed and healthy it sizes you up: it "
+    "keeps its distance, circles and growls, and comes in when you are hurt, turn your back, or another Rugops joins "
+    "it. Hurt it badly while it hesitates and it gives up. It also takes injured animals even when it is not hungry.\n\n"
+    "- Its bite is weak and its arms tiny; rivals of its own kind shove with their rough snouts until one gives in. It "
+    "runs from the giant predators (to them it is prey).\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
 HANDBOOK['allosaurus'] = ('Allosaurus',
     "The apex hunter of the Late Jurassic: smaller and leaner than a T. rex, with a rust-red horn in front of each "
     "eye and long arms armed with three big hooked claws. Four colour schemes: Fallen Kingdom (the film look), Big "
@@ -1739,6 +3252,27 @@ HANDBOOK['allosaurus'] = ('Allosaurus',
     "- The stampede (Fallen Kingdom): burnt or caught in an explosion it bolts, and the others near it stampede too.\n\n"
     "- Badly hurt, it limps until it has healed (\"Big Al\"). It fights the Carnotaurus, the Ceratosaurus and the "
     "other big carnivores.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+HANDBOOK['metriacanthosaurus'] = ('Metriacanthosaurus',
+    "The \"moderately-spined lizard\" of Late Jurassic England (the Oxford Clay of Dorset, ~160 million years ago): an "
+    "8-metre cousin of the Allosaurus and of China's Yangchuanosaurus, with a deep, blunt skull, a knobbly crest up "
+    "its snout and a boss over each eye, and spines on its back about one and a half times as tall as its vertebrae - a "
+    "low ridge, a hump, from the shoulders down the root of the tail. Jurassic Park kept its embryo in cold storage, "
+    "Jurassic World exhibited it, and Jurassic World Evolution made it a park favourite. Four colour schemes: Woodland, "
+    "Vivid, Coastal and Taiga.\n\n"
+    "Formula: Allosaurus + Fox + Goat.\n\n"
+    "- Highly aggressive: it comes for you as soon as it sees you.\n\n"
+    "- The ridge display: it turns side-on, raises the ridge along its back - flushed red - and hisses. Small creatures "
+    "scatter, and a smaller predator squaring up to it backs down. It is a warning: the attack follows.\n\n"
+    "- Territorial, alone or in pairs: it settles a home range and shares it only with a mate. Another adult of its "
+    "kind that comes in is met with the display and a head-shoving contest - skull to skull, shove after shove, until "
+    "one gives way and is driven out (a contest, not a fight to the death). At dusk it calls from its range.\n\n"
+    "- The forest ambush: under the trees it creeps up on prey that hasn't seen it and leaps on it from cover - a "
+    "heavy blow that bowls the quarry over. Out in the open it is far easier to see coming.\n\n"
+    "- A night hunter: it hunts from dusk through the night, sees well in the dark, and rests through the middle of "
+    "the day - that is the time to walk past its forest.\n\n"
+    "- It fights the other big carnivores.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
 
 HANDBOOK['ceratosaurus'] = ('Ceratosaurus',
@@ -1785,6 +3319,78 @@ HANDBOOK['herrerasaurus'] = ('Herrerasaurus',
     "Gallimimus.\n\n"
     "- A loner: it hunts alone and never shares. Two strangers fight until one gives in and slinks off (a fossil "
     "Herrerasaurus skull carries the bite marks of another). The big predators hunt it, and it runs from them.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+HANDBOOK['proceratosaurus'] = ('Proceratosaurus',
+    "One of the oldest tyrannosaurs - a distant cousin of the T. rex - from the Middle Jurassic of England (about 166 "
+    "million years ago; known from a single skull found at Minchinhampton, Gloucestershire). Small and light: about 3 "
+    "metres long and no heavier than a big dog, with a long, low skull, very large nostrils under a crest on its nose, "
+    "stout D-shaped front teeth and a light coat of filament fuzz. Four colour schemes: Cotswold, Oolite, Fernbrake and "
+    "Firecrest.\n\n"
+    "Formula: Chicken + Fox + Parrot.\n\n"
+    "- The scissor bite (Jurassic World: The Game): its long, slender jaws snap twice - a bite that lands is followed at "
+    "once by a second, quick snap.\n\n"
+    "- A glass cannon: it bites hard for its size, but it is frail.\n\n"
+    "- Agile: it leaps across gaps and up ledges, and leaps at its quarry.\n\n"
+    "- Small groups: they never fight each other. One that finds prey calls, and up to three others join the hunt. "
+    "Alone it leaves a healthy player be - a group of them (three, by default) does not; and if you are hurt or "
+    "asleep, even one will come for you.\n\n"
+    "- The crest display: before it takes on a player or a bigger animal it stops, holds its head high and bobs it, "
+    "hissing, while its nasal crest flushes red - and its group shows off with it. A pair courts the same way, with "
+    "their mate calls.\n\n"
+    "- Wary: it keeps watch for the big predators even while it hunts. One that comes close makes it break off, "
+    "give the alarm and run - the whole group with it.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+HANDBOOK['guanlong'] = ('Guanlong',
+    "Guanlong wucaii, the \"crowned dragon\" (\"multicoloured\", after the badlands of Wucaiwan in Xinjiang, China, where it "
+    "was found): one of the earliest tyrannosaurs, from the Late Jurassic, about 160 million years ago - some 90 million "
+    "years before T. rex. A small, light hunter about 3 m long (here ~3.3 blocks, the hips under a block up) with long "
+    "legs, long arms with three fingers (later tyrannosaurs lost one), a coat of simple filament feathers - and a tall, "
+    "thin crest along its snout, as fragile as paper and full of air spaces: for show. Four colour schemes: Wucaiwan "
+    "(rust and cream, a scarlet crest), Shishugou (drab woodland grey-brown, a blue crest), Crowned Dragon (near black "
+    "flecked with gold, a crimson crest) and Steppe (pale buff with dark rosettes, an orange crest); a hatchling takes "
+    "a parent's - and has only a small crest, like the young one found with the adult.\n\n"
+    "Formula: Chicken + Parrot + Wolf.\n\n"
+    "- The crest display: it shows its crest side-on, bobbing its head, and the crest flushes bright with blood. It "
+    "flares it at you, or at a big animal, before it attacks.\n\n"
+    "- Rivals and courtship: two grown males from different families settle it by display - two or three bouts, "
+    "side by side - and the lesser crest (a smaller or weaker animal, or a cracked crest) gives way and walks off. "
+    "Between near equals it can come to blows: bites only, until one gives in. A male courts a grown female the "
+    "same way; if she likes his crest they pair up and start a family.\n\n"
+    "- The fragile crest: it never head-butts. A heavy blow can crack the crest - it sits askew and loses every duel "
+    "until it heals, a few days later.\n\n"
+    "- Families: the pair and their young keep together (the adult and the young Guanlong were found together). One "
+    "that finds prey calls, and its grown family within 32 blocks joins the hunt; hurt one - or its young - and the "
+    "whole family comes for you.\n\n"
+    "- An agile small hunter: fast, it leaps at its quarry from up to 8 blocks (onto ledges too), clutching with its "
+    "long three-fingered hands, and leaps gaps. It hunts chickens, rabbits and the smallest dinosaurs. It attacks a "
+    "player only as a family (or when you are badly hurt or asleep) - alone, it fights only if you hit it.\n\n"
+    "- Wary of sauropods: it keeps out from under the feet of a walking sauropod (in the Shishugou 'death pits', "
+    "small dinosaurs - Guanlong among them - drowned in the mud of giant footprints).\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+HANDBOOK['majungasaurus'] = ('Majungasaurus',
+    "The top predator of Late Cretaceous Madagascar (about 70 million years ago): a stocky abelisaurid 6-7 metres "
+    "long, a cousin of the Carnotaurus but built quite differently - a short, tall, broad skull with rough, fused "
+    "nasal bones and a single rounded horn on its forehead, small eyes under a heavy brow, a thick neck, a long, "
+    "deep body on short, stout legs, and arms so tiny their fingers could not even move. Four colour schemes: "
+    "Evolution (the grey-brown, white-scuted animal of the Jurassic World Evolution games), Maevarano (with a red "
+    "flush on its face and horn), Tsingy and Mahajanga.\n\n"
+    "Formula: Carnotaurus + Goat + Hoglin.\n\n"
+    "- Bite and hold: its short, broad skull and strong neck killed the way a big cat does. A bite clamps on and it "
+    "does not let go: something your size is pinned in its jaws and worried, again and again; something bigger - a "
+    "young sauropod, a duck-bill - is held on to at the flank, slowed and bleeding. Hit it hard to break free.\n\n"
+    "- The ambush: built for strength, not speed, it lies in wait in thick cover and bursts out at whatever passes. "
+    "That first bite strikes harder - and holds. It gives up a long chase.\n\n"
+    "- A cannibal: it is the only dinosaur with direct proof - its own tooth marks on the bones of its kind. A hungry "
+    "one hunts the young and the wounded of other families, and when it is starving any stranger of its kind. It "
+    "comes to eat the dead of its kind. Parents defend their young, and the young keep away from strange adults.\n\n"
+    "- The horn display: it lowers its head, shows the horn on its forehead and nods it at a rival, then shoves with "
+    "it - the horn was hollow, for show and shoving, not goring. Two that are not hungry settle it this way: the "
+    "weaker gives way. A hungry one fights to the death.\n\n"
+    "- A sauropod hunter: hungry, it takes on young and small sauropods (its bite marks are on Rapetosaurus bones).\n\n"
+    "- A meat-eater: it hunts you on sight. Keep out of thick cover where one lives.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
 
 HANDBOOK['smilodon'] = ('Smilodon',
@@ -1967,6 +3573,32 @@ HANDBOOK['hypsilophodon'] = ('Hypsilophodon',
     "tells you how far there is to go. Show it the compass again to stop it.\n\n"
     "- It honks an alarm when a big predator comes near you.\n\n"
     "- It sits, follows or wanders at your word, and two of yours fed sweet berries or carrots breed.")
+
+HANDBOOK['othnielia'] = ('Othnielia',
+    "Othnielia rex - today often Othnielosaurus consors (O. C. Marsh's \"Nanosaurus rex\" of 1877; the name honours "
+    "Marsh) - a small, swift plant-eater of the Late Jurassic Morrison Formation, 155-148 million years ago: about 2 "
+    "blocks long, most of it a long, thin tail, the hips at your knee, 20-30 kg. A small head with a horny beak and "
+    "leaf-shaped cheek teeth, short arms with short, broad hands, long runner's legs. In Walking with Dinosaurs (Time "
+    "of the Titans) little herds dodge round the Diplodocus' feet - \"a warning system for the sauropods\"; in The "
+    "Ballad of Big Al they follow a Stegosaurus and pick up the plants it leaves. Four colour schemes: Time of the "
+    "Titans, Fern Savanna, Gallery Forest and Garden Park.\n\n"
+    "Formula: Hypsilophodon + Rabbit + Parrot.\n\n"
+    "Wild:\n\n"
+    "- The giants' shadow: a herd keeps near the sauropods (and the Stegosaurus), feeding round their feet on ferns, "
+    "grass and the seeds and leaves the giants knock loose as they trample and push through the trees.\n\n"
+    "- Never trodden on: a giant walking over it and it hops aside.\n\n"
+    "- The sentinel: one of the herd always stands tall and watches while the others feed (the duty goes round; it "
+    "stays awake at night). Whoever spots a hunter shrieks the alarm - the herd bolts, and the giants nearby hear it "
+    "too: the sauropods turn to face the hunter, the timid plant-eaters run.\n\n"
+    "- Running for its life it zig-zags - a blow in the middle of a cut may miss - and makes for the giants' legs.\n\n"
+    "- Shy: it runs from anyone walking up to it. Sneak up, or hold out ferns or wheat seeds.\n\n"
+    "As a pet (tame it with ferns or wheat seeds):\n\n"
+    "- The lookout: a monster or hunting dinosaur coming within 24 blocks of you gets its alarm, a warning on your "
+    "screen and a glow.\n\n"
+    "- The giants' warning system: the plant-eaters imprinted on you, within 32 blocks, answer its alarm - the big "
+    "ones turn on the threat, the timid ones run.\n\n"
+    "- The night watch: while you sleep near it, it stands awake by your bed, and wakes you if a monster comes.\n\n"
+    "- It sits, follows or wanders at your word, and two of yours fed ferns or wheat seeds breed.")
 
 HANDBOOK['microceratus'] = ('Microceratus',
     "The smallest of the horned dinosaurs: a ceratopsian about 60 cm long from the Late Cretaceous of the Gobi, running "
@@ -2157,6 +3789,111 @@ HANDBOOK['ankylosaurus'] = ('Ankylosaurus',
     "take calves; an adult only when it is badly hurt - or on its back.\n\n"
     "Cannot be tamed: it is far too big.")
 
+LANG.update({
+    'entity.prehistoricreborn.vectipelta': 'Vectipelta',
+    'item.prehistoricreborn.vectipelta_spawn_egg': 'Vectipelta Spawn Egg',
+    'block.prehistoricreborn.vectipelta_egg': 'Vectipelta Egg',
+    'variant.prehistoricreborn.vectipelta.wessex': 'Wessex',
+    'variant.prehistoricreborn.vectipelta.chilton': 'Chilton Chine',
+    'variant.prehistoricreborn.vectipelta.fernbrake': 'Fernbrake',
+    'variant.prehistoricreborn.vectipelta.ashbed': 'Ashbed',
+    'jade.prehistoricreborn.vectipelta.colours': 'Colours: %s',
+    'jade.prehistoricreborn.vectipelta.crouched': 'Crouched - belly to the ground, spikes out',
+    'jade.prehistoricreborn.vectipelta.flipped': 'On its back - belly exposed!',
+    'jade.prehistoricreborn.vectipelta.swing': 'Throwing its spiked flank',
+    'subtitles.prehistoricreborn.vectipelta.ambient': 'Vectipelta grunts',
+    'subtitles.prehistoricreborn.vectipelta.call': 'Vectipelta honks',
+    'subtitles.prehistoricreborn.vectipelta.threat': 'Vectipelta rattles a threat',
+    'subtitles.prehistoricreborn.vectipelta.attack': 'Vectipelta lashes out',
+    'subtitles.prehistoricreborn.vectipelta.hurt': 'Vectipelta hurts',
+    'subtitles.prehistoricreborn.vectipelta.death': 'Vectipelta dies',
+    'subtitles.prehistoricreborn.vectipelta.calf': 'Vectipelta hatchling peeps',
+    'subtitles.prehistoricreborn.vectipelta.step': 'Footsteps',
+})
+
+HANDBOOK['vectipelta'] = ('Vectipelta',
+    "Vectipelta barretti - \"Wight shield\", for Paul Barrett - a small armoured dinosaur from the Wessex Formation of "
+    "the Isle of Wight (Early Cretaceous, about 125 million years ago; named by Pond and others in 2023). About 4 "
+    "blocks long, half an Ankylosaurus: long hind legs, the back sloping down to the shoulders, tall blade-like spikes "
+    "over the shoulders and down the flanks, a shield of fused armour over the hips and a long spiked tail - with no "
+    "club. Four colour schemes from its world: Wessex, Chilton Chine (the cliff it was found in), Fernbrake and Ashbed "
+    "(the floodplain's wildfires); a calf takes a parent's.\n\n"
+    "Formula: Ankylosaurus + Pufferfish + Rabbit (a Stage 2 formula: sequence an Ankylosaurus first).\n\n"
+    "- Blade spikes: its spikes are more blade-like and swept back than any other Isle of Wight ankylosaur's. "
+    "Whatever bites or claws at it gets cut on them - hurt, and an animal bleeds; more so when it is crouched.\n\n"
+    "- Armour and the sacral shield: blows to its hips from behind or above do least, arrows glance off; its belly "
+    "is bare - strike it from below.\n\n"
+    "- The defensive crouch: with a predator close, a fight on or a blast nearby, it presses its belly to the "
+    "ground, spikes out - slow, hard to hurt, nothing to get under, impossible to flip. Standing, a predator twice "
+    "its size can roll it onto its back: helpless for a few seconds, belly up.\n\n"
+    "- No club: it swipes its spiked tail at what is behind it (a bleeding cut), and something beside it gets the "
+    "flank swing - the whole body thrown sideways, the shoulder spikes driven in.\n\n"
+    "- A low browser of ferns, shrubs and low leaves. Alone or in small groups of up to three. It faces a noise and "
+    "stands its ground. It ignores you if you leave it alone. A calf imprints on whoever hatches or first feeds it; "
+    "hunters take calves.\n\n"
+    "Cannot be tamed or ridden.")
+
+LANG.update({
+    'entity.prehistoricreborn.deinotherium': 'Deinotherium',
+    'item.prehistoricreborn.deinotherium_spawn_egg': 'Deinotherium Spawn Egg',
+    'block.prehistoricreborn.deinotherium_egg': 'Deinotherium Embryo Pod',
+    'variant.prehistoricreborn.deinotherium.savanna': 'Savanna',
+    'variant.prehistoricreborn.deinotherium.red_dust': 'Red Dust',
+    'variant.prehistoricreborn.deinotherium.mud_caked': 'Mud-caked',
+    'variant.prehistoricreborn.deinotherium.pale': 'Pale',
+    'jade.prehistoricreborn.deinotherium.hide': 'Hide: %s',
+    'jade.prehistoricreborn.deinotherium.musth': 'In musth - keep well away!',
+    'jade.prehistoricreborn.deinotherium.mud_coat': 'Coated in mud (fire and heat burn it less)',
+    'jade.prehistoricreborn.deinotherium.dust_coat': 'Coated in dust (fire and heat burn it less)',
+    'jade.prehistoricreborn.deinotherium.strip': 'Stripping bark with its tusks',
+    'jade.prehistoricreborn.deinotherium.pull': 'Pulling down a branch',
+    'jade.prehistoricreborn.deinotherium.bathe': 'Bathing',
+    'jade.prehistoricreborn.deinotherium.warning': 'Ears spread - a warning',
+    'jade.prehistoricreborn.deinotherium.ring': 'Guarding the calves in a ring',
+    'jade.prehistoricreborn.deinotherium.ring_calf': 'Sheltering inside the ring',
+    'subtitles.prehistoricreborn.deinotherium.ambient': 'Deinotherium rumbles',
+    'subtitles.prehistoricreborn.deinotherium.trumpet': 'Deinotherium trumpets',
+    'subtitles.prehistoricreborn.deinotherium.threat': 'Deinotherium growls a warning',
+    'subtitles.prehistoricreborn.deinotherium.attack': 'Deinotherium strikes with its tusks',
+    'subtitles.prehistoricreborn.deinotherium.hurt': 'Deinotherium bellows in pain',
+    'subtitles.prehistoricreborn.deinotherium.death': 'Deinotherium dies',
+    'subtitles.prehistoricreborn.deinotherium.calf': 'Deinotherium calf squeals',
+    'subtitles.prehistoricreborn.deinotherium.mate': 'Deinotherium rumbles deeply',
+    'subtitles.prehistoricreborn.deinotherium.step': 'Ground-shaking footsteps',
+})
+
+HANDBOOK['deinotherium'] = ('Deinotherium',
+    "Deinotherium giganteum - the \"terrible beast\" (Kaup, 1829), the hoe-tusker - not a dinosaur but a MAMMAL: a "
+    "proboscidean of the Miocene to the Early Pleistocene of Europe, Asia and Africa (13 to 1 million years ago) and one "
+    "of the largest land mammals that ever lived - bulls stood 3.6-4 m at the shoulder and weighed 9-12 tonnes. About "
+    "4.6 blocks at the shoulder, taller than a Triceratops. Not an elephant or a mammoth: long, slender legs for walking "
+    "far across open woodland, a low flat head, a SHORT thick trunk, no upper tusks - and two great TUSKS on its "
+    "downturned LOWER jaw, curving down and back like hooks. In Walking with Beasts (\"Next of Kin\", the bully of "
+    "the waterhole) and ARK. Four hides: Savanna, Red Dust, Mud-caked and Pale; a calf takes a parent's.\n\n"
+    "Formula: Mammoth + Panda + Mooshroom (a Stage 2 formula: sequence a Mammoth first). A mammal: it is grown in an "
+    "embryo pod that is incubated like an egg.\n\n"
+    "- A browser of the trees: it eats with its TRUNK, from the ground up into the leaves; it STRIPS BARK from tree "
+    "trunks with its tusks (the log is left stripped) and PULLS DOWN BRANCHES too high for it to reach (the leaves "
+    "fall - with saplings, sticks and apples). Block changes need mobGriefing. Feed it leaves, apples, melons, cane or "
+    "bamboo by hand.\n\n"
+    "- The tusks: up close it rakes them down and back through its enemy - something smaller is HOOKED, pulled in and "
+    "down and slowed (a raised shield is wrenched aside); something its size is SHOVED off its feet. Its CHARGE is "
+    "devastating.\n\n"
+    "- The warning: ears spread wide, the head raised and shaken, a trumpet. Come within 12 blocks and it warns you "
+    "off; keep coming and it charges. It faces predators and charges them; the herd rings its calves.\n\n"
+    "- The rallying trumpet: when it takes on an enemy its trumpet calls the herd in - for a while they hit harder "
+    "and take less damage.\n\n"
+    "- Herds: cows and calves keep together behind the oldest cow; grown bulls wander alone and spar with each other.\n\n"
+    "- MUSTH: now and then a grown bull comes into musth for about a day - dark streaks run down from its temples, it "
+    "carries its head high and rumbles, warns you from much further off, charges sooner and bullies everything near "
+    "it. Keep away.\n\n"
+    "- The waterhole bully: while it drinks it drives smaller animals from the water - and charges a player who "
+    "crowds it.\n\n"
+    "- Mud and dust baths: in the heat it wallows in mud or shallow water, or throws dust over its back with its "
+    "trunk; the coat halves fire and heat damage for a few minutes.\n\n"
+    "- Calves imprint on whoever hatches or first feeds them.\n\n"
+    "Cannot be tamed or ridden.")
+
 HANDBOOK['parasaurolophus'] = ('Parasaurolophus',
     "The crested duck-bill of the Late Cretaceous: about 11 blocks long, with a hollow crest sweeping back from its "
     "head - a resonating tube for its calls. It walks and grazes on all fours and runs on two legs. Four colour "
@@ -2264,7 +4001,7 @@ HANDBOOK['lambeosaurus'] = ('Lambeosaurus',
 
 HANDBOOK['brachiosaurus'] = ('Brachiosaurus',
     "Jurassic Park's first dinosaur, and the first of the long-necked giants (sauropods): at its true size about 13 "
-    "blocks to the top of its head and 22 blocks from nose to tail - the biggest animal in the mod. Its fore legs are "
+    "blocks to the top of its head and 22 blocks from nose to tail - the tallest of the classic Jurassic Park giants. Its fore legs are "
     "longer than its hind legs and it carries its neck high, like a giraffe. Four colour schemes: Nublar (the films), "
     "Morrison, Tendaguru (giraffe patches) and Highland; a calf takes a parent's.\n\n"
     "Formula: Chicken + Camel + Sniffer. Give it room: a hatchling is goose-sized, an adult needs a big, open pen "
@@ -2450,7 +4187,7 @@ HANDBOOK['nigersaurus'] = ('Nigersaurus',
 HANDBOOK['dreadnoughtus'] = ('Dreadnoughtus',
     "Dreadnoughtus schrani - \"fears nothing\" - a giant titanosaur of Late Cretaceous Patagonia, the heaviest land "
     "animal whose weight can be worked out from a fairly complete skeleton (and the one found was still growing). The "
-    "heaviest animal in the mod: at its true size about 26 blocks from nose to tail tip, its hips nearly 5 blocks up "
+    "second-biggest animal in the mod (after the Patagotitan): at its true size about 26 blocks from nose to tail tip, its hips nearly 5 blocks up "
     "and its body over 4 blocks wide, the thick neck held out nearly level, the tail deep and heavy, bony osteoderms "
     "set in its hide. Four colour schemes: Dominion (Jurassic World Dominion / Evolution 2), Moss (Evolution), "
     "Patagonia and Ashfall; a calf takes a parent's.\n\n"
@@ -2475,6 +4212,67 @@ HANDBOOK['dreadnoughtus'] = ('Dreadnoughtus',
     "fast, and sometimes two hatch from one egg.\n\n"
     "- Small herds: alone, in pairs or threes. Peaceful, fights back: it never warns you off, but hurt it, its calf "
     "or its herd and it fights. A calf imprints on whoever hatches or first feeds it.\n\n"
+    "Cannot be tamed: it is far too big.")
+
+LANG.update({
+    'entity.prehistoricreborn.patagotitan': 'Patagotitan',
+    'item.prehistoricreborn.patagotitan_spawn_egg': 'Patagotitan Spawn Egg',
+    'block.prehistoricreborn.patagotitan_egg': 'Patagotitan Egg',
+    'variant.prehistoricreborn.patagotitan.maximo': 'Maximo',
+    'variant.prehistoricreborn.patagotitan.barcino': 'Barcino',
+    'variant.prehistoricreborn.patagotitan.araucaria': 'Araucaria',
+    'variant.prehistoricreborn.patagotitan.flecha': 'Flecha',
+    'jade.prehistoricreborn.patagotitan.colours': 'Colours: %s',
+    'jade.prehistoricreborn.patagotitan.biggest': 'The biggest animal of all',
+    'jade.prehistoricreborn.patagotitan.trek': 'On a trek with its herd',
+    'jade.prehistoricreborn.patagotitan.hidden': 'Hiding under the trees',
+    'jade.prehistoricreborn.patagotitan.rumble': 'Giving its infrasound call',
+    'subtitles.prehistoricreborn.patagotitan.ambient': 'Patagotitan hums',
+    'subtitles.prehistoricreborn.patagotitan.call': 'Patagotitan calls',
+    'subtitles.prehistoricreborn.patagotitan.infrasound': 'A deep rumble through the ground',
+    'subtitles.prehistoricreborn.patagotitan.rumble': 'Patagotitan rumbles',
+    'subtitles.prehistoricreborn.patagotitan.threat': 'Patagotitan bellows a warning',
+    'subtitles.prehistoricreborn.patagotitan.attack': 'Patagotitan strikes',
+    'subtitles.prehistoricreborn.patagotitan.calf': 'Patagotitan calf cries',
+    'subtitles.prehistoricreborn.patagotitan.hurt': 'Patagotitan hurts',
+    'subtitles.prehistoricreborn.patagotitan.death': 'Patagotitan dies',
+    'subtitles.prehistoricreborn.patagotitan.sneeze': 'Patagotitan snorts',
+    'subtitles.prehistoricreborn.patagotitan.step': 'Earth-shaking footsteps',
+})
+
+HANDBOOK['patagotitan'] = ('Patagotitan',
+    "Patagotitan mayorum - \"giant of Patagonia\" - a titanosaur of the Early Cretaceous of Chubut, Argentina (about "
+    "101.6 million years ago), one of the largest land animals that ever lived: about 31 to 37 m long and 50 to 57 "
+    "tonnes. Six young adults were dug up together at La Flecha ranch, in what was a floodplain forest of tall "
+    "conifers. THE BIGGEST ANIMAL IN THE MOD: at its true size about 34 blocks from nose to tail tip, its back 8 blocks "
+    "up, the long neck carried out low ahead (the head about 9 blocks up), the body long and deep on wide-set pillar "
+    "legs, the tail long and muscular. Jurassic World Evolution 3 knows it as long-lived, slow to breed and protective of "
+    "its young. Four colour schemes: Maximo (after the cast in Chicago's Field Museum), Barcino (brindled), Araucaria "
+    "and Flecha; a calf takes a parent's.\n\n"
+    "Formula: Dreadnoughtus + Sniffer + Panda (Stage 2: make a Dreadnoughtus first). A hatchling is tiny; the adult "
+    "needs a vast, open pen - and its egg is slow to hatch.\n\n"
+    "- The infrasound call: now and then - most at dawn and dusk - it lowers its neck, shuts its mouth and gives a deep "
+    "rumble you feel through the ground, heard a very long way off. Its herd answers one by one and walks to it from "
+    "far away; every other sauropod that hears it looks up toward the sound and calls back.\n\n"
+    "- Herds on the move: herds of up to six. Every day or two the leader rumbles and leads the herd off on a long "
+    "trek - side by side in a broad front, the calves in the middle behind; it waits for stragglers and rumbles to "
+    "gather them.\n\n"
+    "- Earth-shaking footsteps: every footfall of an adult raises dust and shakes the view of anyone close by, and "
+    "small animals scatter out of its way.\n\n"
+    "- It walks through forests: leaves are torn out of its way and trees of up to ten logs pushed over (bigger or "
+    "thicker trees it walks round; mobGriefing).\n\n"
+    "- The titanic stomp: far too heavy to rear up high, it heaves its fore quarters up and slams them down - every "
+    "creature on the ground round about is knocked off its feet, thrown back and slowed, hurt the more the closer it "
+    "stood; a big predator staggers. It stomps at what is in front of it, and when several attackers crowd round it.\n\n"
+    "- The tail swipe: what attacks it from behind or the side is swept away by the long, muscular tail.\n\n"
+    "- Guardians of the young: a calf's cry brings every grown Patagotitan within 64 blocks to fight what hurt it, the "
+    "first with an alarm rumble. A predator near the calves gets the alarm rumble too.\n\n"
+    "- The calves keep to the forest: a calf wanders in under the trees, and in danger runs for the thickest cover and "
+    "freezes there - very hard for a hunter to see until it is almost on top of it.\n\n"
+    "- A long-lived giant: a grown one slowly heals when it is not fighting.\n\n"
+    "- Peaceful, stands its ground: it never warns you off, but hurt it, its calf or its herd and it fights. Nothing "
+    "but the biggest hunters tries a grown one, and only when it is alone or hurt. A calf imprints on whoever hatches "
+    "or first feeds it.\n\n"
     "Cannot be tamed: it is far too big.")
 
 HANDBOOK['therizinosaurus'] = ('Therizinosaurus',
@@ -2552,6 +4350,60 @@ HANDBOOK['mosasaurus'] = ('Mosasaurus',
     "the adults defend them.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
 
+LANG.update({
+    'entity.prehistoricreborn.livyatan': 'Livyatan',
+    'item.prehistoricreborn.livyatan_spawn_egg': 'Livyatan Spawn Egg',
+    'block.prehistoricreborn.livyatan_egg': 'Livyatan Embryo Pod',
+    'variant.prehistoricreborn.livyatan.pisco': 'Pisco',
+    'variant.prehistoricreborn.livyatan.melville': 'Melville (the white whale)',
+    'variant.prehistoricreborn.livyatan.beaumaris': 'Beaumaris',
+    'variant.prehistoricreborn.livyatan.bahia': 'Bahia',
+    'jade.prehistoricreborn.livyatan.colours': 'Colours: %s',
+    'jade.prehistoricreborn.livyatan.echolocating': 'Echolocating (clicking)',
+    'jade.prehistoricreborn.livyatan.located': 'Its clicks have located you!',
+    'subtitles.prehistoricreborn.livyatan.ambient': 'Livyatan moans',
+    'subtitles.prehistoricreborn.livyatan.call': 'Livyatan calls through the sea',
+    'subtitles.prehistoricreborn.livyatan.click': 'Livyatan clicks',
+    'subtitles.prehistoricreborn.livyatan.threat': 'Livyatan rumbles a threat',
+    'subtitles.prehistoricreborn.livyatan.attack': 'Livyatan strikes',
+    'subtitles.prehistoricreborn.livyatan.hurt': 'Livyatan cries in pain',
+    'subtitles.prehistoricreborn.livyatan.death': 'Livyatan dies',
+    'subtitles.prehistoricreborn.livyatan.calf': 'Livyatan calf whistles',
+    'subtitles.prehistoricreborn.livyatan.blow': 'Livyatan blows',
+})
+
+HANDBOOK['livyatan'] = ('Livyatan',
+    "Livyatan melvillei - \"Melville's Leviathan\", named in 2010 for the sea monster of the Bible and for Herman "
+    "Melville, who wrote Moby-Dick - the raptorial sperm whale of the Miocene seas off Peru (the Pisco Formation, about "
+    "9-10 million years ago; its teeth turn up in Chile, Australia, South Africa and California too). About 16 blocks "
+    "long (13.5-17.5 m), a head of 3 m, and the largest biting teeth of any animal ever found - up to 36 cm - in BOTH "
+    "jaws (today's sperm whale has none above). Mosasaurus in this mod is longer (film-sized) but far slimmer. Four "
+    "colour schemes: Pisco, Melville (the white whale), Beaumaris and Bahia; a calf takes a parent's.\n\n"
+    "Formula: Mosasaurus + Dolphin + Squid (needs a hatched Mosasaurus's DNA). A whale is a mammal: the lab grows the "
+    "calf in an embryo pod - place it in water and the calf swims out.\n\n"
+    "- It breathes air: it holds its breath for about five minutes, then comes up and BLOWS - a bushy spout thrown "
+    "forward and to the left from its one blowhole - and fills its lungs in a few breaths.\n\n"
+    "- Echolocation: the spermaceti organ in its head focused sound. While it hunts or is hungry it sends out trains "
+    "of clicks (you hear them): everything swimming within 48 blocks is LOCATED - through murky water, darkness and "
+    "round corners - and its prey glows for a moment. You can't hide from it in deep, dark water.\n\n"
+    "- The stunning click (speculative - an old idea for sperm whales): close to its quarry it fires one huge click "
+    "that stuns small fish and squid in front of it, and dazes you.\n\n"
+    "- The battering ram: at a boat, a rival or anything big it charges with its jaws clamped and drives its great "
+    "forehead into it (sperm whales have rammed and sunk ships - the Essex, 1820, the story behind Moby-Dick). The "
+    "blow hurls you aside; a boat is smashed and you are thrown into the water.\n\n"
+    "- Grip and tear: its teeth interlocked and sheared past each other. Its bites bleed; a big animal loses a chunk "
+    "with each one. Anything up to your size it seizes and drags under; small prey is swallowed whole.\n\n"
+    "- The apex hunter of its seas: it hunted whales of 7-10 m, seals, sharks and dolphins. It goes for dolphins, "
+    "squid, turtles, fish, drowned, guardians, the Dunkleosteus, dinosaurs in the water - and you, in the water or "
+    "in a boat, on sight. It fights the Mosasaurus: the two giants of the sea.\n\n"
+    "- A pod (speculative: today's sperm whales live in pods): Livyatans tolerate each other, join each other's hunts "
+    "and defend each other's calves.\n\n"
+    "- Come up behind it and it slaps you away with its flukes. Now and then at the surface it breaches - the whole "
+    "whale out of the water - and the crash swamps boats nearby.\n\n"
+    "- A calf is born in the water, about 4 blocks long, and follows its mother. Stranded on land a whale can only "
+    "flop back toward the water, and it dries out.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
 HANDBOOK['dunkleosteus'] = ('Dunkleosteus',
     "The armoured giant of the Late Devonian seas, 370 million years ago - a placoderm, a fish with a head and chest "
     "of bone, about 7.5 blocks long (the classic 6-9 m; the latest studies make it nearer 4 m). The apex predator of "
@@ -2614,10 +4466,600 @@ def lang():
     for event, (_, sub) in SOUNDS.items():
         data['subtitles.prehistoricreborn.' + event] = sub
     data.update(LANG)
+    title, body = HANDBOOK['formulas']
+    HANDBOOK['formulas'] = (title, body.replace('{formulas}', formula_lines()))
     for ch, (title, body) in HANDBOOK.items():
         data[f'handbook.{NS}.{ch}.title'] = title
         data[f'handbook.{NS}.{ch}.body'] = body
     w(path, data)
+
+
+# (the Othnielia, the Segisaurus and the Leaellynasaura are in the shared taming and breeding chapters above)
+
+
+# the Leptictidium (a mammal: the Snuffler pet) - its words, its chapter, and its place in the shared taming chapter
+LANG.update({
+    'entity.prehistoricreborn.leptictidium': 'Leptictidium',
+    'item.prehistoricreborn.leptictidium_spawn_egg': 'Leptictidium Spawn Egg',
+    'block.prehistoricreborn.leptictidium_egg': 'Leptictidium Embryo Pods',
+    'variant.prehistoricreborn.leptictidium.new_dawn': 'New Dawn (Walking with Beasts)',
+    'variant.prehistoricreborn.leptictidium.messel': 'Messel (russet)',
+    'variant.prehistoricreborn.leptictidium.checkered': 'Checkered',
+    'variant.prehistoricreborn.leptictidium.agouti': 'Agouti',
+    'jade.prehistoricreborn.leptictidium.colours': 'Colours: %s',
+    'jade.prehistoricreborn.leptictidium.upright': 'Up on its hind legs, watching',
+    'jade.prehistoricreborn.leptictidium.pointing': 'Pointing out something it smelled',
+    'jade.prehistoricreborn.leptictidium.snuffling': 'Snuffling through the leaf litter',
+    'message.prehistoricreborn.leptictidium.sniffed': '%s sniffs out %s to the %s, %s blocks away',
+    'message.prehistoricreborn.leptictidium.danger.infested': 'silverfish hiding in the stone',
+    'message.prehistoricreborn.leptictidium.danger.tripwire': 'a tripwire',
+    'message.prehistoricreborn.leptictidium.danger.tnt': 'TNT',
+    'message.prehistoricreborn.leptictidium.danger.shrieker': 'a sculk shrieker',
+    'message.prehistoricreborn.leptictidium.danger.sensor': 'a sculk sensor',
+    'message.prehistoricreborn.leptictidium.danger.spawner': 'a monster spawner',
+    'message.prehistoricreborn.leptictidium.dir.north': 'north',
+    'message.prehistoricreborn.leptictidium.dir.north_east': 'north-east',
+    'message.prehistoricreborn.leptictidium.dir.east': 'east',
+    'message.prehistoricreborn.leptictidium.dir.south_east': 'south-east',
+    'message.prehistoricreborn.leptictidium.dir.south': 'south',
+    'message.prehistoricreborn.leptictidium.dir.south_west': 'south-west',
+    'message.prehistoricreborn.leptictidium.dir.west': 'west',
+    'message.prehistoricreborn.leptictidium.dir.north_west': 'north-west',
+    'subtitles.prehistoricreborn.leptictidium.ambient': 'Leptictidium squeaks',
+    'subtitles.prehistoricreborn.leptictidium.chirp': 'Leptictidium chirps happily',
+    'subtitles.prehistoricreborn.leptictidium.alarm': 'Leptictidium squeals an alarm',
+    'subtitles.prehistoricreborn.leptictidium.threat': 'Leptictidium hisses',
+    'subtitles.prehistoricreborn.leptictidium.attack': 'Leptictidium nips',
+    'subtitles.prehistoricreborn.leptictidium.sniff': 'Leptictidium sniffs',
+    'subtitles.prehistoricreborn.leptictidium.hurt': 'Leptictidium squeals',
+    'subtitles.prehistoricreborn.leptictidium.death': 'Leptictidium dies',
+    'subtitles.prehistoricreborn.leptictidium.pup': 'Leptictidium pup squeaks',
+})
+HANDBOOK['leptictidium'] = ('Leptictidium',
+    "Leptictidium - a little insect-eating MAMMAL (not a dinosaur) of the Middle Eocene rainforest, about 47 million "
+    "years ago, known from the oil shales of the Messel pit near Darmstadt, Germany, where whole skeletons were found "
+    "with the outline of their fur and their last meals still in their stomachs: insects, lizards, small mammals - and "
+    "leaves and sand. Three species there: L. auderiense (~60 cm), L. nasutum (~75 cm, \"the nosed one\") and "
+    "L. tobieni (~90 cm). Most of that is tail: very long and thin, with 42-43 vertebrae - more than almost any other "
+    "mammal. A long, narrow skull with a long, mobile snout like an elephant shrew's, big ears, short arms with small, "
+    "almost human five-fingered hands, and long, powerful hind legs: it went about on two legs, either hopping like a "
+    "little kangaroo or bounding like a sengi - scientists still argue which. It left no living relatives. Walking with "
+    "Beasts (\"New Dawn\") followed a mother and her young through the forest: always nervous, always hungry, quick "
+    "as a whip, prey for the Gastornis - and one of the few that lived through the volcanic gas. About 0.8 blocks "
+    "long; its hips come up to your ankle. A mammal lays no eggs: the lab grows its pups in embryo pods. Four colour "
+    "schemes: New Dawn (after the series: warm brown, a pale belly, pale lines along the flanks), Messel (a russet "
+    "sengi's grizzled coat), Checkered (chequers down the back, a dark rump) and Agouti (grizzled grey-brown, a white "
+    "eye-ring, a dark tail tip).\n\n"
+    "Formula: Rabbit + Fox + Armadillo.\n\n"
+    "Wild:\n\n"
+    "- The hop: running, it bounds on its two long hind legs, both feet together, its tail out behind as a "
+    "counterweight. Pottering about slowly it goes on all fours, nose to the ground, its little hands touching down.\n\n"
+    "- Skittish: anything bigger that comes near - a hunting dinosaur, a monster, a fox, a cat, a wolf, a player "
+    "walking up - and it freezes, rears up on its hind legs with its ears pricked and its snout twitching, and "
+    "watches. If it comes closer, or comes for it, it bolts: an alarm squeal, a drum of its hind feet, then zig-zag "
+    "hops - and the others near it run too. A blow aimed at an alert or fleeing one may miss as it hops aside. Sneak "
+    "up, or hold out a spider eye, and it lets you come close.\n\n"
+    "- Always hungry: a minute after a meal it is snuffling through the leaf litter again - grass, dirt, podzol, moss, "
+    "leaves, mud - its long snout working from side to side, and turning up beetles and grubs. It hunts silverfish, "
+    "endermites and tadpoles (its nip kills them fast) and snaps up spider eyes and seeds lying about.\n\n"
+    "- Prey for every hunter bigger than itself. It never hunts players; cornered, it nips.\n\n"
+    "As a pet - the Snuffler (tame it with spider eyes, about 1 in 3; raw rabbit, chicken or fish, then berries, less "
+    "often):\n\n"
+    "- Hidden dangers: near you, its twitching nose finds what you can't see - silverfish hiding in infested stone, a "
+    "tripwire or a block of TNT, a sculk sensor or shrieker, a monster spawner behind a wall (within 10 blocks of you; "
+    "5 up and down). It squeaks, stands up on its hind legs and points its snout at it, the spot sparkles for a few "
+    "seconds, and you are told what it smelled, which way and how far. Each spot only once every few minutes.\n\n"
+    "- Pest control: it hunts the silverfish and endermites near you.\n\n"
+    "- It greets you with a happy chirp, never sees you as a threat, sits, follows or wanders at your word, and two of "
+    "yours fed spider eyes breed (a clutch of embryo pods; the pups are yours).")
+# (its place in the shared taming chapter is in the chapter itself, above)
+
+# the Dodo (a bird: the gardener pet) - its card, its words, its chapter, and its place in the shared taming and breeding chapters
+DINOS['dodo'] = ('Dodo', 'Chicken + Parrot + Pig',
+                 'Tameable (easily): hand-feed it a melon slice (about 1 in 2; apples and berries 1 in 4, seeds and roots less often).',
+                 'The flightless giant pigeon of Mauritius: a plump grey bird with a huge hooked beak, stubby wings and a curly '
+                 'tail tuft. Fearless of people (that is how it died out), clumsy when it runs, mad about melons; a flock '
+                 'squabbles over every slice. A tamed female lays eggs; a pet is the dodo-tree gardener - it picks up seeds '
+                 'and saplings and plants them, and they sprout at once. Four colour schemes.')
+LANG.update({
+    'entity.prehistoricreborn.dodo': 'Dodo',
+    'item.prehistoricreborn.dodo_spawn_egg': 'Dodo Spawn Egg',
+    'block.prehistoricreborn.dodo_egg': 'Dodo Egg',
+    'variant.prehistoricreborn.dodo.savery': 'Savery (the classic blue-grey)',
+    'variant.prehistoricreborn.dodo.mauritius': 'Mauritius (brown-grey)',
+    'variant.prehistoricreborn.dodo.reunion': 'Reunion (the white dodo)',
+    'variant.prehistoricreborn.dodo.ice_age': 'Ice Age',
+    'jade.prehistoricreborn.dodo.colours': 'Colours: %s',
+    'jade.prehistoricreborn.dodo.flock': 'Flock of %s',
+    'jade.prehistoricreborn.dodo.display': 'Flapping its wings',
+    'jade.prehistoricreborn.dodo.planting': 'Carrying something to plant',
+    'jade.prehistoricreborn.dodo.planted': 'Has planted %s',
+    'jade.prehistoricreborn.dodo.laying': 'Well fed: laying eggs',
+    'subtitles.prehistoricreborn.dodo.ambient': 'Dodo coos',
+    'subtitles.prehistoricreborn.dodo.call': 'Dodo honks happily',
+    'subtitles.prehistoricreborn.dodo.alarm': 'Dodo squawks',
+    'subtitles.prehistoricreborn.dodo.threat': 'Dodo honks and hisses',
+    'subtitles.prehistoricreborn.dodo.attack': 'Dodo pecks',
+    'subtitles.prehistoricreborn.dodo.hurt': 'Dodo squawks in pain',
+    'subtitles.prehistoricreborn.dodo.death': 'Dodo dies',
+    'subtitles.prehistoricreborn.dodo.chick': 'Dodo chick peeps',
+})
+HANDBOOK['dodo'] = ('Dodo',
+    "The dodo, Raphus cucullatus - a flightless giant pigeon (its closest living relative is the Nicobar pigeon) from the "
+    "island of Mauritius in the Indian Ocean. Dutch sailors found it in 1598; the last widely accepted sighting was in "
+    "1662, and it was gone by about 1700 - hunted, and its nests raided by the pigs, rats and monkeys the ships brought. "
+    "About 62-75 cm tall and 10-18 kg: a plump body of soft grey or brownish plumage, a bare grey face, a huge hooked "
+    "beak (the upper bill nearly twice as long as the skull), stubby wings with pale quills, a tuft of curly feathers on "
+    "its rump and stout yellow legs with black claws. It ate fallen fruit, seeds, nuts and roots, and swallowed stones "
+    "to grind them in its gizzard. With no predators on its island it was entirely fearless of people. It laid one white "
+    "egg in a nest on the ground. In this mod it stands about 0.7 blocks tall. In Ice Age (2002) a flock of comic "
+    "dodos guard \"the last three melons\"; in ARK it is the easiest animal to tame and the tamed females lay eggs. Four "
+    "colour schemes: Savery (Roelant Savery's \"Edwards's Dodo\" of 1626, the classic blue-grey), Mauritius "
+    "(brown-grey), Reunion (the legendary white dodo of Reunion island - in truth a mistake or an albino) and Ice Age "
+    "(lavender-grey).\n\n"
+    "Formula: Chicken + Parrot + Pig.\n\n"
+    "Wild:\n\n"
+    "- Fearless: it never runs from you. It waddles up to look at you, cocks its head, and flaps and honks if you hold "
+    "out food; hit it and it squawks, flaps its wings and pecks back.\n\n"
+    "- It does run from real hunters - the hunting dinosaurs, monsters, wolves, foxes and cats - with an alarm squawk "
+    "the whole flock follows; but it is clumsy, and now and then trips over its own feet as it runs.\n\n"
+    "- Mad about melons: a melon slice lying about within 20 blocks and the flock rushes it, flapping and honking, and "
+    "squabbles over it; a wild one pecks a melon block to pieces (if mobGriefing is on) and the flock fights for the "
+    "slices. A tamed one never touches your melon blocks.\n\n"
+    "- Always pecking about: fruit, berries and seeds lying on the ground, the berries on a sweet berry bush, the seeds "
+    "in the grass. A flock keeps together and roosts at night.\n\n"
+    "As a pet (tame it with melon slices, about 1 in 2 - apples and berries, seeds and roots less often):\n\n"
+    "- The dodo-tree gardener: near you it picks up the seeds, saplings, carrots and potatoes lying about and plants "
+    "them - crops in empty farmland, saplings on open ground - and what it plants sprouts at once (\"gizzard-sown\": the "
+    "old story that the dodo tree, the tambalacoque, could only grow from seeds that had passed through a dodo). Needs "
+    "mobGriefing.\n\n"
+    "- Eggs: a tamed female you have fed by hand lays an egg every few minutes while she is well fed.\n\n"
+    "- It greets you with a wing-flapping honk, sits, follows or wanders at your word, and two of yours fed melon slices "
+    "breed (one big white egg; the chick is yours).")
+# (its place in the shared taming and breeding chapters is in the chapters themselves, above)
+
+
+# the Kairuku (the giant penguin) - its words and its chapter
+LANG.update({
+    'entity.prehistoricreborn.kairuku': 'Kairuku',
+    'item.prehistoricreborn.kairuku_spawn_egg': 'Kairuku Spawn Egg',
+    'block.prehistoricreborn.kairuku_egg': 'Kairuku Egg',
+    'variant.prehistoricreborn.kairuku.otago': 'Otago (the museum reconstruction)',
+    'variant.prehistoricreborn.kairuku.sooty': 'Sooty',
+    'variant.prehistoricreborn.kairuku.fledgling': 'Fledgling (moulting its down)',
+    'variant.prehistoricreborn.kairuku.waewaeroa': 'Waewaeroa (speckled, long-legged)',
+    'jade.prehistoricreborn.kairuku.plumage': 'Plumage: %s',
+    'jade.prehistoricreborn.kairuku.brooding': 'Brooding its egg on its feet',
+    'jade.prehistoricreborn.kairuku.huddling': 'Huddling with the colony',
+    'jade.prehistoricreborn.kairuku.sliding': 'Tobogganing on its belly',
+    'subtitles.prehistoricreborn.kairuku.ambient': 'Kairuku grunts',
+    'subtitles.prehistoricreborn.kairuku.call': 'Kairuku calls',
+    'subtitles.prehistoricreborn.kairuku.bray': 'Kairuku brays its display',
+    'subtitles.prehistoricreborn.kairuku.chick': 'Kairuku chick peeps',
+    'subtitles.prehistoricreborn.kairuku.threat': 'Kairuku honks a threat',
+    'subtitles.prehistoricreborn.kairuku.attack': 'Kairuku pecks',
+    'subtitles.prehistoricreborn.kairuku.swim': 'Kairuku calls under water',
+    'subtitles.prehistoricreborn.kairuku.hurt': 'Kairuku cries out',
+    'subtitles.prehistoricreborn.kairuku.death': 'Kairuku dies',
+})
+INFO['kairuku_egg'] = ['A single big penguin egg in a ring of pebbles: incubate it (Incubator, Peat Moss), or place it and let it '
+                       'hatch - an adult Kairuku stands over it with the egg on its feet, and brooded it hatches sooner.',
+                       'DNA formula: Chicken + Dolphin + Salmon.']
+HANDBOOK['kairuku'] = ('Kairuku',
+    "Kairuku - a giant PENGUIN (a bird, not a dinosaur) of the Late Oligocene seas of New Zealand, about 27-25 million "
+    "years ago, when much of the country was a scatter of low islands. K. grebneffi and K. waitaki come from the Kokoamu "
+    "Greensand of North Otago and South Canterbury (Ksepka, Fordyce and colleagues reconstructed the skeleton in 2012, with "
+    "the king penguin as their guide); K. waewaeroa - \"long legs\" - from Kawhia Harbour, found by schoolchildren on a "
+    "field trip and named in 2021. About 1.3 m tall standing (waewaeroa up to 1.38 m) and ~60 kg, half as heavy again as an "
+    "emperor penguin: the longest flippers of any penguin, living or fossil, and a long, slender, straight bill - a spear "
+    "for fish and squid. Its name is Maori: kai, food + ruku, to dive. It probably dived deeper and swam farther than "
+    "living penguins, bred on rocky outcrops, and was hunted by sharks and squalodont dolphins. In ARK it is a docile "
+    "colony bird that waddles clumsily, swims superbly and keeps survivors warm. About 1.3 blocks tall - a little taller "
+    "than a player's waist and chest; its bill is a third of a block long. Four plumages: Otago (the museum "
+    "reconstruction: grey-black back and flippers, a white front, a pale stripe on the lower bill), Sooty (smoky brown-black, "
+    "a grey front), Fledgling (a brownish juvenile moulting out of its down) and Waewaeroa (speckled, a dark breast band, an "
+    "orange bill stripe, pink feet); a chick takes a parent's, and wears its down.\n\n"
+    "Formula: Chicken + Dolphin + Salmon.\n\n"
+    "- Flies under water: in deep water it tips forward and beats its long flippers like wings - three times as fast as "
+    "it walks, faster still after a fish - steering straight to its prey in three dimensions, diving to it and stabbing it "
+    "with its bill. It holds its breath for two minutes and comes up for air.\n\n"
+    "- Porpoising: fleeing a sea predator - the Mosasaurus, the Livyatan, the Dunkleosteus - it races away just under "
+    "the surface, leaping clear of the water in arcs to breathe without slowing, and makes for the shore.\n\n"
+    "- On land it waddles slowly, rocking from foot to foot, its flippers held out - but on snow and ice (and down "
+    "slopes when it flees) it drops onto its belly and TOBOGGANS, pushing with its feet and rowing with its flippers, "
+    "more than twice as fast. Out of the water it shakes itself dry.\n\n"
+    "- A colony on the coast: it keeps near the water (wandered far inland it heads back to the shore). Now and then an "
+    "adult gives the ECSTATIC DISPLAY - head and bill thrown straight up to the sky, the chest swelled, the flippers "
+    "spread, the long braying call - to its mate (they display facing each other) or to the colony, and it is catching: "
+    "a braying chorus rolls through the colony. Pairs PREEN each other (and it preens itself).\n\n"
+    "- The egg on its feet: a pair lays a single egg in a ring of pebbles; the parents take turns standing over it, the "
+    "egg on their feet and the belly fold let down over it - brooded, it hatches sooner. The brooding bird honks at "
+    "anything that comes close but stays on the egg. An adult that has just eaten feeds a begging chick.\n\n"
+    "- The huddle: at night, in the cold, in snow or a storm, the colony huddles close together, flippers tight, heads "
+    "drawn in; the chicks keep together in a creche. Stand among a huddle of three or more and you don't freeze (powder "
+    "snow). A Kairuku never freezes.\n\n"
+    "- Fish-eater: hungry, it goes fishing - cod, salmon, tropical fish and squid (never a pufferfish) - and snaps up raw "
+    "fish lying about. Hand-feed it raw cod, salmon or tropical fish: a pair fed fish breeds, a chick fed fish imprints "
+    "on you.\n\n"
+    "- Harmless: it never hunts anything but fish. Hit it up close and it pecks back with its bill, then runs; a parent "
+    "pecks at whatever goes for its chick. A big predator it simply flees, and every big hunter takes it.\n\n"
+    "Cannot be tamed, but a chick imprints on whoever hatches or feeds it.")
+
+
+LANG.update({
+    'entity.prehistoricreborn.cearadactylus': 'Cearadactylus',
+    'item.prehistoricreborn.cearadactylus_spawn_egg': 'Cearadactylus Spawn Egg',
+    'block.prehistoricreborn.cearadactylus_egg': 'Cearadactylus Eggs',
+    'variant.prehistoricreborn.cearadactylus.aviary': 'Aviary (the park look)',
+    'variant.prehistoricreborn.cearadactylus.santana': 'Santana',
+    'variant.prehistoricreborn.cearadactylus.heron': 'Heron',
+    'variant.prehistoricreborn.cearadactylus.tropicbird': 'Tropicbird',
+    'jade.prehistoricreborn.cearadactylus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.cearadactylus.stamina': 'Flight stamina: %s%%',
+    'jade.prehistoricreborn.cearadactylus.skimming': 'Skimming the water for fish',
+    'jade.prehistoricreborn.cearadactylus.perched': 'Perched, watching',
+    'jade.prehistoricreborn.cearadactylus.mobbing': 'Mobbing %s with its colony',
+    'subtitles.prehistoricreborn.cearadactylus.ambient': 'Cearadactylus croaks',
+    'subtitles.prehistoricreborn.cearadactylus.call': 'Cearadactylus calls its colony',
+    'subtitles.prehistoricreborn.cearadactylus.threat': 'Cearadactylus screeches a warning',
+    'subtitles.prehistoricreborn.cearadactylus.attack': 'Cearadactylus snaps its jaws',
+    'subtitles.prehistoricreborn.cearadactylus.hurt': 'Cearadactylus squawks',
+    'subtitles.prehistoricreborn.cearadactylus.death': 'Cearadactylus dies',
+    'subtitles.prehistoricreborn.cearadactylus.chick': 'Cearadactylus chick begs',
+})
+HANDBOOK['cearadactylus'] = ('Cearadactylus',
+    "A toothed pterosaur of the Early Cretaceous lagoons of Ceara, Brazil (the Santana and Romualdo rocks, about 110 "
+    "million years ago) - not a dinosaur, a flying reptile: about four and a half blocks of wing, some 15 kg, a long, "
+    "low skull with no crest and jaws that widen at the tip into a \"rosette\" of huge curved fangs that interlock when "
+    "they close - a trap for slippery fish. Its name means \"the cruel finger from Ceara\". Four colour schemes: "
+    "Aviary (the park look), Santana, Heron and Tropicbird.\n\n"
+    "Formula: Dimorphodon + Salmon + Parrot.\n\n"
+    "- The skim: hungry, it flies out over open water, lines up a long, straight run and drops to the surface - "
+    "wings held out stiff, neck reaching down, jaws open, the toothed tip slicing the water - and snaps up any fish "
+    "it meets. A catch, and it climbs away to a perch to swallow it; nothing, and it comes round for another pass.\n\n"
+    "- Perches high: between flights it settles on a cliff top or a treetop and comes back to its roost. On the "
+    "ground it walks on all fours on its folded wings, and it takes off with the quad launch - a crouch and a vault "
+    "off its arms into one deep wingbeat. It soars more than it flaps, so it can stay up for a long time.\n\n"
+    "- The snatch, strictly small: a chick, a young rabbit, a frog, a tadpole, a fish flapping on the bank, the "
+    "tiniest hatchlings - taken in the rosette of its jaws (never in its weak feet) and carried off to a perch. Never "
+    "players, never anyone's pet.\n\n"
+    "- It does not hunt people. But in Crichton's Jurassic Park the aviary's Cearadactylus was \"extremely "
+    "aggressive\": come near its eggs or chicks and it screeches a warning; stay, and it climbs and DIVES at you again "
+    "and again, and its colony call brings every adult around to join in. Hit one and the colony mobs you as well.\n\n"
+    "- Wary of the big hunters: a large meat-eater coming close, or one biting it, and it launches into the air and "
+    "gets away. Big eyes: it sees far, further still from on high.\n\n"
+    "- Active by day; it rests at night.\n\n"
+    "Cannot be tamed, and it is no mount (the Pteranodon is the one flying mount).")
+for _k in HANDBOOK:
+    _t, _x = HANDBOOK[_k]
+    if 'snowballs, or let a big animal step in - they back off from it.' in _x:
+        _x = _x.replace('snowballs, or let a big animal step in - they back off from it.',
+                        'snowballs, or let a big animal step in - they back off from it. Cearadactylus colonies are the '
+                        'same: a warning screech, then dives from the air.', 1)
+    if 'The Dimorphodon only takes chicks, kits, silverfish and the tiniest dinosaurs.' in _x:
+        _x = _x.replace('The Dimorphodon only takes chicks, kits, silverfish and the tiniest dinosaurs.',
+                        'The Dimorphodon only takes chicks, kits, silverfish and the tiniest dinosaurs; the Cearadactylus '
+                        'only fish, frogs, chicks and young rabbits, in its jaws.', 1)
+    HANDBOOK[_k] = (_t, _x)
+
+
+# Hyaenodon (wave 4: the Cenozoic mammals)
+LANG.update({
+    'entity.prehistoricreborn.hyaenodon': 'Hyaenodon',
+    'item.prehistoricreborn.hyaenodon_spawn_egg': 'Hyaenodon Spawn Egg',
+    'block.prehistoricreborn.hyaenodon_egg': 'Hyaenodon Embryo Pod',
+    'variant.prehistoricreborn.hyaenodon.land_of_giants': 'Land of Giants (Walking with Beasts)',
+    'variant.prehistoricreborn.hyaenodon.white_river': 'White River',
+    'variant.prehistoricreborn.hyaenodon.brindle': 'Brindle',
+    'variant.prehistoricreborn.hyaenodon.tundra': 'Tundra',
+    'jade.prehistoricreborn.hyaenodon.coat': 'Coat: %s',
+    'jade.prehistoricreborn.hyaenodon.pack': 'Pack of %s - rank %s in the pecking order',
+    'jade.prehistoricreborn.hyaenodon.mobbing': 'Mobbing a %s off its kill',
+    'subtitles.prehistoricreborn.hyaenodon.ambient': 'Hyaenodon growls',
+    'subtitles.prehistoricreborn.hyaenodon.call': 'Hyaenodon whoops',
+    'subtitles.prehistoricreborn.hyaenodon.yip': 'Hyaenodons yip',
+    'subtitles.prehistoricreborn.hyaenodon.threat': 'Hyaenodon snarls',
+    'subtitles.prehistoricreborn.hyaenodon.attack': 'Hyaenodon jaws crunch',
+    'subtitles.prehistoricreborn.hyaenodon.hurt': 'Hyaenodon yelps',
+    'subtitles.prehistoricreborn.hyaenodon.death': 'Hyaenodon dies',
+    'subtitles.prehistoricreborn.hyaenodon.pup': 'Hyaenodon pup squeals',
+    'subtitles.prehistoricreborn.hyaenodon.breath': 'Hyaenodon breathes',
+    'subtitles.prehistoricreborn.hyaenodon.step': 'Padded footsteps',
+    'subtitles.prehistoricreborn.hyaenodon.step_run': 'Running paws',
+})
+HANDBOOK['hyaenodon'] = ('Hyaenodon',
+    "Hyaenodon gigas - not a dinosaur, not a dog, cat or hyena, but a MAMMAL of an extinct order of its own, the "
+    "hyaenodonts (the old \"creodonts\"): a giant hypercarnivore of the late Eocene and Oligocene of Asia, about a "
+    "metre at the shoulder and over two metres long with a long tail, heavier than a lion. Its skull was HUGE - about "
+    "half a metre long, low and narrow with a tall crest for the jaw muscles - and its mouth was lined with long "
+    "canines and three pairs of blade-like shearing teeth; it walked on short, sturdy legs, half flat-footed. Walking "
+    "with Beasts (\"Land of Giants\") shows them circling a newborn Indricotherium calf; in ARK they are cowards alone "
+    "and bold in a pack. Four coats: Land of Giants (Walking with Beasts' grizzled grey-brown), White River (spotted, "
+    "like the badlands' H. horridus), Brindle (striped) and Tundra (pale).\n\n"
+    "Formula: Wolf + Fox + Hoglin.\n\n"
+    "- Born in the lab: a mammal lays no eggs - the lab grows the pup in an EMBRYO POD (as for the Smilodon) that "
+    "hatches like an egg; a breeding pair leaves a pod at its den.\n\n"
+    "- Packs: one that starts a hunt whoops and the others join in - one drives the quarry, the others run wide to its "
+    "flanks and cut it off. A PACK (two or more) hunts you on sight; a lone one only when you are hurt or asleep - and "
+    "keeps its distance otherwise. With the pack it takes big game: horses, cows, plant-eaters up to three times its "
+    "size.\n\n"
+    "- The bone-crushing bite: its jaws crack bone. A bite goes partly THROUGH your armour, wears the armour down, and "
+    "a raised shield is cracked aside (down for five seconds). Its shearing teeth now and then leave a bleeding gash "
+    "(milk cures it). It lunges the last few blocks, jaws first.\n\n"
+    "- A thief: hungry, it smells a kill from 48 blocks away. A carcass left unguarded it just eats; a predator still "
+    "on its kill the pack MOBS - yipping, circling, darting in to bite - until it gives up and leaves the carcass to "
+    "them. It only takes on a predator the pack outweighs, never a giant like a T. rex.\n\n"
+    "- The pecking order: each has a rank. At a kill the top one feeds first and snaps the lower ones off the carcass - "
+    "they cringe and wait their turn. Two of nearly the same rank squabble over it, and the winner moves up. Pups feed "
+    "with the adults and are never driven off.\n\n"
+    "- It eats bones: drop one and it cracks it and swallows it (a way to keep a hungry pack busy).\n\n"
+    "- The pack whoops together at dusk, and calls the hungry ones to a kill.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+
+# Titanis (wave 5: the terror bird): its words and its chapter (its DINOS line is with the others, above)
+LANG.update({
+    'entity.prehistoricreborn.titanis': 'Titanis',
+    'item.prehistoricreborn.titanis_spawn_egg': 'Titanis Spawn Egg',
+    'block.prehistoricreborn.titanis_egg': 'Titanis Egg',
+    'variant.prehistoricreborn.titanis.seriema': 'Seriema',
+    'variant.prehistoricreborn.titanis.flecked': 'Flecked',
+    'variant.prehistoricreborn.titanis.sabre_tooth': 'Sabre Tooth (Walking with Beasts)',
+    'variant.prehistoricreborn.titanis.display': 'Display morph',
+    'jade.prehistoricreborn.titanis.colours': 'Colours: %s',
+    'jade.prehistoricreborn.titanis.paired': 'Hunts with a partner',
+    'jade.prehistoricreborn.titanis.flushing': 'Flushing the quarry (its partner waits in ambush)',
+    'jade.prehistoricreborn.titanis.ambushing': 'Waiting in ambush for the quarry its partner drives',
+    'jade.prehistoricreborn.titanis.lurking': 'Lying in wait in the long grass',
+    'jade.prehistoricreborn.titanis.display': 'Crest raised, wings spread',
+    'jade.prehistoricreborn.titanis.slamming': 'Slamming its prey against the ground',
+    'jade.prehistoricreborn.titanis.backing_off': 'Skipping back between flurries',
+    'subtitles.prehistoricreborn.titanis.ambient': 'Titanis trills',
+    'subtitles.prehistoricreborn.titanis.call': 'Titanis whistles',
+    'subtitles.prehistoricreborn.titanis.threat': 'Titanis screeches',
+    'subtitles.prehistoricreborn.titanis.display': 'Titanis screeches and rattles',
+    'subtitles.prehistoricreborn.titanis.attack': 'Titanis strikes',
+    'subtitles.prehistoricreborn.titanis.clack': 'Titanis clacks its beak',
+    'subtitles.prehistoricreborn.titanis.hurt': 'Titanis shrieks',
+    'subtitles.prehistoricreborn.titanis.death': 'Titanis dies',
+    'subtitles.prehistoricreborn.titanis.chick': 'Titanis chick peeps',
+    'subtitles.prehistoricreborn.titanis.step': 'Quick footsteps',
+    'subtitles.prehistoricreborn.titanis.step_run': 'Running footsteps',
+})
+HANDBOOK['titanis'] = ('Titanis',
+    "Titanis walleri, the terror bird of North America (Florida and Texas, 5 to 1.8 million years ago): a flightless "
+    "predatory BIRD about 2 metres tall and 150 kg, one of the phorusrhacids - the 'terror birds' that ruled South "
+    "America - and the only one known to have crossed into the north. Its skull was one of the biggest of any bird, tall "
+    "and narrow with a huge hooked beak; it ran on long, slender legs, and its small wings were stoutly built with a "
+    "clawed digit. Walking with Beasts shows its South American cousins; ARK's Terror Bird is a fast, aggressive pack "
+    "runner. Four colour schemes: Seriema (grey-brown, like its living relatives, red beak and legs), Flecked (sooty "
+    "black spangled white), Sabre Tooth (Walking with Beasts: slate black with an ash-grey head) and the Display morph "
+    "(rufous, a barred neck, a crimson crest, a blue face); a chick takes a parent's.\n\n"
+    "Formula: Chicken + Wolf + Ravager.\n\n"
+    "- A wild carnivore: it attacks you on sight, and hunts animals and smaller dinosaurs when hungry.\n\n"
+    "- The hatchet: in reach it chops down with its beak two to four times in a row, each blow harder than the last - "
+    "a blow on a raised shield knocks it aside, as an axe does. Then it often skips back out of reach and circles before "
+    "it comes in again (attack and retreat): watch for the next flurry.\n\n"
+    "- Small prey - a chicken, a rabbit, a fox, a hatchling - it seizes in its beak and slams against the ground, then "
+    "swallows whole. Close in it also kicks with its hooked toe claws.\n\n"
+    "- One of the fastest runners: you will not outrun it on open ground.\n\n"
+    "- Hungry, it hides in long grass or ferns, crouched low, and bursts out at whatever passes close - the first strike "
+    "harder. Watch the tall grass.\n\n"
+    "- Pairs: one that goes for a quarry whistles; its partner answers and runs wide round to the far side of the quarry "
+    "and lies low there while the first drives the quarry toward it. Hurt one, and its partner comes.\n\n"
+    "- The display: before it attacks you (or anything bigger) it raises its crest, spreads its small clawed wings, fans "
+    "its tail and clacks its beak. It marches up to smaller hunters on their kills the same way - and takes the kill.\n\n"
+    "- It takes dust baths on sand and dirt.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+
+# Deinosuchus (wave 5: the crocodilian)
+DINOS['deinosuchus'] = ('Deinosuchus', 'Turtle + Hoglin + Cod', 'Cannot be tamed: lab-grown ones are wild too.',
+                        'The "terror crocodile" (~12.5 blocks): lies in wait in the water with only its eyes out, lunges at what '
+                        'comes to drink, seizes it, drags it under and death-rolls; crushes shells and armour; basks agape, '
+                        'bellows (the water dances), guards its nest mound and carries its hatchlings. Four hides.')
+LANG.update({
+    'entity.prehistoricreborn.deinosuchus': 'Deinosuchus',
+    'item.prehistoricreborn.deinosuchus_spawn_egg': 'Deinosuchus Spawn Egg',
+    'block.prehistoricreborn.deinosuchus_egg': 'Deinosuchus Egg',
+    'variant.prehistoricreborn.deinosuchus.olive': 'Olive',
+    'variant.prehistoricreborn.deinosuchus.dark_swamp': 'Dark Swamp',
+    'variant.prehistoricreborn.deinosuchus.muddy_brown': 'Muddy Brown',
+    'variant.prehistoricreborn.deinosuchus.estuarine': 'Estuarine',
+    'jade.prehistoricreborn.deinosuchus.hide': 'Hide: %s',
+    'jade.prehistoricreborn.deinosuchus.crocodilian': 'A giant alligatoroid - not a dinosaur',
+    'jade.prehistoricreborn.deinosuchus.death_roll': 'DEATH ROLL!',
+    'jade.prehistoricreborn.deinosuchus.holding': 'Holding %s in its jaws',
+    'jade.prehistoricreborn.deinosuchus.lurking': 'Lying in wait - only its eyes above the water',
+    'jade.prehistoricreborn.deinosuchus.basking': 'Basking, jaws agape',
+    'jade.prehistoricreborn.deinosuchus.bellowing': 'Bellowing - the water dances on its back',
+    'jade.prehistoricreborn.deinosuchus.carrying': 'Carrying a hatchling to the water',
+    'jade.prehistoricreborn.deinosuchus.nest': 'Guarding her nest mound',
+    'subtitles.prehistoricreborn.deinosuchus.ambient': 'Deinosuchus grumbles',
+    'subtitles.prehistoricreborn.deinosuchus.call': 'Deinosuchus roars',
+    'subtitles.prehistoricreborn.deinosuchus.bellow': 'Deinosuchus bellows',
+    'subtitles.prehistoricreborn.deinosuchus.hiss': 'Deinosuchus hisses',
+    'subtitles.prehistoricreborn.deinosuchus.threat': 'Deinosuchus growls',
+    'subtitles.prehistoricreborn.deinosuchus.attack': 'Deinosuchus jaws snap',
+    'subtitles.prehistoricreborn.deinosuchus.death_roll': 'Deinosuchus death-rolls',
+    'subtitles.prehistoricreborn.deinosuchus.hurt': 'Deinosuchus hurts',
+    'subtitles.prehistoricreborn.deinosuchus.death': 'Deinosuchus dies',
+    'subtitles.prehistoricreborn.deinosuchus.hatchling': 'Deinosuchus hatchling chirps',
+    'subtitles.prehistoricreborn.deinosuchus.headslap': 'Jaws slap the water',
+    'subtitles.prehistoricreborn.deinosuchus.step': 'Heavy, shuffling footsteps',
+})
+HANDBOOK['deinosuchus'] = ('Deinosuchus',
+    "Deinosuchus, the \"terror crocodile\" - not a dinosaur but a giant ALLIGATOROID (a relative of the alligators) of "
+    "the Late Cretaceous coasts and estuaries on both sides of the Western Interior Seaway, 82-73 million years ago: "
+    "about 10.5 m and 5 tonnes, bigger than any crocodile alive - here ~12.5 blocks from snout to tail, low and broad. "
+    "A broad snout swollen at the tip (a bulbous nose no living crocodile has), thick teeth - long ones in front, short "
+    "blunt crushers at the back - and a back armoured with big, deeply pitted, half-round osteoderms. Its bite marks "
+    "are on hadrosaur and tyrannosaur bones and on turtle shells. Four hides: Olive, Dark Swamp, Muddy Brown and "
+    "Estuarine.\n\n"
+    "Formula: Turtle + Hoglin + Cod.\n\n"
+    "- A big carnivore: it attacks you on sight. On land it is slow - you can outwalk it; in the water it is twice as "
+    "fast as on land, faster than you can swim.\n\n"
+    "- The ambush from the water: hungry, it slips into the water off a bank and lies still with only its EYES AND "
+    "NOSTRILS above the surface - you will hardly see it until you are close and looking straight at it. Whatever comes "
+    "down to the water's edge to drink, or swims, gets the LUNGE out of the water, jaws first.\n\n"
+    "- The death roll: it seizes what it can hold (you, villagers, animals up to a horse, small and young dinosaurs) "
+    "and drags it to the water. In deep water it takes you UNDER - you lose your breath fast - and spins in death rolls "
+    "that tear at you and leave you dizzy. Hit it hard to make it let go.\n\n"
+    "- The shell crusher: its blunt rear teeth crack shells. Its bite goes partly through armour and wears it down, "
+    "cracks a raised shield aside, crushes turtles (their scutes left behind) and bites hard into armoured dinosaurs.\n\n"
+    "- Basking: fed, on a sunny day, it lies on a bank by the water with its jaws AGAPE (to cool off), healing a "
+    "little. In the morning, and when another of its kind is about, it BELLOWS in the shallows - back arched, head "
+    "and tail up - and the infrasound makes the water dance in a spray on its back; others answer.\n\n"
+    "- The nest: a pair lays near the water, and the female heaps a mound of plants round the eggs (moss and ferns "
+    "beside them) and guards it - she hisses at anything that comes near, then attacks. Hatchlings are tiny (about "
+    "three quarters of a block long) and chirp; a hurt "
+    "one's cries bring the adults of its family, and the mother carries hatchlings down to the water in her jaws.\n\n"
+    "- It snaps fish out of the water and takes turtles, fish and whatever drinks. Hand-feed it raw fish or meat.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+_t, _x = HANDBOOK['survival']
+assert "Smilodon, the Dimetrodon (after a moment's sail display), the fliers, the swimmers in their water." in _x
+_x = _x.replace("Smilodon, the Dimetrodon (after a moment's sail display), the fliers, the swimmers in their water.",
+                "Smilodon, the Dimetrodon (after a moment's sail display), the Deinosuchus, the fliers, the swimmers in their water.", 1)
+assert "a T. rex, a Smilodon or a Dimetrodon swims after you too." in _x
+_x = _x.replace("a T. rex, a Smilodon or a Dimetrodon swims after you too.",
+                "a T. rex, a Smilodon or a Dimetrodon swims after you too. The Deinosuchus is twice as fast in the water as on "
+                "land - and a still river bank may hide one: watch for two eyes just above the surface.", 1)
+HANDBOOK['survival'] = (_t, _x)
+
+
+
+# Postosuchus (wave 5: the Triassic croc-line archosaur)
+DINOS['postosuchus'] = ('Postosuchus', 'Deinosuchus + Wolf + Horse', 'Cannot be tamed: lab-grown ones are wild too.',
+                        'The Late Triassic\'s top predator - a rauisuchian, a croc-line archosaur (~4.6 blocks): lies in wait in '
+                        'cover, bites, grabs and shakes; rears up on its hind legs to threaten and to fight; scent-marks its '
+                        'territory and fights rivals for dominance; scatters small hunter packs; picks the straggler of a herd; '
+                        'parched in a drought it searches for water - or dies of thirst. Four skins.')
+LANG.update({
+    'entity.prehistoricreborn.postosuchus': 'Postosuchus',
+    'item.prehistoricreborn.postosuchus_spawn_egg': 'Postosuchus Spawn Egg',
+    'block.prehistoricreborn.postosuchus_egg': 'Postosuchus Egg',
+    'variant.prehistoricreborn.postosuchus.new_blood': 'New Blood (Walking with Dinosaurs)',
+    'variant.prehistoricreborn.postosuchus.chinle': 'Chinle',
+    'variant.prehistoricreborn.postosuchus.shadow': 'Shadow',
+    'variant.prehistoricreborn.postosuchus.savage_strike': 'Savage Strike (Jurassic World)',
+    'jade.prehistoricreborn.postosuchus.skin': 'Skin: %s',
+    'jade.prehistoricreborn.postosuchus.archosaur': 'A rauisuchian (croc-line archosaur) - not a dinosaur',
+    'jade.prehistoricreborn.postosuchus.marks': 'Territory: %s scent marks',
+    'jade.prehistoricreborn.postosuchus.rearing': 'Reared up on its hind legs',
+    'jade.prehistoricreborn.postosuchus.fighting': 'Fighting a %s for dominance',
+    'jade.prehistoricreborn.postosuchus.gripping': 'Shaking its prey in its jaws',
+    'jade.prehistoricreborn.postosuchus.lurking': 'Lying in wait in cover',
+    'jade.prehistoricreborn.postosuchus.parched': 'Parched in the heat - looking for water',
+    'jade.prehistoricreborn.postosuchus.dying': 'Dying of thirst and heat',
+    'subtitles.prehistoricreborn.postosuchus.ambient': 'Postosuchus growls',
+    'subtitles.prehistoricreborn.postosuchus.call': 'Postosuchus roars',
+    'subtitles.prehistoricreborn.postosuchus.growl': 'Postosuchus rumbles',
+    'subtitles.prehistoricreborn.postosuchus.threat': 'Postosuchus hisses',
+    'subtitles.prehistoricreborn.postosuchus.attack': 'Postosuchus jaws snap',
+    'subtitles.prehistoricreborn.postosuchus.hurt': 'Postosuchus hurts',
+    'subtitles.prehistoricreborn.postosuchus.death': 'Postosuchus dies',
+    'subtitles.prehistoricreborn.postosuchus.young': 'Postosuchus hatchling chirps',
+    'subtitles.prehistoricreborn.postosuchus.breath': 'Postosuchus breathes',
+    'subtitles.prehistoricreborn.postosuchus.step': 'Heavy footsteps',
+    'subtitles.prehistoricreborn.postosuchus.step_run': 'Heavy running footsteps',
+})
+HANDBOOK['postosuchus'] = ('Postosuchus',
+    "Postosuchus kirkpatricki - not a dinosaur but a RAUISUCHIAN, a \"croc-line\" archosaur, closer to crocodiles than "
+    "to any dinosaur: the top predator of the Late Triassic of Texas and Arizona, about 4.5 to 5 metres long and half a "
+    "tonne. Its skull was big and deep (about 55 cm long) and lined with dagger-like, serrated teeth, some of them hooked "
+    "fangs; two rows of bony plates (osteoderms) ran down its neck and back. Its legs stood straight under its body like "
+    "pillars, the front ones much shorter than the hind - it could rise up and walk on its hind legs. One fossil still "
+    "held its last meals: an armoured aetosaur, a dicynodont and a cynodont. Walking with Dinosaurs (\"New Blood\") shows "
+    "a female hunting a Placerias herd, driving off a pack of Coelophysis and dying in the dry season. Four skins: New "
+    "Blood (Walking with Dinosaurs' tan and brown), Chinle (the red of the Triassic red beds), Shadow (dark) and Savage "
+    "Strike (Jurassic World's deep blue).\n\n"
+    "Formula: Deinosuchus + Wolf + Horse (a stage-2 animal: the Deinosuchus must be hatched first).\n\n"
+    "- It hunts you on sight. In its territory it first REARS UP on its hind legs in a threat display - jaws agape, the "
+    "plates on its back raised, a hiss - then charges.\n\n"
+    "- An ambush hunter: hungry, it slips into thick cover (or the dark), sinks low and waits. Whatever passes gets the "
+    "burst - a driving lunge, the first bite half again as hard.\n\n"
+    "- Bite, grab and shake: its serrated teeth leave bleeding wounds (milk cures them). Prey up to its own size is seized "
+    "in its jaws, worried and shaken, and flung aside; you are seized, shaken and thrown.\n\n"
+    "- Hunting a herd it picks out the straggler - the one furthest from the others, or the weakest.\n\n"
+    "- It drives off packs of small hunters - Compsognathus, Coelurus, Segisaurus, wolves, foxes - that come near it or "
+    "its kill: a roar, a rush, and they scatter.\n\n"
+    "- Territory: now and then it scent-marks a tree, a log or a rock in its range. A stranger of its kind that smells the "
+    "marks either keeps out or marks over them - and the owner comes to fight it.\n\n"
+    "- Dominance fights: two adults of different families that meet roar, rear up, shove and bite until one gives way and "
+    "leaves - never to the death. Mates don't fight.\n\n"
+    "- The drought: thirsty in the open sun of a hot, dry land (desert, badlands, savanna) it pants and searches far and "
+    "wide for water. If it finds none it weakens - and in the end it dies of thirst and heat. Keep water near its pen.\n\n"
+    "- Hearing a noise it may rear up to look over the cover. It swims like its crocodile cousins.\n\n"
+    "- It lays eggs.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too, and it is no mount.")
+
+
+# Beelzebufo (wave 5: the crocodilians, amphibians and birds)
+DINOS['beelzebufo'] = ('Beelzebufo', 'Frog + Slime + Turtle', 'Cannot be tamed: lab-grown ones are wild too.',
+                       'The devil frog (an amphibian): the biggest frog that ever lived, a round ambush hunter with an armoured '
+                       'head and a huge mouth - it buries itself in the mud, lures with its toes, gulps small animals whole, '
+                       'flicks its sticky tongue at insects (cementing paste!), leaps, puffs itself up and calls in a chorus at '
+                       'night. Lays spawn in the water: tadpoles. Four skins.')
+LANG.update({
+    'entity.prehistoricreborn.beelzebufo': 'Beelzebufo',
+    'item.prehistoricreborn.beelzebufo_spawn_egg': 'Beelzebufo Spawn Egg',
+    'block.prehistoricreborn.beelzebufo_egg': 'Beelzebufo Spawn',
+    'variant.prehistoricreborn.beelzebufo.ceratophrys': 'Ceratophrys (horned frog)',
+    'variant.prehistoricreborn.beelzebufo.dark_olive': 'Dark Olive',
+    'variant.prehistoricreborn.beelzebufo.pacman': 'Pac-Man (orange morph)',
+    'variant.prehistoricreborn.beelzebufo.muddy': 'Muddy',
+    'jade.prehistoricreborn.beelzebufo.skin': 'Skin: %s',
+    'jade.prehistoricreborn.beelzebufo.amphibian': 'An amphibian (a frog), not a dinosaur',
+    'jade.prehistoricreborn.beelzebufo.tadpole': 'Tadpole (%s%% grown) - lives in the water',
+    'jade.prehistoricreborn.beelzebufo.froglet': 'Froglet (%s%% grown)',
+    'jade.prehistoricreborn.beelzebufo.buried': 'Buried in the mud, resting',
+    'jade.prehistoricreborn.beelzebufo.luring': 'Buried in the mud, lying in wait - its toes wriggle',
+    'jade.prehistoricreborn.beelzebufo.inflated': 'Puffed up - ready to bite',
+    'jade.prehistoricreborn.beelzebufo.group': '%s together: bold enough for a player',
+    'subtitles.prehistoricreborn.beelzebufo.croak': 'Beelzebufo croaks',
+    'subtitles.prehistoricreborn.beelzebufo.call': 'Beelzebufo calls',
+    'subtitles.prehistoricreborn.beelzebufo.water_call': 'Beelzebufo calls from the water',
+    'subtitles.prehistoricreborn.beelzebufo.threat': 'Beelzebufo screams',
+    'subtitles.prehistoricreborn.beelzebufo.hurt': 'Beelzebufo hurts',
+    'subtitles.prehistoricreborn.beelzebufo.hurt_threat': 'Beelzebufo shrieks',
+    'subtitles.prehistoricreborn.beelzebufo.death': 'Beelzebufo dies',
+    'subtitles.prehistoricreborn.beelzebufo.snap': 'Beelzebufo jaws snap',
+    'subtitles.prehistoricreborn.beelzebufo.tongue': 'Sticky tongue flicks',
+    'subtitles.prehistoricreborn.beelzebufo.gulp': 'Beelzebufo gulps',
+    'subtitles.prehistoricreborn.beelzebufo.froglet': 'Froglet chirps',
+    'subtitles.prehistoricreborn.beelzebufo.dig': 'Something digs into the mud',
+    'subtitles.prehistoricreborn.beelzebufo.step': 'Wet footsteps',
+    'subtitles.prehistoricreborn.beelzebufo.step_run': 'Frog hops',
+})
+HANDBOOK['beelzebufo'] = ('Beelzebufo',
+    "Beelzebufo ampinga, the \"devil frog\" - not a dinosaur but an AMPHIBIAN: the biggest frog known, from the Late "
+    "Cretaceous of Madagascar (the Maevarano Formation, ~70 million years ago), where it lived beside Majungasaurus and "
+    "Rapetosaurus. About 40 cm long and 4.5 kg - \"a slightly squashed beach-ball\" - with a HUGE head and mouth, its skull "
+    "roof armoured with rough bone. It looks like the South American horned frogs (Ceratophrys, the \"Pac-Man frogs\") and "
+    "probably hunted like them, sitting in wait; its bite (500-2200 newtons) was strong enough for lizards, small "
+    "crocodiles and baby dinosaurs. In Prehistoric Planet one leaps out of a puddle and swallows a Masiakasaurus "
+    "hatchling whole; in ARK it eats insects and leaves cementing paste. Four skins: Ceratophrys (the horned frog's green "
+    "and brown), Dark Olive, Pac-Man (the orange pet morph) and Muddy.\n\n"
+    "Formula: Frog + Slime + Turtle.\n\n"
+    "- The ambush: hungry, it digs itself backwards into mud, soft earth or the shallows of a pond until only its eyes "
+    "show - and waits. Hungry, it raises a hind foot and WRIGGLES ITS TOES like a worm, and small animals come to look. "
+    "Whatever comes within reach it strikes at from the mud. Step on one and it erupts and bites.\n\n"
+    "- The gulp: its huge mouth swallows small animals WHOLE - chickens, rabbits, frogs, insects, the hatchlings of "
+    "other animals (even its own kind's froglets). Anything bigger it bites - and HANGS ON, slowing you while it chews.\n\n"
+    "- The tongue: it flicks its sticky tongue at insects (silverfish, endermites, bees, cave spiders) and small slimes up "
+    "to four blocks away. An insect leaves cementing paste (a slime ball); a small magma cube, magma cream.\n\n"
+    "- It hops when it hurries, leaps at its prey and across gaps, and lands unhurt from a height. In the water it kicks "
+    "along faster than it moves on land.\n\n"
+    "- The armoured head: hit it from the front and the blow lands on its bony shield.\n\n"
+    "- Too big to eat? It PUFFS ITSELF UP, rises tall, gapes and screams - and is harder to hurt like that. Come closer "
+    "and it bites. Pick one up (use an empty hand) and it bites your hand.\n\n"
+    "- Small hunter: one alone only goes for a player who is hurt or asleep; two or more together are bold.\n\n"
+    "- The chorus: at night and in the rain the males call by the water - a long, deep call heard far off - and the "
+    "others answer; the females come to the caller. A loud noise silences them.\n\n"
+    "- Spawn and tadpoles: a pair lays a clutch of SPAWN in the water. Two to four TADPOLES hatch - legless swimmers that "
+    "must stay in the water (out of it they dry out). They grow legs, lose their tails and climb out as froglets. Spawn "
+    "placed on dry land hatches straight into froglets. Feed tadpoles and froglets slime balls to make them grow.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
 
 
 def main():

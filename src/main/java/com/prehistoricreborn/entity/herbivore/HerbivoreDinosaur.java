@@ -847,12 +847,6 @@ public abstract class HerbivoreDinosaur extends IndominusRex implements FeedingP
         return result;
     }
 
-    /** Sounds: it turns and listens, but a plant-eater never goes to investigate a noise like a hunter (see onHeardAsPrey). */
-    @Override
-    public void onHeard(Vec3 pos, @Nullable Entity source, float volume, SoundKind kind) {
-        super.onHeard(pos, source, volume, kind);
-    }
-
     /** The species' response (SoundResponse), with the [prey] config. */
     @Override
     public com.prehistoricreborn.entity.sound.SoundResponse soundResponse() {

@@ -5,6 +5,7 @@ Usage:  python3 tools/sound_tools/library_sounds.py          (needs ffmpeg with 
         python3 tools/sound_tools/library_sounds.py spinosaurus   (only that animal's files and sound events)
         python3 tools/sound_tools/library_sounds.py mosasaurus
         python3 tools/sound_tools/library_sounds.py dunkleosteus
+        python3 tools/sound_tools/library_sounds.py livyatan
 
 What it does (sounds that were already good are left untouched, apart from the level fix below):
 - Footsteps: every dinosaur with its own footsteps gets new ones made from the four stomp recordings
@@ -51,7 +52,9 @@ def decode(path, pitch=1.0, filters=''):
     """Mono float32 at 44.1 kHz. pitch > 1 raises pitch and shortens (tape-style), like Minecraft's own pitch."""
     chain = []
     if pitch != 1.0:
-        chain.append(f'asetrate={int(SR * pitch)},aresample={SR}')
+        # bring the file to SR first: asetrate works on the stream's own rate, so a 22.05 / 48 kHz source pitched
+        # without this would play at p * (rate / SR) instead of p
+        chain.append(f'aresample={SR},asetrate={int(SR * pitch)},aresample={SR}')
     if filters:
         chain.append(filters)
     cmd = ['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR)]
@@ -1425,6 +1428,1793 @@ NEW_EVENTS.update({
     'entity.raphus_rex.breath': 12, 'entity.raphus_rex.step': 40,
 })
 
+# Metriacanthosaurus: the library's metriacanthosaurus folder has a call ("calling"), three death cries, three hurt
+# cries, four calls ("living" 1-4), two roars and a threat - none shared with another animal. Used whole: the roars, the
+# calls (ambient), the territorial call, the threat, the hurt and death cries. Derived from those recordings only:
+#  threat2 - call 3 played a little lower (0.92) with a slow tremolo: the rattling hiss of the ridge display
+#  growl   - calls 2 and 1 played lower (0.8 / 0.84) and low-passed (1.2 kHz): the low growl of a stalker / a rival
+#  attack  - the bite snarl: the sharp onset (~half a second) of roar 1, the threat and call 4, played higher
+#  chirp   - a hatchling: call 4 and hurt cry 3 played much higher (1.7 / 1.75)
+HEAVY_STEPS['metriacanthosaurus'] = 1.0     # between the Allosaurus (0.98) and the Ceratosaurus: the shared stomps
+_MT = 'metriacanthosaurus'
+VOICE.update({
+    ('metriacanthosaurus', 'roar1'): (dino(_MT, 'roar_1'), 1.0, ''),
+    ('metriacanthosaurus', 'roar2'): (dino(_MT, 'roar_2'), 1.0, ''),
+    **{('metriacanthosaurus', f'ambient{i}'): (dino(_MT, f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    ('metriacanthosaurus', 'call1'): (dino(_MT, 'calling'), 1.0, ''),
+    ('metriacanthosaurus', 'threat1'): (dino(_MT, 'threat'), 1.0, ''),
+    ('metriacanthosaurus', 'threat2'): (dino(_MT, 'living_3'), 0.92, 'tremolo=f=9:d=0.45'),
+    ('metriacanthosaurus', 'growl1'): (dino(_MT, 'living_2'), 0.8, 'lowpass=f=1200'),
+    ('metriacanthosaurus', 'growl2'): (dino(_MT, 'living_1'), 0.84, 'lowpass=f=1200'),
+    ('metriacanthosaurus', 'attack1'): (dino(_MT, 'roar_1'), 1.2, 'atrim=0:0.5'),
+    ('metriacanthosaurus', 'attack2'): (dino(_MT, 'threat'), 1.15, 'atrim=0:0.45'),
+    ('metriacanthosaurus', 'attack3'): (dino(_MT, 'living_4'), 1.1, 'atrim=0:0.5'),
+    **{('metriacanthosaurus', f'hurt{i}'): (dino(_MT, f'hurt_{i}'), 1.0, '') for i in range(1, 4)},
+    **{('metriacanthosaurus', f'death{i}'): (dino(_MT, f'death_{i}'), 1.0, '') for i in range(1, 4)},
+    ('metriacanthosaurus', 'chirp1'): (dino(_MT, 'living_4'), 1.7, ''),
+    ('metriacanthosaurus', 'chirp2'): (dino(_MT, 'hurt_3'), 1.75, ''),
+})
+EVENTS.update({
+    'entity.metriacanthosaurus.roar': ['metriacanthosaurus/roar1', 'metriacanthosaurus/roar2', ('metriacanthosaurus/roar1', 0.94)],
+    'entity.metriacanthosaurus.ambient': [f'metriacanthosaurus/ambient{i}' for i in range(1, 5)],
+    'entity.metriacanthosaurus.call': ['metriacanthosaurus/call1', ('metriacanthosaurus/call1', 0.92)],
+    'entity.metriacanthosaurus.threat': ['metriacanthosaurus/threat1', 'metriacanthosaurus/threat2'],
+    'entity.metriacanthosaurus.growl': ['metriacanthosaurus/growl1', 'metriacanthosaurus/growl2'],
+    'entity.metriacanthosaurus.attack': [f'metriacanthosaurus/attack{i}' for i in range(1, 4)],
+    'entity.metriacanthosaurus.hurt': [f'metriacanthosaurus/hurt{i}' for i in range(1, 4)],
+    'entity.metriacanthosaurus.death': [f'metriacanthosaurus/death{i}' for i in range(1, 4)],
+    'entity.metriacanthosaurus.chirp': ['metriacanthosaurus/chirp1', 'metriacanthosaurus/chirp2'],
+})
+NEW_EVENTS.update({
+    'entity.metriacanthosaurus.roar': 96, 'entity.metriacanthosaurus.ambient': 40, 'entity.metriacanthosaurus.call': 112,
+    'entity.metriacanthosaurus.threat': 48, 'entity.metriacanthosaurus.growl': 32, 'entity.metriacanthosaurus.attack': 32,
+    'entity.metriacanthosaurus.hurt': 40, 'entity.metriacanthosaurus.death': 56, 'entity.metriacanthosaurus.chirp': 16,
+    'entity.metriacanthosaurus.step': 32,
+})
+
+# Proceratosaurus: the library's recordings (attack x2, death, hurt x3, living x4, mate_call x2, threat x2), whole. It has
+# no roar recording: its roar is derived from its own threat calls (played lower, 0.86-0.9, and low-passed at 4 kHz for a
+# fuller, deeper cry); a third snap (the scissor bite's quick second snap) is attack_2 played higher (1.12).
+#  call   - the mate calls (the courtship display, the group's contact call at dusk and dawn, the hunting call)
+#  threat - the crest display's hiss and the alarm at a big predator
+LIGHT_STEPS['proceratosaurus'] = 1.85      # a ~30 kg runner: light, quick footfalls (lighter than the raptor's)
+_PC = 'proceratosaurus'
+VOICE.update({
+    **{(_PC, f'ambient{i}'): (dino(_PC, f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    (_PC, 'roar1'): (dino(_PC, 'threat_1'), 0.88, 'lowpass=f=4000'),
+    (_PC, 'roar2'): (dino(_PC, 'threat_2'), 0.86, 'lowpass=f=4000'),
+    (_PC, 'call1'): (dino(_PC, 'mate_call_1'), 1.0, ''),
+    (_PC, 'call2'): (dino(_PC, 'mate_call_2'), 1.0, ''),
+    (_PC, 'threat1'): (dino(_PC, 'threat_1'), 1.0, ''),
+    (_PC, 'threat2'): (dino(_PC, 'threat_2'), 1.0, ''),
+    (_PC, 'attack1'): (dino(_PC, 'attack_1'), 1.0, ''),
+    (_PC, 'attack2'): (dino(_PC, 'attack_2'), 1.0, ''),
+    (_PC, 'attack3'): (dino(_PC, 'attack_2'), 1.12, ''),
+    **{(_PC, f'hurt{i}'): (dino(_PC, f'hurt_{i}'), 1.0, '') for i in range(1, 4)},
+    (_PC, 'death1'): (dino(_PC, 'death'), 1.0, ''),
+})
+EVENTS.update({
+    'entity.proceratosaurus.ambient': [f'proceratosaurus/ambient{i}' for i in range(1, 5)],
+    'entity.proceratosaurus.roar': ['proceratosaurus/roar1', 'proceratosaurus/roar2'],
+    'entity.proceratosaurus.call': ['proceratosaurus/call1', 'proceratosaurus/call2'],
+    'entity.proceratosaurus.threat': ['proceratosaurus/threat1', 'proceratosaurus/threat2', ('proceratosaurus/threat1', 1.08)],
+    'entity.proceratosaurus.attack': [f'proceratosaurus/attack{i}' for i in range(1, 4)],
+    'entity.proceratosaurus.hurt': [f'proceratosaurus/hurt{i}' for i in range(1, 4)],
+    'entity.proceratosaurus.death': [('proceratosaurus/death1', 1.0), ('proceratosaurus/death1', 0.94)],
+})
+NEW_EVENTS.update({
+    'entity.proceratosaurus.ambient': 24, 'entity.proceratosaurus.roar': 64, 'entity.proceratosaurus.call': 80,
+    'entity.proceratosaurus.threat': 32, 'entity.proceratosaurus.attack': 24, 'entity.proceratosaurus.hurt': 24,
+    'entity.proceratosaurus.death': 40, 'entity.proceratosaurus.step': 12, 'entity.proceratosaurus.step_run': 16,
+})
+
+# Rugops: the library's rugops folder has one attack call, two death cries, two hurt cries and four calls ("living" 1-4)
+# - no roar, threat, growl or hatchling call. Everything else is derived from those nine recordings only:
+#  roar   - the longest call (living 1) and call 3 played lower (0.84-0.88), and the attack call lower (0.9): fuller roars
+#  threat - the face display: calls 2 and 4 with a fast tremolo (the hiss quavering through the swollen crest), call 2
+#           a little higher-passed (a rasp)
+#  call   - the scent call over a carcass: call 1 played much lower (0.74) through a low-pass (1.1 kHz)
+#  growl  - guarding its food / sizing up: calls 3 and 2 lower (0.72-0.76) and low-passed (1.4 kHz): a throaty rumble
+#  attack - the attack call whole, and its sharp onset (first ~0.6 s) higher; the onset of call 4 played higher (a snap)
+#  hurt / death - the hurt and death cries as recorded (and pitch-shifted copies in sounds.json)
+#  chirp  - a hatchling: call 2 and the first hurt cry played much higher (1.7-1.8)
+#  sniff  - the scavenger's nose: the two hurt cries' first ~0.3 s, much higher and high-passed - a quick snuffle
+HEAVY_STEPS['rugops'] = 1.12              # a mid-sized abelisaurid: lighter than the Carnotaurus (1.04)
+VOICE.update({
+    ('rugops', 'roar1'): (dino('rugops', 'living_1'), 0.84, ''),
+    ('rugops', 'roar2'): (dino('rugops', 'living_3'), 0.88, ''),
+    ('rugops', 'roar3'): (dino('rugops', 'attack_1'), 0.9, ''),
+    **{('rugops', f'ambient{i}'): (dino('rugops', f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    ('rugops', 'threat1'): (dino('rugops', 'living_2'), 0.97, 'highpass=f=180,tremolo=f=14:d=0.55'),
+    ('rugops', 'threat2'): (dino('rugops', 'living_4'), 1.0, 'tremolo=f=16:d=0.5'),
+    ('rugops', 'call1'): (dino('rugops', 'living_1'), 0.74, 'lowpass=f=1100'),
+    ('rugops', 'growl1'): (dino('rugops', 'living_3'), 0.72, 'lowpass=f=1400'),
+    ('rugops', 'growl2'): (dino('rugops', 'living_2'), 0.76, 'lowpass=f=1400'),
+    ('rugops', 'attack1'): (dino('rugops', 'attack_1'), 1.0, ''),
+    ('rugops', 'attack2'): (dino('rugops', 'attack_1'), 1.15, 'atrim=0:0.6'),
+    ('rugops', 'attack3'): (dino('rugops', 'living_4'), 1.25, 'atrim=0:0.5'),
+    ('rugops', 'hurt1'): (dino('rugops', 'hurt_1'), 1.0, ''),
+    ('rugops', 'hurt2'): (dino('rugops', 'hurt_2'), 1.0, ''),
+    ('rugops', 'death1'): (dino('rugops', 'death_1'), 1.0, ''),
+    ('rugops', 'death2'): (dino('rugops', 'death_2'), 1.0, ''),
+    ('rugops', 'chirp1'): (dino('rugops', 'living_2'), 1.7, ''),
+    ('rugops', 'chirp2'): (dino('rugops', 'hurt_1'), 1.8, ''),
+    ('rugops', 'sniff1'): (dino('rugops', 'hurt_1'), 1.6, 'atrim=0:0.32,highpass=f=1600'),
+    ('rugops', 'sniff2'): (dino('rugops', 'hurt_2'), 1.7, 'atrim=0:0.3,highpass=f=1800'),
+})
+EVENTS.update({
+    'entity.rugops.roar': [f'rugops/roar{i}' for i in range(1, 4)],
+    'entity.rugops.ambient': [f'rugops/ambient{i}' for i in range(1, 5)],
+    'entity.rugops.threat': ['rugops/threat1', 'rugops/threat2'],
+    'entity.rugops.call': ['rugops/call1', ('rugops/call1', 0.92)],
+    'entity.rugops.growl': ['rugops/growl1', 'rugops/growl2'],
+    'entity.rugops.attack': [f'rugops/attack{i}' for i in range(1, 4)],
+    'entity.rugops.hurt': ['rugops/hurt1', 'rugops/hurt2', ('rugops/hurt1', 1.1)],
+    'entity.rugops.death': ['rugops/death1', 'rugops/death2'],
+    'entity.rugops.chirp': ['rugops/chirp1', 'rugops/chirp2'],
+    'entity.rugops.sniff': ['rugops/sniff1', 'rugops/sniff2', ('rugops/sniff1', 1.12)],
+})
+NEW_EVENTS.update({
+    'entity.rugops.roar': 96, 'entity.rugops.ambient': 40, 'entity.rugops.threat': 48, 'entity.rugops.call': 96,
+    'entity.rugops.growl': 32, 'entity.rugops.attack': 32, 'entity.rugops.hurt': 40, 'entity.rugops.death': 56,
+    'entity.rugops.chirp': 16, 'entity.rugops.sniff': 12, 'entity.rugops.step': 28,
+})
+
+# Carcharodontosaurus: the library has 10 files but only 6 different recordings - growl = hiss_3, hiss_1 = living_1 =
+# living_2, hiss_2 = hurt (the same audio under several names) - and no death, attack, threat or chick call. So:
+#  roar    - the three roars as they are (roar, roar_1, roar_2)
+#  warcry  - the rallying roar of its Bloodrage (ARK): roar_1 and roar_2 lower, with a long echo
+#  ambient - the living call; the same lower and darker; the growl lower and low-passed (a deep idle rumble)
+#  growl   - the growl as it is and lower (the rumble before a fight, over a kill)
+#  threat  - the growl and the hurt cry's first second, higher and high-passed with a fast tremolo (a rasping hiss -
+#            the "hiss" files are not hisses), and the living call's start played faster
+#  attack  - the bite: the sharp first half-second of the roars and the growl, played higher (a snap)
+#  hurt    - the hurt cry: its first 1.3 s, and the same higher; the living call's onset higher
+#  death   - the hurt cry whole, lower and darker, its tail stretched (the dying moan); roar_1 slowed right down, dark,
+#            with a long echo
+#  chirp   - a hatchling: the living call and the growl played much higher
+# (living_1 and hurt are 22.05 kHz files: decode() used to put asetrate on the input stream at its own rate, so on them a pitch
+#  of p used to play at 2p; decode() now resamples to SR first, so _p22() is kept only as a no-op for these entries)
+HEAVY_STEPS['carcharodontosaurus'] = 0.87     # ~6-7 t: between the T. rex and the Giganotosaurus
+_CC = 'carcharodontosaurus'
+
+
+def _p22(p):
+    return p   # decode() resamples every source to SR before pitching (see there)
+
+
+VOICE.update({
+    ('carcharodontosaurus', 'roar1'): (dino(_CC, 'roar'), 1.0, ''),
+    ('carcharodontosaurus', 'roar2'): (dino(_CC, 'roar_1'), 1.0, ''),
+    ('carcharodontosaurus', 'roar3'): (dino(_CC, 'roar_2'), 1.0, ''),
+    ('carcharodontosaurus', 'warcry1'): (dino(_CC, 'roar_1'), 0.9, 'aecho=0.8:0.6:110|190:0.32|0.2'),
+    ('carcharodontosaurus', 'warcry2'): (dino(_CC, 'roar_2'), 0.88, 'aecho=0.8:0.6:110|190:0.32|0.2'),
+    ('carcharodontosaurus', 'ambient1'): (dino(_CC, 'living_1'), 1.0, ''),
+    ('carcharodontosaurus', 'ambient2'): (dino(_CC, 'living_1'), _p22(0.9), 'lowpass=f=2600'),
+    ('carcharodontosaurus', 'ambient3'): (dino(_CC, 'growl'), 0.84, 'lowpass=f=1600'),
+    ('carcharodontosaurus', 'growl1'): (dino(_CC, 'growl'), 1.0, ''),
+    ('carcharodontosaurus', 'growl2'): (dino(_CC, 'growl'), 0.8, 'lowpass=f=1500'),
+    ('carcharodontosaurus', 'threat1'): (dino(_CC, 'growl'), 1.08, 'highpass=f=700,tremolo=f=17:d=0.45'),
+    ('carcharodontosaurus', 'threat2'): (dino(_CC, 'hurt'), _p22(1.12), 'atrim=0:1.1,highpass=f=800,tremolo=f=15:d=0.4'),
+    ('carcharodontosaurus', 'threat3'): (dino(_CC, 'living_1'), _p22(1.15), 'atrim=0:1.6,highpass=f=500'),
+    ('carcharodontosaurus', 'attack1'): (dino(_CC, 'roar'), 1.18, 'atrim=0:0.55'),
+    ('carcharodontosaurus', 'attack2'): (dino(_CC, 'roar_2'), 1.22, 'atrim=0:0.5'),
+    ('carcharodontosaurus', 'attack3'): (dino(_CC, 'growl'), 1.28, 'atrim=0:0.45'),
+    ('carcharodontosaurus', 'hurt1'): (dino(_CC, 'hurt'), 1.0, 'atrim=0:1.3'),
+    ('carcharodontosaurus', 'hurt2'): (dino(_CC, 'hurt'), _p22(1.12), 'atrim=0:1.1'),
+    ('carcharodontosaurus', 'hurt3'): (dino(_CC, 'living_1'), _p22(1.2), 'atrim=0.4:1.6'),
+    ('carcharodontosaurus', 'death1'): (dino(_CC, 'hurt'), _p22(0.82), 'lowpass=f=2200,aecho=0.8:0.5:90:0.25'),
+    ('carcharodontosaurus', 'death2'): (dino(_CC, 'roar_1'), 0.72, 'lowpass=f=1600,aecho=0.8:0.55:120:0.3'),
+    ('carcharodontosaurus', 'chirp1'): (dino(_CC, 'living_1'), _p22(1.75), 'highpass=f=250'),
+    ('carcharodontosaurus', 'chirp2'): (dino(_CC, 'growl'), 1.8, 'highpass=f=250,atrim=0:0.7'),
+})
+EVENTS.update({
+    'entity.carcharodontosaurus.roar': [f'carcharodontosaurus/roar{i}' for i in range(1, 4)],
+    'entity.carcharodontosaurus.warcry': ['carcharodontosaurus/warcry1', 'carcharodontosaurus/warcry2'],
+    'entity.carcharodontosaurus.ambient': [f'carcharodontosaurus/ambient{i}' for i in range(1, 4)],
+    'entity.carcharodontosaurus.growl': ['carcharodontosaurus/growl1', 'carcharodontosaurus/growl2'],
+    'entity.carcharodontosaurus.threat': [f'carcharodontosaurus/threat{i}' for i in range(1, 4)],
+    'entity.carcharodontosaurus.attack': [f'carcharodontosaurus/attack{i}' for i in range(1, 4)],
+    'entity.carcharodontosaurus.hurt': [f'carcharodontosaurus/hurt{i}' for i in range(1, 4)],
+    'entity.carcharodontosaurus.death': ['carcharodontosaurus/death1', 'carcharodontosaurus/death2'],
+    'entity.carcharodontosaurus.chirp': ['carcharodontosaurus/chirp1', 'carcharodontosaurus/chirp2'],
+})
+NEW_EVENTS.update({
+    'entity.carcharodontosaurus.roar': 128, 'entity.carcharodontosaurus.warcry': 160, 'entity.carcharodontosaurus.ambient': 48,
+    'entity.carcharodontosaurus.growl': 40, 'entity.carcharodontosaurus.threat': 64, 'entity.carcharodontosaurus.attack': 32,
+    'entity.carcharodontosaurus.hurt': 48, 'entity.carcharodontosaurus.death': 80, 'entity.carcharodontosaurus.chirp': 16,
+    'entity.carcharodontosaurus.step': 40,
+})
+
+
+# Achillobator: the library's achillobator folder has attack x2, bark x3, death, fight (one 7.9 s scuffle), hurt x3,
+# living x5 and mate_call. Used whole: ambient (living 1-5), call (barks 1-3), attack (attack 1-2), hurt, death,
+# mate_call. Derived from its own recordings only:
+#  roar   - the two attack screeches and living 2 played lower (0.82-0.86) through a low-pass: a deeper challenge
+#  threat - the hiss: attack 2 and living 3 high-passed (900 Hz), a little lower, with a fast tremolo (a feather rattle)
+#  fight  - the scuffle cut into three bouts (0-2.6 s, 2.6-5.3 s, 5.3-7.9 s) for the dominance fights
+#  chirp  - a hatchling: living 4 and bark 3 played much higher (1.7-1.8)
+#  breath - living 1 and 5 played low (0.62-0.66), low-passed at 700 Hz and softened: a rumbling breath
+LIGHT_STEPS['achillobator'] = 1.3        # the raptor's quick feet under ~350 kg: heavier than the Spinoraptor's patter
+_AC = 'achillobator'
+VOICE.update({
+    **{('achillobator', f'ambient{i}'): (dino(_AC, f'living_{i}'), 1.0, '') for i in range(1, 6)},
+    **{('achillobator', f'call{i}'): (dino(_AC, f'bark_{i}'), 1.0, '') for i in range(1, 4)},
+    ('achillobator', 'attack1'): (dino(_AC, 'attack_1'), 1.0, ''),
+    ('achillobator', 'attack2'): (dino(_AC, 'attack_2'), 1.0, ''),
+    **{('achillobator', f'hurt{i}'): (dino(_AC, f'hurt_{i}'), 1.0, '') for i in range(1, 4)},
+    ('achillobator', 'death1'): (dino(_AC, 'death'), 1.0, ''),
+    ('achillobator', 'mate_call1'): (dino(_AC, 'mate_call'), 1.0, ''),
+    ('achillobator', 'roar1'): (dino(_AC, 'attack_1'), 0.82, 'lowpass=f=5000'),
+    ('achillobator', 'roar2'): (dino(_AC, 'attack_2'), 0.84, 'lowpass=f=5000'),
+    ('achillobator', 'roar3'): (dino(_AC, 'living_2'), 0.86, 'lowpass=f=5000,aecho=0.8:0.5:60:0.2'),
+    ('achillobator', 'threat1'): (dino(_AC, 'attack_2'), 0.95, 'highpass=f=900,tremolo=f=14:d=0.45'),
+    ('achillobator', 'threat2'): (dino(_AC, 'living_3'), 0.94, 'highpass=f=900,tremolo=f=16:d=0.4'),
+    ('achillobator', 'fight1'): (dino(_AC, 'fight'), 1.0, 'atrim=0:2.6,asetpts=PTS-STARTPTS'),
+    ('achillobator', 'fight2'): (dino(_AC, 'fight'), 1.0, 'atrim=2.6:5.3,asetpts=PTS-STARTPTS'),
+    ('achillobator', 'fight3'): (dino(_AC, 'fight'), 1.0, 'atrim=5.3:8.0,asetpts=PTS-STARTPTS'),
+    ('achillobator', 'chirp1'): (dino(_AC, 'living_4'), 1.75, 'highpass=f=250'),
+    ('achillobator', 'chirp2'): (dino(_AC, 'bark_3'), 1.8, 'highpass=f=250'),
+    ('achillobator', 'breath1'): (dino(_AC, 'living_1'), 0.62, 'lowpass=f=700,volume=0.6'),
+    ('achillobator', 'breath2'): (dino(_AC, 'living_5'), 0.66, 'lowpass=f=700,volume=0.6'),
+})
+EVENTS.update({
+    'entity.achillobator.ambient': [f'achillobator/ambient{i}' for i in range(1, 6)],
+    'entity.achillobator.call': ['achillobator/call1', 'achillobator/call2', 'achillobator/call3'],
+    'entity.achillobator.roar': ['achillobator/roar1', 'achillobator/roar2', 'achillobator/roar3'],
+    'entity.achillobator.threat': ['achillobator/threat1', 'achillobator/threat2'],
+    'entity.achillobator.attack': ['achillobator/attack1', 'achillobator/attack2', ('achillobator/attack1', 1.08)],
+    'entity.achillobator.hurt': ['achillobator/hurt1', 'achillobator/hurt2', 'achillobator/hurt3'],
+    'entity.achillobator.death': ['achillobator/death1', ('achillobator/death1', 0.94)],
+    'entity.achillobator.fight': ['achillobator/fight1', 'achillobator/fight2', 'achillobator/fight3'],
+    'entity.achillobator.mate_call': ['achillobator/mate_call1', ('achillobator/mate_call1', 0.96)],
+    'entity.achillobator.chirp': ['achillobator/chirp1', 'achillobator/chirp2'],
+    'entity.achillobator.breath': ['achillobator/breath1', 'achillobator/breath2'],
+})
+NEW_EVENTS.update({
+    'entity.achillobator.ambient': 32, 'entity.achillobator.call': 72, 'entity.achillobator.roar': 96,
+    'entity.achillobator.threat': 40, 'entity.achillobator.attack': 32, 'entity.achillobator.hurt': 40,
+    'entity.achillobator.death': 48, 'entity.achillobator.fight': 48, 'entity.achillobator.mate_call': 96,
+    'entity.achillobator.chirp': 16, 'entity.achillobator.breath': 12,
+    'entity.achillobator.step': 20, 'entity.achillobator.step_run': 24,
+})
+
+# Coelurus: the library's coelurus folder has death x2, hurt x2, living x3 and a threat hiss (none of them shared with
+# another animal). Everything else is derived from those recordings only:
+#  ambient - the three calls (living 1-3), whole
+#  call    - the contact call: living 2 and 1 played a little lower (0.88-0.9), fuller, carrying further
+#  alarm   - the shrill alarm as it bolts: living 3 and the threat played higher (1.3 / 1.25) through a high-pass
+#  threat  - the hiss, whole, and lower (0.9) with a fast tremolo: the rattle of a cornered animal
+#  attack  - the snap: the sharp onsets (the first ~0.35-0.45 s) of the threat, living 1 and hurt 2, played higher
+#  hurt    - the two hurt cries, whole;  death - the two death cries, whole
+#  chirp   - a hatchling: living 1 and 3 played much higher (1.6-1.65)
+#  step    - light, quick footfalls from the shared stomp recordings, played very high (a 15-20 kg runner)
+LIGHT_STEPS['coelurus'] = 1.95
+_CO = 'coelurus'
+VOICE.update({
+    **{('coelurus', f'ambient{i}'): (dino(_CO, f'living_{i}'), 1.0, '') for i in range(1, 4)},
+    ('coelurus', 'call1'): (dino(_CO, 'living_2'), 0.88, ''),
+    ('coelurus', 'call2'): (dino(_CO, 'living_1'), 0.9, ''),
+    ('coelurus', 'alarm1'): (dino(_CO, 'living_3'), 1.3, 'highpass=f=500'),
+    ('coelurus', 'alarm2'): (dino(_CO, 'threat_1'), 1.25, 'highpass=f=500'),
+    ('coelurus', 'threat1'): (dino(_CO, 'threat_1'), 1.0, ''),
+    ('coelurus', 'threat2'): (dino(_CO, 'threat_1'), 0.9, 'tremolo=f=14:d=0.5'),
+    ('coelurus', 'attack1'): (dino(_CO, 'threat_1'), 1.2, 'atrim=0:0.45'),
+    ('coelurus', 'attack2'): (dino(_CO, 'living_1'), 1.3, 'atrim=0:0.35'),
+    ('coelurus', 'attack3'): (dino(_CO, 'hurt_2'), 1.15, 'atrim=0:0.4'),
+    ('coelurus', 'hurt1'): (dino(_CO, 'hurt_1'), 1.0, ''),
+    ('coelurus', 'hurt2'): (dino(_CO, 'hurt_2'), 1.0, ''),
+    ('coelurus', 'death1'): (dino(_CO, 'death_1'), 1.0, ''),
+    ('coelurus', 'death2'): (dino(_CO, 'death_2'), 1.0, ''),
+    ('coelurus', 'chirp1'): (dino(_CO, 'living_1'), 1.6, ''),
+    ('coelurus', 'chirp2'): (dino(_CO, 'living_3'), 1.65, ''),
+})
+EVENTS.update({
+    'entity.coelurus.ambient': [f'coelurus/ambient{i}' for i in range(1, 4)],
+    'entity.coelurus.call': ['coelurus/call1', 'coelurus/call2'],
+    'entity.coelurus.alarm': ['coelurus/alarm1', 'coelurus/alarm2'],
+    'entity.coelurus.threat': ['coelurus/threat1', 'coelurus/threat2', ('coelurus/threat1', 1.08)],
+    'entity.coelurus.attack': [f'coelurus/attack{i}' for i in range(1, 4)],
+    'entity.coelurus.hurt': ['coelurus/hurt1', 'coelurus/hurt2', ('coelurus/hurt1', 1.08)],
+    'entity.coelurus.death': ['coelurus/death1', 'coelurus/death2'],
+    'entity.coelurus.chirp': ['coelurus/chirp1', 'coelurus/chirp2'],
+})
+NEW_EVENTS.update({
+    'entity.coelurus.ambient': 24, 'entity.coelurus.call': 48, 'entity.coelurus.alarm': 32, 'entity.coelurus.threat': 24,
+    'entity.coelurus.attack': 16, 'entity.coelurus.hurt': 24, 'entity.coelurus.death': 32, 'entity.coelurus.chirp': 12,
+    'entity.coelurus.step': 16, 'entity.coelurus.step_run': 16,
+})
+
+# Guanlong: its own recordings only (living 1-4, hurt 1-2, death 1-2); the missing calls are made from them:
+#  call    - living 1 and 4 a little lower with a short echo: the contact call that carries to the family
+#  roar    - living 2 and 3 lower (0.8) and low-passed: the call against an enemy
+#  threat  - the second death cry, lower and slowed, with a fast tremolo (a rattling hiss); living 3 rattled the same way
+#  display - living 4 and 2 pulsed at the head-bob's rate (~1.4 Hz): the crest display's rhythmic call
+#  attack  - the sharp onsets (the first ~half second) of the hurt cry, living 2 and the death cry, played higher
+#  chirp   - a hatchling: living 4 and the first hurt cry much higher (1.7-1.75)
+LIGHT_STEPS['guanlong'] = 1.85            # ~125 kg on long, slim legs: light, quick footfalls
+_GL = 'guanlong'
+VOICE.update({
+    **{('guanlong', f'ambient{i}'): (dino(_GL, f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    ('guanlong', 'call1'): (dino(_GL, 'living_1'), 0.9, 'aecho=0.8:0.5:110:0.25'),
+    ('guanlong', 'call2'): (dino(_GL, 'living_4'), 0.92, 'aecho=0.8:0.5:130:0.22'),
+    ('guanlong', 'roar1'): (dino(_GL, 'living_2'), 0.8, 'lowpass=f=3500'),
+    ('guanlong', 'roar2'): (dino(_GL, 'living_3'), 0.82, 'lowpass=f=3500'),
+    ('guanlong', 'threat1'): (dino(_GL, 'death_2'), 0.85, 'atempo=0.8,tremolo=f=14:d=0.6'),
+    ('guanlong', 'threat2'): (dino(_GL, 'living_3'), 0.95, 'atrim=0:1.6,tremolo=f=16:d=0.55'),
+    ('guanlong', 'display1'): (dino(_GL, 'living_4'), 1.05, 'tremolo=f=1.43:d=0.6'),
+    ('guanlong', 'display2'): (dino(_GL, 'living_2'), 1.1, 'tremolo=f=1.43:d=0.6'),
+    ('guanlong', 'attack1'): (dino(_GL, 'hurt_1'), 1.15, 'atrim=0:0.45'),
+    ('guanlong', 'attack2'): (dino(_GL, 'living_2'), 1.25, 'atrim=0:0.5'),
+    ('guanlong', 'attack3'): (dino(_GL, 'death_1'), 1.3, 'atrim=0:0.4'),
+    ('guanlong', 'hurt1'): (dino(_GL, 'hurt_1'), 1.0, ''),
+    ('guanlong', 'hurt2'): (dino(_GL, 'hurt_2'), 1.0, ''),
+    ('guanlong', 'hurt3'): (dino(_GL, 'death_2'), 1.2, 'atrim=0:0.6'),
+    ('guanlong', 'death1'): (dino(_GL, 'death_1'), 1.0, ''),
+    ('guanlong', 'death2'): (dino(_GL, 'death_2'), 1.0, ''),
+    ('guanlong', 'chirp1'): (dino(_GL, 'living_4'), 1.7, 'atrim=0:1.2'),
+    ('guanlong', 'chirp2'): (dino(_GL, 'hurt_1'), 1.75, ''),
+})
+EVENTS.update({
+    'entity.guanlong.ambient': [f'guanlong/ambient{i}' for i in range(1, 5)],
+    'entity.guanlong.call': ['guanlong/call1', 'guanlong/call2'],
+    'entity.guanlong.roar': ['guanlong/roar1', 'guanlong/roar2'],
+    'entity.guanlong.threat': ['guanlong/threat1', 'guanlong/threat2'],
+    'entity.guanlong.display': ['guanlong/display1', 'guanlong/display2'],
+    'entity.guanlong.attack': [f'guanlong/attack{i}' for i in range(1, 4)],
+    'entity.guanlong.hurt': ['guanlong/hurt1', 'guanlong/hurt2', 'guanlong/hurt3'],
+    'entity.guanlong.death': ['guanlong/death1', 'guanlong/death2'],
+    'entity.guanlong.chirp': ['guanlong/chirp1', 'guanlong/chirp2'],
+})
+NEW_EVENTS.update({
+    'entity.guanlong.ambient': 24, 'entity.guanlong.call': 64, 'entity.guanlong.roar': 48, 'entity.guanlong.threat': 24,
+    'entity.guanlong.display': 32, 'entity.guanlong.attack': 16, 'entity.guanlong.hurt': 24, 'entity.guanlong.death': 32,
+    'entity.guanlong.chirp': 12, 'entity.guanlong.step': 10, 'entity.guanlong.step_run': 14,
+})
+
+# Majungasaurus: the library's nine recordings (breathing, calling, death, hurt, living x3, roar, threat), used whole; its
+# own recordings only for everything it lacks: the bites are the opening snaps of its threat, roar and hurt cries cut short
+# and pitched up; the growl through clenched jaws while it holds on (and the low rumble of the horn display) its idle calls
+# slowed and muffled; a second roar is the roar a little lower. Steps: the shared stomp recordings, a stocky 1-tonne animal.
+HEAVY_STEPS['majungasaurus'] = 1.08
+_MJ = 'majungasaurus'
+VOICE.update({
+    **{(_MJ, f'ambient{i}'): (dino(_MJ, f'living_{i}'), 1.0, '') for i in range(1, 4)},
+    (_MJ, 'roar1'): (dino(_MJ, 'roar'), 1.0, ''),
+    (_MJ, 'roar2'): (dino(_MJ, 'roar'), 0.92, 'lowpass=f=5000'),
+    (_MJ, 'call1'): (dino(_MJ, 'calling'), 1.0, ''),
+    (_MJ, 'threat1'): (dino(_MJ, 'threat'), 1.0, ''),
+    (_MJ, 'attack1'): (dino(_MJ, 'threat'), 1.15, 'atrim=0:0.6'),
+    (_MJ, 'attack2'): (dino(_MJ, 'roar'), 1.2, 'atrim=0:0.55'),
+    (_MJ, 'attack3'): (dino(_MJ, 'hurt'), 1.12, 'atrim=0:0.5'),
+    (_MJ, 'growl1'): (dino(_MJ, 'living_3'), 0.8, 'lowpass=f=1500'),
+    (_MJ, 'growl2'): (dino(_MJ, 'living_1'), 0.84, 'lowpass=f=1500'),
+    (_MJ, 'hurt1'): (dino(_MJ, 'hurt'), 1.0, ''),
+    (_MJ, 'death1'): (dino(_MJ, 'death'), 1.0, ''),
+    (_MJ, 'breath1'): (dino(_MJ, 'breathing'), 1.0, ''),
+})
+EVENTS.update({
+    'entity.majungasaurus.ambient': [f'majungasaurus/ambient{i}' for i in range(1, 4)],
+    'entity.majungasaurus.roar': ['majungasaurus/roar1', 'majungasaurus/roar2'],
+    'entity.majungasaurus.call': [('majungasaurus/call1', 1.0), ('majungasaurus/call1', 0.94)],
+    'entity.majungasaurus.threat': [('majungasaurus/threat1', 1.0), ('majungasaurus/threat1', 1.07)],
+    'entity.majungasaurus.attack': [f'majungasaurus/attack{i}' for i in range(1, 4)],
+    'entity.majungasaurus.growl': ['majungasaurus/growl1', 'majungasaurus/growl2'],
+    'entity.majungasaurus.hurt': [('majungasaurus/hurt1', 1.0), ('majungasaurus/hurt1', 0.93), ('majungasaurus/hurt1', 1.06)],
+    'entity.majungasaurus.death': ['majungasaurus/death1'],
+    'entity.majungasaurus.breath': [('majungasaurus/breath1', 1.0), ('majungasaurus/breath1', 0.92)],
+})
+NEW_EVENTS.update({
+    'entity.majungasaurus.ambient': 40, 'entity.majungasaurus.roar': 96, 'entity.majungasaurus.call': 96,
+    'entity.majungasaurus.threat': 48, 'entity.majungasaurus.attack': 32, 'entity.majungasaurus.growl': 24,
+    'entity.majungasaurus.hurt': 40, 'entity.majungasaurus.death': 56, 'entity.majungasaurus.breath': 12,
+    'entity.majungasaurus.step': 32,
+})
+
+# Segisaurus: the library's segisaurus folder has death x2, hurt x1, living x3 and a threat hiss (none of them shared
+# with another animal; 48 kHz). Everything else is derived from those recordings only:
+#  ambient - the three calls (living 1-3), whole
+#  call    - the contact call: living 2 and 1 played a little lower (0.9 / 0.92), carrying further
+#  alarm   - the shrill alarm: living 3 and the threat played higher (1.28 / 1.22) through a high-pass
+#  threat  - the hiss, whole, and lower (0.88) with a fast tremolo: the rattle of a cornered animal
+#  attack  - the snap: the sharp onsets of the threat (0-0.45 s), living 3 (0-0.4 s) and the hurt cry's peak
+#            (0.25-0.65 s), played higher (1.2-1.3)
+#  hurt    - the hurt cry whole, and higher (1.14) and band-limited: a second, sharper yelp (the library has one)
+#  death   - the two death cries, whole
+#  chirp   - a hatchling: living 1 and 3 played much higher (1.6-1.65)
+#  find    - the dune scout's "found it" chirp: the start of living 2 (0.45-0.95 s, its rising note) played higher (1.25)
+# Footsteps: the block's own step sounds (sand, mostly), very quiet - like the Compsognathus.
+_SG = 'segisaurus'
+VOICE.update({
+    **{('segisaurus', f'ambient{i}'): (dino(_SG, f'living_{i}'), 1.0, '') for i in range(1, 4)},
+    ('segisaurus', 'call1'): (dino(_SG, 'living_2'), 0.9, ''),
+    ('segisaurus', 'call2'): (dino(_SG, 'living_1'), 0.92, ''),
+    ('segisaurus', 'alarm1'): (dino(_SG, 'living_3'), 1.28, 'highpass=f=600'),
+    ('segisaurus', 'alarm2'): (dino(_SG, 'threat_1'), 1.22, 'highpass=f=600'),
+    ('segisaurus', 'threat1'): (dino(_SG, 'threat_1'), 1.0, ''),
+    ('segisaurus', 'threat2'): (dino(_SG, 'threat_1'), 0.88, 'tremolo=f=16:d=0.5'),
+    ('segisaurus', 'attack1'): (dino(_SG, 'threat_1'), 1.2, 'atrim=0:0.45'),
+    ('segisaurus', 'attack2'): (dino(_SG, 'living_3'), 1.3, 'atrim=0:0.4'),
+    ('segisaurus', 'attack3'): (dino(_SG, 'hurt_1'), 1.25, 'atrim=0.25:0.65,asetpts=PTS-STARTPTS'),
+    ('segisaurus', 'hurt1'): (dino(_SG, 'hurt_1'), 1.0, ''),
+    ('segisaurus', 'hurt2'): (dino(_SG, 'hurt_1'), 1.14, 'highpass=f=400,lowpass=f=9000'),
+    ('segisaurus', 'death1'): (dino(_SG, 'death_1'), 1.0, ''),
+    ('segisaurus', 'death2'): (dino(_SG, 'death_2'), 1.0, ''),
+    ('segisaurus', 'chirp1'): (dino(_SG, 'living_1'), 1.6, ''),
+    ('segisaurus', 'chirp2'): (dino(_SG, 'living_3'), 1.65, ''),
+    ('segisaurus', 'find1'): (dino(_SG, 'living_2'), 1.25, 'atrim=0.45:0.95,asetpts=PTS-STARTPTS'),
+})
+EVENTS.update({
+    'entity.segisaurus.ambient': [f'segisaurus/ambient{i}' for i in range(1, 4)],
+    'entity.segisaurus.call': ['segisaurus/call1', 'segisaurus/call2'],
+    'entity.segisaurus.alarm': ['segisaurus/alarm1', 'segisaurus/alarm2'],
+    'entity.segisaurus.threat': ['segisaurus/threat1', 'segisaurus/threat2', ('segisaurus/threat1', 1.08)],
+    'entity.segisaurus.attack': [f'segisaurus/attack{i}' for i in range(1, 4)],
+    'entity.segisaurus.hurt': ['segisaurus/hurt1', 'segisaurus/hurt2', ('segisaurus/hurt1', 1.07)],
+    'entity.segisaurus.death': ['segisaurus/death1', 'segisaurus/death2'],
+    'entity.segisaurus.chirp': ['segisaurus/chirp1', 'segisaurus/chirp2'],
+    'entity.segisaurus.find': ['segisaurus/find1', ('segisaurus/find1', 1.1)],
+})
+NEW_EVENTS.update({
+    'entity.segisaurus.ambient': 16, 'entity.segisaurus.call': 32, 'entity.segisaurus.alarm': 32, 'entity.segisaurus.threat': 16,
+    'entity.segisaurus.attack': 16, 'entity.segisaurus.hurt': 16, 'entity.segisaurus.death': 16, 'entity.segisaurus.chirp': 12,
+    'entity.segisaurus.find': 16,
+})
+
+# Chilesaurus: the library's chilesaurus folder has only death, hurt and living x3 (none shared with another animal);
+# its call, alarm, threat, swipe grunt and the chick's chirp are all derived from those five recordings:
+#  ambient - the three calls (living 1-3), whole
+#  call    - the herd's contact call: living 2 and 1 a little lower (0.88 / 0.92) and low-passed - fuller, carrying
+#  alarm   - the bark as the herd bolts: the onsets of living 3 and the hurt cry played higher through a high-pass
+#  threat  - the bluff's hiss: living 1 lower (0.8) with a fast tremolo (a rattle), and the death cry's first second
+#            lower (0.85), high-passed and rattled - the "meat-eater" voice it puts on
+#  attack  - the swipe grunt: the sharp onsets (~0.35-0.4 s) of the hurt cry and living 2
+#  hurt    - the hurt cry, whole (and pitched up a little in sounds.json);  death - the death cry, whole
+#  chirp   - a chick: living 1 and 3 played much higher (1.6 / 1.7)
+#  step    - footfalls of a ~150 kg biped from the shared stomp recordings (between the Gallimimus and the Herrerasaurus)
+LIGHT_STEPS['chilesaurus'] = 1.52
+_CH = 'chilesaurus'
+VOICE.update({
+    **{('chilesaurus', f'ambient{i}'): (dino(_CH, f'living_{i}'), 1.0, '') for i in range(1, 4)},
+    ('chilesaurus', 'call1'): (dino(_CH, 'living_2'), 0.88, 'lowpass=f=3200'),
+    ('chilesaurus', 'call2'): (dino(_CH, 'living_1'), 0.92, 'lowpass=f=3200'),
+    ('chilesaurus', 'alarm1'): (dino(_CH, 'living_3'), 1.25, 'highpass=f=450,atrim=0:0.9'),
+    ('chilesaurus', 'alarm2'): (dino(_CH, 'hurt_1'), 1.2, 'highpass=f=450'),
+    ('chilesaurus', 'threat1'): (dino(_CH, 'living_1'), 0.8, 'tremolo=f=13:d=0.5'),
+    ('chilesaurus', 'threat2'): (dino(_CH, 'death_1'), 0.85, 'highpass=f=180,atrim=0:1.1,tremolo=f=11:d=0.45'),
+    ('chilesaurus', 'attack1'): (dino(_CH, 'hurt_1'), 0.95, 'atrim=0:0.35'),
+    ('chilesaurus', 'attack2'): (dino(_CH, 'living_2'), 1.1, 'atrim=0:0.4'),
+    ('chilesaurus', 'hurt1'): (dino(_CH, 'hurt_1'), 1.0, ''),
+    ('chilesaurus', 'death1'): (dino(_CH, 'death_1'), 1.0, ''),
+    ('chilesaurus', 'chirp1'): (dino(_CH, 'living_1'), 1.6, ''),
+    ('chilesaurus', 'chirp2'): (dino(_CH, 'living_3'), 1.7, ''),
+})
+EVENTS.update({
+    'entity.chilesaurus.ambient': [f'chilesaurus/ambient{i}' for i in range(1, 4)],
+    'entity.chilesaurus.call': ['chilesaurus/call1', 'chilesaurus/call2'],
+    'entity.chilesaurus.alarm': ['chilesaurus/alarm1', 'chilesaurus/alarm2'],
+    'entity.chilesaurus.threat': ['chilesaurus/threat1', 'chilesaurus/threat2', ('chilesaurus/threat1', 1.08)],
+    'entity.chilesaurus.attack': ['chilesaurus/attack1', 'chilesaurus/attack2'],
+    'entity.chilesaurus.hurt': ['chilesaurus/hurt1', ('chilesaurus/hurt1', 1.1), ('chilesaurus/hurt1', 0.92)],
+    'entity.chilesaurus.death': ['chilesaurus/death1', ('chilesaurus/death1', 1.06)],
+    'entity.chilesaurus.chirp': ['chilesaurus/chirp1', 'chilesaurus/chirp2'],
+})
+NEW_EVENTS.update({
+    'entity.chilesaurus.ambient': 24, 'entity.chilesaurus.call': 48, 'entity.chilesaurus.alarm': 40, 'entity.chilesaurus.threat': 24,
+    'entity.chilesaurus.attack': 16, 'entity.chilesaurus.hurt': 24, 'entity.chilesaurus.death': 32, 'entity.chilesaurus.chirp': 12,
+    'entity.chilesaurus.step': 16, 'entity.chilesaurus.step_run': 16,
+})
+
+# Maiasaura: the library's maiasaura folder has calling, death x3, hurt x2, living x4 and a threat call (none of them
+# shared with another animal). Everything else is derived from those recordings only:
+#  ambient - the four calls (living 1-4), whole
+#  call    - the herd's contact call: calling played a little lower (0.92) and living 2 lower still (0.88), softened
+#            (low-pass): fuller, carrying further
+#  alarm   - the far-carrying alarm: calling, whole; and a shorter honk on the run: calling played higher (1.1)
+#  threat  - mobbing an egg thief: the threat call, whole, and lower (0.9) with a fast tremolo - the colony's honking
+#  attack  - the strike: the sharp onsets (the first ~0.5-0.6 s) of hurt 2 and the threat, played higher
+#  hurt    - the two hurt cries, whole, and hurt 1 a little higher;  death - the three death cries, whole
+#  calf    - a calf's squeak: living 3 and 4 played much higher (1.5-1.55), thinned (high-pass)
+#  beg     - a nestling begging to be fed: living 1 and 2 played higher still (1.7-1.75), with a quick tremolo (the
+#            wavering cheep of a hungry chick)
+#  feed    - an adult bringing food to the nest: living 4 and 2 played low (0.8 / 0.76) and muffled (low-pass) - the soft,
+#            low grunt it gives as it lowers its head to the nestling
+#  step    - the shared stomp recordings at a mid-sized duck-bill's pitch (1.05)
+HEAVY_STEPS['maiasaura'] = 1.05
+_MA = 'maiasaura'
+VOICE.update({
+    **{('maiasaura', f'ambient{i}'): (dino(_MA, f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    ('maiasaura', 'call1'): (dino(_MA, 'calling'), 0.92, 'lowpass=f=2600'),
+    ('maiasaura', 'call2'): (dino(_MA, 'living_2'), 0.88, 'lowpass=f=2400'),
+    ('maiasaura', 'alarm1'): (dino(_MA, 'calling'), 1.0, ''),
+    ('maiasaura', 'alarm2'): (dino(_MA, 'calling'), 1.1, 'highpass=f=120'),
+    ('maiasaura', 'threat1'): (dino(_MA, 'threat'), 1.0, ''),
+    ('maiasaura', 'threat2'): (dino(_MA, 'threat'), 0.9, 'tremolo=f=11:d=0.45'),
+    ('maiasaura', 'attack1'): (dino(_MA, 'hurt_2'), 1.12, 'atrim=0:0.6'),
+    ('maiasaura', 'attack2'): (dino(_MA, 'threat'), 1.15, 'atrim=0:0.5'),
+    ('maiasaura', 'hurt1'): (dino(_MA, 'hurt_1'), 1.0, ''),
+    ('maiasaura', 'hurt2'): (dino(_MA, 'hurt_2'), 1.0, ''),
+    ('maiasaura', 'hurt3'): (dino(_MA, 'hurt_1'), 1.08, ''),
+    **{('maiasaura', f'death{i}'): (dino(_MA, f'death_{i}'), 1.0, '') for i in (1, 2, 3)},
+    ('maiasaura', 'calf1'): (dino(_MA, 'living_3'), 1.5, 'highpass=f=200'),
+    ('maiasaura', 'calf2'): (dino(_MA, 'living_4'), 1.55, 'highpass=f=200'),
+    ('maiasaura', 'beg1'): (dino(_MA, 'living_1'), 1.7, 'highpass=f=260,tremolo=f=9:d=0.35'),
+    ('maiasaura', 'beg2'): (dino(_MA, 'living_2'), 1.75, 'highpass=f=260,tremolo=f=8:d=0.35'),
+    ('maiasaura', 'feed1'): (dino(_MA, 'living_4'), 0.8, 'lowpass=f=900'),
+    ('maiasaura', 'feed2'): (dino(_MA, 'living_2'), 0.76, 'lowpass=f=800'),
+})
+EVENTS.update({
+    'entity.maiasaura.ambient': [f'maiasaura/ambient{i}' for i in range(1, 5)],
+    'entity.maiasaura.call': ['maiasaura/call1', 'maiasaura/call2', ('maiasaura/call1', 0.95)],
+    'entity.maiasaura.alarm': ['maiasaura/alarm1', 'maiasaura/alarm2'],
+    'entity.maiasaura.threat': ['maiasaura/threat1', 'maiasaura/threat2', ('maiasaura/threat1', 1.06)],
+    'entity.maiasaura.attack': ['maiasaura/attack1', 'maiasaura/attack2'],
+    'entity.maiasaura.hurt': [f'maiasaura/hurt{i}' for i in range(1, 4)],
+    'entity.maiasaura.death': ['maiasaura/death1', 'maiasaura/death2', 'maiasaura/death3'],
+    'entity.maiasaura.calf': ['maiasaura/calf1', 'maiasaura/calf2'],
+    'entity.maiasaura.beg': ['maiasaura/beg1', 'maiasaura/beg2'],
+    'entity.maiasaura.feed': ['maiasaura/feed1', 'maiasaura/feed2'],
+})
+NEW_EVENTS.update({
+    'entity.maiasaura.ambient': 32, 'entity.maiasaura.call': 128, 'entity.maiasaura.alarm': 192, 'entity.maiasaura.threat': 64,
+    'entity.maiasaura.attack': 32, 'entity.maiasaura.hurt': 40, 'entity.maiasaura.death': 56, 'entity.maiasaura.calf': 16,
+    'entity.maiasaura.beg': 16, 'entity.maiasaura.feed': 16, 'entity.maiasaura.step': 32,
+})
+
+# Arsinoitherium: the library's arsinoitherium folder has death, hurt x2, living x7 and threat (48 kHz). threat_1 is the
+# same recording as living_6 (re-encoded), so living 6 is not used again in the ambient set; hurt_1 and hurt_2 are
+# byte-identical to the Elasmotherium's hurt_1 / hurt_2 - here they are played lower and darker (a low-pass and a boost
+# round 180 Hz: a deeper, heavier body) so the two animals don't sound alike. Everything else is derived from its own
+# recordings only:
+#  ambient - living 1, 2, 3, 4, 5 and 7, whole
+#  bellow  - the territorial bellow (ROAR): living 1, the threat and living 3 played much lower (0.78 / 0.8 / 0.76) with
+#            a short, hollow double echo and a low-pass - the resonant, far-carrying call (the hollow horns as resonating
+#            chambers is a speculation: Andrews 1906's open question, the BBC's "loud mating calls")
+#  threat  - the warning: the threat, whole; lower (0.92) with a slow tremolo (the rumbling snort); living 4 lower (0.9)
+#  attack  - the horn butt and the shove: the sharp onsets (~0.45-0.5 s) of living 4 and the threat, a little higher
+#  mate    - the courting call: living 3 and living 7 a little lower (0.94 / 0.92) with a slow vibrato, softened
+#  hurt    - hurt 1 and 2 lower and darker (see above), and hurt 1 lower still
+#  death   - the death cry, whole
+#  calf    - a calf's bleat: living 2 and living 5 played much higher (1.55 / 1.6), thinned (high-pass)
+#  step    - the shared stomp recordings at a heavy, rhino-sized pitch (0.98)
+HEAVY_STEPS['arsinoitherium'] = 0.98
+_AR = 'arsinoitherium'
+_AR_HURT = 'lowpass=f=3200,equalizer=f=180:t=q:w=1:g=5'
+_AR_BELLOW = 'aecho=0.8:0.75:38|71:0.32|0.2,lowpass=f=1900'
+VOICE.update({
+    **{('arsinoitherium', f'ambient{i}'): (dino(_AR, f'living_{n}'), 1.0, '') for i, n in enumerate((1, 2, 3, 4, 5, 7), 1)},
+    ('arsinoitherium', 'bellow1'): (dino(_AR, 'living_1'), 0.78, _AR_BELLOW),
+    ('arsinoitherium', 'bellow2'): (dino(_AR, 'threat_1'), 0.8, _AR_BELLOW),
+    ('arsinoitherium', 'bellow3'): (dino(_AR, 'living_3'), 0.76, _AR_BELLOW),
+    ('arsinoitherium', 'threat1'): (dino(_AR, 'threat_1'), 1.0, ''),
+    ('arsinoitherium', 'threat2'): (dino(_AR, 'threat_1'), 0.92, 'tremolo=f=6.5:d=0.35'),
+    ('arsinoitherium', 'threat3'): (dino(_AR, 'living_4'), 0.9, ''),
+    ('arsinoitherium', 'attack1'): (dino(_AR, 'living_4'), 1.08, 'atrim=0:0.45'),
+    ('arsinoitherium', 'attack2'): (dino(_AR, 'threat_1'), 1.1, 'atrim=0:0.5'),
+    ('arsinoitherium', 'mate1'): (dino(_AR, 'living_3'), 0.94, 'vibrato=f=5:d=0.25,lowpass=f=3000'),
+    ('arsinoitherium', 'mate2'): (dino(_AR, 'living_7'), 0.92, 'vibrato=f=4.5:d=0.25,lowpass=f=2800'),
+    ('arsinoitherium', 'hurt1'): (dino(_AR, 'hurt_1'), 0.9, _AR_HURT),
+    ('arsinoitherium', 'hurt2'): (dino(_AR, 'hurt_2'), 0.88, _AR_HURT),
+    ('arsinoitherium', 'hurt3'): (dino(_AR, 'hurt_1'), 0.82, _AR_HURT),
+    ('arsinoitherium', 'death1'): (dino(_AR, 'death_1'), 1.0, ''),
+    ('arsinoitherium', 'calf1'): (dino(_AR, 'living_2'), 1.55, 'highpass=f=200'),
+    ('arsinoitherium', 'calf2'): (dino(_AR, 'living_5'), 1.6, 'highpass=f=200'),
+})
+EVENTS.update({
+    'entity.arsinoitherium.ambient': [f'arsinoitherium/ambient{i}' for i in range(1, 7)],
+    'entity.arsinoitherium.bellow': ['arsinoitherium/bellow1', 'arsinoitherium/bellow2', 'arsinoitherium/bellow3'],
+    'entity.arsinoitherium.threat': ['arsinoitherium/threat1', 'arsinoitherium/threat2', 'arsinoitherium/threat3'],
+    'entity.arsinoitherium.attack': ['arsinoitherium/attack1', 'arsinoitherium/attack2'],
+    'entity.arsinoitherium.hurt': ['arsinoitherium/hurt1', 'arsinoitherium/hurt2', 'arsinoitherium/hurt3'],
+    'entity.arsinoitherium.death': ['arsinoitherium/death1', ('arsinoitherium/death1', 0.94)],
+    'entity.arsinoitherium.calf': ['arsinoitherium/calf1', 'arsinoitherium/calf2'],
+    'entity.arsinoitherium.mate': ['arsinoitherium/mate1', 'arsinoitherium/mate2'],
+})
+NEW_EVENTS.update({
+    'entity.arsinoitherium.ambient': 32, 'entity.arsinoitherium.bellow': 128, 'entity.arsinoitherium.threat': 40,
+    'entity.arsinoitherium.attack': 32, 'entity.arsinoitherium.hurt': 40, 'entity.arsinoitherium.death': 56,
+    'entity.arsinoitherium.calf': 16, 'entity.arsinoitherium.mate': 64, 'entity.arsinoitherium.step': 32,
+})
+
+# Chasmosaurus: the library's chasmosaurus folder has death, hurt x3, living x5 and threat (44.1 kHz; none of them
+# shared with another animal). Everything else is derived from those recordings only:
+#  ambient - the five living calls, whole
+#  bellow  - the herd call / the alarm (ROAR): the threat played lower (0.88) and living 4 lower still (0.84), both
+#            softened (low-pass): a fuller, far-carrying bellow
+#  threat  - the frill display's warning: the threat, whole, and lower (0.94) with a slow tremolo - the rumbling snort
+#  attack  - the horn thrust / the beak bite: the sharp onsets (~0.4-0.5 s) of hurt 2 and the threat, played higher
+#  mate    - the courting male's call: living 3 and living 1 played a little lower (0.93 / 0.9) with a slow vibrato,
+#            softened - a crooning, wavering moan
+#  hurt    - the three hurt cries, whole;  death - the death cry, whole
+#  calf    - a calf's bleat: living 2 and living 5 played much higher (1.6 / 1.65), thinned (high-pass)
+#  step    - the shared stomp recordings at a mid-sized ceratopsian's pitch (1.04)
+HEAVY_STEPS['chasmosaurus'] = 1.04
+_CH = 'chasmosaurus'
+VOICE.update({
+    **{('chasmosaurus', f'ambient{i}'): (dino(_CH, f'living_{i}'), 1.0, '') for i in range(1, 6)},
+    ('chasmosaurus', 'bellow1'): (dino(_CH, 'threat'), 0.88, 'lowpass=f=2600'),
+    ('chasmosaurus', 'bellow2'): (dino(_CH, 'living_4'), 0.84, 'lowpass=f=2400'),
+    ('chasmosaurus', 'threat1'): (dino(_CH, 'threat'), 1.0, ''),
+    ('chasmosaurus', 'threat2'): (dino(_CH, 'threat'), 0.94, 'tremolo=f=7:d=0.35'),
+    ('chasmosaurus', 'attack1'): (dino(_CH, 'hurt_2'), 1.12, 'atrim=0:0.45'),
+    ('chasmosaurus', 'attack2'): (dino(_CH, 'threat'), 1.15, 'atrim=0:0.5'),
+    ('chasmosaurus', 'mate1'): (dino(_CH, 'living_3'), 0.93, 'vibrato=f=5:d=0.25,lowpass=f=3000'),
+    ('chasmosaurus', 'mate2'): (dino(_CH, 'living_1'), 0.9, 'vibrato=f=4.5:d=0.25,lowpass=f=2800'),
+    **{('chasmosaurus', f'hurt{i}'): (dino(_CH, f'hurt_{i}'), 1.0, '') for i in (1, 2, 3)},
+    ('chasmosaurus', 'death1'): (dino(_CH, 'death'), 1.0, ''),
+    ('chasmosaurus', 'calf1'): (dino(_CH, 'living_2'), 1.6, 'highpass=f=200'),
+    ('chasmosaurus', 'calf2'): (dino(_CH, 'living_5'), 1.65, 'highpass=f=200'),
+})
+EVENTS.update({
+    'entity.chasmosaurus.ambient': [f'chasmosaurus/ambient{i}' for i in range(1, 6)],
+    'entity.chasmosaurus.bellow': ['chasmosaurus/bellow1', 'chasmosaurus/bellow2'],
+    'entity.chasmosaurus.threat': ['chasmosaurus/threat1', 'chasmosaurus/threat2', ('chasmosaurus/threat1', 1.06)],
+    'entity.chasmosaurus.attack': ['chasmosaurus/attack1', 'chasmosaurus/attack2'],
+    'entity.chasmosaurus.hurt': [f'chasmosaurus/hurt{i}' for i in range(1, 4)],
+    'entity.chasmosaurus.death': ['chasmosaurus/death1', ('chasmosaurus/death1', 0.94)],
+    'entity.chasmosaurus.calf': ['chasmosaurus/calf1', 'chasmosaurus/calf2'],
+    'entity.chasmosaurus.mate': ['chasmosaurus/mate1', 'chasmosaurus/mate2'],
+})
+NEW_EVENTS.update({
+    'entity.chasmosaurus.ambient': 32, 'entity.chasmosaurus.bellow': 96, 'entity.chasmosaurus.threat': 40,
+    'entity.chasmosaurus.attack': 32, 'entity.chasmosaurus.hurt': 40, 'entity.chasmosaurus.death': 56, 'entity.chasmosaurus.calf': 16,
+    'entity.chasmosaurus.mate': 64, 'entity.chasmosaurus.step': 32,
+})
+
+# Megatherium: the library's megatherium folder has death, hurt x2, living x5 and threat x2 (48 kHz; none of them shared
+# with another animal). Everything else is derived from those recordings only:
+#  ambient - the five living calls, whole
+#  bellow  - the rearing roar (ROAR): threat 2 and threat 1 played lower (0.9 / 0.86), softened (low-pass) - a deep,
+#            far-carrying bellow from up on the tripod
+#  threat  - the warning (the display, facing a hunter): threat 1 whole, and threat 2 a little lower with a slow tremolo
+#            - a huffing growl
+#  attack  - the grunt of a claw blow: the sharp onsets (~0.5 s) of hurt 1 and threat 1, played higher
+#  sniff   - nosing the air for a kill: living 4 and living 2 played higher (1.3 / 1.25), thinned (high-pass) and cut
+#            short, the second with a fast flutter - a snuffling
+#  hurt    - the two hurt cries, whole;  death - the death cry, whole
+#  calf    - a calf's bleat: living 2, living 4 and living 3 played much higher (1.6 / 1.55 / 1.5), thinned (high-pass)
+#  step    - the shared stomp recordings at a 4-tonne animal's pitch (0.86: heavy, between the Carcharodontosaurus and the
+#            Allosaurus)
+HEAVY_STEPS['megatherium'] = 0.86
+_MG = 'megatherium'
+VOICE.update({
+    **{('megatherium', f'ambient{i}'): (dino(_MG, f'living_{i}'), 1.0, '') for i in range(1, 6)},
+    ('megatherium', 'bellow1'): (dino(_MG, 'threat_2'), 0.9, 'lowpass=f=2400'),
+    ('megatherium', 'bellow2'): (dino(_MG, 'threat_1'), 0.86, 'lowpass=f=2600'),
+    ('megatherium', 'threat1'): (dino(_MG, 'threat_1'), 1.0, ''),
+    ('megatherium', 'threat2'): (dino(_MG, 'threat_2'), 0.95, 'tremolo=f=6:d=0.3'),
+    ('megatherium', 'attack1'): (dino(_MG, 'hurt_1'), 1.1, 'atrim=0:0.5'),
+    ('megatherium', 'attack2'): (dino(_MG, 'threat_1'), 1.12, 'atrim=0:0.55'),
+    ('megatherium', 'sniff1'): (dino(_MG, 'living_4'), 1.3, 'highpass=f=300,atrim=0:0.45'),
+    ('megatherium', 'sniff2'): (dino(_MG, 'living_2'), 1.25, 'highpass=f=250,atrim=0:0.5,tremolo=f=12:d=0.5'),
+    **{('megatherium', f'hurt{i}'): (dino(_MG, f'hurt_{i}'), 1.0, '') for i in (1, 2)},
+    ('megatherium', 'death1'): (dino(_MG, 'death'), 1.0, ''),
+    ('megatherium', 'calf1'): (dino(_MG, 'living_2'), 1.6, 'highpass=f=200'),
+    ('megatherium', 'calf2'): (dino(_MG, 'living_4'), 1.55, 'highpass=f=200'),
+    ('megatherium', 'calf3'): (dino(_MG, 'living_3'), 1.5, 'highpass=f=200'),
+})
+EVENTS.update({
+    'entity.megatherium.ambient': [f'megatherium/ambient{i}' for i in range(1, 6)],
+    'entity.megatherium.bellow': ['megatherium/bellow1', 'megatherium/bellow2'],
+    'entity.megatherium.threat': ['megatherium/threat1', 'megatherium/threat2', ('megatherium/threat1', 0.94)],
+    'entity.megatherium.attack': ['megatherium/attack1', 'megatherium/attack2'],
+    'entity.megatherium.sniff': ['megatherium/sniff1', 'megatherium/sniff2'],
+    'entity.megatherium.hurt': ['megatherium/hurt1', 'megatherium/hurt2', ('megatherium/hurt1', 0.92)],
+    'entity.megatherium.death': ['megatherium/death1', ('megatherium/death1', 0.94)],
+    'entity.megatherium.calf': ['megatherium/calf1', 'megatherium/calf2', 'megatherium/calf3'],
+})
+NEW_EVENTS.update({
+    'entity.megatherium.ambient': 32, 'entity.megatherium.bellow': 96, 'entity.megatherium.threat': 48,
+    'entity.megatherium.attack': 32, 'entity.megatherium.sniff': 16, 'entity.megatherium.hurt': 40, 'entity.megatherium.death': 56,
+    'entity.megatherium.calf': 16, 'entity.megatherium.step': 32,
+})
+
+# Troodon: the library's troodon folder has calling, death, hurt x3, living x3, mate_call and threat (48 kHz; none of them
+# shared with another animal). Everything else is derived from those recordings only:
+#  ambient   - the three living calls, whole
+#  call      - the calling recording, whole, and a little deeper (0.92)
+#  mate_call - the mate call, whole (courtship, the clutch; a tamed one's first call to its new owner)
+#  alarm     - the calling recording and living 3 played higher (1.3 / 1.25) through a high-pass: the shriek as it bolts
+#  threat    - the threat hiss, whole, and lower (0.9) with a fast tremolo: the rattling hiss over the clutch / in the light
+#  attack    - the snap: the sharp onsets (~0.3-0.4 s) of the threat, living 1 and hurt 1, played higher
+#  click     - the night hunters' soft contact clicks (Jurassic Park: The Game's dolphin-like clicks): the first ~0.1 s of
+#              living 2 and living 1, played much higher (1.8 / 1.9), band-passed
+#  hurt      - the three hurt cries, whole;  death - the death cry, whole, and lower (0.9) through a low-pass
+#  chirp     - a hatchling: living 1 and 2 played much higher (1.55 / 1.6)
+#  step      - light footfalls from the shared stomp recordings (a 50 kg runner: heavier than the Coelurus')
+LIGHT_STEPS['troodon'] = 1.75
+_TR = 'troodon'
+VOICE.update({
+    **{('troodon', f'ambient{i}'): (dino(_TR, f'living_{i}'), 1.0, '') for i in range(1, 4)},
+    ('troodon', 'call1'): (dino(_TR, 'calling'), 1.0, ''),
+    ('troodon', 'call2'): (dino(_TR, 'calling'), 0.92, ''),
+    ('troodon', 'mate_call1'): (dino(_TR, 'mate_call'), 1.0, ''),
+    ('troodon', 'alarm1'): (dino(_TR, 'calling'), 1.3, 'highpass=f=600'),
+    ('troodon', 'alarm2'): (dino(_TR, 'living_3'), 1.25, 'highpass=f=600,atrim=0:1.4'),
+    ('troodon', 'threat1'): (dino(_TR, 'threat'), 1.0, ''),
+    ('troodon', 'threat2'): (dino(_TR, 'threat'), 0.9, 'tremolo=f=14:d=0.5'),
+    ('troodon', 'attack1'): (dino(_TR, 'threat'), 1.2, 'atrim=0:0.4'),
+    ('troodon', 'attack2'): (dino(_TR, 'living_1'), 1.25, 'atrim=0:0.35'),
+    ('troodon', 'attack3'): (dino(_TR, 'hurt_1'), 1.15, 'atrim=0:0.35'),
+    ('troodon', 'click1'): (dino(_TR, 'living_2'), 1.8, 'atrim=0:0.11,bandpass=f=3500:width_type=o:w=1.2'),
+    ('troodon', 'click2'): (dino(_TR, 'living_1'), 1.9, 'atrim=0:0.1,bandpass=f=3800:width_type=o:w=1.2'),
+    ('troodon', 'hurt1'): (dino(_TR, 'hurt_1'), 1.0, ''),
+    ('troodon', 'hurt2'): (dino(_TR, 'hurt_2'), 1.0, ''),
+    ('troodon', 'hurt3'): (dino(_TR, 'hurt_3'), 1.0, ''),
+    ('troodon', 'death1'): (dino(_TR, 'death'), 1.0, ''),
+    ('troodon', 'death2'): (dino(_TR, 'death'), 0.9, 'lowpass=f=5000'),
+    ('troodon', 'chirp1'): (dino(_TR, 'living_1'), 1.55, ''),
+    ('troodon', 'chirp2'): (dino(_TR, 'living_2'), 1.6, ''),
+})
+EVENTS.update({
+    'entity.troodon.ambient': [f'troodon/ambient{i}' for i in range(1, 4)],
+    'entity.troodon.call': ['troodon/call1', 'troodon/call2'],
+    'entity.troodon.mate_call': ['troodon/mate_call1', ('troodon/mate_call1', 0.94)],
+    'entity.troodon.alarm': ['troodon/alarm1', 'troodon/alarm2'],
+    'entity.troodon.threat': ['troodon/threat1', 'troodon/threat2', ('troodon/threat1', 1.08)],
+    'entity.troodon.attack': [f'troodon/attack{i}' for i in range(1, 4)],
+    'entity.troodon.click': ['troodon/click1', 'troodon/click2', ('troodon/click1', 1.1)],
+    'entity.troodon.hurt': [f'troodon/hurt{i}' for i in range(1, 4)],
+    'entity.troodon.death': ['troodon/death1', 'troodon/death2'],
+    'entity.troodon.chirp': ['troodon/chirp1', 'troodon/chirp2'],
+})
+NEW_EVENTS.update({
+    'entity.troodon.ambient': 24, 'entity.troodon.call': 48, 'entity.troodon.mate_call': 40, 'entity.troodon.alarm': 32,
+    'entity.troodon.threat': 24, 'entity.troodon.attack': 16, 'entity.troodon.click': 12, 'entity.troodon.hurt': 24,
+    'entity.troodon.death': 32, 'entity.troodon.chirp': 12, 'entity.troodon.step': 16, 'entity.troodon.step_run': 16,
+})
+
+# Othnielia: the library's othnielia folder has only death, hurt and living x2 (none of them shared with another
+# animal). Everything else is derived from those four recordings only:
+#  ambient - the two calls (living 1-2), whole, and each once more a little higher / lower
+#  call    - the contact call: living 1 and 2 played lower (0.9 / 0.88), fuller, carrying further
+#  alarm   - the sentinel's shrill alarm: living 2 and 1 played higher (1.3 / 1.25) through a high-pass, and the warning
+#            trill - living 2 higher still with two quick repeats (aecho) so it chatters
+#  threat  - the cornered hiss: the hurt cry lower (0.85) with a fast tremolo, and living 1 lower with a slower one
+#  attack  - the kick's squeak: the sharp onsets (the first ~0.3-0.35 s) of the hurt cry and living 2, played higher
+#  hurt    - the hurt cry, whole (and higher as a second file);  death - the death cry, whole, and a little lower
+#  chirp   - a hatchling: living 1 and 2 played much higher (1.6 / 1.65)
+#  (footsteps: the step sound of the block it runs on, like the Hypsilophodon's)
+_OT = 'othnielia'
+VOICE.update({
+    ('othnielia', 'ambient1'): (dino(_OT, 'living_1'), 1.0, ''),
+    ('othnielia', 'ambient2'): (dino(_OT, 'living_2'), 1.0, ''),
+    ('othnielia', 'ambient3'): (dino(_OT, 'living_1'), 1.08, 'highpass=f=180'),
+    ('othnielia', 'ambient4'): (dino(_OT, 'living_2'), 0.94, ''),
+    ('othnielia', 'call1'): (dino(_OT, 'living_1'), 0.9, ''),
+    ('othnielia', 'call2'): (dino(_OT, 'living_2'), 0.88, ''),
+    ('othnielia', 'alarm1'): (dino(_OT, 'living_2'), 1.3, 'highpass=f=600'),
+    ('othnielia', 'alarm2'): (dino(_OT, 'living_1'), 1.25, 'highpass=f=500'),
+    ('othnielia', 'alarm3'): (dino(_OT, 'living_2'), 1.4, 'highpass=f=650,aecho=0.8:0.85:110|220:0.6|0.4'),
+    ('othnielia', 'threat1'): (dino(_OT, 'hurt_1'), 0.85, 'tremolo=f=14:d=0.5'),
+    ('othnielia', 'threat2'): (dino(_OT, 'living_1'), 0.8, 'tremolo=f=9:d=0.4'),
+    ('othnielia', 'attack1'): (dino(_OT, 'hurt_1'), 1.2, 'atrim=0:0.35'),
+    ('othnielia', 'attack2'): (dino(_OT, 'living_2'), 1.15, 'atrim=0:0.3'),
+    ('othnielia', 'hurt1'): (dino(_OT, 'hurt_1'), 1.0, ''),
+    ('othnielia', 'hurt2'): (dino(_OT, 'hurt_1'), 1.1, ''),
+    ('othnielia', 'death1'): (dino(_OT, 'death_1'), 1.0, ''),
+    ('othnielia', 'death2'): (dino(_OT, 'death_1'), 0.92, ''),
+    ('othnielia', 'chirp1'): (dino(_OT, 'living_1'), 1.6, ''),
+    ('othnielia', 'chirp2'): (dino(_OT, 'living_2'), 1.65, ''),
+})
+EVENTS.update({
+    'entity.othnielia.ambient': [f'othnielia/ambient{i}' for i in range(1, 5)],
+    'entity.othnielia.call': ['othnielia/call1', 'othnielia/call2'],
+    'entity.othnielia.alarm': ['othnielia/alarm1', 'othnielia/alarm2', 'othnielia/alarm3'],
+    'entity.othnielia.threat': ['othnielia/threat1', 'othnielia/threat2'],
+    'entity.othnielia.attack': ['othnielia/attack1', 'othnielia/attack2'],
+    'entity.othnielia.hurt': ['othnielia/hurt1', 'othnielia/hurt2', ('othnielia/hurt1', 1.06)],
+    'entity.othnielia.death': ['othnielia/death1', 'othnielia/death2'],
+    'entity.othnielia.chirp': ['othnielia/chirp1', 'othnielia/chirp2'],
+})
+NEW_EVENTS.update({
+    'entity.othnielia.ambient': 16, 'entity.othnielia.call': 32, 'entity.othnielia.alarm': 48, 'entity.othnielia.threat': 16,
+    'entity.othnielia.attack': 16, 'entity.othnielia.hurt': 16, 'entity.othnielia.death': 16, 'entity.othnielia.chirp': 12,
+})
+
+# Ornithomimus: the library's ornithomimus folder has death x1, hurt x3 and living x4 (none of them shared with another
+# animal - checked by checksum). Everything else is derived from those recordings only:
+#  ambient - the four calls (living 1-4), whole (living 1 is a run of clucks: the flock's chatter)
+#  call    - the contact / courtship call: living 2 and 4 played a little lower (0.88-0.9), fuller, carrying further
+#  alarm   - the shrill honk as the flock bolts: living 3 and 4 played higher (1.22 / 1.28) through a high-pass
+#  threat  - the hiss of the wing display when cornered: hurt 3 lower (0.82) through a low-pass with a fast tremolo, and
+#            living 2 lower (0.8) with a slower tremolo - a rattling hiss
+#  attack  - the grunt of the peck and kick: the onsets (the first ~0.3 s) of hurt 1 and living 4, played higher
+#  hurt    - the three hurt cries, whole;  death - the death cry whole, and a second one lower (0.9) and duller
+#  chick   - a chick's peep: living 1 and 4 played much higher (1.55-1.6) through a high-pass
+#  step    - light, quick footfalls from the shared stomp recordings, played high (a 170 kg runner)
+LIGHT_STEPS['ornithomimus'] = 1.6
+_OR = 'ornithomimus'
+VOICE.update({
+    **{('ornithomimus', f'ambient{i}'): (dino(_OR, f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    ('ornithomimus', 'call1'): (dino(_OR, 'living_2'), 0.88, ''),
+    ('ornithomimus', 'call2'): (dino(_OR, 'living_4'), 0.9, ''),
+    ('ornithomimus', 'alarm1'): (dino(_OR, 'living_3'), 1.22, 'highpass=f=450'),
+    ('ornithomimus', 'alarm2'): (dino(_OR, 'living_4'), 1.28, 'highpass=f=450'),
+    ('ornithomimus', 'threat1'): (dino(_OR, 'hurt_3'), 0.82, 'lowpass=f=3200,tremolo=f=13:d=0.5'),
+    ('ornithomimus', 'threat2'): (dino(_OR, 'living_2'), 0.8, 'tremolo=f=9:d=0.45'),
+    ('ornithomimus', 'attack1'): (dino(_OR, 'hurt_1'), 1.15, 'atrim=0:0.3'),
+    ('ornithomimus', 'attack2'): (dino(_OR, 'living_4'), 1.2, 'atrim=0:0.3'),
+    ('ornithomimus', 'hurt1'): (dino(_OR, 'hurt_1'), 1.0, ''),
+    ('ornithomimus', 'hurt2'): (dino(_OR, 'hurt_2'), 1.0, ''),
+    ('ornithomimus', 'hurt3'): (dino(_OR, 'hurt_3'), 1.0, ''),
+    ('ornithomimus', 'death1'): (dino(_OR, 'death_1'), 1.0, ''),
+    ('ornithomimus', 'death2'): (dino(_OR, 'death_1'), 0.9, 'lowpass=f=3500'),
+    ('ornithomimus', 'chick1'): (dino(_OR, 'living_1'), 1.55, 'highpass=f=300'),
+    ('ornithomimus', 'chick2'): (dino(_OR, 'living_4'), 1.6, 'highpass=f=300'),
+})
+EVENTS.update({
+    'entity.ornithomimus.ambient': [f'ornithomimus/ambient{i}' for i in range(1, 5)],
+    'entity.ornithomimus.call': ['ornithomimus/call1', 'ornithomimus/call2', ('ornithomimus/call1', 1.06)],
+    'entity.ornithomimus.alarm': ['ornithomimus/alarm1', 'ornithomimus/alarm2'],
+    'entity.ornithomimus.threat': ['ornithomimus/threat1', 'ornithomimus/threat2'],
+    'entity.ornithomimus.attack': ['ornithomimus/attack1', 'ornithomimus/attack2'],
+    'entity.ornithomimus.hurt': ['ornithomimus/hurt1', 'ornithomimus/hurt2', 'ornithomimus/hurt3'],
+    'entity.ornithomimus.death': ['ornithomimus/death1', 'ornithomimus/death2'],
+    'entity.ornithomimus.chick': ['ornithomimus/chick1', 'ornithomimus/chick2'],
+})
+NEW_EVENTS.update({
+    'entity.ornithomimus.ambient': 24, 'entity.ornithomimus.call': 48, 'entity.ornithomimus.alarm': 48,
+    'entity.ornithomimus.threat': 24, 'entity.ornithomimus.attack': 16, 'entity.ornithomimus.hurt': 24,
+    'entity.ornithomimus.death': 32, 'entity.ornithomimus.chick': 12,
+    'entity.ornithomimus.step': 16, 'entity.ornithomimus.step_run': 20,
+})
+
+# Alvarezsaurus: the library's alvarezsaurus folder has calling, death, hurt x3, living x5, mate_call and a threat call
+# (none of them shared with another animal; but calling and living_3 are the same recording, byte for byte - so the
+# ambient keeps living_3 as it is and the call is a reworked calling: lower, fuller and longer). Everything else is
+# derived from these recordings only:
+#  ambient - living 1-5, whole (high, bird-like peeps and trills)
+#  call    - the flock's contact call: calling played lower (0.9) and fuller (low shelf up, highs down), and the
+#            mate call whole (four rising notes: also its courtship)
+#  alarm   - the flock alarm as it bolts: living 2 and the threat call played higher (1.3 / 1.22) through a high-pass
+#  threat  - the threat call whole, and lower (0.9) with a fast tremolo: the rattle of a cornered animal
+#  attack  - the snap / claw strike: the sharp onsets (first ~0.3-0.4 s) of the threat, hurt 3 and living 4, higher
+#  hurt    - the three hurt cries, whole;  death - the death cry whole, and lower (0.92) and darker
+#  chirp   - a hatchling: living 1 and 5 played much higher (1.6 / 1.55)
+#  snuffle - while it digs: short, soft, low-passed grunts cut from living 5 and living 2, played lower (0.85 / 0.9)
+#  step    - tiny, quick footfalls from the shared stomp recordings, played very high (a ~3 kg runner)
+LIGHT_STEPS['alvarezsaurus'] = 2.15
+_AL = 'alvarezsaurus'
+VOICE.update({
+    **{('alvarezsaurus', f'ambient{i}'): (dino(_AL, f'living_{i}'), 1.0, '') for i in range(1, 6)},
+    ('alvarezsaurus', 'call1'): (dino(_AL, 'calling'), 0.9, 'bass=g=5:f=500,treble=g=-4:f=5000,apad=pad_dur=0.12'),
+    ('alvarezsaurus', 'call2'): (dino(_AL, 'mate_call'), 1.0, ''),
+    ('alvarezsaurus', 'alarm1'): (dino(_AL, 'living_2'), 1.3, 'highpass=f=600'),
+    ('alvarezsaurus', 'alarm2'): (dino(_AL, 'threat'), 1.22, 'highpass=f=600'),
+    ('alvarezsaurus', 'threat1'): (dino(_AL, 'threat'), 1.0, ''),
+    ('alvarezsaurus', 'threat2'): (dino(_AL, 'threat'), 0.9, 'tremolo=f=16:d=0.5'),
+    ('alvarezsaurus', 'attack1'): (dino(_AL, 'threat'), 1.2, 'atrim=0:0.4'),
+    ('alvarezsaurus', 'attack2'): (dino(_AL, 'hurt_3'), 1.15, 'atrim=0:0.3'),
+    ('alvarezsaurus', 'attack3'): (dino(_AL, 'living_4'), 1.3, 'atrim=0:0.35'),
+    ('alvarezsaurus', 'hurt1'): (dino(_AL, 'hurt_1'), 1.0, ''),
+    ('alvarezsaurus', 'hurt2'): (dino(_AL, 'hurt_2'), 1.0, ''),
+    ('alvarezsaurus', 'hurt3'): (dino(_AL, 'hurt_3'), 1.0, ''),
+    ('alvarezsaurus', 'death1'): (dino(_AL, 'death'), 1.0, ''),
+    ('alvarezsaurus', 'death2'): (dino(_AL, 'death'), 0.92, 'lowpass=f=4500'),
+    ('alvarezsaurus', 'chirp1'): (dino(_AL, 'living_1'), 1.6, ''),
+    ('alvarezsaurus', 'chirp2'): (dino(_AL, 'living_5'), 1.55, ''),
+    ('alvarezsaurus', 'snuffle1'): (dino(_AL, 'living_5'), 0.85, 'lowpass=f=2200,atrim=0:0.4'),
+    ('alvarezsaurus', 'snuffle2'): (dino(_AL, 'living_2'), 0.9, 'lowpass=f=2200,atrim=0.12:0.47'),
+})
+EVENTS.update({
+    'entity.alvarezsaurus.ambient': [f'alvarezsaurus/ambient{i}' for i in range(1, 6)],
+    'entity.alvarezsaurus.call': ['alvarezsaurus/call1', 'alvarezsaurus/call2'],
+    'entity.alvarezsaurus.alarm': ['alvarezsaurus/alarm1', 'alvarezsaurus/alarm2'],
+    'entity.alvarezsaurus.threat': ['alvarezsaurus/threat1', 'alvarezsaurus/threat2'],
+    'entity.alvarezsaurus.attack': [f'alvarezsaurus/attack{i}' for i in range(1, 4)],
+    'entity.alvarezsaurus.hurt': [f'alvarezsaurus/hurt{i}' for i in range(1, 4)],
+    'entity.alvarezsaurus.death': ['alvarezsaurus/death1', 'alvarezsaurus/death2'],
+    'entity.alvarezsaurus.chirp': ['alvarezsaurus/chirp1', 'alvarezsaurus/chirp2'],
+    'entity.alvarezsaurus.snuffle': ['alvarezsaurus/snuffle1', 'alvarezsaurus/snuffle2', ('alvarezsaurus/snuffle1', 1.1)],
+})
+NEW_EVENTS.update({
+    'entity.alvarezsaurus.ambient': 20, 'entity.alvarezsaurus.call': 40, 'entity.alvarezsaurus.alarm': 32,
+    'entity.alvarezsaurus.threat': 20, 'entity.alvarezsaurus.attack': 12, 'entity.alvarezsaurus.hurt': 20,
+    'entity.alvarezsaurus.death': 24, 'entity.alvarezsaurus.chirp': 10, 'entity.alvarezsaurus.snuffle': 8,
+    'entity.alvarezsaurus.step': 12, 'entity.alvarezsaurus.step_run': 12,
+})
+
+# Leaellynasaura: the library's leaellynasaura folder has death x2, hurt x2 and living x4 (short trills and chirrups;
+# none shared with another animal). Everything else is derived from those recordings only:
+#  ambient - the four living calls, whole
+#  call    - the clan's contact trill: living 1 and 3 a little lower (0.9 / 0.92) with a short echo (calling through the
+#            forest in the dark)
+#  alarm   - the loud alarm: living 2 and 4 played higher (1.3 / 1.25) through a high-pass, doubled by a tight echo
+#  chirp   - the sentry's soft "all clear" clicks: the first ~0.12-0.15 s of living 3 and 4, played higher (1.6-1.7),
+#            high-passed - quick clicks
+#  threat  - the hiss of a cornered one: hurt 2 high-passed (1.2 kHz) with a fast tremolo, and living 1 lower with one
+#  attack  - the snap of the beak / kick: the onsets of hurt 1 and living 2, higher
+#  hurt    - the two hurt cries, whole;  death - the two death cries, whole
+#  (footsteps: the block it walks on - the crunch of snow - as the Hypsilophodon's)
+_LE = 'leaellynasaura'
+VOICE.update({
+    **{('leaellynasaura', f'ambient{i}'): (dino(_LE, f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    ('leaellynasaura', 'call1'): (dino(_LE, 'living_1'), 0.9, 'aecho=0.8:0.5:70:0.25'),
+    ('leaellynasaura', 'call2'): (dino(_LE, 'living_3'), 0.92, 'aecho=0.8:0.5:70:0.25'),
+    ('leaellynasaura', 'alarm1'): (dino(_LE, 'living_2'), 1.3, 'highpass=f=500,aecho=0.9:0.7:45:0.45'),
+    ('leaellynasaura', 'alarm2'): (dino(_LE, 'living_4'), 1.25, 'highpass=f=500,aecho=0.9:0.7:45:0.45'),
+    ('leaellynasaura', 'chirp1'): (dino(_LE, 'living_3'), 1.65, 'atrim=0:0.13,highpass=f=800'),
+    ('leaellynasaura', 'chirp2'): (dino(_LE, 'living_4'), 1.7, 'atrim=0:0.12,highpass=f=800'),
+    ('leaellynasaura', 'threat1'): (dino(_LE, 'hurt_2'), 1.05, 'highpass=f=1200,tremolo=f=16:d=0.5'),
+    ('leaellynasaura', 'threat2'): (dino(_LE, 'living_1'), 0.85, 'highpass=f=900,tremolo=f=14:d=0.5'),
+    ('leaellynasaura', 'attack1'): (dino(_LE, 'hurt_1'), 1.2, 'atrim=0:0.35'),
+    ('leaellynasaura', 'attack2'): (dino(_LE, 'living_2'), 1.15, 'atrim=0:0.3'),
+    ('leaellynasaura', 'hurt1'): (dino(_LE, 'hurt_1'), 1.0, ''),
+    ('leaellynasaura', 'hurt2'): (dino(_LE, 'hurt_2'), 1.0, ''),
+    ('leaellynasaura', 'death1'): (dino(_LE, 'death_1'), 1.0, ''),
+    ('leaellynasaura', 'death2'): (dino(_LE, 'death_2'), 1.0, ''),
+})
+EVENTS.update({
+    'entity.leaellynasaura.ambient': [f'leaellynasaura/ambient{i}' for i in range(1, 5)],
+    'entity.leaellynasaura.call': ['leaellynasaura/call1', 'leaellynasaura/call2'],
+    'entity.leaellynasaura.alarm': ['leaellynasaura/alarm1', 'leaellynasaura/alarm2'],
+    'entity.leaellynasaura.chirp': ['leaellynasaura/chirp1', 'leaellynasaura/chirp2', ('leaellynasaura/chirp1', 1.08)],
+    'entity.leaellynasaura.threat': ['leaellynasaura/threat1', 'leaellynasaura/threat2'],
+    'entity.leaellynasaura.attack': ['leaellynasaura/attack1', 'leaellynasaura/attack2'],
+    'entity.leaellynasaura.hurt': ['leaellynasaura/hurt1', 'leaellynasaura/hurt2', ('leaellynasaura/hurt1', 1.08)],
+    'entity.leaellynasaura.death': ['leaellynasaura/death1', 'leaellynasaura/death2'],
+})
+NEW_EVENTS.update({
+    'entity.leaellynasaura.ambient': 16, 'entity.leaellynasaura.call': 32, 'entity.leaellynasaura.alarm': 32,
+    'entity.leaellynasaura.chirp': 12, 'entity.leaellynasaura.threat': 16, 'entity.leaellynasaura.attack': 16,
+    'entity.leaellynasaura.hurt': 16, 'entity.leaellynasaura.death': 16,
+})
+
+# Zhenyuanopterus: the library's zhenyuanopterus folder has death, hurt x2, living x4, roar and threat (48 kHz; none of
+# them shared with another animal, none repeated). Everything else is derived from these recordings only:
+#  ambient - living 1-4, whole (its chatter on the water and on a perch)
+#  call    - the contact call in flight: the roar played a little higher (1.1) through a high-pass, and living 3 played
+#            lower (0.88) and fuller (low shelf up), with a little air after it
+#  roar    - the roar whole (its screech on the ground), and lower (0.9) and darker
+#  threat  - the threat call whole (the gape and hiss at the nest), and lower (0.92) with a fast tremolo: a rattling hiss
+#  attack  - the snap of the needle teeth (also the sweep's snap): the sharp onsets (first ~0.3-0.4 s after the leading
+#            silence) of the threat,
+#            hurt 2 and living 2, played higher
+#  hurt    - the two hurt cries whole, and hurt 1 a little higher (1.1); death - the death cry whole, and lower and darker
+#  chick   - a hatchling: living 1 and 4 played much higher (1.55 / 1.6)
+_ZH = 'zhenyuanopterus'
+VOICE.update({
+    **{('zhenyuanopterus', f'ambient{i}'): (dino(_ZH, f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    ('zhenyuanopterus', 'call1'): (dino(_ZH, 'roar_1'), 1.1, 'highpass=f=350'),
+    ('zhenyuanopterus', 'call2'): (dino(_ZH, 'living_3'), 0.88, 'bass=g=5:f=450,apad=pad_dur=0.15'),
+    ('zhenyuanopterus', 'roar1'): (dino(_ZH, 'roar_1'), 1.0, ''),
+    ('zhenyuanopterus', 'roar2'): (dino(_ZH, 'roar_1'), 0.9, 'lowpass=f=5000'),
+    ('zhenyuanopterus', 'threat1'): (dino(_ZH, 'threat_1'), 1.0, ''),
+    ('zhenyuanopterus', 'threat2'): (dino(_ZH, 'threat_1'), 0.92, 'tremolo=f=14:d=0.45'),
+    ('zhenyuanopterus', 'attack1'): (dino(_ZH, 'threat_1'), 1.25, 'silenceremove=start_periods=1:start_threshold=-35dB,atrim=0:0.4'),
+    ('zhenyuanopterus', 'attack2'): (dino(_ZH, 'hurt_2'), 1.3, 'silenceremove=start_periods=1:start_threshold=-35dB,atrim=0:0.32'),
+    ('zhenyuanopterus', 'attack3'): (dino(_ZH, 'living_2'), 1.35, 'silenceremove=start_periods=1:start_threshold=-35dB,atrim=0:0.32'),
+    ('zhenyuanopterus', 'hurt1'): (dino(_ZH, 'hurt_1'), 1.0, ''),
+    ('zhenyuanopterus', 'hurt2'): (dino(_ZH, 'hurt_2'), 1.0, ''),
+    ('zhenyuanopterus', 'hurt3'): (dino(_ZH, 'hurt_1'), 1.1, ''),
+    ('zhenyuanopterus', 'death1'): (dino(_ZH, 'death_1'), 1.0, ''),
+    ('zhenyuanopterus', 'death2'): (dino(_ZH, 'death_1'), 0.92, 'lowpass=f=4500'),
+    ('zhenyuanopterus', 'chick1'): (dino(_ZH, 'living_1'), 1.55, ''),
+    ('zhenyuanopterus', 'chick2'): (dino(_ZH, 'living_4'), 1.6, ''),
+})
+EVENTS.update({
+    'entity.zhenyuanopterus.ambient': [f'zhenyuanopterus/ambient{i}' for i in range(1, 5)],
+    'entity.zhenyuanopterus.call': ['zhenyuanopterus/call1', 'zhenyuanopterus/call2'],
+    'entity.zhenyuanopterus.roar': ['zhenyuanopterus/roar1', 'zhenyuanopterus/roar2'],
+    'entity.zhenyuanopterus.threat': ['zhenyuanopterus/threat1', 'zhenyuanopterus/threat2'],
+    'entity.zhenyuanopterus.attack': [f'zhenyuanopterus/attack{i}' for i in range(1, 4)],
+    'entity.zhenyuanopterus.hurt': [f'zhenyuanopterus/hurt{i}' for i in range(1, 4)],
+    'entity.zhenyuanopterus.death': ['zhenyuanopterus/death1', 'zhenyuanopterus/death2'],
+    'entity.zhenyuanopterus.chick': ['zhenyuanopterus/chick1', 'zhenyuanopterus/chick2'],
+})
+NEW_EVENTS.update({
+    'entity.zhenyuanopterus.ambient': 20, 'entity.zhenyuanopterus.call': 48, 'entity.zhenyuanopterus.roar': 40,
+    'entity.zhenyuanopterus.threat': 20, 'entity.zhenyuanopterus.attack': 12, 'entity.zhenyuanopterus.hurt': 20,
+    'entity.zhenyuanopterus.death': 24, 'entity.zhenyuanopterus.chick': 12,
+})
+
+# Moganopterus: the library's moganopterus folder has calling, death, hurt, living x3 and a threat call (none of them
+# shared with another animal, byte for byte or as audio). Everything else is derived from these recordings only:
+#  ambient - living 1 and 2 whole (soft croaks), and living 1 a little lower (0.92)
+#  call    - the contact call to its colony: calling whole, and lower (0.88) and darker (the call from the air carries)
+#  colony  - the chatter of the roost: living 3 whole (a long run of calls), and a little higher (1.06) and shorter
+#  threat  - the gape: the threat call whole, and lower (0.9) with a fast tremolo (the jaws rattling open)
+#  attack  - the needle-tooth snap: the sharp onsets (first ~0.35-0.45 s) of the threat and the hurt cry, higher
+#  hurt    - the hurt cry whole, and lower (0.92) and darker;  death - the death cry whole, and lower (0.9) and darker
+#  chick   - a hatchling: living 1 and 2 played much higher (1.6 / 1.65) through a high-pass
+_MG = 'moganopterus'
+VOICE.update({
+    ('moganopterus', 'ambient1'): (dino(_MG, 'living_1'), 1.0, ''),
+    ('moganopterus', 'ambient2'): (dino(_MG, 'living_2'), 1.0, ''),
+    ('moganopterus', 'ambient3'): (dino(_MG, 'living_1'), 0.92, 'lowpass=f=5000'),
+    ('moganopterus', 'call1'): (dino(_MG, 'calling_1'), 1.0, ''),
+    ('moganopterus', 'call2'): (dino(_MG, 'calling_1'), 0.88, 'lowpass=f=3000'),
+    ('moganopterus', 'colony1'): (dino(_MG, 'living_3'), 1.0, ''),
+    ('moganopterus', 'colony2'): (dino(_MG, 'living_3'), 1.06, 'atrim=0:2.6'),
+    ('moganopterus', 'threat1'): (dino(_MG, 'threat_1'), 1.0, ''),
+    ('moganopterus', 'threat2'): (dino(_MG, 'threat_1'), 0.9, 'tremolo=f=14:d=0.45'),
+    ('moganopterus', 'attack1'): (dino(_MG, 'threat_1'), 1.18, 'atrim=0:0.45'),
+    ('moganopterus', 'attack2'): (dino(_MG, 'hurt_1'), 1.12, 'atrim=0:0.35'),
+    ('moganopterus', 'hurt1'): (dino(_MG, 'hurt_1'), 1.0, ''),
+    ('moganopterus', 'hurt2'): (dino(_MG, 'hurt_1'), 0.92, 'lowpass=f=4000'),
+    ('moganopterus', 'death1'): (dino(_MG, 'death_1'), 1.0, ''),
+    ('moganopterus', 'death2'): (dino(_MG, 'death_1'), 0.9, 'lowpass=f=3500'),
+    ('moganopterus', 'chick1'): (dino(_MG, 'living_1'), 1.6, 'highpass=f=300'),
+    ('moganopterus', 'chick2'): (dino(_MG, 'living_2'), 1.65, 'highpass=f=300'),
+})
+EVENTS.update({
+    'entity.moganopterus.ambient': ['moganopterus/ambient1', 'moganopterus/ambient2', 'moganopterus/ambient3'],
+    'entity.moganopterus.call': ['moganopterus/call1', 'moganopterus/call2'],
+    'entity.moganopterus.colony': ['moganopterus/colony1', 'moganopterus/colony2'],
+    'entity.moganopterus.threat': ['moganopterus/threat1', 'moganopterus/threat2'],
+    'entity.moganopterus.attack': ['moganopterus/attack1', 'moganopterus/attack2'],
+    'entity.moganopterus.hurt': ['moganopterus/hurt1', 'moganopterus/hurt2'],
+    'entity.moganopterus.death': ['moganopterus/death1', 'moganopterus/death2'],
+    'entity.moganopterus.chick': ['moganopterus/chick1', 'moganopterus/chick2'],
+})
+NEW_EVENTS.update({
+    'entity.moganopterus.ambient': 32, 'entity.moganopterus.call': 96, 'entity.moganopterus.colony': 48,
+    'entity.moganopterus.threat': 32, 'entity.moganopterus.attack': 20, 'entity.moganopterus.hurt': 32,
+    'entity.moganopterus.death': 48, 'entity.moganopterus.chick': 14,
+})
+
+# Tropeognathus: the library's tropeognathus folder has death, hurt x2, living x3, roar and threat (none of them shared
+# with another animal, none the same as another). No footsteps of its own: it walks on the step sound of the ground, as
+# the other big pterosaurs do. Everything else is derived from these recordings only:
+#  ambient - living 1-3, whole (the croaking gull-like calls of the colony)
+#  call    - the far-carrying cry over the sea: the roar whole, and the roar lower (0.92) through a low-pass with a faint
+#            sea-cliff echo
+#  display - the lek display: living 3 lower (0.9) with a fast tremolo (the chattering, pulsed call of a male in colour)
+#            and the first 1.8 s of the roar a little higher (1.06) with a slower tremolo
+#  threat  - the threat call whole, and lower (0.9) with the lows lifted
+#  attack  - the snap of the jaws: the onsets of the threat, hurt 2 and living 3, higher (1.15-1.25) and cut short
+#  clack   - the keels knocking together in a crest duel: tiny slices of the threat, hurt 2 and the roar played very
+#            high (1.8-2.0), high-passed, a low thump added and cut off fast (a hollow crack; in game a wood knock is
+#            layered under it)
+#  hurt    - the two hurt cries, whole;  death - the death cry whole, and lower (0.92) and darker
+#  chick   - a hatchling: living 1, living 3 and hurt 2 played much higher (1.7-1.8), high-passed
+_TR = 'tropeognathus'
+VOICE.update({
+    **{(_TR, f'ambient{i}'): (dino(_TR, f'living_{i}'), 1.0, '') for i in range(1, 4)},
+    (_TR, 'call1'): (dino(_TR, 'roar_1'), 1.0, ''),
+    (_TR, 'call2'): (dino(_TR, 'roar_1'), 0.92, 'lowpass=f=3000,aecho=0.8:0.6:140:0.22'),
+    (_TR, 'display1'): (dino(_TR, 'living_3'), 0.9, 'tremolo=f=9:d=0.45'),
+    (_TR, 'display2'): (dino(_TR, 'roar_1'), 1.06, 'atrim=0:1.8,tremolo=f=6:d=0.35'),
+    (_TR, 'threat1'): (dino(_TR, 'threat_1'), 1.0, ''),
+    (_TR, 'threat2'): (dino(_TR, 'threat_1'), 0.9, 'bass=g=5:f=400'),
+    (_TR, 'attack1'): (dino(_TR, 'threat_1'), 1.15, 'atrim=0.1:0.55'),
+    (_TR, 'attack2'): (dino(_TR, 'hurt_2'), 1.2, 'atrim=0.15:0.6'),
+    (_TR, 'attack3'): (dino(_TR, 'living_3'), 1.25, 'atrim=0.18:0.6'),
+    (_TR, 'clack1'): (dino(_TR, 'threat_1'), 1.8, 'atrim=0.12:0.22,highpass=f=900,bass=g=8:f=250,afade=t=out:st=0.03:d=0.07'),
+    (_TR, 'clack2'): (dino(_TR, 'hurt_2'), 2.0, 'atrim=0.15:0.25,highpass=f=1100,bass=g=8:f=220,afade=t=out:st=0.03:d=0.07'),
+    (_TR, 'clack3'): (dino(_TR, 'roar_1'), 1.9, 'atrim=0.1:0.2,highpass=f=1000,bass=g=8:f=260,afade=t=out:st=0.03:d=0.07'),
+    (_TR, 'hurt1'): (dino(_TR, 'hurt_1'), 1.0, ''),
+    (_TR, 'hurt2'): (dino(_TR, 'hurt_2'), 1.0, ''),
+    (_TR, 'death1'): (dino(_TR, 'death_1'), 1.0, ''),
+    (_TR, 'death2'): (dino(_TR, 'death_1'), 0.92, 'lowpass=f=4000'),
+    (_TR, 'chick1'): (dino(_TR, 'living_1'), 1.75, 'highpass=f=300'),
+    (_TR, 'chick2'): (dino(_TR, 'living_3'), 1.8, 'highpass=f=300'),
+    (_TR, 'chick3'): (dino(_TR, 'hurt_2'), 1.7, 'highpass=f=300'),
+})
+EVENTS.update({
+    'entity.tropeognathus.ambient': [f'tropeognathus/ambient{i}' for i in range(1, 4)],
+    'entity.tropeognathus.call': ['tropeognathus/call1', 'tropeognathus/call2'],
+    'entity.tropeognathus.display': ['tropeognathus/display1', 'tropeognathus/display2'],
+    'entity.tropeognathus.threat': ['tropeognathus/threat1', 'tropeognathus/threat2'],
+    'entity.tropeognathus.attack': [f'tropeognathus/attack{i}' for i in range(1, 4)],
+    'entity.tropeognathus.clack': [f'tropeognathus/clack{i}' for i in range(1, 4)],
+    'entity.tropeognathus.hurt': ['tropeognathus/hurt1', 'tropeognathus/hurt2'],
+    'entity.tropeognathus.death': ['tropeognathus/death1', 'tropeognathus/death2'],
+    'entity.tropeognathus.chick': [f'tropeognathus/chick{i}' for i in range(1, 4)],
+})
+NEW_EVENTS.update({
+    'entity.tropeognathus.ambient': 40, 'entity.tropeognathus.call': 128, 'entity.tropeognathus.display': 64,
+    'entity.tropeognathus.threat': 48, 'entity.tropeognathus.attack': 24, 'entity.tropeognathus.clack': 40,
+    'entity.tropeognathus.hurt': 40, 'entity.tropeognathus.death': 64, 'entity.tropeognathus.chick': 16,
+})
+
+# Ludodactylus: the library's ludodactylus folder has calling, death, hurt x2, living x3 and threat x2 (none of them
+# shared with another animal, none identical to each other). Everything else is derived from these recordings only:
+#  ambient - living 1-3, whole (the colony's croaks and chatter)
+#  call    - the colony screech: calling whole, and calling lower (0.92) and fuller (low shelf up, highs down)
+#  threat  - threat 1 and 2, whole (the hiss at a nest intruder)
+#  attack  - the snap of the toothed jaws: the sharp onsets of threat 1, threat 2 and hurt 1, played higher (1.2-1.3)
+#  hurt    - hurt 1 and 2, whole;  death - the death cry whole, and lower (0.92) and darker
+#  chick   - a hatchling: living 1 and 3 played much higher (1.55 / 1.6)
+#  display - the clockwork crest display: living 2 with a fast tremolo (a ratchety chatter) and calling played a
+#            little higher (1.08) with a slower tremolo
+#  cough   - the leaf cough: short hacking bursts cut from hurt 2 and threat 1, played higher (1.35 / 1.45), high-passed
+#            (thin and throaty, no voice behind it)
+# Wingbeats and dives: the shared flap / dive sounds (as every pterosaur); footsteps: the block it walks on.
+_LU = 'ludodactylus'
+VOICE.update({
+    **{('ludodactylus', f'ambient{i}'): (dino(_LU, f'living_{i}'), 1.0, '') for i in range(1, 4)},
+    ('ludodactylus', 'call1'): (dino(_LU, 'calling'), 1.0, ''),
+    ('ludodactylus', 'call2'): (dino(_LU, 'calling'), 0.92, 'bass=g=4:f=450,treble=g=-3:f=5000'),
+    ('ludodactylus', 'threat1'): (dino(_LU, 'threat_1'), 1.0, ''),
+    ('ludodactylus', 'threat2'): (dino(_LU, 'threat_2'), 1.0, ''),
+    ('ludodactylus', 'attack1'): (dino(_LU, 'threat_1'), 1.2, 'atrim=0:0.4'),
+    ('ludodactylus', 'attack2'): (dino(_LU, 'threat_2'), 1.25, 'atrim=0:0.35'),
+    ('ludodactylus', 'attack3'): (dino(_LU, 'hurt_1'), 1.3, 'atrim=0:0.3'),
+    ('ludodactylus', 'hurt1'): (dino(_LU, 'hurt_1'), 1.0, ''),
+    ('ludodactylus', 'hurt2'): (dino(_LU, 'hurt_2'), 1.0, ''),
+    ('ludodactylus', 'death1'): (dino(_LU, 'death'), 1.0, ''),
+    ('ludodactylus', 'death2'): (dino(_LU, 'death'), 0.92, 'lowpass=f=4500'),
+    ('ludodactylus', 'chick1'): (dino(_LU, 'living_1'), 1.55, ''),
+    ('ludodactylus', 'chick2'): (dino(_LU, 'living_3'), 1.6, ''),
+    ('ludodactylus', 'display1'): (dino(_LU, 'living_2'), 1.0, 'tremolo=f=14:d=0.6'),
+    ('ludodactylus', 'display2'): (dino(_LU, 'calling'), 1.08, 'tremolo=f=9:d=0.45'),
+    ('ludodactylus', 'cough1'): (dino(_LU, 'hurt_2'), 1.35, 'atrim=0:0.22,highpass=f=500'),
+    ('ludodactylus', 'cough2'): (dino(_LU, 'threat_1'), 1.45, 'atrim=0:0.25,highpass=f=700'),
+})
+EVENTS.update({
+    'entity.ludodactylus.ambient': [f'ludodactylus/ambient{i}' for i in range(1, 4)],
+    'entity.ludodactylus.call': ['ludodactylus/call1', 'ludodactylus/call2'],
+    'entity.ludodactylus.threat': ['ludodactylus/threat1', 'ludodactylus/threat2'],
+    'entity.ludodactylus.attack': [f'ludodactylus/attack{i}' for i in range(1, 4)],
+    'entity.ludodactylus.hurt': ['ludodactylus/hurt1', 'ludodactylus/hurt2'],
+    'entity.ludodactylus.death': ['ludodactylus/death1', 'ludodactylus/death2'],
+    'entity.ludodactylus.chick': ['ludodactylus/chick1', 'ludodactylus/chick2'],
+    'entity.ludodactylus.display': ['ludodactylus/display1', 'ludodactylus/display2'],
+    'entity.ludodactylus.cough': ['ludodactylus/cough1', 'ludodactylus/cough2', ('ludodactylus/cough1', 1.12)],
+})
+NEW_EVENTS.update({
+    'entity.ludodactylus.ambient': 20, 'entity.ludodactylus.call': 48, 'entity.ludodactylus.threat': 24,
+    'entity.ludodactylus.attack': 16, 'entity.ludodactylus.hurt': 20, 'entity.ludodactylus.death': 24,
+    'entity.ludodactylus.chick': 12, 'entity.ludodactylus.display': 24, 'entity.ludodactylus.cough': 12,
+})
+
+# Patagotitan: the library's patagotitan folder has calling, death, hurt x3, living x6, mate_call and threat (44.1 kHz;
+# none of them shared with another animal - checked by content, not only by bytes). Everything else is derived from
+# those recordings only:
+#  ambient    - four of the living calls (1, 3, 4, 5), whole
+#  call       - the herd call: calling and the mate call, whole, and the long living 2 a little deeper (0.95)
+#  infrasound - the far-carrying, ground-felt rumble (speculative: the giant sauropods' infrasonic calls): calling, living 2
+#               and living 6 played an octave down (0.5 / 0.48 - its first 9.5 s - / 0.5), low-passed and the bass lifted - a deep rumble
+#               that carries a long way (attenuation 256)
+#  rumble     - a contented / answering rumble up close: living 6 and living 4 played low (0.72 / 0.7), low-passed
+#  threat     - the warning bellow: the threat, whole, and lower (0.88) with a slow tremolo
+#  attack     - the grunt of the tail swipe and the stomp: the first 1.4 s of the threat played low (0.82), and hurt 2 low
+#  calf       - a hatchling: living 3 and 5 played much higher (1.8 / 1.75) and thinned (high-pass); the mate call higher
+#               still (1.7) - its distress cry, that brings the adults running
+#  hurt       - the three hurt cries, whole;  death - the death cry, whole (and a little lower in sounds.json)
+#  sneeze     - the snort when hand-fed: the onsets of hurt 1 and living 3 played high (1.45 / 1.6), high-passed, cut short
+#  step       - the shared stomp recordings at the deepest pitch in the mod (0.58): the biggest animal of them all
+HEAVY_STEPS['patagotitan'] = 0.58
+_PG = 'patagotitan'
+VOICE.update({
+    **{('patagotitan', f'ambient{i}'): (dino(_PG, f'living_{n}'), 1.0, '') for i, n in enumerate((1, 3, 4, 5), 1)},
+    ('patagotitan', 'call1'): (dino(_PG, 'calling'), 1.0, ''),
+    ('patagotitan', 'call2'): (dino(_PG, 'mate_call'), 1.0, ''),
+    ('patagotitan', 'call3'): (dino(_PG, 'living_2'), 0.95, ''),
+    ('patagotitan', 'infrasound1'): (dino(_PG, 'calling'), 0.5, 'lowpass=f=320,bass=g=8:f=80'),
+    ('patagotitan', 'infrasound2'): (dino(_PG, 'living_2'), 0.48, 'lowpass=f=300,bass=g=8:f=80,atrim=0:9.5'),
+    ('patagotitan', 'infrasound3'): (dino(_PG, 'living_6'), 0.5, 'lowpass=f=320,bass=g=8:f=80'),
+    ('patagotitan', 'rumble1'): (dino(_PG, 'living_6'), 0.72, 'lowpass=f=700'),
+    ('patagotitan', 'rumble2'): (dino(_PG, 'living_4'), 0.7, 'lowpass=f=700'),
+    ('patagotitan', 'threat1'): (dino(_PG, 'threat'), 1.0, ''),
+    ('patagotitan', 'threat2'): (dino(_PG, 'threat'), 0.88, 'tremolo=f=5:d=0.3'),
+    ('patagotitan', 'attack1'): (dino(_PG, 'threat'), 0.82, 'atrim=0:1.4'),
+    ('patagotitan', 'attack2'): (dino(_PG, 'hurt_2'), 0.82, ''),
+    ('patagotitan', 'calf1'): (dino(_PG, 'living_3'), 1.8, 'highpass=f=240'),
+    ('patagotitan', 'calf2'): (dino(_PG, 'living_5'), 1.75, 'highpass=f=240'),
+    ('patagotitan', 'calf3'): (dino(_PG, 'mate_call'), 1.7, 'highpass=f=260'),
+    ('patagotitan', 'hurt1'): (dino(_PG, 'hurt_1'), 1.0, ''),
+    ('patagotitan', 'hurt2'): (dino(_PG, 'hurt_2'), 1.0, ''),
+    ('patagotitan', 'hurt3'): (dino(_PG, 'hurt_3'), 1.0, ''),
+    ('patagotitan', 'death1'): (dino(_PG, 'death'), 1.0, ''),
+    ('patagotitan', 'sneeze1'): (dino(_PG, 'hurt_1'), 1.45, 'highpass=f=350,atrim=0:0.5'),
+    ('patagotitan', 'sneeze2'): (dino(_PG, 'living_3'), 1.6, 'highpass=f=350,atrim=0:0.45'),
+})
+EVENTS.update({
+    'entity.patagotitan.ambient': [f'patagotitan/ambient{i}' for i in range(1, 5)],
+    'entity.patagotitan.call': ['patagotitan/call1', 'patagotitan/call2', 'patagotitan/call3'],
+    'entity.patagotitan.infrasound': ['patagotitan/infrasound1', 'patagotitan/infrasound2', 'patagotitan/infrasound3'],
+    'entity.patagotitan.rumble': ['patagotitan/rumble1', 'patagotitan/rumble2'],
+    'entity.patagotitan.threat': ['patagotitan/threat1', 'patagotitan/threat2'],
+    'entity.patagotitan.attack': ['patagotitan/attack1', 'patagotitan/attack2'],
+    'entity.patagotitan.calf': ['patagotitan/calf1', 'patagotitan/calf2', 'patagotitan/calf3'],
+    'entity.patagotitan.hurt': [f'patagotitan/hurt{i}' for i in range(1, 4)],
+    'entity.patagotitan.death': ['patagotitan/death1', ('patagotitan/death1', 0.92)],
+    'entity.patagotitan.sneeze': ['patagotitan/sneeze1', 'patagotitan/sneeze2'],
+})
+NEW_EVENTS.update({
+    'entity.patagotitan.ambient': 64, 'entity.patagotitan.call': 192, 'entity.patagotitan.infrasound': 256,
+    'entity.patagotitan.rumble': 40, 'entity.patagotitan.threat': 112, 'entity.patagotitan.attack': 48,
+    'entity.patagotitan.calf': 24, 'entity.patagotitan.hurt': 64, 'entity.patagotitan.death': 112,
+    'entity.patagotitan.sneeze': 24, 'entity.patagotitan.step': 72,
+})
+
+# Cearadactylus: the library's twelve Cearadactylus recordings, whole; the snap of the jaws and the chicks' begging are
+# derived from its own calls (pitched / trimmed / filtered - the library has none of those). Steps: the block's own sounds.
+_CE = 'cearadactylus'
+VOICE.update({
+    **{(_CE, f'ambient{i}'): (dino(_CE, f'living_{i}'), 1.0, '') for i in range(1, 6)},
+    (_CE, 'call1'): (dino(_CE, 'calling'), 1.0, ''),                                   # the colony call
+    (_CE, 'call2'): (dino(_CE, 'calling'), 0.94, 'bass=g=3:f=400'),
+    (_CE, 'threat1'): (dino(_CE, 'threat'), 1.0, ''),                                  # the warning screech at the nest
+    (_CE, 'threat2'): (dino(_CE, 'threat'), 0.92, 'tremolo=f=14:d=0.35'),
+    (_CE, 'attack1'): (dino(_CE, 'threat'), 1.25, 'highpass=f=300,atrim=0:0.38'),      # the snap of the jaws (derived)
+    (_CE, 'attack2'): (dino(_CE, 'living_4'), 1.2, 'highpass=f=300,atrim=0:0.32'),
+    (_CE, 'hurt1'): (dino(_CE, 'hurt_1'), 1.0, ''),
+    (_CE, 'hurt2'): (dino(_CE, 'hurt_2'), 1.0, ''),
+    (_CE, 'hurt3'): (dino(_CE, 'hurt_3'), 1.0, ''),
+    (_CE, 'death1'): (dino(_CE, 'death_1'), 1.0, ''),
+    (_CE, 'death2'): (dino(_CE, 'death_2'), 1.0, ''),
+    (_CE, 'chick1'): (dino(_CE, 'living_3'), 1.6, 'highpass=f=500'),                  # the chicks' begging (derived)
+    (_CE, 'chick2'): (dino(_CE, 'living_5'), 1.65, 'highpass=f=500'),
+})
+EVENTS.update({
+    'entity.cearadactylus.ambient': [f'cearadactylus/ambient{i}' for i in range(1, 6)],
+    'entity.cearadactylus.call': ['cearadactylus/call1', 'cearadactylus/call2'],
+    'entity.cearadactylus.threat': ['cearadactylus/threat1', 'cearadactylus/threat2'],
+    'entity.cearadactylus.attack': ['cearadactylus/attack1', 'cearadactylus/attack2'],
+    'entity.cearadactylus.hurt': [f'cearadactylus/hurt{i}' for i in range(1, 4)],
+    'entity.cearadactylus.death': ['cearadactylus/death1', 'cearadactylus/death2'],
+    'entity.cearadactylus.chick': ['cearadactylus/chick1', 'cearadactylus/chick2'],
+})
+NEW_EVENTS.update({
+    'entity.cearadactylus.ambient': 24, 'entity.cearadactylus.call': 64, 'entity.cearadactylus.threat': 32,
+    'entity.cearadactylus.attack': 16, 'entity.cearadactylus.hurt': 20, 'entity.cearadactylus.death': 32,
+    'entity.cearadactylus.chick': 12,
+})
+
+# Mussaurus: the library's mussaurus folder has attack x2, death, hurt x2, living x3 and mate_call (none of them shared
+# with another animal). Everything else is derived from those recordings only:
+#  ambient - the three living calls, whole
+#  call    - the herd's / the cohort's contact call: the mate call a little lower (0.92) and softened (low-pass), living 1
+#            lower still (0.88): fuller, carrying; and the mate call whole
+#  alarm   - the bark as the young scatter: living 2 played higher (1.2) through a high-pass, cut to its first 0.9 s, and
+#            hurt 2 higher (1.15), high-passed
+#  threat  - the rearing display's bellow: the mate call lower (0.82) with a slow tremolo, and the first 1.2 s of the death
+#            cry lower (0.86), high-passed
+#  attack  - the two attack recordings, whole (the thumb-claw and tail swipes)
+#  hurt    - the two hurt cries, whole;  death - the death cry, whole
+#  chirp   - a hatchling's peep: living 2 and 3 played much higher (1.7 / 1.75), thinned (high-pass)
+#  step    - the shared stomp recordings at a one-ton biped's pitch (1.15: lighter than the Maiasaura's 1.05)
+HEAVY_STEPS['mussaurus'] = 1.15
+_MU = 'mussaurus'
+VOICE.update({
+    **{('mussaurus', f'ambient{i}'): (dino(_MU, f'living_{i}'), 1.0, '') for i in range(1, 4)},
+    ('mussaurus', 'call1'): (dino(_MU, 'mate_call'), 0.92, 'lowpass=f=2600'),
+    ('mussaurus', 'call2'): (dino(_MU, 'living_1'), 0.88, 'lowpass=f=2400'),
+    ('mussaurus', 'call3'): (dino(_MU, 'mate_call'), 1.0, ''),
+    ('mussaurus', 'alarm1'): (dino(_MU, 'living_2'), 1.2, 'highpass=f=300,atrim=0:0.9'),
+    ('mussaurus', 'alarm2'): (dino(_MU, 'hurt_2'), 1.15, 'highpass=f=300'),
+    ('mussaurus', 'threat1'): (dino(_MU, 'mate_call'), 0.82, 'tremolo=f=7:d=0.35'),
+    ('mussaurus', 'threat2'): (dino(_MU, 'death'), 0.86, 'highpass=f=150,atrim=0:1.2'),
+    ('mussaurus', 'attack1'): (dino(_MU, 'attack_1'), 1.0, ''),
+    ('mussaurus', 'attack2'): (dino(_MU, 'attack_2'), 1.0, ''),
+    ('mussaurus', 'hurt1'): (dino(_MU, 'hurt_1'), 1.0, ''),
+    ('mussaurus', 'hurt2'): (dino(_MU, 'hurt_2'), 1.0, ''),
+    ('mussaurus', 'death1'): (dino(_MU, 'death'), 1.0, ''),
+    ('mussaurus', 'chirp1'): (dino(_MU, 'living_2'), 1.7, 'highpass=f=250'),
+    ('mussaurus', 'chirp2'): (dino(_MU, 'living_3'), 1.75, 'highpass=f=250'),
+})
+EVENTS.update({
+    'entity.mussaurus.ambient': [f'mussaurus/ambient{i}' for i in range(1, 4)],
+    'entity.mussaurus.call': ['mussaurus/call1', 'mussaurus/call2', 'mussaurus/call3'],
+    'entity.mussaurus.alarm': ['mussaurus/alarm1', 'mussaurus/alarm2'],
+    'entity.mussaurus.threat': ['mussaurus/threat1', 'mussaurus/threat2', ('mussaurus/threat1', 1.06)],
+    'entity.mussaurus.attack': ['mussaurus/attack1', 'mussaurus/attack2', ('mussaurus/attack1', 0.92)],
+    'entity.mussaurus.hurt': ['mussaurus/hurt1', 'mussaurus/hurt2', ('mussaurus/hurt1', 1.08)],
+    'entity.mussaurus.death': ['mussaurus/death1', ('mussaurus/death1', 0.94)],
+    'entity.mussaurus.chirp': ['mussaurus/chirp1', 'mussaurus/chirp2'],
+})
+NEW_EVENTS.update({
+    'entity.mussaurus.ambient': 32, 'entity.mussaurus.call': 96, 'entity.mussaurus.alarm': 64, 'entity.mussaurus.threat': 48,
+    'entity.mussaurus.attack': 24, 'entity.mussaurus.hurt': 32, 'entity.mussaurus.death': 48, 'entity.mussaurus.chirp': 16,
+    'entity.mussaurus.step': 24,
+})
+
+# Vectipelta: the library's vectipelta folder (attack, calling, death, hurt x3, living x4, mate_call, threat x2) is
+# byte-for-byte the same thirteen recordings as the ankylosaurus folder - so, used as they are, the two would sound
+# identical. Every Vectipelta file is therefore VARIED from them (and only from them - its own folder) so that it reads
+# as a different, smaller animal (~4 m against the Ankylosaurus' ~7 m), higher and brighter:
+#  - tape-style pitch up (1.18-1.4: the formants rise with it - a smaller head and throat), with a rubberband time
+#    stretch (tempo < 1) on the longer calls so they are not just "the Ankylosaurus sped up"
+#  - EQ: a high-pass that strips the Ankylosaurus' sub-bass rumble, a low-shelf cut, a presence peak (~2-3 kHz) and a
+#    treble lift - a dry, reedy, nasal timbre instead of the big animal's boomy one
+#  - layering: the calls are doubled with a second copy of the same recording pitched up again with its formants
+#    preserved (rubberband), mixed in under it - a two-voiced, honking call; the threats get a fast vibrato / tremolo
+#    (a rattling hiss-growl)
+#  ambient - living 1-4, each pitched up (1.22-1.3), high-passed, presence-lifted
+#  call    - calling: pitched 1.2 and doubled (a +2-semitone formant-preserved copy under it); the mate call pitched
+#            1.28 with a slow vibrato (a trilling courtship call)
+#  threat  - threat 1 at 1.3 with a fast tremolo (a rattle); threat 2 at 1.22 with a fast vibrato, high-passed
+#  attack  - the attack grunt pitched 1.35 and cut to its onset; hurt 2's sharp onset pitched 1.4
+#  hurt    - hurt 1-3 pitched 1.25-1.32, brightened;  death - the death cry pitched 1.18, and pitched 1.1 + stretched
+#            longer (tempo 0.85) and darker
+#  calf    - living 2 and 4 pitched right up (2.0 / 2.1) and thinned: a hatchling's peep (the Ankylosaurus calf's are 1.7)
+#  step    - the shared stomp recordings, higher than the Ankylosaurus' (1.15 against 0.94): a lighter animal
+HEAVY_STEPS['vectipelta'] = 1.15
+_VP = 'vectipelta'
+_VP_EQ = 'highpass=f=170,lowshelf=f=300:g=-5,equalizer=f=2600:t=q:w=1.1:g=4,treble=g=3:f=5000'
+VOICE.update({
+    ('vectipelta', 'ambient1'): (dino(_VP, 'living_1'), 1.25, 'rubberband=tempo=0.92,' + _VP_EQ),
+    ('vectipelta', 'ambient2'): (dino(_VP, 'living_2'), 1.3, _VP_EQ),
+    ('vectipelta', 'ambient3'): (dino(_VP, 'living_3'), 1.22, 'rubberband=tempo=0.9,' + _VP_EQ),
+    ('vectipelta', 'ambient4'): (dino(_VP, 'living_4'), 1.28, _VP_EQ),
+    ('vectipelta', 'call1'): (dino(_VP, 'calling'), 1.2, 'rubberband=tempo=0.9,asplit[a][b];[b]rubberband=pitch=1.12:formant=preserved,'
+                              'volume=0.55[c];[a][c]amix=inputs=2:normalize=0,' + _VP_EQ),
+    ('vectipelta', 'call2'): (dino(_VP, 'mate_call'), 1.28, 'vibrato=f=6:d=0.18,' + _VP_EQ),
+    ('vectipelta', 'threat1'): (dino(_VP, 'threat_1'), 1.3, 'tremolo=f=14:d=0.45,' + _VP_EQ),
+    ('vectipelta', 'threat2'): (dino(_VP, 'threat_2'), 1.22, 'vibrato=f=11:d=0.3,highpass=f=220,' + _VP_EQ),
+    ('vectipelta', 'attack1'): (dino(_VP, 'attack'), 1.35, 'atrim=0:0.55,' + _VP_EQ),
+    ('vectipelta', 'attack2'): (dino(_VP, 'hurt_2'), 1.4, 'atrim=0:0.45,' + _VP_EQ),
+    ('vectipelta', 'hurt1'): (dino(_VP, 'hurt_1'), 1.25, _VP_EQ),
+    ('vectipelta', 'hurt2'): (dino(_VP, 'hurt_2'), 1.32, _VP_EQ),
+    ('vectipelta', 'hurt3'): (dino(_VP, 'hurt_3'), 1.28, _VP_EQ),
+    ('vectipelta', 'death1'): (dino(_VP, 'death_1'), 1.18, _VP_EQ),
+    ('vectipelta', 'death2'): (dino(_VP, 'death_1'), 1.1, 'rubberband=tempo=0.85,highpass=f=140,lowpass=f=5200,equalizer=f=2200:t=q:w=1.2:g=3'),
+    ('vectipelta', 'calf1'): (dino(_VP, 'living_2'), 2.0, 'highpass=f=320,equalizer=f=3200:t=q:w=1.0:g=3'),
+    ('vectipelta', 'calf2'): (dino(_VP, 'living_4'), 2.1, 'highpass=f=320,equalizer=f=3200:t=q:w=1.0:g=3'),
+})
+EVENTS.update({
+    'entity.vectipelta.ambient': [f'vectipelta/ambient{i}' for i in range(1, 5)],
+    'entity.vectipelta.call': ['vectipelta/call1', 'vectipelta/call2'],
+    'entity.vectipelta.threat': ['vectipelta/threat1', 'vectipelta/threat2'],
+    'entity.vectipelta.attack': ['vectipelta/attack1', 'vectipelta/attack2'],
+    'entity.vectipelta.hurt': [f'vectipelta/hurt{i}' for i in range(1, 4)],
+    'entity.vectipelta.death': ['vectipelta/death1', 'vectipelta/death2'],
+    'entity.vectipelta.calf': ['vectipelta/calf1', 'vectipelta/calf2'],
+})
+NEW_EVENTS.update({
+    'entity.vectipelta.ambient': 24, 'entity.vectipelta.call': 64, 'entity.vectipelta.threat': 40,
+    'entity.vectipelta.attack': 24, 'entity.vectipelta.hurt': 32, 'entity.vectipelta.death': 40,
+    'entity.vectipelta.calf': 16, 'entity.vectipelta.step': 24,
+})
+
+# Livyatan: the library's livyatan folder has only five recordings (calling, death, injured, living x2) - all deep,
+# tonal whale moans. Everything else is derived from them alone (no other animal's recordings):
+#  ambient - living 1-2 as they are, and living 2 a little lower and shorter
+#  call    - calling as it is; and lower with a long echo (aecho: the call rolling through the sea)
+#  click   - the ECHOLOCATION clicks: the bright, whistling start of living 1 and the high stretch of living 2 (~2-3 kHz)
+#            high-passed to their top and chopped into a click train by a square-wave gate (apulsator): a slow train
+#            (11 clicks a second) and a fast "creak" (20 a second, the sperm whale's homing-in buzz)
+#  threat  - calling pitched down (0.8) with a slow tremolo, and living 2 pitched down with a vibrato
+#  attack  - the onset of the injured cry and of the death moan, pitched and cut short (the bite / the ram)
+#  hurt    - injured as it is and a little higher;  death - death as it is and a little lower
+#  calf    - living 1 and 2 pitched right up (1.8 / 1.9) and thinned: a calf's whistling cry
+#  blow    - the exhale at the surface: living 2 and death pitched far down (0.6) and low-passed to a deep, breathy roar
+#            (the game plays it with the vanilla fire-extinguish hiss for the spray: Livyatan#onBlow)
+_LV = 'livyatan'
+VOICE.update({
+    ('livyatan', 'ambient1'): (dino(_LV, 'living_1'), 1.0, ''),
+    ('livyatan', 'ambient2'): (dino(_LV, 'living_2'), 1.0, ''),
+    ('livyatan', 'ambient3'): (dino(_LV, 'living_2'), 0.92, 'atrim=0:3.2'),
+    ('livyatan', 'call1'): (dino(_LV, 'calling'), 1.0, ''),
+    ('livyatan', 'call2'): (dino(_LV, 'calling'), 0.86, 'aecho=0.8:0.75:220|430:0.35|0.2'),
+    ('livyatan', 'click1'): (dino(_LV, 'living_1'), 1.0, 'atrim=0.2:0.75,highpass=f=1800,highpass=f=1800,'
+                              'apulsator=mode=square:hz=11:amount=1:width=0.18,volume=2.0'),
+    ('livyatan', 'click2'): (dino(_LV, 'living_2'), 1.0, 'atrim=1.6:2.15,highpass=f=1600,highpass=f=1600,'
+                              'apulsator=mode=square:hz=20:amount=1:width=0.2,volume=2.0'),
+    ('livyatan', 'click3'): (dino(_LV, 'living_2'), 1.15, 'atrim=3.5:4.05,highpass=f=1700,highpass=f=1700,'
+                              'apulsator=mode=square:hz=8:amount=1:width=0.15,volume=2.0'),
+    ('livyatan', 'threat1'): (dino(_LV, 'calling'), 0.8, 'tremolo=f=9:d=0.4,lowpass=f=3200'),
+    ('livyatan', 'threat2'): (dino(_LV, 'living_2'), 0.85, 'atrim=0:2.4,vibrato=f=7:d=0.3'),
+    ('livyatan', 'attack1'): (dino(_LV, 'injured'), 0.9, 'atrim=0.1:0.8'),
+    ('livyatan', 'attack2'): (dino(_LV, 'death'), 1.05, 'atrim=0:0.95'),
+    ('livyatan', 'hurt1'): (dino(_LV, 'injured'), 1.0, ''),
+    ('livyatan', 'hurt2'): (dino(_LV, 'injured'), 1.1, ''),
+    ('livyatan', 'death1'): (dino(_LV, 'death'), 1.0, ''),
+    ('livyatan', 'death2'): (dino(_LV, 'death'), 0.92, ''),
+    ('livyatan', 'calf1'): (dino(_LV, 'living_1'), 1.8, 'highpass=f=250'),
+    ('livyatan', 'calf2'): (dino(_LV, 'living_2'), 1.9, 'atrim=0:2.2,highpass=f=250'),
+    ('livyatan', 'blow1'): (dino(_LV, 'living_2'), 0.6, 'atrim=0:1.8,lowpass=f=900,lowpass=f=900'),
+    ('livyatan', 'blow2'): (dino(_LV, 'death'), 0.62, 'atrim=0:1.6,lowpass=f=800,lowpass=f=800'),
+})
+EVENTS.update({
+    'entity.livyatan.ambient': [f'livyatan/ambient{i}' for i in range(1, 4)],
+    'entity.livyatan.call': ['livyatan/call1', 'livyatan/call2'],
+    'entity.livyatan.click': ['livyatan/click1', 'livyatan/click2', 'livyatan/click3'],
+    'entity.livyatan.threat': ['livyatan/threat1', 'livyatan/threat2'],
+    'entity.livyatan.attack': ['livyatan/attack1', 'livyatan/attack2'],
+    'entity.livyatan.hurt': ['livyatan/hurt1', 'livyatan/hurt2'],
+    'entity.livyatan.death': ['livyatan/death1', 'livyatan/death2'],
+    'entity.livyatan.calf': ['livyatan/calf1', 'livyatan/calf2'],
+    'entity.livyatan.blow': ['livyatan/blow1', 'livyatan/blow2'],
+})
+NEW_EVENTS.update({
+    'entity.livyatan.ambient': 64, 'entity.livyatan.call': 160, 'entity.livyatan.click': 64, 'entity.livyatan.threat': 80,
+    'entity.livyatan.attack': 40, 'entity.livyatan.hurt': 48, 'entity.livyatan.death': 96, 'entity.livyatan.calf': 32,
+    'entity.livyatan.blow': 64,
+})
+
+# Woolly mammoth: the library's mammoth folder has alarm_call, death, hurt x3, living x14, mate_call x3 and threat x4.
+# Twelve of them (living 4, 5, 6, 8, 9, 13, mate_call 1-3, threat 2-4) are byte-identical to the Deinotherium's: the
+# mammoth keeps them as its own true voice, but every one of those is played through _MM_SHARED (pitch 0.97, a warm
+# mid-range lift, the top softened) so that no mammoth file matches a Deinotherium one. Everything else is derived from
+# the mammoth's own recordings only:
+#  ambient - the snorts and short calls: living 1, 7, 10, 11 whole, living 9 (shared)
+#  trumpet - the trumpet (ROAR: the herd's alarm and its challenge): living 2 and 14 whole, living 5 / 6 and threat 2 (shared)
+#  threat  - the threat trumpets of the display: threat 1 whole, threat 3 / 4 (shared)
+#  alarm   - the alarm call whole, and lower (0.92) and darker - the call that carries over the steppe
+#  rumble  - the low contact rumble: living 3 whole, living 4 / 13 (shared), and living 3 much lower (0.85) through a
+#            low-pass - the rumble felt more than heard
+#  mate    - the bull's musth rumble / the cow's answer: mate_call 1-3 (shared)
+#  mourn   - the mourning rumble over a dead herd member: living 3 very low (0.78), dark, with a slow tremble; mate_call 1
+#            low (0.82, shared) through a low-pass
+#  attack  - the tusk swing / the stomp: the sharp onsets of threat 1 and hurt 3, a little higher
+#  hurt    - the three hurt cries whole;  death - the death cry whole, and lower (0.9) and darker
+#  calf    - a calf's squeal: living 12 and 2 played higher (1.35 / 1.45), living 8 (shared, 1.3) - thinned
+#  spray   - the trunk's blast of water / snow: living 1 (a breathy snort) higher and high-passed
+#  step    - the shared stomp recordings, deep (0.78): ~6 t on pillar legs
+HEAVY_STEPS['mammoth'] = 0.78
+_MM = 'mammoth'
+_MM_SHARED = 'equalizer=f=750:t=q:w=1.0:g=2.5,lowpass=f=8500'
+VOICE.update({
+    ('mammoth', 'ambient1'): (dino(_MM, 'living_1'), 1.0, ''),
+    ('mammoth', 'ambient2'): (dino(_MM, 'living_7'), 1.0, ''),
+    ('mammoth', 'ambient3'): (dino(_MM, 'living_9'), 0.97, _MM_SHARED),
+    ('mammoth', 'ambient4'): (dino(_MM, 'living_10'), 1.0, ''),
+    ('mammoth', 'ambient5'): (dino(_MM, 'living_11'), 1.0, ''),
+    ('mammoth', 'trumpet1'): (dino(_MM, 'living_2'), 1.0, ''),
+    ('mammoth', 'trumpet2'): (dino(_MM, 'living_14'), 1.0, ''),
+    ('mammoth', 'trumpet3'): (dino(_MM, 'living_6'), 0.97, _MM_SHARED),
+    ('mammoth', 'trumpet4'): (dino(_MM, 'living_5'), 0.97, _MM_SHARED),
+    ('mammoth', 'trumpet5'): (dino(_MM, 'threat_2'), 0.96, _MM_SHARED),
+    ('mammoth', 'threat1'): (dino(_MM, 'threat_1'), 1.0, ''),
+    ('mammoth', 'threat2'): (dino(_MM, 'threat_3'), 0.97, _MM_SHARED),
+    ('mammoth', 'threat3'): (dino(_MM, 'threat_4'), 0.97, _MM_SHARED),
+    ('mammoth', 'alarm1'): (dino(_MM, 'alarm_call'), 1.0, ''),
+    ('mammoth', 'alarm2'): (dino(_MM, 'alarm_call'), 0.92, 'lowpass=f=4000'),
+    ('mammoth', 'rumble1'): (dino(_MM, 'living_3'), 1.0, ''),
+    ('mammoth', 'rumble2'): (dino(_MM, 'living_4'), 0.97, _MM_SHARED),
+    ('mammoth', 'rumble3'): (dino(_MM, 'living_13'), 0.97, _MM_SHARED),
+    ('mammoth', 'rumble4'): (dino(_MM, 'living_3'), 0.85, 'lowpass=f=1200'),
+    ('mammoth', 'mate1'): (dino(_MM, 'mate_call_1'), 0.97, _MM_SHARED),
+    ('mammoth', 'mate2'): (dino(_MM, 'mate_call_2'), 0.97, _MM_SHARED),
+    ('mammoth', 'mate3'): (dino(_MM, 'mate_call_3'), 0.97, _MM_SHARED),
+    ('mammoth', 'mourn1'): (dino(_MM, 'living_3'), 0.78, 'lowpass=f=900,tremolo=f=3:d=0.3'),
+    ('mammoth', 'mourn2'): (dino(_MM, 'mate_call_1'), 0.82, _MM_SHARED + ',lowpass=f=1000'),
+    ('mammoth', 'attack1'): (dino(_MM, 'threat_1'), 1.08, 'atrim=0:0.5'),
+    ('mammoth', 'attack2'): (dino(_MM, 'hurt_3'), 1.1, 'atrim=0:0.4'),
+    **{('mammoth', f'hurt{i}'): (dino(_MM, f'hurt_{i}'), 1.0, '') for i in (1, 2, 3)},
+    ('mammoth', 'death1'): (dino(_MM, 'death'), 1.0, ''),
+    ('mammoth', 'death2'): (dino(_MM, 'death'), 0.9, 'lowpass=f=3200'),
+    ('mammoth', 'calf1'): (dino(_MM, 'living_12'), 1.35, 'highpass=f=300'),
+    ('mammoth', 'calf2'): (dino(_MM, 'living_8'), 1.3, _MM_SHARED + ',highpass=f=300'),
+    ('mammoth', 'calf3'): (dino(_MM, 'living_2'), 1.45, 'highpass=f=300'),
+    ('mammoth', 'spray1'): (dino(_MM, 'living_1'), 1.25, 'highpass=f=1500'),
+    ('mammoth', 'spray2'): (dino(_MM, 'living_1'), 1.12, 'highpass=f=1000,atrim=0:0.9'),
+})
+EVENTS.update({
+    'entity.mammoth.ambient': [f'mammoth/ambient{i}' for i in range(1, 6)],
+    'entity.mammoth.trumpet': [f'mammoth/trumpet{i}' for i in range(1, 6)],
+    'entity.mammoth.threat': [f'mammoth/threat{i}' for i in range(1, 4)],
+    'entity.mammoth.alarm': ['mammoth/alarm1', 'mammoth/alarm2'],
+    'entity.mammoth.rumble': [f'mammoth/rumble{i}' for i in range(1, 5)],
+    'entity.mammoth.mate': [f'mammoth/mate{i}' for i in range(1, 4)],
+    'entity.mammoth.mourn': ['mammoth/mourn1', 'mammoth/mourn2'],
+    'entity.mammoth.attack': ['mammoth/attack1', 'mammoth/attack2'],
+    'entity.mammoth.hurt': [f'mammoth/hurt{i}' for i in range(1, 4)],
+    'entity.mammoth.death': ['mammoth/death1', 'mammoth/death2'],
+    'entity.mammoth.calf': [f'mammoth/calf{i}' for i in range(1, 4)],
+    'entity.mammoth.spray': ['mammoth/spray1', 'mammoth/spray2'],
+})
+NEW_EVENTS.update({
+    'entity.mammoth.ambient': 32, 'entity.mammoth.trumpet': 96, 'entity.mammoth.threat': 48, 'entity.mammoth.alarm': 96,
+    'entity.mammoth.rumble': 128, 'entity.mammoth.mate': 96, 'entity.mammoth.mourn': 48, 'entity.mammoth.attack': 32,
+    'entity.mammoth.hurt': 40, 'entity.mammoth.death': 64, 'entity.mammoth.calf': 24, 'entity.mammoth.spray': 16,
+    'entity.mammoth.step': 40,
+})
+
+# Deinotherium: the library's deinotherium folder (alarm_call, death, hurt x3, living x14, mate_call x3, threat x4) - and
+# TWELVE of those recordings (living 4, 5, 6, 8, 9, 13, mate_call 1-3, threat 2-4) are byte-for-byte the Mammoth's own.
+# The two must not sound alike, so EVERY Deinotherium file is varied from its source (and only from its own folder):
+# the bigger animal - 10-12 t against a mammoth's 6-8 t, a longer body, a lower skull, a shorter trunk - sounds DEEPER,
+# DARKER and SLOWER:
+#  - tape-style pitch down (0.76-0.9: the formants fall with it - a bigger head and chest), with a rubberband time
+#    stretch (tempo < 1) on the longer calls: slower, heavier calls, not just the mammoth's slowed down
+#  - EQ (_DN_EQ): a low-shelf boost (the chest's boom), a cut in the presence band (~2.5 kHz) and a low-pass from
+#    ~3.6 kHz - a muffled, rumbling timbre in place of the mammoth's brighter, brassier one
+#  - layering (_DN_SUB, on the twelve shared recordings): the call doubled with a copy pitched down an octave with its
+#    formants kept (rubberband) and low-passed, mixed in under it - a sub-harmonic rumble that the mammoth's lack;
+#    the threats get a slow tremolo (a throbbing growl-rumble)
+#  ambient - living 1-7 and 10-14 (the unique ones deepened, the shared ones deepened and layered)
+#  trumpet - the alarm call and threat 1 (unique) pitched down a little and layered: a hoarse, low trumpet
+#  threat  - threats 2-4 (shared) pitched well down, layered, with a slow tremolo; mate - the three mate calls (shared)
+#            pitched down, stretched and layered (also the musth rumble)
+#  attack  - the onsets of hurt 1 and threat 1, low and short;  hurt - hurt 1-3 deepened;  death - the death cry
+#            deepened, and again lower and stretched
+#  calf    - living 3 and 10 (unique - not the short shared ones) pitched up: a calf's squeal
+#  step    - the shared stomp recordings, lower than any other animal's (0.8): ten tonnes
+HEAVY_STEPS['deinotherium'] = 0.8
+_DN = 'deinotherium'
+_DN_EQ = 'lowshelf=f=180:g=5,equalizer=f=2500:t=q:w=1.0:g=-6,lowpass=f=3600'
+_DN_SUB = 'asplit[a][b];[b]rubberband=pitch=0.5:formant=preserved,lowpass=f=900,volume=0.55[c];[a][c]amix=inputs=2:normalize=0,'
+_DN_SHARED = {4, 5, 6, 8, 9, 13}
+VOICE.update({
+    **{(_DN, f'ambient{k}'): (dino(_DN, f'living_{i}'), 0.82 if i in _DN_SHARED else 0.88,
+                              ('rubberband=tempo=0.9,' + _DN_SUB if i in _DN_SHARED else '') + _DN_EQ)
+       for k, i in enumerate((1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14), 1)},
+    (_DN, 'trumpet1'): (dino(_DN, 'alarm_call'), 0.9, 'rubberband=tempo=0.92,' + _DN_SUB + 'lowshelf=f=200:g=4,lowpass=f=4800'),
+    (_DN, 'trumpet2'): (dino(_DN, 'threat_1'), 0.86, _DN_SUB + 'lowshelf=f=200:g=4,lowpass=f=4500'),
+    (_DN, 'threat1'): (dino(_DN, 'threat_2'), 0.8, _DN_SUB + 'tremolo=f=5:d=0.35,' + _DN_EQ),
+    (_DN, 'threat2'): (dino(_DN, 'threat_3'), 0.78, 'rubberband=tempo=0.9,' + _DN_SUB + 'tremolo=f=4:d=0.3,' + _DN_EQ),
+    (_DN, 'threat3'): (dino(_DN, 'threat_4'), 0.8, _DN_SUB + 'tremolo=f=6:d=0.3,' + _DN_EQ),
+    (_DN, 'attack1'): (dino(_DN, 'hurt_1'), 0.85, 'atrim=0:0.6,' + _DN_EQ),
+    (_DN, 'attack2'): (dino(_DN, 'threat_1'), 0.82, 'atrim=0:0.7,' + _DN_EQ),
+    **{(_DN, f'hurt{i}'): (dino(_DN, f'hurt_{i}'), 0.88 - 0.02 * i, _DN_EQ) for i in (1, 2, 3)},
+    (_DN, 'death1'): (dino(_DN, 'death'), 0.88, _DN_EQ),
+    (_DN, 'death2'): (dino(_DN, 'death'), 0.8, 'rubberband=tempo=0.85,' + _DN_SUB + _DN_EQ),
+    **{(_DN, f'mate{i}'): (dino(_DN, f'mate_call_{i}'), 0.78, 'rubberband=tempo=0.88,' + _DN_SUB + _DN_EQ) for i in (1, 2, 3)},
+    (_DN, 'calf1'): (dino(_DN, 'living_3'), 1.45, 'highpass=f=180,lowpass=f=6000'),
+    (_DN, 'calf2'): (dino(_DN, 'living_10'), 1.5, 'highpass=f=180,lowpass=f=6000'),
+})
+EVENTS.update({
+    'entity.deinotherium.ambient': [f'deinotherium/ambient{i}' for i in range(1, 13)],
+    'entity.deinotherium.trumpet': ['deinotherium/trumpet1', 'deinotherium/trumpet2', ('deinotherium/trumpet1', 0.94)],
+    'entity.deinotherium.threat': ['deinotherium/threat1', 'deinotherium/threat2', 'deinotherium/threat3'],
+    'entity.deinotherium.attack': ['deinotherium/attack1', 'deinotherium/attack2'],
+    'entity.deinotherium.hurt': [f'deinotherium/hurt{i}' for i in range(1, 4)],
+    'entity.deinotherium.death': ['deinotherium/death1', 'deinotherium/death2'],
+    'entity.deinotherium.calf': ['deinotherium/calf1', 'deinotherium/calf2'],
+    'entity.deinotherium.mate': ['deinotherium/mate1', 'deinotherium/mate2', 'deinotherium/mate3'],
+})
+NEW_EVENTS.update({
+    'entity.deinotherium.ambient': 40, 'entity.deinotherium.trumpet': 128, 'entity.deinotherium.threat': 56,
+    'entity.deinotherium.attack': 32, 'entity.deinotherium.hurt': 48, 'entity.deinotherium.death': 64,
+    'entity.deinotherium.calf': 24, 'entity.deinotherium.mate': 96, 'entity.deinotherium.step': 40,
+})
+
+# Elasmotherium: the library's elasmotherium folder has death, hurt x2, living x7 and threat (48 kHz). Its hurt_1 and
+# hurt_2 are BYTE-IDENTICAL to the arsinoitherium folder's hurt_1 / hurt_2 - so here they are always played lower (0.86
+# / 0.9) with the highs rolled off and a bass shelf (a bigger, deeper, woollier animal), never as they are. Everything
+# else is derived from its own recordings only:
+#  ambient - the living calls (living 7, the long one, a little lower) - not living 3: it is the same recording as the
+#            threat (decoded sample for sample), kept for the warning only
+#  bellow  - the herd's alarm / the duel's victory (ROAR): living 7 and the threat played lower (0.86 / 0.84), low-passed
+#            and bass-shelved - a deep, far-carrying bellow
+#  threat  - the warning snort and grunt (SNARL, the wind-up): the threat whole, and lower (0.93) with a rough tremolo
+#  charge  - the bellow as it launches into the charge: the threat's first second, lower (0.9), with a bass shelf
+#  attack  - the horn's blow: the onsets (~0.35-0.45 s) of the threat and living 4 played higher (1.18 / 1.22) - a grunt
+#  hurt    - hurt 1 and hurt 2 varied as above (+ hurt 1 a little higher still: a third cry)
+#  death   - the death cry, whole
+#  calf    - a calf's bleat: living 2 and living 5 played much higher (1.55 / 1.62), thinned (high-pass)
+#  step    - the shared stomp recordings, deep (0.88): a 3.5 t rhino
+HEAVY_STEPS['elasmotherium'] = 0.88
+_EL = 'elasmotherium'
+_EL_HURT = 'lowpass=f=3200,bass=g=4:f=140'          # (the shared hurt cries: deeper and duller than the arsinoitherium's)
+VOICE.update({
+    **{('elasmotherium', f'ambient{i}'): (dino(_EL, f'living_{n}'), 1.0, '') for i, n in enumerate((1, 2, 4, 5, 6), 1)},
+    ('elasmotherium', 'ambient6'): (dino(_EL, 'living_7'), 0.95, ''),
+    ('elasmotherium', 'bellow1'): (dino(_EL, 'living_7'), 0.86, 'lowpass=f=2400,bass=g=5:f=120'),
+    ('elasmotherium', 'bellow2'): (dino(_EL, 'threat_1'), 0.84, 'lowpass=f=2400,bass=g=5:f=120'),
+    ('elasmotherium', 'threat1'): (dino(_EL, 'threat_1'), 1.0, ''),
+    ('elasmotherium', 'threat2'): (dino(_EL, 'threat_1'), 0.93, 'tremolo=f=9:d=0.4'),
+    ('elasmotherium', 'charge1'): (dino(_EL, 'threat_1'), 0.9, 'atrim=0:1.0,bass=g=5:f=130'),
+    ('elasmotherium', 'attack1'): (dino(_EL, 'threat_1'), 1.18, 'atrim=0:0.45'),
+    ('elasmotherium', 'attack2'): (dino(_EL, 'living_4'), 1.22, 'atrim=0:0.38'),
+    ('elasmotherium', 'hurt1'): (dino(_EL, 'hurt_1'), 0.86, _EL_HURT),
+    ('elasmotherium', 'hurt2'): (dino(_EL, 'hurt_2'), 0.9, _EL_HURT),
+    ('elasmotherium', 'hurt3'): (dino(_EL, 'hurt_1'), 0.95, 'lowpass=f=3600,bass=g=3:f=160'),
+    ('elasmotherium', 'death1'): (dino(_EL, 'death_1'), 1.0, ''),
+    ('elasmotherium', 'calf1'): (dino(_EL, 'living_2'), 1.55, 'highpass=f=220'),
+    ('elasmotherium', 'calf2'): (dino(_EL, 'living_5'), 1.62, 'highpass=f=220'),
+})
+EVENTS.update({
+    'entity.elasmotherium.ambient': [f'elasmotherium/ambient{i}' for i in range(1, 7)],
+    'entity.elasmotherium.bellow': ['elasmotherium/bellow1', 'elasmotherium/bellow2'],
+    'entity.elasmotherium.threat': ['elasmotherium/threat1', 'elasmotherium/threat2', ('elasmotherium/threat1', 0.95)],
+    'entity.elasmotherium.charge': ['elasmotherium/charge1', ('elasmotherium/charge1', 0.94)],
+    'entity.elasmotherium.attack': ['elasmotherium/attack1', 'elasmotherium/attack2'],
+    'entity.elasmotherium.hurt': [f'elasmotherium/hurt{i}' for i in range(1, 4)],
+    'entity.elasmotherium.death': ['elasmotherium/death1', ('elasmotherium/death1', 0.93)],
+    'entity.elasmotherium.calf': ['elasmotherium/calf1', 'elasmotherium/calf2'],
+})
+NEW_EVENTS.update({
+    'entity.elasmotherium.ambient': 32, 'entity.elasmotherium.bellow': 96, 'entity.elasmotherium.threat': 40,
+    'entity.elasmotherium.charge': 64, 'entity.elasmotherium.attack': 32, 'entity.elasmotherium.hurt': 40,
+    'entity.elasmotherium.death': 56, 'entity.elasmotherium.calf': 16, 'entity.elasmotherium.step': 40,
+})
+
+# Paraceratherium: the library's paraceratherium folder has only death, hurt x2, living x3 and threat x2 (44.1 kHz,
+# stereo; none of them shared with another animal). The rest is derived from those eight recordings only:
+#  ambient - the three living calls, whole, and living 2 a little lower (0.93): the grumbling, nasal browse-talk
+#  call    - the contact BELLOW (ROAR: mother and calf, the herd, far off): living 2 and living 3 played much lower
+#            (0.8 / 0.84), stretched (rubberband tempo 0.85) and softened (low-pass ~1.6 kHz) - a deep, far-carrying moan
+#  alarm   - the sharp warning blast to the herd (a predator spotted): the first blast of threat 2 and the loud onset of
+#            living 1, played a little higher (1.06 / 1.1), cut short, with a presence lift (EQ 1.8 kHz)
+#  threat  - the warning-off snort-roar (a predator / a player too near the calf): threat 1 and 2 whole, and threat 2
+#            lower (0.92) with a slow tremolo - the rumbling snort
+#  attack  - the grunt of the stomp, the kick and the neck swing: the onsets (~0.6 s) of threat 1 and hurt 1, lower (0.9)
+#  hurt    - the two hurt cries whole, and hurt 2 a little higher (1.08);  death - the death cry, whole and lower (0.94)
+#  calf    - a calf's bleat: living 1 and living 3 played much higher (1.55 / 1.6), thinned (high-pass), and hurt 1
+#            higher still (1.7), cut short - its distress squeal
+#  step    - the shared stomp recordings, deep (0.66): the heaviest mammal ever, ~15 t on pillar legs
+HEAVY_STEPS['paraceratherium'] = 0.66
+_PC = 'paraceratherium'
+VOICE.update({
+    ('paraceratherium', 'ambient1'): (dino(_PC, 'living_01'), 1.0, ''),
+    ('paraceratherium', 'ambient2'): (dino(_PC, 'living_02'), 1.0, ''),
+    ('paraceratherium', 'ambient3'): (dino(_PC, 'living_03'), 1.0, ''),
+    ('paraceratherium', 'ambient4'): (dino(_PC, 'living_02'), 0.93, 'lowpass=f=3200'),
+    ('paraceratherium', 'call1'): (dino(_PC, 'living_02'), 0.8, 'rubberband=tempo=0.85,lowpass=f=1600'),
+    ('paraceratherium', 'call2'): (dino(_PC, 'living_03'), 0.84, 'rubberband=tempo=0.85,lowpass=f=1800'),
+    ('paraceratherium', 'alarm1'): (dino(_PC, 'threat_02'), 1.06, 'atrim=1.55:2.45,highpass=f=90,equalizer=f=1800:t=q:w=1.0:g=4'),
+    ('paraceratherium', 'alarm2'): (dino(_PC, 'living_01'), 1.1, 'atrim=0.55:1.45,highpass=f=90,equalizer=f=1800:t=q:w=1.0:g=4'),
+    ('paraceratherium', 'threat1'): (dino(_PC, 'threat_01'), 1.0, ''),
+    ('paraceratherium', 'threat2'): (dino(_PC, 'threat_02'), 1.0, ''),
+    ('paraceratherium', 'threat3'): (dino(_PC, 'threat_02'), 0.92, 'tremolo=f=6:d=0.35'),
+    ('paraceratherium', 'attack1'): (dino(_PC, 'threat_01'), 0.9, 'atrim=1.75:2.45'),
+    ('paraceratherium', 'attack2'): (dino(_PC, 'hurt_01'), 0.9, 'atrim=0.4:1.05'),
+    ('paraceratherium', 'hurt1'): (dino(_PC, 'hurt_01'), 1.0, ''),
+    ('paraceratherium', 'hurt2'): (dino(_PC, 'hurt_02'), 1.0, ''),
+    ('paraceratherium', 'hurt3'): (dino(_PC, 'hurt_02'), 1.08, ''),
+    ('paraceratherium', 'death1'): (dino(_PC, 'death'), 1.0, ''),
+    ('paraceratherium', 'death2'): (dino(_PC, 'death'), 0.94, ''),
+    ('paraceratherium', 'calf1'): (dino(_PC, 'living_01'), 1.55, 'highpass=f=220'),
+    ('paraceratherium', 'calf2'): (dino(_PC, 'living_03'), 1.6, 'highpass=f=220'),
+    ('paraceratherium', 'calf3'): (dino(_PC, 'hurt_01'), 1.7, 'atrim=0.3:1.2,highpass=f=260'),
+})
+EVENTS.update({
+    'entity.paraceratherium.ambient': [f'paraceratherium/ambient{i}' for i in range(1, 5)],
+    'entity.paraceratherium.call': ['paraceratherium/call1', 'paraceratherium/call2'],
+    'entity.paraceratherium.alarm': ['paraceratherium/alarm1', 'paraceratherium/alarm2'],
+    'entity.paraceratherium.threat': [f'paraceratherium/threat{i}' for i in range(1, 4)],
+    'entity.paraceratherium.attack': ['paraceratherium/attack1', 'paraceratherium/attack2'],
+    'entity.paraceratherium.hurt': [f'paraceratherium/hurt{i}' for i in range(1, 4)],
+    'entity.paraceratherium.death': ['paraceratherium/death1', 'paraceratherium/death2'],
+    'entity.paraceratherium.calf': [f'paraceratherium/calf{i}' for i in range(1, 4)],
+})
+NEW_EVENTS.update({
+    'entity.paraceratherium.ambient': 32, 'entity.paraceratherium.call': 128, 'entity.paraceratherium.alarm': 64,
+    'entity.paraceratherium.threat': 48, 'entity.paraceratherium.attack': 32, 'entity.paraceratherium.hurt': 40,
+    'entity.paraceratherium.death': 64, 'entity.paraceratherium.calf': 24, 'entity.paraceratherium.step': 40,
+})
+
+# Leptictidium: the library's leptictidium folder has death x2, hurt x2 and living x4 (44.1 kHz; none of them shared with
+# another animal - checked byte for byte). Its alarm squeak, the happy chirp for its owner, the threat hiss, the nip,
+# the snuffling and the pup's squeaks are all derived from those eight recordings only:
+#  ambient - the four calls (living 1-4), whole
+#  chirp   - the happy chirp (tamed, greeting its owner, calling its young): living 4 and the start of living 2
+#            (0-0.7 s) played higher (1.25 / 1.3) with a light presence lift - bright, short, friendly
+#  alarm   - the alarm squeak: living 1's first call (0-0.6 s) and hurt 2's onset (0-0.45 s), sharply higher (1.45 /
+#            1.38) through a high-pass - a piercing peep
+#  threat  - the cornered hiss: living 3 lower (0.85) through a high-pass with a fast tremolo (a breathy rattle), and
+#            hurt 1 at 0.9 the same way
+#  attack  - the nip: the sharp onsets of living 4 (0-0.3 s) and hurt 1 (0-0.3 s), played higher (1.3 / 1.35)
+#  sniff   - snuffling in the litter / at a hidden danger: living 2 and 3 high-passed hard (only the breath and
+#            clicks left), sped up (1.6 / 1.5) and fluttered (tremolo 22 Hz) - the snout's rapid sniffs
+#  hurt    - the two hurt cries, whole;  death - the two death cries, whole
+#  pup     - a pup's squeaks: living 4 and 1 played much higher (1.7 / 1.75)
+# Footsteps: the block's own step sounds (leaf litter, grass), barely audible - like the other small pets.
+_LP = 'leptictidium'
+VOICE.update({
+    **{('leptictidium', f'ambient{i}'): (dino(_LP, f'living_{i}'), 1.0, '') for i in range(1, 5)},
+    ('leptictidium', 'chirp1'): (dino(_LP, 'living_4'), 1.25, 'equalizer=f=3000:t=q:w=1.0:g=3'),
+    ('leptictidium', 'chirp2'): (dino(_LP, 'living_2'), 1.3, 'atrim=0:0.7,asetpts=PTS-STARTPTS,equalizer=f=3000:t=q:w=1.0:g=3'),
+    ('leptictidium', 'alarm1'): (dino(_LP, 'living_1'), 1.45, 'atrim=0:0.6,asetpts=PTS-STARTPTS,highpass=f=700'),
+    ('leptictidium', 'alarm2'): (dino(_LP, 'hurt_2'), 1.38, 'atrim=0:0.45,asetpts=PTS-STARTPTS,highpass=f=700'),
+    ('leptictidium', 'threat1'): (dino(_LP, 'living_3'), 0.85, 'atrim=0:1.3,highpass=f=900,tremolo=f=18:d=0.55'),
+    ('leptictidium', 'threat2'): (dino(_LP, 'hurt_1'), 0.9, 'highpass=f=900,tremolo=f=18:d=0.55'),
+    ('leptictidium', 'attack1'): (dino(_LP, 'living_4'), 1.3, 'atrim=0:0.3'),
+    ('leptictidium', 'attack2'): (dino(_LP, 'hurt_1'), 1.35, 'atrim=0:0.3'),
+    ('leptictidium', 'sniff1'): (dino(_LP, 'living_2'), 1.6, 'highpass=f=2500,tremolo=f=22:d=0.8,atrim=0:0.7'),
+    ('leptictidium', 'sniff2'): (dino(_LP, 'living_3'), 1.5, 'highpass=f=2500,tremolo=f=22:d=0.8,atrim=0:0.8'),
+    ('leptictidium', 'hurt1'): (dino(_LP, 'hurt_1'), 1.0, ''),
+    ('leptictidium', 'hurt2'): (dino(_LP, 'hurt_2'), 1.0, ''),
+    ('leptictidium', 'death1'): (dino(_LP, 'death_1'), 1.0, ''),
+    ('leptictidium', 'death2'): (dino(_LP, 'death_2'), 1.0, ''),
+    ('leptictidium', 'pup1'): (dino(_LP, 'living_4'), 1.7, ''),
+    ('leptictidium', 'pup2'): (dino(_LP, 'living_1'), 1.75, 'atrim=0:0.9'),
+})
+EVENTS.update({
+    'entity.leptictidium.ambient': [f'leptictidium/ambient{i}' for i in range(1, 5)],
+    'entity.leptictidium.chirp': ['leptictidium/chirp1', 'leptictidium/chirp2', ('leptictidium/chirp1', 1.08)],
+    'entity.leptictidium.alarm': ['leptictidium/alarm1', 'leptictidium/alarm2'],
+    'entity.leptictidium.threat': ['leptictidium/threat1', 'leptictidium/threat2'],
+    'entity.leptictidium.attack': ['leptictidium/attack1', 'leptictidium/attack2'],
+    'entity.leptictidium.sniff': ['leptictidium/sniff1', 'leptictidium/sniff2', ('leptictidium/sniff1', 1.12)],
+    'entity.leptictidium.hurt': ['leptictidium/hurt1', 'leptictidium/hurt2'],
+    'entity.leptictidium.death': ['leptictidium/death1', 'leptictidium/death2'],
+    'entity.leptictidium.pup': ['leptictidium/pup1', 'leptictidium/pup2'],
+})
+NEW_EVENTS.update({
+    'entity.leptictidium.ambient': 12, 'entity.leptictidium.chirp': 16, 'entity.leptictidium.alarm': 24,
+    'entity.leptictidium.threat': 12, 'entity.leptictidium.attack': 10, 'entity.leptictidium.sniff': 8,
+    'entity.leptictidium.hurt': 12, 'entity.leptictidium.death': 12, 'entity.leptictidium.pup': 10,
+})
+
+# Dodo: the library's dodo folder has death x2, hurt x2 and living x3 (none of them shared with another animal; the
+# Raphus rex has its own raphusrex recordings, not used here). Everything else is derived from these seven only:
+#  ambient - the three calls (living 1-3), whole, and living 2 once more a little lower
+#  call    - the happy, honking contact call (greeting, the wing-flap display): living 1 and 3 a little higher and brighter
+#  alarm   - the squawk: the hurt cries higher through a high-pass, and living 2's onset higher still, doubled (aecho)
+#  threat  - the bluffing honk-hiss: living 3 lower with a fast tremolo, the hurt cry lower with a slower one
+#  attack  - the peck's grunt: the sharp onsets of living 1 and hurt 2, cut short, a little higher
+#  hurt    - the two hurt cries, whole;  death - the two death cries, whole, the second lower and drawn out with an echo
+#  chick   - a chick's peeps: living 2 and 3 played much higher (1.7 / 1.75)
+#  (footsteps: the step sound of the block it walks on)
+_DO = 'dodo'
+VOICE.update({
+    ('dodo', 'ambient1'): (dino(_DO, 'living_1'), 1.0, ''),
+    ('dodo', 'ambient2'): (dino(_DO, 'living_2'), 1.0, ''),
+    ('dodo', 'ambient3'): (dino(_DO, 'living_3'), 1.0, ''),
+    ('dodo', 'ambient4'): (dino(_DO, 'living_2'), 0.92, ''),
+    ('dodo', 'call1'): (dino(_DO, 'living_1'), 1.12, 'highpass=f=150,treble=g=3'),
+    ('dodo', 'call2'): (dino(_DO, 'living_3'), 1.1, 'highpass=f=150,treble=g=3'),
+    ('dodo', 'alarm1'): (dino(_DO, 'hurt_1'), 1.25, 'highpass=f=500'),
+    ('dodo', 'alarm2'): (dino(_DO, 'hurt_2'), 1.3, 'highpass=f=500'),
+    ('dodo', 'alarm3'): (dino(_DO, 'living_2'), 1.35, 'highpass=f=600,atrim=0:0.6,aecho=0.8:0.85:90|180:0.6|0.4'),
+    ('dodo', 'threat1'): (dino(_DO, 'living_3'), 0.85, 'tremolo=f=13:d=0.5'),
+    ('dodo', 'threat2'): (dino(_DO, 'hurt_1'), 0.8, 'tremolo=f=9:d=0.4'),
+    ('dodo', 'attack1'): (dino(_DO, 'living_1'), 1.15, 'atrim=0:0.3'),
+    ('dodo', 'attack2'): (dino(_DO, 'hurt_2'), 1.2, 'atrim=0:0.2'),
+    ('dodo', 'hurt1'): (dino(_DO, 'hurt_1'), 1.0, ''),
+    ('dodo', 'hurt2'): (dino(_DO, 'hurt_2'), 1.0, ''),
+    ('dodo', 'death1'): (dino(_DO, 'death_1'), 1.0, ''),
+    ('dodo', 'death2'): (dino(_DO, 'death_2'), 0.88, 'aecho=0.8:0.7:120:0.35'),
+    ('dodo', 'chick1'): (dino(_DO, 'living_2'), 1.7, ''),
+    ('dodo', 'chick2'): (dino(_DO, 'living_3'), 1.75, ''),
+})
+EVENTS.update({
+    'entity.dodo.ambient': [f'dodo/ambient{i}' for i in range(1, 5)],
+    'entity.dodo.call': ['dodo/call1', 'dodo/call2'],
+    'entity.dodo.alarm': ['dodo/alarm1', 'dodo/alarm2', 'dodo/alarm3'],
+    'entity.dodo.threat': ['dodo/threat1', 'dodo/threat2'],
+    'entity.dodo.attack': ['dodo/attack1', 'dodo/attack2'],
+    'entity.dodo.hurt': ['dodo/hurt1', 'dodo/hurt2', ('dodo/hurt1', 1.08)],
+    'entity.dodo.death': ['dodo/death1', 'dodo/death2'],
+    'entity.dodo.chick': ['dodo/chick1', 'dodo/chick2'],
+})
+NEW_EVENTS.update({
+    'entity.dodo.ambient': 16, 'entity.dodo.call': 24, 'entity.dodo.alarm': 32, 'entity.dodo.threat': 16,
+    'entity.dodo.attack': 12, 'entity.dodo.hurt': 16, 'entity.dodo.death': 16, 'entity.dodo.chick': 10,
+})
+
+# Kairuku (the giant penguin): the library's kairuku folder has calling, death, injured and living x2 (44.1 kHz stereo;
+# none of them shared with another animal - checked byte for byte). The ecstatic display's bray, the contact call, the
+# chick's peep, the threat call, the peck and the muffled underwater call are derived from those five recordings only:
+#  ambient - the two living calls, whole (and living 1 a shade lower)
+#  call    - the contact / alarm call: the first 1.3 s of the calling recording, and injured's onset (0-0.5 s) a little
+#            higher (1.08) - short and sharp
+#  bray    - the ecstatic display: the whole calling recording; and a longer, fuller bray - the calling recording
+#            stretched in time (atempo 0.85: the same pitch, slower) a little lower (0.95) with a short echo (two birds
+#            braying together: the colony chorus)
+#  chick   - the chick's peep: living 1 and 2 played much higher (1.6 / 1.7) and the call's first half-second higher (1.55)
+#  threat  - the threat call: injured lower (0.82) with a slow tremolo (a throaty rattle), and living 2 lower (0.8),
+#            low-passed - a growling honk
+#  attack  - the peck: the sharp onsets of injured (0-0.35 s) and living 1 (0-0.2 s), higher (1.2 / 1.25)
+#  swim    - its call under water: living 1 and 2 low-passed hard (700 Hz) with a fast tremolo (a bubbling burble), a
+#            little lower (0.9)
+#  hurt    - the injured cry, whole (and a shade higher);  death - the death cry, whole (and a shade lower)
+# Footsteps: the block's own step sounds (the slap of webbed feet), quiet.
+_KA = 'kairuku'
+VOICE.update({
+    ('kairuku', 'ambient1'): (dino(_KA, 'living_1'), 1.0, ''),
+    ('kairuku', 'ambient2'): (dino(_KA, 'living_2'), 1.0, ''),
+    ('kairuku', 'call1'): (dino(_KA, 'calling'), 1.0, 'atrim=0:1.3,asetpts=PTS-STARTPTS'),
+    ('kairuku', 'call2'): (dino(_KA, 'injured'), 1.08, 'atrim=0:0.5,asetpts=PTS-STARTPTS'),
+    ('kairuku', 'bray1'): (dino(_KA, 'calling'), 1.0, ''),
+    ('kairuku', 'bray2'): (dino(_KA, 'calling'), 0.95, 'atempo=0.85,aecho=0.8:0.6:90:0.35'),
+    ('kairuku', 'chick1'): (dino(_KA, 'living_1'), 1.6, ''),
+    ('kairuku', 'chick2'): (dino(_KA, 'living_2'), 1.7, ''),
+    ('kairuku', 'chick3'): (dino(_KA, 'calling'), 1.55, 'atrim=0:0.5,asetpts=PTS-STARTPTS'),
+    ('kairuku', 'threat1'): (dino(_KA, 'injured'), 0.82, 'tremolo=f=9:d=0.5'),
+    ('kairuku', 'threat2'): (dino(_KA, 'living_2'), 0.8, 'lowpass=f=1800'),
+    ('kairuku', 'attack1'): (dino(_KA, 'injured'), 1.2, 'atrim=0:0.35'),
+    ('kairuku', 'attack2'): (dino(_KA, 'living_1'), 1.25, 'atrim=0:0.2'),
+    ('kairuku', 'swim1'): (dino(_KA, 'living_1'), 0.9, 'lowpass=f=700,tremolo=f=16:d=0.6'),
+    ('kairuku', 'swim2'): (dino(_KA, 'living_2'), 0.9, 'lowpass=f=700,tremolo=f=16:d=0.6'),
+    ('kairuku', 'hurt1'): (dino(_KA, 'injured'), 1.0, ''),
+    ('kairuku', 'death1'): (dino(_KA, 'death'), 1.0, ''),
+})
+EVENTS.update({
+    'entity.kairuku.ambient': ['kairuku/ambient1', 'kairuku/ambient2', ('kairuku/ambient1', 0.94)],
+    'entity.kairuku.call': ['kairuku/call1', 'kairuku/call2'],
+    'entity.kairuku.bray': ['kairuku/bray1', 'kairuku/bray2'],
+    'entity.kairuku.chick': ['kairuku/chick1', 'kairuku/chick2', 'kairuku/chick3'],
+    'entity.kairuku.threat': ['kairuku/threat1', 'kairuku/threat2'],
+    'entity.kairuku.attack': ['kairuku/attack1', 'kairuku/attack2'],
+    'entity.kairuku.swim': ['kairuku/swim1', 'kairuku/swim2'],
+    'entity.kairuku.hurt': ['kairuku/hurt1', ('kairuku/hurt1', 1.1)],
+    'entity.kairuku.death': ['kairuku/death1', ('kairuku/death1', 0.92)],
+})
+NEW_EVENTS.update({
+    'entity.kairuku.ambient': 16, 'entity.kairuku.call': 24, 'entity.kairuku.bray': 40, 'entity.kairuku.chick': 12,
+    'entity.kairuku.threat': 16, 'entity.kairuku.attack': 10, 'entity.kairuku.swim': 12, 'entity.kairuku.hurt': 16,
+    'entity.kairuku.death': 16,
+})
+
 for sp in HEAVY_STEPS:
     EVENTS[f'entity.{sp}.step'] = [f'{sp}/step{i}' for i in range(1, 5)]
 for sp in LIGHT_STEPS:
@@ -1433,6 +3223,322 @@ for sp in LIGHT_STEPS:
 
 
 # ---------------------------------------------------------------------------------------------------------- build
+
+# Hyaenodon: the library's hyaenodon folder has calling, death x2, hurt x2, living x3 and threat (none of them shared
+# with another animal). Used whole: ambient (living 1 and 3, and living 2 - a 7.6 s run of calls - cut into its two
+# halves), call (the calling whoop), threat, hurt, death. Derived from its own recordings only:
+#  call   - the whoop played lower (0.9) through a low-pass: a deeper answer; the last calls of living 2 a little lower
+#  yip    - the pack's excited giggling (mobbing, squabbling, calling to a kill): the short calls at the end of the
+#           calling recording and the start of living 2 played higher (1.22-1.3), and living 1 with a fast tremolo
+#  attack - the snap and crunch: the sharp onsets (~0.35-0.5 s) of the threat, hurt 1 and living 1, played higher, the
+#           last one low-passed (the crack of the bite)
+#  pup    - a pup's squeals: living 1 and 3 played much higher (1.6-1.65)
+#  breath - living 3 and 1 played low (0.62-0.66), low-passed at 700 Hz and softened: a rumbling breath at rest
+LIGHT_STEPS['hyaenodon'] = 1.5          # ~200 kg on padded, flat-footed paws: between the Smilodon's and a raptor's
+_HY = 'hyaenodon'
+VOICE.update({
+    ('hyaenodon', 'ambient1'): (dino(_HY, 'living_1'), 1.0, ''),
+    ('hyaenodon', 'ambient2'): (dino(_HY, 'living_3'), 1.0, ''),
+    ('hyaenodon', 'ambient3'): (dino(_HY, 'living_2'), 1.0, 'atrim=0:3.8,asetpts=PTS-STARTPTS'),
+    ('hyaenodon', 'ambient4'): (dino(_HY, 'living_2'), 1.0, 'atrim=3.8:7.6,asetpts=PTS-STARTPTS'),
+    ('hyaenodon', 'call1'): (dino(_HY, 'calling'), 1.0, ''),
+    ('hyaenodon', 'call2'): (dino(_HY, 'calling'), 0.9, 'lowpass=f=4500'),
+    ('hyaenodon', 'call3'): (dino(_HY, 'living_2'), 0.95, 'atrim=4.6:7.2,asetpts=PTS-STARTPTS'),
+    ('hyaenodon', 'yip1'): (dino(_HY, 'calling'), 1.22, 'atrim=2.0:3.4,asetpts=PTS-STARTPTS,highpass=f=300'),
+    ('hyaenodon', 'yip2'): (dino(_HY, 'living_2'), 1.3, 'atrim=0:1.5,asetpts=PTS-STARTPTS,highpass=f=300'),
+    ('hyaenodon', 'yip3'): (dino(_HY, 'living_1'), 1.25, 'tremolo=f=11:d=0.55'),
+    ('hyaenodon', 'threat1'): (dino(_HY, 'threat'), 1.0, ''),
+    ('hyaenodon', 'threat2'): (dino(_HY, 'threat'), 0.9, 'lowpass=f=3500,tremolo=f=18:d=0.35'),
+    ('hyaenodon', 'attack1'): (dino(_HY, 'threat'), 1.15, 'atrim=0.08:0.6,asetpts=PTS-STARTPTS'),
+    ('hyaenodon', 'attack2'): (dino(_HY, 'hurt_1'), 1.2, 'atrim=0.05:0.42,asetpts=PTS-STARTPTS'),
+    ('hyaenodon', 'attack3'): (dino(_HY, 'living_1'), 1.1, 'atrim=0:0.4,asetpts=PTS-STARTPTS,lowpass=f=2500'),
+    ('hyaenodon', 'hurt1'): (dino(_HY, 'hurt_1'), 1.0, ''),
+    ('hyaenodon', 'hurt2'): (dino(_HY, 'hurt_2'), 1.0, ''),
+    ('hyaenodon', 'death1'): (dino(_HY, 'death_1'), 1.0, ''),
+    ('hyaenodon', 'death2'): (dino(_HY, 'death_2'), 1.0, ''),
+    ('hyaenodon', 'pup1'): (dino(_HY, 'living_1'), 1.6, 'highpass=f=260'),
+    ('hyaenodon', 'pup2'): (dino(_HY, 'living_3'), 1.65, 'highpass=f=260'),
+    ('hyaenodon', 'breath1'): (dino(_HY, 'living_3'), 0.66, 'lowpass=f=700,volume=0.6'),
+    ('hyaenodon', 'breath2'): (dino(_HY, 'living_1'), 0.62, 'lowpass=f=700,volume=0.6'),
+})
+EVENTS.update({
+    'entity.hyaenodon.ambient': [f'hyaenodon/ambient{i}' for i in range(1, 5)],
+    'entity.hyaenodon.call': ['hyaenodon/call1', 'hyaenodon/call2', 'hyaenodon/call3'],
+    'entity.hyaenodon.yip': ['hyaenodon/yip1', 'hyaenodon/yip2', 'hyaenodon/yip3', ('hyaenodon/yip1', 1.08)],
+    'entity.hyaenodon.threat': ['hyaenodon/threat1', 'hyaenodon/threat2'],
+    'entity.hyaenodon.attack': [f'hyaenodon/attack{i}' for i in range(1, 4)],
+    'entity.hyaenodon.hurt': ['hyaenodon/hurt1', 'hyaenodon/hurt2', ('hyaenodon/hurt1', 1.08)],
+    'entity.hyaenodon.death': ['hyaenodon/death1', 'hyaenodon/death2'],
+    'entity.hyaenodon.pup': ['hyaenodon/pup1', 'hyaenodon/pup2'],
+    'entity.hyaenodon.breath': ['hyaenodon/breath1', 'hyaenodon/breath2'],
+    'entity.hyaenodon.step': [f'hyaenodon/step{i}' for i in range(1, 9)],
+    'entity.hyaenodon.step_run': [f'hyaenodon/run{i}' for i in range(1, 9)],
+})
+NEW_EVENTS.update({
+    'entity.hyaenodon.ambient': 24, 'entity.hyaenodon.call': 80, 'entity.hyaenodon.yip': 40, 'entity.hyaenodon.threat': 24,
+    'entity.hyaenodon.attack': 24, 'entity.hyaenodon.hurt': 32, 'entity.hyaenodon.death': 40, 'entity.hyaenodon.pup': 16,
+    'entity.hyaenodon.breath': 12, 'entity.hyaenodon.step': 12, 'entity.hyaenodon.step_run': 16,
+})
+
+# Titanis: the library's titanis folder has death, hurt x2, living x6 and threat (none of them shared with another
+# animal). Used whole: ambient (the six living calls), threat, hurt, death. Derived from its own recordings only:
+#  call    - the shrill, whistling contact call of a hunting pair (one flushes, the other answers): living 2, 6 and 3
+#            played higher (1.28-1.38) through a high-pass, with a short ringing echo (a call that carries)
+#  display - the screech of the crest-and-wing display: living 4 (its longest call) played lower with a fast rattle,
+#            and the middle of the threat a little higher, rattled too
+#  attack  - the strike: the sharp onsets (~0.4 s) of hurt 2, living 4 and the threat, played higher (a harsh shriek)
+#  clack   - the beak clack (the warning, and the hatchet blows landing): a ~35 ms slice of the sharpest onset (hurt 2,
+#            the threat) played very high (2.1-2.4) through a steep high-pass, doubled by a 60-75 ms echo (clack-clack)
+#  chick   - a chick's peeps: living 1, 5 and 6 played much higher (1.7-1.8)
+#  death   - also a darker one: the death cry lower (0.9) through a low-pass
+#  step    - quick, springy footfalls from the shared stomp recordings (~150 kg on long bird's legs)
+LIGHT_STEPS['titanis'] = 1.45
+_TI = 'titanis'
+_CUT = 'asetpts=PTS-STARTPTS'
+VOICE.update({
+    **{('titanis', f'ambient{i}'): (dino(_TI, f'living_{i}'), 1.0, '') for i in range(1, 7)},
+    ('titanis', 'call1'): (dino(_TI, 'living_2'), 1.32, 'highpass=f=700,aecho=0.8:0.6:90:0.25'),
+    ('titanis', 'call2'): (dino(_TI, 'living_6'), 1.38, 'highpass=f=700,aecho=0.8:0.6:110:0.25'),
+    ('titanis', 'call3'): (dino(_TI, 'living_3'), 1.28, 'highpass=f=650,aecho=0.8:0.6:100:0.2'),
+    ('titanis', 'threat1'): (dino(_TI, 'threat_1'), 1.0, ''),
+    ('titanis', 'threat2'): (dino(_TI, 'threat_1'), 0.9, f'atrim=0:2.4,{_CUT},lowpass=f=4000'),
+    ('titanis', 'display1'): (dino(_TI, 'living_4'), 0.92, 'tremolo=f=15:d=0.45'),
+    ('titanis', 'display2'): (dino(_TI, 'threat_1'), 1.08, f'atrim=0.3:1.9,{_CUT},tremolo=f=13:d=0.4'),
+    ('titanis', 'attack1'): (dino(_TI, 'hurt_2'), 1.15, f'atrim=0.12:0.55,{_CUT}'),
+    ('titanis', 'attack2'): (dino(_TI, 'living_4'), 1.2, f'atrim=0.25:0.65,{_CUT},highpass=f=250'),
+    ('titanis', 'attack3'): (dino(_TI, 'threat_1'), 1.18, f'atrim=0.3:0.72,{_CUT}'),
+    ('titanis', 'clack1'): (dino(_TI, 'hurt_2'), 2.2, f'atrim=0.08:0.115,{_CUT},highpass=f=1600,apad=pad_dur=0.12,aecho=0.6:0.6:65:0.55'),
+    ('titanis', 'clack2'): (dino(_TI, 'threat_1'), 2.4, f'atrim=0.14:0.175,{_CUT},highpass=f=1800,apad=pad_dur=0.12,aecho=0.6:0.6:75:0.5'),
+    ('titanis', 'clack3'): (dino(_TI, 'hurt_1'), 2.1, f'atrim=0.12:0.155,{_CUT},highpass=f=1500,apad=pad_dur=0.12,aecho=0.6:0.6:60:0.5'),
+    ('titanis', 'hurt1'): (dino(_TI, 'hurt_1'), 1.0, ''),
+    ('titanis', 'hurt2'): (dino(_TI, 'hurt_2'), 1.0, ''),
+    ('titanis', 'death1'): (dino(_TI, 'death_1'), 1.0, ''),
+    ('titanis', 'death2'): (dino(_TI, 'death_1'), 0.9, 'lowpass=f=3500'),
+    ('titanis', 'chick1'): (dino(_TI, 'living_1'), 1.75, 'highpass=f=300'),
+    ('titanis', 'chick2'): (dino(_TI, 'living_5'), 1.7, 'highpass=f=300'),
+    ('titanis', 'chick3'): (dino(_TI, 'living_6'), 1.8, 'highpass=f=300'),
+})
+EVENTS.update({
+    'entity.titanis.ambient': [f'titanis/ambient{i}' for i in range(1, 7)],
+    'entity.titanis.call': ['titanis/call1', 'titanis/call2', 'titanis/call3'],
+    'entity.titanis.threat': ['titanis/threat1', 'titanis/threat2'],
+    'entity.titanis.display': ['titanis/display1', 'titanis/display2'],
+    'entity.titanis.attack': ['titanis/attack1', 'titanis/attack2', 'titanis/attack3'],
+    'entity.titanis.clack': ['titanis/clack1', 'titanis/clack2', 'titanis/clack3', ('titanis/clack1', 0.9)],
+    'entity.titanis.hurt': ['titanis/hurt1', 'titanis/hurt2', ('titanis/hurt1', 1.08)],
+    'entity.titanis.death': ['titanis/death1', 'titanis/death2'],
+    'entity.titanis.chick': ['titanis/chick1', 'titanis/chick2', 'titanis/chick3'],
+    'entity.titanis.step': [f'titanis/step{i}' for i in range(1, 9)],
+    'entity.titanis.step_run': [f'titanis/run{i}' for i in range(1, 9)],
+})
+NEW_EVENTS.update({
+    'entity.titanis.ambient': 32, 'entity.titanis.call': 96, 'entity.titanis.threat': 40, 'entity.titanis.display': 48,
+    'entity.titanis.attack': 32, 'entity.titanis.clack': 24, 'entity.titanis.hurt': 40, 'entity.titanis.death': 48,
+    'entity.titanis.chick': 16, 'entity.titanis.step': 16, 'entity.titanis.step_run': 20,
+})
+
+# Deinosuchus: the library's deinosuchus folder has attack, call, death, death_roll, injured and living x2 (none of them
+# shared with another animal). Used whole: ambient (living 1 and 2), attack, the death roll, hurt (injured), death, and
+# the call as its roar. Derived from its own recordings only (nothing from another animal):
+#  bellow    - the territorial BELLOW (the infrasound that makes the water "dance" on its back): the call and living 1
+#              played low (0.65-0.72), doubled with a copy an octave down (rubberband, formants kept) under a low-pass
+#  hiss      - the open-mouthed hiss: the attack and living 2 high-passed (only the breath noise left), the attack slowed
+#  threat    - a low growl: living 2 lower with a fast tremolo, the injured cry low and dull
+#  hatchling - the hatchlings' chirps ("umph-umph", calling the mother from the nest): living 1 and 2 and the injured cry
+#              played an octave and more up (2.0-2.2), cut to their first half second
+#  headslap  - the jaw slap on the water that goes with the bellow: the attack's and the death roll's sharp onsets
+#              played low through a low-pass (a deep smack)
+#  and variants of the call, the attack, the death roll, the hurt and death cries (pitch, low-pass)
+HEAVY_STEPS['deinosuchus'] = 1.06       # ~5 t on four short legs: heavy, but low and shuffling, not a theropod's thud
+_DS = 'deinosuchus'
+_DS_SUB = 'asplit[a][b];[b]rubberband=pitch=0.5:formant=preserved,lowpass=f=700,volume=0.6[c];[a][c]amix=inputs=2:normalize=0,'
+VOICE.update({
+    ('deinosuchus', 'ambient1'): (dino(_DS, 'living_1'), 1.0, ''),
+    ('deinosuchus', 'ambient2'): (dino(_DS, 'living_2'), 1.0, ''),
+    ('deinosuchus', 'ambient3'): (dino(_DS, 'living_1'), 0.9, 'lowpass=f=2500'),
+    ('deinosuchus', 'ambient4'): (dino(_DS, 'living_2'), 0.92, 'lowpass=f=3000'),
+    ('deinosuchus', 'call1'): (dino(_DS, 'call'), 1.0, ''),
+    ('deinosuchus', 'call2'): (dino(_DS, 'call'), 0.9, 'lowpass=f=4000'),
+    ('deinosuchus', 'bellow1'): (dino(_DS, 'call'), 0.72, _DS_SUB + 'lowpass=f=1800'),
+    ('deinosuchus', 'bellow2'): (dino(_DS, 'call'), 0.65, _DS_SUB + 'lowpass=f=1500'),
+    ('deinosuchus', 'bellow3'): (dino(_DS, 'living_1'), 0.68, _DS_SUB + 'lowpass=f=1600'),
+    ('deinosuchus', 'hiss1'): (dino(_DS, 'attack'), 1.0, 'atempo=0.8,highpass=f=1800'),
+    ('deinosuchus', 'hiss2'): (dino(_DS, 'living_2'), 1.05, 'highpass=f=2400,volume=2.0'),
+    ('deinosuchus', 'threat1'): (dino(_DS, 'living_2'), 0.85, 'tremolo=f=16:d=0.45'),
+    ('deinosuchus', 'threat2'): (dino(_DS, 'injured'), 0.8, 'lowpass=f=2500'),
+    ('deinosuchus', 'attack1'): (dino(_DS, 'attack'), 1.0, ''),
+    ('deinosuchus', 'attack2'): (dino(_DS, 'attack'), 0.9, 'lowpass=f=6000'),
+    ('deinosuchus', 'attack3'): (dino(_DS, 'call'), 1.1, 'atrim=0.3:0.95,asetpts=PTS-STARTPTS'),
+    ('deinosuchus', 'death_roll1'): (dino(_DS, 'death_roll'), 1.0, ''),
+    ('deinosuchus', 'death_roll2'): (dino(_DS, 'death_roll'), 0.92, 'lowpass=f=3500'),
+    ('deinosuchus', 'hurt1'): (dino(_DS, 'injured'), 1.0, ''),
+    ('deinosuchus', 'hurt2'): (dino(_DS, 'injured'), 0.9, 'lowpass=f=3500'),
+    ('deinosuchus', 'death1'): (dino(_DS, 'death'), 1.0, ''),
+    ('deinosuchus', 'death2'): (dino(_DS, 'death'), 0.88, 'lowpass=f=3000'),
+    ('deinosuchus', 'hatchling1'): (dino(_DS, 'living_1'), 2.2, 'atrim=0:0.6,asetpts=PTS-STARTPTS,highpass=f=400'),
+    ('deinosuchus', 'hatchling2'): (dino(_DS, 'living_2'), 2.1, 'atrim=0:0.55,asetpts=PTS-STARTPTS,highpass=f=400'),
+    ('deinosuchus', 'hatchling3'): (dino(_DS, 'injured'), 2.0, 'atrim=0:0.5,asetpts=PTS-STARTPTS,highpass=f=400'),
+    ('deinosuchus', 'headslap1'): (dino(_DS, 'attack'), 0.7, 'atrim=0:0.4,asetpts=PTS-STARTPTS,lowpass=f=1200'),
+    ('deinosuchus', 'headslap2'): (dino(_DS, 'death_roll'), 0.75, 'atrim=0:0.45,asetpts=PTS-STARTPTS,lowpass=f=1400'),
+})
+EVENTS.update({
+    'entity.deinosuchus.ambient': [f'deinosuchus/ambient{i}' for i in range(1, 5)],
+    'entity.deinosuchus.call': ['deinosuchus/call1', 'deinosuchus/call2'],
+    'entity.deinosuchus.bellow': ['deinosuchus/bellow1', 'deinosuchus/bellow2', 'deinosuchus/bellow3'],
+    'entity.deinosuchus.hiss': ['deinosuchus/hiss1', 'deinosuchus/hiss2', ('deinosuchus/hiss1', 0.92)],
+    'entity.deinosuchus.threat': ['deinosuchus/threat1', 'deinosuchus/threat2'],
+    'entity.deinosuchus.attack': [f'deinosuchus/attack{i}' for i in range(1, 4)],
+    'entity.deinosuchus.death_roll': ['deinosuchus/death_roll1', 'deinosuchus/death_roll2'],
+    'entity.deinosuchus.hurt': ['deinosuchus/hurt1', 'deinosuchus/hurt2', ('deinosuchus/hurt1', 1.08)],
+    'entity.deinosuchus.death': ['deinosuchus/death1', 'deinosuchus/death2'],
+    'entity.deinosuchus.hatchling': [f'deinosuchus/hatchling{i}' for i in range(1, 4)],
+    'entity.deinosuchus.headslap': ['deinosuchus/headslap1', 'deinosuchus/headslap2'],
+    'entity.deinosuchus.step': [f'deinosuchus/step{i}' for i in range(1, 5)],
+})
+NEW_EVENTS.update({
+    'entity.deinosuchus.ambient': 24, 'entity.deinosuchus.call': 64, 'entity.deinosuchus.bellow': 96,
+    'entity.deinosuchus.hiss': 20, 'entity.deinosuchus.threat': 24, 'entity.deinosuchus.attack': 32,
+    'entity.deinosuchus.death_roll': 40, 'entity.deinosuchus.hurt': 32, 'entity.deinosuchus.death': 48,
+    'entity.deinosuchus.hatchling': 16, 'entity.deinosuchus.headslap': 48, 'entity.deinosuchus.step': 16,
+})
+
+# Postosuchus: the library's postosuchus folder has ONLY attack, call x2 and death x2 (none of them shared with another
+# animal). Used whole: call (call 1 and 2: the territorial roar), attack, death. Everything else is DERIVED from these five
+# recordings alone (no other animal's):
+#  ambient - calls 1 and 2 played lower (0.8-0.82) through a low-pass: a low, rumbling growl; and the middle stretches of
+#            death 1 and 2 (the drawn-out grumbling) a little lower
+#  call    - (3) call 1 a little lower with a short echo: a booming answer across the plain
+#  growl   - the dominance growl (fights, holding prey): call 2 and the start of death 2 played low (0.7), low-passed and
+#            trembled
+#  threat  - the hiss of the threat display: call 2 a little higher, high-passed (a breathy hiss) and fluttered; the attack
+#            lower and high-passed (a snarl)
+#  attack  - (2, 3) the attack's first snap played higher; the onset of call 1 higher and low-passed (the clamp of the jaws)
+#  hurt    - the onsets of death 2 and death 1 and of call 2, played higher (1.12-1.22)
+#  young   - a hatchling's chirps: calls 1 and 2 and the attack's snap played much higher (1.7-1.8)
+#  breath  - the fading ends of death 1 and death 2 played low (0.66-0.7), low-passed and softened: breathing at rest,
+#            in cover and panting in the drought
+# Footsteps: the shared stomp recordings (tools/sound_library/footsteps/), as for every animal, at a mid pitch (~500 kg).
+LIGHT_STEPS['postosuchus'] = 1.2          # ~500 kg on long, pillar-erect legs: heavier than the Achillobator's (1.3)
+_PO = 'postosuchus'
+VOICE.update({
+    ('postosuchus', 'ambient1'): (dino(_PO, 'call_1'), 0.82, 'lowpass=f=2500'),
+    ('postosuchus', 'ambient2'): (dino(_PO, 'call_2'), 0.8, 'lowpass=f=2500'),
+    ('postosuchus', 'ambient3'): (dino(_PO, 'death_1'), 0.9, 'atrim=1.2:3.6,asetpts=PTS-STARTPTS,lowpass=f=3000'),
+    ('postosuchus', 'ambient4'): (dino(_PO, 'death_2'), 0.86, 'atrim=1.0:3.0,asetpts=PTS-STARTPTS,lowpass=f=3000'),
+    ('postosuchus', 'call1'): (dino(_PO, 'call_1'), 1.0, ''),
+    ('postosuchus', 'call2'): (dino(_PO, 'call_2'), 1.0, ''),
+    ('postosuchus', 'call3'): (dino(_PO, 'call_1'), 0.9, 'aecho=0.8:0.6:70:0.3'),
+    ('postosuchus', 'growl1'): (dino(_PO, 'call_2'), 0.7, 'lowpass=f=1200,tremolo=f=14:d=0.4'),
+    ('postosuchus', 'growl2'): (dino(_PO, 'death_2'), 0.72, 'atrim=0.3:1.8,asetpts=PTS-STARTPTS,lowpass=f=1400,tremolo=f=12:d=0.35'),
+    ('postosuchus', 'threat1'): (dino(_PO, 'call_2'), 1.05, 'highpass=f=1200,tremolo=f=25:d=0.5'),
+    ('postosuchus', 'threat2'): (dino(_PO, 'attack'), 0.92, 'highpass=f=600'),
+    ('postosuchus', 'attack1'): (dino(_PO, 'attack'), 1.0, ''),
+    ('postosuchus', 'attack2'): (dino(_PO, 'attack'), 1.12, 'atrim=0:0.6,asetpts=PTS-STARTPTS'),
+    ('postosuchus', 'attack3'): (dino(_PO, 'call_1'), 1.2, 'atrim=0.1:0.55,asetpts=PTS-STARTPTS,lowpass=f=3000'),
+    ('postosuchus', 'hurt1'): (dino(_PO, 'death_2'), 1.12, 'atrim=0:0.8,asetpts=PTS-STARTPTS'),
+    ('postosuchus', 'hurt2'): (dino(_PO, 'death_1'), 1.15, 'atrim=0:0.9,asetpts=PTS-STARTPTS'),
+    ('postosuchus', 'hurt3'): (dino(_PO, 'call_2'), 1.22, 'atrim=0:0.7,asetpts=PTS-STARTPTS'),
+    ('postosuchus', 'death1'): (dino(_PO, 'death_1'), 1.0, ''),
+    ('postosuchus', 'death2'): (dino(_PO, 'death_2'), 1.0, ''),
+    ('postosuchus', 'young1'): (dino(_PO, 'call_1'), 1.75, 'highpass=f=300'),
+    ('postosuchus', 'young2'): (dino(_PO, 'call_2'), 1.8, 'highpass=f=300'),
+    ('postosuchus', 'young3'): (dino(_PO, 'attack'), 1.7, 'atrim=0:0.5,asetpts=PTS-STARTPTS,highpass=f=400'),
+    ('postosuchus', 'breath1'): (dino(_PO, 'death_1'), 0.7, 'atrim=3.6:6.0,asetpts=PTS-STARTPTS,lowpass=f=650,volume=0.6'),
+    ('postosuchus', 'breath2'): (dino(_PO, 'death_2'), 0.66, 'atrim=2.2:3.9,asetpts=PTS-STARTPTS,lowpass=f=650,volume=0.6'),
+})
+EVENTS.update({
+    'entity.postosuchus.ambient': [f'postosuchus/ambient{i}' for i in range(1, 5)],
+    'entity.postosuchus.call': ['postosuchus/call1', 'postosuchus/call2', 'postosuchus/call3'],
+    'entity.postosuchus.growl': ['postosuchus/growl1', 'postosuchus/growl2', ('postosuchus/growl1', 1.08)],
+    'entity.postosuchus.threat': ['postosuchus/threat1', 'postosuchus/threat2'],
+    'entity.postosuchus.attack': [f'postosuchus/attack{i}' for i in range(1, 4)],
+    'entity.postosuchus.hurt': [f'postosuchus/hurt{i}' for i in range(1, 4)],
+    'entity.postosuchus.death': ['postosuchus/death1', 'postosuchus/death2'],
+    'entity.postosuchus.young': [f'postosuchus/young{i}' for i in range(1, 4)],
+    'entity.postosuchus.breath': ['postosuchus/breath1', 'postosuchus/breath2'],
+    'entity.postosuchus.step': [f'postosuchus/step{i}' for i in range(1, 9)],
+    'entity.postosuchus.step_run': [f'postosuchus/run{i}' for i in range(1, 9)],
+})
+NEW_EVENTS.update({
+    'entity.postosuchus.ambient': 24, 'entity.postosuchus.call': 96, 'entity.postosuchus.growl': 24, 'entity.postosuchus.threat': 24,
+    'entity.postosuchus.attack': 24, 'entity.postosuchus.hurt': 32, 'entity.postosuchus.death': 48, 'entity.postosuchus.young': 16,
+    'entity.postosuchus.breath': 12, 'entity.postosuchus.step': 16, 'entity.postosuchus.step_run': 20,
+})
+
+# Beelzebufo: the library's beelzebufo folder has croak x4, hurt, hurt_threat x2, long_distance_croak x4 and threat x3 (none
+# of them shared with another animal; the threats are long, continuous 7-12 s screams). Used whole: the croaks (ambient),
+# the long-distance croaks (the chorus call), hurt, hurt_threat; the threats cut into 3 s screams. Derived from its own
+# recordings only:
+#  call5      - a long-distance croak played lower (0.9) through a low-pass: a bigger male's deeper answer
+#  water_call - a croak and a long-distance croak, low-passed with a short slap-back echo: calling from the water
+#  death      - the hurt-threat screams played low (0.78 / 0.72), low-passed, the last with a slow tremolo (the dying gurgle)
+#  snap       - the gulp bite / the leap: the sharp onsets (~0.1-0.15 s) of a croak, the hurt and a hurt-threat played
+#               low and low-passed (a deep, wet chomp)
+#  tongue     - the tongue's smack: the first ~0.08 s of two croaks played high (1.8-2.0) through a high-pass
+#  gulp       - swallowing: the start of two croaks played very low (0.55-0.6) under a 600-700 Hz low-pass
+#  froglet    - a froglet's chirps: two croaks and the hurt played high (1.9-2.2), high-passed
+#  dig        - digging into the mud: a low, breathy stretch of the second and third threats played low (0.55-0.6),
+#               low-passed with a squelching tremolo
+LIGHT_STEPS['beelzebufo'] = 1.9         # ~4.5 kg on soft, wet feet: a light patter (the shared footfall recordings)
+_BZ = 'beelzebufo'
+VOICE.update({
+    ('beelzebufo', 'croak1'): (dino(_BZ, 'croak_1'), 1.0, ''),
+    ('beelzebufo', 'croak2'): (dino(_BZ, 'croak_2'), 1.0, ''),
+    ('beelzebufo', 'croak3'): (dino(_BZ, 'croak_3'), 1.0, ''),
+    ('beelzebufo', 'croak4'): (dino(_BZ, 'croak_4'), 1.0, ''),
+    ('beelzebufo', 'call1'): (dino(_BZ, 'long_distance_croak_1'), 1.0, ''),
+    ('beelzebufo', 'call2'): (dino(_BZ, 'long_distance_croak_2'), 1.0, ''),
+    ('beelzebufo', 'call3'): (dino(_BZ, 'long_distance_croak_3'), 1.0, ''),
+    ('beelzebufo', 'call4'): (dino(_BZ, 'long_distance_croak_4'), 1.0, ''),
+    ('beelzebufo', 'call5'): (dino(_BZ, 'long_distance_croak_2'), 0.9, 'lowpass=f=3000'),
+    ('beelzebufo', 'water_call1'): (dino(_BZ, 'croak_2'), 0.96, 'lowpass=f=2200,aecho=0.8:0.6:45|80:0.35|0.22'),
+    ('beelzebufo', 'water_call2'): (dino(_BZ, 'long_distance_croak_3'), 0.92, 'lowpass=f=2000,aecho=0.8:0.6:50|90:0.35|0.2'),
+    ('beelzebufo', 'threat1'): (dino(_BZ, 'threat_1'), 1.0, 'atrim=0:3.0,asetpts=PTS-STARTPTS'),
+    ('beelzebufo', 'threat2'): (dino(_BZ, 'threat_1'), 1.0, 'atrim=3.4:6.6,asetpts=PTS-STARTPTS'),
+    ('beelzebufo', 'threat3'): (dino(_BZ, 'threat_2'), 1.0, 'atrim=0:3.2,asetpts=PTS-STARTPTS'),
+    ('beelzebufo', 'threat4'): (dino(_BZ, 'threat_3'), 1.0, 'atrim=0:3.5,asetpts=PTS-STARTPTS'),
+    ('beelzebufo', 'threat5'): (dino(_BZ, 'threat_3'), 1.0, 'atrim=5.0:8.5,asetpts=PTS-STARTPTS'),
+    ('beelzebufo', 'hurt1'): (dino(_BZ, 'hurt'), 1.0, ''),
+    ('beelzebufo', 'hurt2'): (dino(_BZ, 'hurt'), 1.1, ''),
+    ('beelzebufo', 'hurt_threat1'): (dino(_BZ, 'hurt_threat_1'), 1.0, ''),
+    ('beelzebufo', 'hurt_threat2'): (dino(_BZ, 'hurt_threat_2'), 1.0, ''),
+    ('beelzebufo', 'death1'): (dino(_BZ, 'hurt_threat_1'), 0.78, 'lowpass=f=2500'),
+    ('beelzebufo', 'death2'): (dino(_BZ, 'hurt_threat_2'), 0.72, 'lowpass=f=2000,tremolo=f=5:d=0.45'),
+    ('beelzebufo', 'snap1'): (dino(_BZ, 'croak_1'), 0.7, 'atrim=0:0.15,asetpts=PTS-STARTPTS,lowpass=f=1300'),
+    ('beelzebufo', 'snap2'): (dino(_BZ, 'hurt'), 0.8, 'atrim=0:0.12,asetpts=PTS-STARTPTS,lowpass=f=1600'),
+    ('beelzebufo', 'snap3'): (dino(_BZ, 'hurt_threat_2'), 0.75, 'atrim=0:0.16,asetpts=PTS-STARTPTS,lowpass=f=1400'),
+    ('beelzebufo', 'tongue1'): (dino(_BZ, 'croak_3'), 1.8, 'atrim=0:0.08,asetpts=PTS-STARTPTS,highpass=f=1500'),
+    ('beelzebufo', 'tongue2'): (dino(_BZ, 'croak_2'), 2.0, 'atrim=0.04:0.12,asetpts=PTS-STARTPTS,highpass=f=2000'),
+    ('beelzebufo', 'gulp1'): (dino(_BZ, 'croak_4'), 0.55, 'atrim=0:0.25,asetpts=PTS-STARTPTS,lowpass=f=600'),
+    ('beelzebufo', 'gulp2'): (dino(_BZ, 'croak_1'), 0.6, 'atrim=0.1:0.35,asetpts=PTS-STARTPTS,lowpass=f=700'),
+    ('beelzebufo', 'froglet1'): (dino(_BZ, 'croak_1'), 2.0, 'highpass=f=400'),
+    ('beelzebufo', 'froglet2'): (dino(_BZ, 'croak_3'), 2.2, 'highpass=f=400'),
+    ('beelzebufo', 'froglet3'): (dino(_BZ, 'hurt'), 1.9, 'highpass=f=400'),
+    ('beelzebufo', 'dig1'): (dino(_BZ, 'threat_2'), 0.55, 'atrim=1.0:1.9,asetpts=PTS-STARTPTS,lowpass=f=700,tremolo=f=9:d=0.6'),
+    ('beelzebufo', 'dig2'): (dino(_BZ, 'threat_3'), 0.6, 'atrim=2.0:2.8,asetpts=PTS-STARTPTS,lowpass=f=800,tremolo=f=11:d=0.6'),
+})
+EVENTS.update({
+    'entity.beelzebufo.croak': [f'beelzebufo/croak{i}' for i in range(1, 5)],
+    'entity.beelzebufo.call': [f'beelzebufo/call{i}' for i in range(1, 6)],
+    'entity.beelzebufo.water_call': ['beelzebufo/water_call1', 'beelzebufo/water_call2'],
+    'entity.beelzebufo.threat': [f'beelzebufo/threat{i}' for i in range(1, 6)],
+    'entity.beelzebufo.hurt': ['beelzebufo/hurt1', 'beelzebufo/hurt2'],
+    'entity.beelzebufo.hurt_threat': ['beelzebufo/hurt_threat1', 'beelzebufo/hurt_threat2'],
+    'entity.beelzebufo.death': ['beelzebufo/death1', 'beelzebufo/death2'],
+    'entity.beelzebufo.snap': [f'beelzebufo/snap{i}' for i in range(1, 4)],
+    'entity.beelzebufo.tongue': ['beelzebufo/tongue1', 'beelzebufo/tongue2'],
+    'entity.beelzebufo.gulp': ['beelzebufo/gulp1', 'beelzebufo/gulp2'],
+    'entity.beelzebufo.froglet': [f'beelzebufo/froglet{i}' for i in range(1, 4)],
+    'entity.beelzebufo.dig': ['beelzebufo/dig1', 'beelzebufo/dig2'],
+    'entity.beelzebufo.step': [f'beelzebufo/step{i}' for i in range(1, 9)],
+    'entity.beelzebufo.step_run': [f'beelzebufo/run{i}' for i in range(1, 9)],
+})
+NEW_EVENTS.update({
+    'entity.beelzebufo.croak': 24, 'entity.beelzebufo.call': 64, 'entity.beelzebufo.water_call': 40, 'entity.beelzebufo.threat': 24,
+    'entity.beelzebufo.hurt': 16, 'entity.beelzebufo.hurt_threat': 20, 'entity.beelzebufo.death': 24, 'entity.beelzebufo.snap': 16,
+    'entity.beelzebufo.tongue': 12, 'entity.beelzebufo.gulp': 12, 'entity.beelzebufo.froglet': 12, 'entity.beelzebufo.dig': 10,
+    'entity.beelzebufo.step': 8, 'entity.beelzebufo.step_run': 10,
+})
 
 ONLY = set()   # species folders to build (command line); empty = all
 

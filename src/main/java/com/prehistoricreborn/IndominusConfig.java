@@ -61,6 +61,212 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue RAPHUS_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue RAPHUS_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue RAPHUS_ARMOR;
+    // [segisaurus]
+    private static final ModConfigSpec.BooleanValue SEGI_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue SEGI_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue SEGI_TAMING;
+    private static final ModConfigSpec.BooleanValue SEGI_SCOUT;
+    private static final ModConfigSpec.BooleanValue SEGI_EXCAVATING;
+    private static final ModConfigSpec.BooleanValue SEGI_DIGGING;
+    private static final ModConfigSpec.IntValue SEGI_DIG_MINUTES;
+    private static final ModConfigSpec.BooleanValue SEGI_HEAT_SHELTER;
+    private static final ModConfigSpec.BooleanValue SEGI_SAND_BATH;
+    private static final ModConfigSpec.DoubleValue SEGI_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue SEGI_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue SEGI_ARMOR;
+    // [maiasaura]
+    private static final ModConfigSpec.BooleanValue MAIA_NATURAL_BREEDING;
+    private static final ModConfigSpec.DoubleValue MAIA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue MAIA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue MAIA_ARMOR;
+    private static final ModConfigSpec.BooleanValue MAIA_COLONY_NESTING;
+    private static final ModConfigSpec.BooleanValue MAIA_BUILD_NESTS;
+    private static final ModConfigSpec.DoubleValue MAIA_NESTLING_MINUTES;
+    private static final ModConfigSpec.BooleanValue MAIA_PARENT_FEEDING;
+    private static final ModConfigSpec.BooleanValue MAIA_NEST_DEFENCE;
+    private static final ModConfigSpec.BooleanValue MAIA_COLONY_MOBBING;
+    private static final ModConfigSpec.BooleanValue MAIA_MIGRATION;
+    private static final ModConfigSpec.DoubleValue MAIA_MIGRATION_DAYS;
+    private static final ModConfigSpec.DoubleValue MAIA_MIGRATION_DISTANCE;
+    // [deinotherium]
+    private static final ModConfigSpec.BooleanValue DEINO_TERRITORIAL;
+    private static final ModConfigSpec.DoubleValue DEINO_WARN_RADIUS;
+    private static final ModConfigSpec.BooleanValue DEINO_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue DEINO_CALF_RING;
+    private static final ModConfigSpec.BooleanValue DEINO_BARK_STRIPPING;
+    private static final ModConfigSpec.BooleanValue DEINO_BRANCH_PULLING;
+    private static final ModConfigSpec.BooleanValue DEINO_BATHING;
+    private static final ModConfigSpec.BooleanValue DEINO_MUSTH;
+    private static final ModConfigSpec.IntValue DEINO_MUSTH_INTERVAL_DAYS;
+    private static final ModConfigSpec.BooleanValue DEINO_WATERHOLE_DOMINANCE;
+    private static final ModConfigSpec.BooleanValue DEINO_RALLY_CALL;
+    private static final ModConfigSpec.BooleanValue DEINO_TUSK_HOOK;
+    private static final ModConfigSpec.BooleanValue DEINO_SOLITARY_BULLS;
+    private static final ModConfigSpec.DoubleValue DEINO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue DEINO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue DEINO_ARMOR;
+    // [chasmosaurus]
+    private static final ModConfigSpec.BooleanValue CHASMO_TERRITORIAL;
+    private static final ModConfigSpec.DoubleValue CHASMO_WARN_RADIUS;
+    private static final ModConfigSpec.BooleanValue CHASMO_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue CHASMO_CALF_RING;
+    private static final ModConfigSpec.BooleanValue CHASMO_FRILL_FLUSH;
+    private static final ModConfigSpec.BooleanValue CHASMO_INTIMIDATION;
+    private static final ModConfigSpec.BooleanValue CHASMO_BLUFF_CHARGE;
+    private static final ModConfigSpec.BooleanValue CHASMO_DISPLAY_CONTESTS;
+    private static final ModConfigSpec.BooleanValue CHASMO_COURTSHIP;
+    private static final ModConfigSpec.BooleanValue CHASMO_BEAK_BITE;
+    private static final ModConfigSpec.BooleanValue CHASMO_MIXED_HERDS;
+    private static final ModConfigSpec.DoubleValue CHASMO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue CHASMO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue CHASMO_ARMOR;
+    // [mammoth]
+    private static final ModConfigSpec.BooleanValue MAMMOTH_TERRITORIAL;
+    private static final ModConfigSpec.DoubleValue MAMMOTH_WARN_RADIUS;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_CALF_RING;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_RIDING;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_TAMING;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_TRUNK_FETCH;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_SNOW_SWEEP;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_TRUNK_SPRAY;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_MOURNING;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_CONTACT_RUMBLES;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_HEAT_STRESS;
+    private static final ModConfigSpec.BooleanValue MAMMOTH_CHARGE_KNOCK;
+    private static final ModConfigSpec.DoubleValue MAMMOTH_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue MAMMOTH_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue MAMMOTH_ARMOR;
+    // [elasmotherium]
+    private static final ModConfigSpec.BooleanValue ELASMO_TERRITORIAL;
+    private static final ModConfigSpec.DoubleValue ELASMO_WARN_RADIUS;
+    private static final ModConfigSpec.BooleanValue ELASMO_NATURAL_BREEDING;
+    private static final ModConfigSpec.DoubleValue ELASMO_CHARGE_MULTIPLIER;
+    private static final ModConfigSpec.BooleanValue ELASMO_CHARGE_SMASHES;
+    private static final ModConfigSpec.BooleanValue ELASMO_MOTHER_CHARGES;
+    private static final ModConfigSpec.BooleanValue ELASMO_HORN_DUELS;
+    private static final ModConfigSpec.BooleanValue ELASMO_SNOW_DIGGING;
+    private static final ModConfigSpec.BooleanValue ELASMO_COLD_ADAPTED;
+    private static final ModConfigSpec.BooleanValue ELASMO_OVERHEATS;
+    private static final ModConfigSpec.BooleanValue ELASMO_TAMING;
+    private static final ModConfigSpec.BooleanValue ELASMO_RIDING;
+    private static final ModConfigSpec.BooleanValue ELASMO_CHARGE_KNOCK;
+    private static final ModConfigSpec.DoubleValue ELASMO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue ELASMO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue ELASMO_ARMOR;
+    // [arsinoitherium]
+    private static final ModConfigSpec.BooleanValue ARSINO_TERRITORIAL;
+    private static final ModConfigSpec.DoubleValue ARSINO_WARN_RADIUS;
+    private static final ModConfigSpec.BooleanValue ARSINO_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue ARSINO_HORN_CONTESTS;
+    private static final ModConfigSpec.BooleanValue ARSINO_BELLOW;
+    private static final ModConfigSpec.DoubleValue ARSINO_BELLOW_RADIUS;
+    private static final ModConfigSpec.BooleanValue ARSINO_FOOT_DRUM;
+    private static final ModConfigSpec.BooleanValue ARSINO_SHOVE;
+    private static final ModConfigSpec.BooleanValue ARSINO_WADING;
+    private static final ModConfigSpec.BooleanValue ARSINO_WATER_REFUGE;
+    private static final ModConfigSpec.DoubleValue ARSINO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue ARSINO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue ARSINO_ARMOR;
+    // [megatherium]
+    private static final ModConfigSpec.BooleanValue MEGA_TERRITORIAL;
+    private static final ModConfigSpec.DoubleValue MEGA_WARN_RADIUS;
+    private static final ModConfigSpec.BooleanValue MEGA_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue MEGA_REARING_DISPLAY;
+    private static final ModConfigSpec.BooleanValue MEGA_CLAWS_BLEED;
+    private static final ModConfigSpec.BooleanValue MEGA_CLAW_STAB;
+    private static final ModConfigSpec.BooleanValue MEGA_OSSICLE_HIDE;
+    private static final ModConfigSpec.BooleanValue MEGA_KILL_THIEF;
+    private static final ModConfigSpec.BooleanValue MEGA_INSECT_HATER;
+    private static final ModConfigSpec.BooleanValue MEGA_BRANCH_PULLING;
+    private static final ModConfigSpec.DoubleValue MEGA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue MEGA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue MEGA_ARMOR;
+    // [coelurus]
+    private static final ModConfigSpec.BooleanValue COEL_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue COEL_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue COEL_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue COEL_DART_ESCAPE;
+    private static final ModConfigSpec.BooleanValue COEL_SNATCH;
+    private static final ModConfigSpec.BooleanValue COEL_SCAVENGING;
+    private static final ModConfigSpec.BooleanValue COEL_FORAGING;
+    private static final ModConfigSpec.DoubleValue COEL_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue COEL_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue COEL_ARMOR;
+    // [troodon]
+    private static final ModConfigSpec.BooleanValue TROODON_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue TROODON_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue TROODON_TAMING;
+    private static final ModConfigSpec.BooleanValue TROODON_NOCTURNAL;
+    private static final ModConfigSpec.BooleanValue TROODON_VENOM;
+    private static final ModConfigSpec.IntValue TROODON_PARALYSIS_TICKS;
+    private static final ModConfigSpec.BooleanValue TROODON_HIT_AND_RUN;
+    private static final ModConfigSpec.BooleanValue TROODON_LIGHT_SHY;
+    private static final ModConfigSpec.BooleanValue TROODON_BROODING;
+    private static final ModConfigSpec.BooleanValue TROODON_NIGHT_WATCHER;
+    private static final ModConfigSpec.DoubleValue TROODON_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue TROODON_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue TROODON_ARMOR;
+    // [othnielia]
+    private static final ModConfigSpec.BooleanValue OTHN_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue OTHN_TAMING;
+    private static final ModConfigSpec.BooleanValue OTHN_ZIGZAG;
+    private static final ModConfigSpec.BooleanValue OTHN_GIANT_FOLLOWER;
+    private static final ModConfigSpec.BooleanValue OTHN_FOOT_DODGE;
+    private static final ModConfigSpec.BooleanValue OTHN_SENTINEL;
+    private static final ModConfigSpec.BooleanValue OTHN_LOOKOUT;
+    private static final ModConfigSpec.BooleanValue OTHN_RALLY_GIANTS;
+    private static final ModConfigSpec.BooleanValue OTHN_NIGHT_WATCH;
+    private static final ModConfigSpec.DoubleValue OTHN_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue OTHN_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue OTHN_ARMOR;
+    // [zhenyuanopterus]
+    private static final ModConfigSpec.BooleanValue ZHEN_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue ZHEN_FISHING;
+    private static final ModConfigSpec.DoubleValue ZHEN_SWEEP_CHANCE;
+    private static final ModConfigSpec.BooleanValue ZHEN_FLIGHT;
+    private static final ModConfigSpec.BooleanValue ZHEN_SNATCH;
+    private static final ModConfigSpec.BooleanValue ZHEN_FIGHTS_BACK;
+    private static final ModConfigSpec.DoubleValue ZHEN_STAMINA_COST;
+    private static final ModConfigSpec.DoubleValue ZHEN_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue ZHEN_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue ZHEN_ARMOR;
+    // [moganopterus]
+    private static final ModConfigSpec.BooleanValue MOGA_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue MOGA_WADE_FISHING;
+    private static final ModConfigSpec.BooleanValue MOGA_SKIM_FISHING;
+    private static final ModConfigSpec.BooleanValue MOGA_SNATCH;
+    private static final ModConfigSpec.BooleanValue MOGA_COLONY;
+    private static final ModConfigSpec.BooleanValue MOGA_NEST_DEFENCE;
+    private static final ModConfigSpec.DoubleValue MOGA_SOARING_RANGE;
+    private static final ModConfigSpec.DoubleValue MOGA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue MOGA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue MOGA_ARMOR;
+    // [tropeognathus]
+    private static final ModConfigSpec.BooleanValue TROPEO_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue TROPEO_SKIM_FISHING;
+    private static final ModConfigSpec.BooleanValue TROPEO_DYNAMIC_SOARING;
+    private static final ModConfigSpec.BooleanValue TROPEO_VOYAGES;
+    private static final ModConfigSpec.DoubleValue TROPEO_VOYAGE_RANGE;
+    private static final ModConfigSpec.BooleanValue TROPEO_LEK;
+    private static final ModConfigSpec.BooleanValue TROPEO_CREST_DUELS;
+    private static final ModConfigSpec.BooleanValue TROPEO_STORM_SHELTER;
+    private static final ModConfigSpec.BooleanValue TROPEO_SNATCH;
+    private static final ModConfigSpec.BooleanValue TROPEO_DEFENDS_ITSELF;
+    private static final ModConfigSpec.DoubleValue TROPEO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue TROPEO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue TROPEO_ARMOR;
+    // [alvarezsaurus]
+    private static final ModConfigSpec.BooleanValue ALVA_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue ALVA_DIGGING;
+    private static final ModConfigSpec.BooleanValue ALVA_SILVERFISH_DIGGING;
+    private static final ModConfigSpec.BooleanValue ALVA_NOCTURNAL;
+    private static final ModConfigSpec.BooleanValue ALVA_KEEN_EARS;
+    private static final ModConfigSpec.BooleanValue ALVA_FLOCK_ALARM;
+    private static final ModConfigSpec.BooleanValue ALVA_FIGHTS_BACK;
+    private static final ModConfigSpec.DoubleValue ALVA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue ALVA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue ALVA_ARMOR;
     private static final ModConfigSpec.BooleanValue VREX_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue VREX_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue VREX_NATURAL_BREEDING;
@@ -118,6 +324,22 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue GIGA_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue GIGA_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue GIGA_ARMOR;
+    // [carcharodontosaurus]
+    private static final ModConfigSpec.BooleanValue CARCHA_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue CARCHA_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue CARCHA_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue CARCHA_LACERATION;
+    private static final ModConfigSpec.BooleanValue CARCHA_BLOODRAGE;
+    private static final ModConfigSpec.BooleanValue CARCHA_WAR_CRY;
+    private static final ModConfigSpec.BooleanValue CARCHA_TAIL_SWEEP;
+    private static final ModConfigSpec.BooleanValue CARCHA_WOUND_AND_FOLLOW;
+    private static final ModConfigSpec.BooleanValue CARCHA_SCENT_TRACKING;
+    private static final ModConfigSpec.BooleanValue CARCHA_MOTION_VISION;
+    private static final ModConfigSpec.BooleanValue CARCHA_RIVALRY;
+    private static final ModConfigSpec.BooleanValue CARCHA_PAIR_HUNTING;
+    private static final ModConfigSpec.DoubleValue CARCHA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue CARCHA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue CARCHA_ARMOR;
     private static final ModConfigSpec.BooleanValue SPINO_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue SPINO_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue SPINO_NATURAL_BREEDING;
@@ -135,6 +357,16 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue CARNO_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue CARNO_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue CARNO_ARMOR;
+    private static final ModConfigSpec.BooleanValue RUGOPS_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue RUGOPS_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue RUGOPS_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue RUGOPS_SCAVENGING;
+    private static final ModConfigSpec.BooleanValue RUGOPS_KILL_STEALING;
+    private static final ModConfigSpec.BooleanValue RUGOPS_FACE_DISPLAY;
+    private static final ModConfigSpec.BooleanValue RUGOPS_OPPORTUNIST;
+    private static final ModConfigSpec.DoubleValue RUGOPS_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue RUGOPS_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue RUGOPS_ARMOR;
     private static final ModConfigSpec.BooleanValue ALLO_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue ALLO_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue ALLO_NATURAL_BREEDING;
@@ -145,6 +377,16 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue ALLO_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue ALLO_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue ALLO_ARMOR;
+    private static final ModConfigSpec.BooleanValue METRIA_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue METRIA_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue METRIA_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue METRIA_RIDGE_DISPLAY;
+    private static final ModConfigSpec.BooleanValue METRIA_TERRITORIAL;
+    private static final ModConfigSpec.BooleanValue METRIA_FOREST_LEAP;
+    private static final ModConfigSpec.BooleanValue METRIA_NIGHT_STALKER;
+    private static final ModConfigSpec.DoubleValue METRIA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue METRIA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue METRIA_ARMOR;
     private static final ModConfigSpec.BooleanValue CERATO_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue CERATO_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue CERATO_NATURAL_BREEDING;
@@ -187,6 +429,18 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue HERRERA_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue HERRERA_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue HERRERA_ARMOR;
+    // Majungasaurus
+    private static final ModConfigSpec.BooleanValue MAJUNGA_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue MAJUNGA_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue MAJUNGA_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue MAJUNGA_BITE_AND_HOLD;
+    private static final ModConfigSpec.BooleanValue MAJUNGA_CANNIBALISM;
+    private static final ModConfigSpec.BooleanValue MAJUNGA_HORN_DISPLAY;
+    private static final ModConfigSpec.BooleanValue MAJUNGA_COVER_AMBUSH;
+    private static final ModConfigSpec.BooleanValue MAJUNGA_SAUROPOD_HUNTER;
+    private static final ModConfigSpec.DoubleValue MAJUNGA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue MAJUNGA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue MAJUNGA_ARMOR;
     private static final ModConfigSpec.BooleanValue SUCHO_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue SUCHO_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue SUCHO_NATURAL_BREEDING;
@@ -212,6 +466,27 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue GALLI_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue GALLI_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue GALLI_ARMOR;
+    // [kairuku]
+    private static final ModConfigSpec.BooleanValue KAIRU_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue KAIRU_SWIMMING;
+    private static final ModConfigSpec.BooleanValue KAIRU_PORPOISING;
+    private static final ModConfigSpec.BooleanValue KAIRU_SLIDING;
+    private static final ModConfigSpec.BooleanValue KAIRU_FISHING;
+    private static final ModConfigSpec.BooleanValue KAIRU_COLONY;
+    private static final ModConfigSpec.BooleanValue KAIRU_BROODING;
+    private static final ModConfigSpec.BooleanValue KAIRU_WARMTH;
+    private static final ModConfigSpec.DoubleValue KAIRU_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue KAIRU_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue KAIRU_ARMOR;
+    // [ornithomimus]
+    private static final ModConfigSpec.BooleanValue ORNI_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue ORNI_SWERVE;
+    private static final ModConfigSpec.BooleanValue ORNI_WING_DISPLAY;
+    private static final ModConfigSpec.BooleanValue ORNI_CORNERED_KICK;
+    private static final ModConfigSpec.BooleanValue ORNI_FORAGING;
+    private static final ModConfigSpec.DoubleValue ORNI_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue ORNI_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue ORNI_ARMOR;
     private static final ModConfigSpec.BooleanValue PACHY_TERRITORIAL;
     private static final ModConfigSpec.DoubleValue PACHY_WARN_RADIUS;
     private static final ModConfigSpec.DoubleValue PACHY_RAM_KNOCKBACK;
@@ -233,6 +508,25 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue PACHY_BARRIER_TOUGHNESS;
     private static final ModConfigSpec.BooleanValue PACHY_BARRIER_DROPS;
     private static final ModConfigSpec.IntValue PACHY_FUTILE_RAMS;
+    private static final ModConfigSpec.BooleanValue CHILE_BLUFF;
+    private static final ModConfigSpec.DoubleValue CHILE_BLUFF_CHANCE;
+    private static final ModConfigSpec.BooleanValue CHILE_SWIPE;
+    private static final ModConfigSpec.IntValue CHILE_HERD_SIZE;
+    private static final ModConfigSpec.BooleanValue CHILE_NATURAL_BREEDING;
+    private static final ModConfigSpec.DoubleValue CHILE_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue CHILE_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue CHILE_ARMOR;
+    // [mussaurus]
+    private static final ModConfigSpec.BooleanValue MUSS_NATURAL_BREEDING;
+    private static final ModConfigSpec.IntValue MUSS_HERD_SIZE;
+    private static final ModConfigSpec.DoubleValue MUSS_CRECHE_RADIUS;
+    private static final ModConfigSpec.BooleanValue MUSS_COLONY_NESTING;
+    private static final ModConfigSpec.BooleanValue MUSS_REARING_DISPLAY;
+    private static final ModConfigSpec.BooleanValue MUSS_THUMB_CLAW_BLEEDS;
+    private static final ModConfigSpec.DoubleValue MUSS_HATCHLING_SPEED;
+    private static final ModConfigSpec.DoubleValue MUSS_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue MUSS_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue MUSS_ARMOR;
     private static final ModConfigSpec.BooleanValue THERI_TERRITORIAL;
     private static final ModConfigSpec.DoubleValue THERI_WARN_RADIUS;
     private static final ModConfigSpec.BooleanValue THERI_MOVEMENT_VISION;
@@ -287,6 +581,35 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue ANKY_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue ANKY_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue ANKY_ARMOR;
+    // [paraceratherium]
+    private static final ModConfigSpec.BooleanValue PARACER_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue PARACER_PROTECTIVE_MOTHERS;
+    private static final ModConfigSpec.DoubleValue PARACER_WARN_RADIUS;
+    private static final ModConfigSpec.BooleanValue PARACER_CALF_SHELTER;
+    private static final ModConfigSpec.BooleanValue PARACER_NECK_FIGHTS;
+    private static final ModConfigSpec.BooleanValue PARACER_STOMP;
+    private static final ModConfigSpec.BooleanValue PARACER_DUST_BATHS;
+    private static final ModConfigSpec.BooleanValue PARACER_DROUGHT_HARDY;
+    private static final ModConfigSpec.BooleanValue PARACER_TAMING;
+    private static final ModConfigSpec.IntValue PARACER_TAME_FEEDINGS;
+    private static final ModConfigSpec.BooleanValue PARACER_RIDING;
+    private static final ModConfigSpec.BooleanValue PARACER_CHARGE_KNOCK;
+    private static final ModConfigSpec.DoubleValue PARACER_CALF_GROWTH_DAYS;
+    private static final ModConfigSpec.DoubleValue PARACER_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue PARACER_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue PARACER_ARMOR;
+    // [vectipelta]
+    private static final ModConfigSpec.BooleanValue VECTI_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue VECTI_CROUCH;
+    private static final ModConfigSpec.BooleanValue VECTI_CAN_BE_FLIPPED;
+    private static final ModConfigSpec.BooleanValue VECTI_SPIKES;
+    private static final ModConfigSpec.DoubleValue VECTI_SPIKE_DAMAGE;
+    private static final ModConfigSpec.BooleanValue VECTI_FLANK_SWING;
+    private static final ModConfigSpec.BooleanValue VECTI_TAIL_BLEEDS;
+    private static final ModConfigSpec.IntValue VECTI_GROUP_SIZE;
+    private static final ModConfigSpec.DoubleValue VECTI_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue VECTI_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue VECTI_ARMOR;
     private static final ModConfigSpec.DoubleValue HADRO_ALARM_RADIUS;
     private static final ModConfigSpec.BooleanValue HADRO_ALARM_MESSAGES;
     private static final ModConfigSpec.BooleanValue HADRO_TRAMPLE;
@@ -391,6 +714,21 @@ public final class IndominusConfig {
     private static final ModConfigSpec.BooleanValue DREAD_BIG_APPETITE;
     private static final ModConfigSpec.BooleanValue DREAD_THROAT_DISPLAY;
     private static final ModConfigSpec.BooleanValue DREAD_WARM_NESTS;
+    // [patagotitan]
+    private static final ModConfigSpec.BooleanValue PATAGO_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue PATAGO_INFRASOUND;
+    private static final ModConfigSpec.BooleanValue PATAGO_MIGRATION;
+    private static final ModConfigSpec.BooleanValue PATAGO_TITANIC_STOMP;
+    private static final ModConfigSpec.BooleanValue PATAGO_GROUND_SHAKE;
+    private static final ModConfigSpec.BooleanValue PATAGO_FOREST_TRAMPLING;
+    private static final ModConfigSpec.BooleanValue PATAGO_HATCHLINGS_HIDE;
+    private static final ModConfigSpec.BooleanValue PATAGO_GUARDIAN_PARENTS;
+    private static final ModConfigSpec.BooleanValue PATAGO_TAIL_SWIPE;
+    private static final ModConfigSpec.BooleanValue PATAGO_LONG_LIVED;
+    private static final ModConfigSpec.DoubleValue PATAGO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue PATAGO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue PATAGO_ARMOR;
+    private static final ModConfigSpec.DoubleValue PATAGO_INFRASOUND_RANGE;
     private static final ModConfigSpec.BooleanValue MOSA_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue MOSA_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue MOSA_NATURAL_BREEDING;
@@ -423,6 +761,28 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue DUNK_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue DUNK_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue DUNK_ARMOR;
+    private static final ModConfigSpec.BooleanValue LIVY_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue LIVY_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue LIVY_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue LIVY_ECHOLOCATION;
+    private static final ModConfigSpec.DoubleValue LIVY_ECHO_RANGE;
+    private static final ModConfigSpec.BooleanValue LIVY_ECHO_REVEAL;
+    private static final ModConfigSpec.BooleanValue LIVY_STUN_CLICK;
+    private static final ModConfigSpec.BooleanValue LIVY_HEAD_RAM;
+    private static final ModConfigSpec.DoubleValue LIVY_RAM_DAMAGE;
+    private static final ModConfigSpec.BooleanValue LIVY_BREAK_BOATS;
+    private static final ModConfigSpec.BooleanValue LIVY_DRAG_UNDER;
+    private static final ModConfigSpec.DoubleValue LIVY_DRAG_SECONDS;
+    private static final ModConfigSpec.BooleanValue LIVY_TEARING_BITE;
+    private static final ModConfigSpec.BooleanValue LIVY_PODS;
+    private static final ModConfigSpec.BooleanValue LIVY_FIGHTS_MOSASAURUS;
+    private static final ModConfigSpec.BooleanValue LIVY_BREACHING;
+    private static final ModConfigSpec.IntValue LIVY_BREATH_SECONDS;
+    private static final ModConfigSpec.BooleanValue LIVY_STRANDING;
+    private static final ModConfigSpec.DoubleValue LIVY_PLAYER_HIT_CAP;
+    private static final ModConfigSpec.DoubleValue LIVY_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue LIVY_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue LIVY_ARMOR;
     private static final ModConfigSpec.BooleanValue TEMP_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue TEMP_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue TEMP_NATURAL_BREEDING;
@@ -454,6 +814,44 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue HYPSI_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue HYPSI_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue HYPSI_ARMOR;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_TAMING;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_COLD_RESISTANT;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_NIGHT_EYES;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_CLAN_ALARM;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_DODGE;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_SNOW_GRAZING;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_STORM_REST;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_WARMTH;
+    private static final ModConfigSpec.BooleanValue LEAELLYN_NIGHT_WATCH;
+    private static final ModConfigSpec.DoubleValue LEAELLYN_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue LEAELLYN_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue LEAELLYN_ARMOR;
+    // [leptictidium]
+    private static final ModConfigSpec.BooleanValue LEPTI_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue LEPTI_TAMING;
+    private static final ModConfigSpec.BooleanValue LEPTI_SKITTISH;
+    private static final ModConfigSpec.BooleanValue LEPTI_FORAGING;
+    private static final ModConfigSpec.BooleanValue LEPTI_DODGE;
+    private static final ModConfigSpec.BooleanValue LEPTI_SNUFFLER;
+    private static final ModConfigSpec.IntValue LEPTI_SNUFFLE_RANGE;
+    private static final ModConfigSpec.BooleanValue LEPTI_PEST_CONTROL;
+    private static final ModConfigSpec.DoubleValue LEPTI_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue LEPTI_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue LEPTI_ARMOR;
+    // [dodo]
+    private static final ModConfigSpec.BooleanValue DODO_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue DODO_TAMING;
+    private static final ModConfigSpec.BooleanValue DODO_NAIVE;
+    private static final ModConfigSpec.BooleanValue DODO_CLUMSY;
+    private static final ModConfigSpec.BooleanValue DODO_MELON_CRAZE;
+    private static final ModConfigSpec.BooleanValue DODO_WING_DISPLAY;
+    private static final ModConfigSpec.BooleanValue DODO_LAYS_EGGS;
+    private static final ModConfigSpec.BooleanValue DODO_GARDENER;
+    private static final ModConfigSpec.BooleanValue DODO_GIZZARD_SOWN;
+    private static final ModConfigSpec.DoubleValue DODO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue DODO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue DODO_ARMOR;
     private static final ModConfigSpec.BooleanValue MICRO_NATURAL_BREEDING;
     private static final ModConfigSpec.BooleanValue MICRO_TAMING;
     private static final ModConfigSpec.BooleanValue MICRO_GLIDING;
@@ -523,6 +921,28 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue DIMORPH_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue DIMORPH_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue DIMORPH_ARMOR;
+    // [ludodactylus]
+    private static final ModConfigSpec.BooleanValue LUDO_NEST_DEFENCE;
+    private static final ModConfigSpec.BooleanValue LUDO_COLONY_MOBBING;
+    private static final ModConfigSpec.BooleanValue LUDO_FLIGHT;
+    private static final ModConfigSpec.BooleanValue LUDO_FISHING;
+    private static final ModConfigSpec.BooleanValue LUDO_SNATCH;
+    private static final ModConfigSpec.BooleanValue LUDO_CREST_DISPLAY;
+    private static final ModConfigSpec.BooleanValue LUDO_LEAF_COUGH;
+    private static final ModConfigSpec.BooleanValue LUDO_NATURAL_BREEDING;
+    private static final ModConfigSpec.DoubleValue LUDO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue LUDO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue LUDO_ARMOR;
+    private static final ModConfigSpec.BooleanValue CEARA_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue CEARA_COLONY_MOBBING;
+    private static final ModConfigSpec.BooleanValue CEARA_FLIGHT;
+    private static final ModConfigSpec.BooleanValue CEARA_FISHING;
+    private static final ModConfigSpec.BooleanValue CEARA_SNATCH;
+    private static final ModConfigSpec.DoubleValue CEARA_STAMINA_COST;
+    private static final ModConfigSpec.BooleanValue CEARA_NATURAL_BREEDING;
+    private static final ModConfigSpec.DoubleValue CEARA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue CEARA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue CEARA_ARMOR;
     private static final ModConfigSpec.BooleanValue OVI_NATURAL_BREEDING;
     private static final ModConfigSpec.BooleanValue OVI_TAMING;
     private static final ModConfigSpec.BooleanValue OVI_RAID_NESTS;
@@ -545,6 +965,56 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue DIMETRO_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue DIMETRO_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue DIMETRO_ARMOR;
+    // [deinosuchus]
+    private static final ModConfigSpec.BooleanValue DSUCH_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue DSUCH_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue DSUCH_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue DSUCH_AMBUSH;
+    private static final ModConfigSpec.BooleanValue DSUCH_DEATH_ROLL;
+    private static final ModConfigSpec.BooleanValue DSUCH_DROWN_PREY;
+    private static final ModConfigSpec.BooleanValue DSUCH_SHELL_CRUSHER;
+    private static final ModConfigSpec.BooleanValue DSUCH_BASKING;
+    private static final ModConfigSpec.BooleanValue DSUCH_BELLOW;
+    private static final ModConfigSpec.BooleanValue DSUCH_NEST_GUARD;
+    private static final ModConfigSpec.BooleanValue DSUCH_NEST_MOUND;
+    private static final ModConfigSpec.BooleanValue DSUCH_FISHING;
+    private static final ModConfigSpec.DoubleValue DSUCH_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue DSUCH_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue DSUCH_ARMOR;
+    // [postosuchus]
+    private static final ModConfigSpec.BooleanValue POSTO_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue POSTO_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue POSTO_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue POSTO_COVER_AMBUSH;
+    private static final ModConfigSpec.BooleanValue POSTO_GRAB_AND_SHAKE;
+    private static final ModConfigSpec.BooleanValue POSTO_REARING;
+    private static final ModConfigSpec.BooleanValue POSTO_DOMINANCE_FIGHTS;
+    private static final ModConfigSpec.BooleanValue POSTO_SCENT_MARKING;
+    private static final ModConfigSpec.IntValue POSTO_TERRITORY_RADIUS;
+    private static final ModConfigSpec.BooleanValue POSTO_SCATTERS_PACKS;
+    private static final ModConfigSpec.BooleanValue POSTO_HERD_STRAGGLERS;
+    private static final ModConfigSpec.BooleanValue POSTO_DROUGHT;
+    private static final ModConfigSpec.DoubleValue POSTO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue POSTO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue POSTO_ARMOR;
+    // [beelzebufo]
+    private static final ModConfigSpec.BooleanValue BEELZ_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue BEELZ_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue BEELZ_NATURAL_BREEDING;
+    private static final ModConfigSpec.IntValue BEELZ_GROUP_FOR_PLAYERS;
+    private static final ModConfigSpec.BooleanValue BEELZ_AMBUSH;
+    private static final ModConfigSpec.BooleanValue BEELZ_LURE;
+    private static final ModConfigSpec.BooleanValue BEELZ_TONGUE;
+    private static final ModConfigSpec.BooleanValue BEELZ_CEMENTING_PASTE;
+    private static final ModConfigSpec.BooleanValue BEELZ_SWALLOW_WHOLE;
+    private static final ModConfigSpec.BooleanValue BEELZ_INFLATE;
+    private static final ModConfigSpec.BooleanValue BEELZ_HEAD_SHIELD;
+    private static final ModConfigSpec.BooleanValue BEELZ_CHORUS;
+    private static final ModConfigSpec.BooleanValue BEELZ_BITE_WHEN_HANDLED;
+    private static final ModConfigSpec.BooleanValue BEELZ_TADPOLES;
+    private static final ModConfigSpec.DoubleValue BEELZ_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue BEELZ_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue BEELZ_ARMOR;
     // [spinoraptor]
     private static final ModConfigSpec.BooleanValue SPINOR_ATTACK_PLAYERS;
     private static final ModConfigSpec.BooleanValue SPINOR_ATTACK_VILLAGERS;
@@ -560,6 +1030,73 @@ public final class IndominusConfig {
     private static final ModConfigSpec.DoubleValue SPINOR_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue SPINOR_ATTACK_DAMAGE;
     private static final ModConfigSpec.DoubleValue SPINOR_ARMOR;
+    // [proceratosaurus]
+    private static final ModConfigSpec.BooleanValue PROCERA_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue PROCERA_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue PROCERA_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue PROCERA_SCISSOR_BITE;
+    private static final ModConfigSpec.BooleanValue PROCERA_POUNCE;
+    private static final ModConfigSpec.BooleanValue PROCERA_GROUP_HUNTING;
+    private static final ModConfigSpec.BooleanValue PROCERA_CREST_DISPLAY;
+    private static final ModConfigSpec.BooleanValue PROCERA_WARY;
+    private static final ModConfigSpec.DoubleValue PROCERA_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue PROCERA_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue PROCERA_ARMOR;
+    // [achillobator]
+    private static final ModConfigSpec.BooleanValue ACHILLO_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue ACHILLO_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue ACHILLO_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue ACHILLO_PACK_CALLS;
+    private static final ModConfigSpec.BooleanValue ACHILLO_LEADS_RAPTORS;
+    private static final ModConfigSpec.BooleanValue ACHILLO_HEAVY_POUNCE;
+    private static final ModConfigSpec.BooleanValue ACHILLO_SICKLE_CLAWS;
+    private static final ModConfigSpec.BooleanValue ACHILLO_DOMINANCE_FIGHTS;
+    private static final ModConfigSpec.BooleanValue ACHILLO_MATE_DISPLAY;
+    private static final ModConfigSpec.DoubleValue ACHILLO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue ACHILLO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue ACHILLO_ARMOR;
+    // [titanis]
+    private static final ModConfigSpec.BooleanValue TITANIS_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue TITANIS_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue TITANIS_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue TITANIS_HATCHET_STRIKES;
+    private static final ModConfigSpec.BooleanValue TITANIS_GRAB_AND_SLAM;
+    private static final ModConfigSpec.BooleanValue TITANIS_TALON_KICK;
+    private static final ModConfigSpec.BooleanValue TITANIS_GRASS_AMBUSH;
+    private static final ModConfigSpec.BooleanValue TITANIS_PAIR_HUNTING;
+    private static final ModConfigSpec.BooleanValue TITANIS_DISPLAY;
+    private static final ModConfigSpec.BooleanValue TITANIS_KILL_THIEF;
+    private static final ModConfigSpec.BooleanValue TITANIS_DUST_BATH;
+    private static final ModConfigSpec.DoubleValue TITANIS_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue TITANIS_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue TITANIS_ARMOR;
+    // Hyaenodon
+    private static final ModConfigSpec.BooleanValue HYAENO_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue HYAENO_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue HYAENO_NATURAL_BREEDING;
+    private static final ModConfigSpec.IntValue HYAENO_PACK_FOR_PLAYERS;
+    private static final ModConfigSpec.BooleanValue HYAENO_PACK_HUNTING;
+    private static final ModConfigSpec.BooleanValue HYAENO_LUNGE;
+    private static final ModConfigSpec.BooleanValue HYAENO_BONE_CRUSHER;
+    private static final ModConfigSpec.BooleanValue HYAENO_SCAVENGING;
+    private static final ModConfigSpec.BooleanValue HYAENO_MOBBING;
+    private static final ModConfigSpec.BooleanValue HYAENO_PECKING_ORDER;
+    private static final ModConfigSpec.BooleanValue HYAENO_WHOOPS;
+    private static final ModConfigSpec.DoubleValue HYAENO_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue HYAENO_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue HYAENO_ARMOR;
+    // [guanlong]
+    private static final ModConfigSpec.BooleanValue GUAN_ATTACK_PLAYERS;
+    private static final ModConfigSpec.BooleanValue GUAN_ATTACK_VILLAGERS;
+    private static final ModConfigSpec.BooleanValue GUAN_NATURAL_BREEDING;
+    private static final ModConfigSpec.BooleanValue GUAN_CREST_DISPLAY;
+    private static final ModConfigSpec.BooleanValue GUAN_FRAGILE_CREST;
+    private static final ModConfigSpec.BooleanValue GUAN_FAMILY_CALLS;
+    private static final ModConfigSpec.BooleanValue GUAN_POUNCE;
+    private static final ModConfigSpec.BooleanValue GUAN_SAUROPOD_WARY;
+    private static final ModConfigSpec.DoubleValue GUAN_MAX_HEALTH;
+    private static final ModConfigSpec.DoubleValue GUAN_ATTACK_DAMAGE;
+    private static final ModConfigSpec.DoubleValue GUAN_ARMOR;
     private static final ModConfigSpec.BooleanValue FOOD_CHAIN;
     private static final ModConfigSpec.BooleanValue FC_HUNT_VANILLA;
     private static final ModConfigSpec.BooleanValue FC_FIGHT_HOSTILES;
@@ -639,6 +1176,388 @@ public final class IndominusConfig {
         DREX_MAX_HEALTH = b.comment("Max health of an adult (the biggest animal in the mod).").defineInRange("maxHealth", 220.0D, 20.0D, 2000.0D);
         DREX_ATTACK_DAMAGE = b.comment("Bite damage (grab-bite x1.6, grip x0.2 per squeeze).").defineInRange("attackDamage", 18.0D, 1.0D, 200.0D);
         DREX_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 10.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("segisaurus");
+        SEGI_ATTACK_PLAYERS = b.comment("Whether wild ones hunt players - only under the small hunters' rules ([aggression]",
+                "smallCarnivorePackSize / smallCarnivoreHurtFraction): a flock takes on a healthy player, a lone one only a hurt or",
+                "sleeping one. Otherwise they keep their distance.").define("attackPlayers", true);
+        SEGI_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        SEGI_TAMING = b.comment("Whether players can tame one by hand-feeding it (raw rabbit or chicken: about 1 in 3; spider eyes and",
+                "other raw meat less often).").define("taming", true);
+        SEGI_SCOUT = b.comment("The dune scout's ears: a tamed one warns its owner of hostile mobs coming for them that they can't see",
+                "(over a dune, round a corner): an alarm call and a message saying which way (a creeper also glows).").define("scout", true);
+        SEGI_EXCAVATING = b.comment("Whether a tamed one following its owner sniffs out suspicious sand and gravel nearby and excavates it",
+                "(the find pops out as if brushed; needs the mobGriefing game rule).").define("excavating", true);
+        SEGI_DIGGING = b.comment("Whether a tamed one on desert sand now and then digs up a find (loot table",
+                "prehistoricreborn:gameplay/segisaurus_dig) and brings it to its owner.").define("digging", true);
+        SEGI_DIG_MINUTES = b.comment("Roughly how many minutes between those finds (0.5x to 1.5x this).").defineInRange("digMinutes", 6, 1, 120);
+        SEGI_HEAT_SHELTER = b.comment("Whether it gets out of the midday sun in hot biomes (shade, or a hollow scraped in the sand; out in",
+                "the sun it pants).").define("heatShelter", true);
+        SEGI_SAND_BATH = b.comment("Whether it takes sand baths (clearing its harmful effects and healing a little).").define("sandBath", true);
+        SEGI_MAX_HEALTH = b.comment("Max health of an adult (the Compsognathus has 6).").defineInRange("maxHealth", 8.0D, 1.0D, 2000.0D);
+        SEGI_ATTACK_DAMAGE = b.comment("Bite damage (the leap x1.25).").defineInRange("attackDamage", 2.0D, 0.0D, 200.0D);
+        SEGI_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("maiasaura");
+        MAIA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay their clutch in the colony.")
+                .define("naturalBreeding", true);
+        MAIA_MAX_HEALTH = b.comment("Max health of an adult (the Parasaurolophus has 80, the Edmontosaurus 120): a heavily built",
+                "mid-sized duck-bill.").defineInRange("maxHealth", 90.0D, 10.0D, 2000.0D);
+        MAIA_ATTACK_DAMAGE = b.comment("Tail swing / kick / rearing strike damage (a hatchling x0.15).")
+                .defineInRange("attackDamage", 7.5D, 1.0D, 200.0D);
+        MAIA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 4.0D, 0.0D, 30.0D);
+        MAIA_COLONY_NESTING = b.comment("Whether it nests in COLONIES (Egg Mountain): a female lays her clutch a few blocks from the other",
+                "Maiasaura nests nearby (about an adult's length apart), and 2-3 hatchlings come out of each clutch.").define("colonyNesting", true);
+        MAIA_BUILD_NESTS = b.comment("Whether it builds the nest (mobGriefing permitting): a mound of earth (coarse dirt) under the eggs, covered",
+                "with plants (moss carpet) whose rotting warmth incubates them - eggs under it hatch faster.").define("buildNests", true);
+        MAIA_NESTLING_MINUTES = b.comment("How long (minutes) a hatchling stays in its nest - it can't walk far yet and is fed there by the",
+                "adults - before it joins the herd (0 = never a nestling).").defineInRange("nestlingMinutes", 6.0D, 0.0D, 20.0D);
+        MAIA_PARENT_FEEDING = b.comment("Whether the adults bring food to the hatchlings in the colony's nests: a grown one that has been",
+                "grazing carries mouthfuls back and drops them in front of a begging nestling (it eats, heals and grows a little).")
+                .define("parentFeeding", true);
+        MAIA_NEST_DEFENCE = b.comment("Whether adults with eggs or nestlings in the colony STAND THEIR GROUND instead of running: they face a",
+                "hunter that comes near and fight one that comes for the nests.").define("nestDefence", true);
+        MAIA_COLONY_MOBBING = b.comment("Whether the colony MOBS egg thieves (an Oviraptor, a Troodon, a fox, small hunters, a player who breaks",
+                "an egg or hurts a nestling): the honking threat call, and every grown Maiasaura near goes for it.").define("colonyMobbing", true);
+        MAIA_MIGRATION = b.comment("Whether herds of three or more migrate when they have no nests to tend: every few days the leader takes",
+                "the herd a long way across country, then back the other way the next time (the bonebeds of thousands).")
+                .define("migration", true);
+        MAIA_MIGRATION_DAYS = b.comment("Minecraft days between a herd's migrations.").defineInRange("migrationDays", 4.0D, 1.0D, 100.0D);
+        MAIA_MIGRATION_DISTANCE = b.comment("How far one migration goes (blocks).").defineInRange("migrationDistance", 140.0D, 32.0D, 1024.0D);
+        b.pop();
+        b.push("deinotherium");
+        DEINO_TERRITORIAL = b.comment("Whether an adult warns off players who come too close (ears spread, the head raised and shaken, a",
+                "trumpet) - and charges if they keep coming.").define("territorial", true);
+        DEINO_WARN_RADIUS = b.comment("How close (blocks) a player may come before it warns them off (x1.5 with calves about, x1.6 for a",
+                "bull in musth).").defineInRange("warnRadius", 12.0D, 2.0D, 48.0D);
+        DEINO_NATURAL_BREEDING = b.comment("Whether a well-fed bull and cow breed on their own (the calf comes in an embryo pod).")
+                .define("naturalBreeding", true);
+        DEINO_CALF_RING = b.comment("Whether the herd RINGS its calves when a predator comes (the adults round them, facing out).")
+                .define("calfRing", true);
+        DEINO_BARK_STRIPPING = b.comment("Whether it strips bark from tree trunks with its tusks (the log turned into a stripped log; needs",
+                "mobGriefing for the block to change - without it, it still feeds there).").define("barkStripping", true);
+        DEINO_BRANCH_PULLING = b.comment("Whether it pulls down branches beyond its reach (leaves 4-7 blocks up torn down, dropping what",
+                "leaves drop; needs mobGriefing for the blocks - without it, it still feeds there).").define("branchPulling", true);
+        DEINO_BATHING = b.comment("Whether it takes mud baths (mud, shallow water) and dust baths in the heat; the coat halves fire and",
+                "heat damage for a few minutes.").define("bathing", true);
+        DEINO_MUSTH = b.comment("Whether grown bulls come into MUSTH now and then for about a day (Walking with Beasts): the streaming",
+                "temple glands, a wider warning circle, a quicker charge, bullying and sparring.").define("musth", true);
+        DEINO_MUSTH_INTERVAL_DAYS = b.comment("Minecraft days between a bull's spells of musth (plus up to two at random).")
+                .defineInRange("musthIntervalDays", 6, 1, 365);
+        DEINO_WATERHOLE_DOMINANCE = b.comment("Whether it drives smaller animals away from the water while it drinks - and warns off, then",
+                "charges, a player who crowds it (Walking with Beasts' waterhole bully).").define("waterholeDominance", true);
+        DEINO_RALLY_CALL = b.comment("Whether its trumpet, when it takes on an enemy, rallies the herd: adults close by get Strength and",
+                "Resistance for 10 seconds (ARK).").define("rallyCall", true);
+        DEINO_TUSK_HOOK = b.comment("Whether its close-range tusk strike HOOKS smaller targets - raked down and pulled in, slowed, a raised",
+                "shield wrenched aside (off: it always shoves).").define("tuskHook", true);
+        DEINO_SOLITARY_BULLS = b.comment("Whether grown bulls wander alone while cows and calves keep together behind the oldest cow (off: one",
+                "mixed herd behind the oldest adult).").define("solitaryBulls", true);
+        DEINO_MAX_HEALTH = b.comment("Max health of an adult (the Triceratops has 130, the Brachiosaurus more): a 10-tonne proboscidean.")
+                .defineInRange("maxHealth", 220.0D, 10.0D, 2000.0D);
+        DEINO_ATTACK_DAMAGE = b.comment("Tusk strike damage (the hook x1.35, the shove x1.1, the charge's tusk blow x2.2; a calf x0.15).")
+                .defineInRange("attackDamage", 14.0D, 1.0D, 200.0D);
+        DEINO_ARMOR = b.comment("Natural armor points (the T. rex has 7): a thick, wrinkled hide.").defineInRange("armor", 6.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("chasmosaurus");
+        CHASMO_TERRITORIAL = b.comment("Whether an adult warns off players who come too close (the frill flushed and tilted at them, snorts,",
+                "pawing the ground) - and bluff-charges, then charges, if they keep coming.").define("territorial", true);
+        CHASMO_WARN_RADIUS = b.comment("How close (blocks) a player may come before it warns them off (x1.5 with calves about).")
+                .defineInRange("warnRadius", 10.0D, 2.0D, 48.0D);
+        CHASMO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        CHASMO_CALF_RING = b.comment("Whether a herd with calves forms a defensive RING when a predator comes (the adults round the calves,",
+                "facing outward; only the ones nearest a hunter that reaches the ring go for it).").define("calfRing", true);
+        CHASMO_FRILL_FLUSH = b.comment("Whether the frill FLUSHES with colour and is tilted at the enemy in its threat display (the flush",
+                "always shows when it bluffs, courts or duels a rival).").define("frillFlush", true);
+        CHASMO_INTIMIDATION = b.comment("Whether its frill display can bluff off a predator that isn't starving - the more of the herd",
+                "displaying, the bigger the hunter (never the lab hybrids). The long frill bluffs bigger hunters than a Styracosaurus' spikes.")
+                .define("intimidation", true);
+        CHASMO_BLUFF_CHARGE = b.comment("Whether the first time it has to drive something off it only makes a BLUFF CHARGE (the rush that pulls",
+                "up short, the frill flashed): the real charge comes only if they come again within a minute or hurt it.").define("bluffCharge", true);
+        CHASMO_DISPLAY_CONTESTS = b.comment("Whether rival males hold FRILL CONTESTS (displays side-on, the smaller show backing down; an even match",
+                "locks horns and shoves).").define("displayContests", true);
+        CHASMO_COURTSHIP = b.comment("Whether a male in love flushes and waves his frill at a female.").define("courtship", true);
+        CHASMO_BEAK_BITE = b.comment("Whether it often bites with its shearing beak up close instead of using its short horns (a cutting",
+                "bite that bleeds).").define("beakBite", true);
+        CHASMO_MIXED_HERDS = b.comment("Whether a lone adult joins a herd of Triceratops, Styracosaurus or Sinoceratops and defends their calves.")
+                .define("mixedHerds", true);
+        CHASMO_MAX_HEALTH = b.comment("Max health of an adult (the Triceratops has 130, the Styracosaurus 90): a 4.5-5 m ceratopsian.")
+                .defineInRange("maxHealth", 80.0D, 10.0D, 2000.0D);
+        CHASMO_ATTACK_DAMAGE = b.comment("Horn thrust damage (weak horns: the gore at the end of a charge x1.1; the beak bite x1.3; a hatchling x0.15).")
+                .defineInRange("attackDamage", 7.0D, 1.0D, 200.0D);
+        CHASMO_ARMOR = b.comment("Natural armor points (the T. rex has 7): a thick hide - the frill is a light frame, no armour.")
+                .defineInRange("armor", 5.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("mammoth");
+        MAMMOTH_TERRITORIAL = b.comment("Whether a wild herd with calves warns off players who come too close (ears spread, trunk up, a",
+                "trumpet) - and charges if they keep coming. A mammoth never warns its friend or its owner.").define("territorial", true);
+        MAMMOTH_WARN_RADIUS = b.comment("How close (blocks) a player may come to a herd with calves before it warns them off.")
+                .defineInRange("warnRadius", 12.0D, 2.0D, 48.0D);
+        MAMMOTH_NATURAL_BREEDING = b.comment("Whether a well-fed bull and cow breed on their own (an embryo pod, standing in for a birth).")
+                .define("naturalBreeding", true);
+        MAMMOTH_CALF_RING = b.comment("Whether the herd forms a defensive RING round its calves when a predator comes (the adults facing",
+                "outward, tusks to the front, the calves in the middle).").define("calfRing", true);
+        MAMMOTH_RIDING = b.comment("Whether a tamed, saddled adult can be ridden by its owner (and carry a passenger behind).").define("riding", true);
+        MAMMOTH_TAMING = b.comment("Whether a calf's friend (the player it imprinted on) can bond with it by hand-feeding it apples - and so",
+                "tame it. Wild adults that never imprinted can't be tamed.").define("taming", true);
+        MAMMOTH_TRUNK_FETCH = b.comment("Whether a tamed mammoth picks up items lying near its owner with its trunk and brings them over",
+                "(not ones its owner threw down).").define("trunkFetch", true);
+        MAMMOTH_SNOW_SWEEP = b.comment("Whether it sweeps snow layers off the grass with its tusks to graze in the snow (only with",
+                "mobGriefing on).").define("snowSweep", true);
+        MAMMOTH_TRUNK_SPRAY = b.comment("Whether it sprays water (or snow) from its trunk over itself, its rider and its owner when they are",
+                "burning, and over itself to cool off in the heat.").define("trunkSpray", true);
+        MAMMOTH_MOURNING = b.comment("Whether the herd gathers round the spot where one of them died, touching it with their trunks and",
+                "rumbling, before moving on (elephants do).").define("mourning", true);
+        MAMMOTH_CONTACT_RUMBLES = b.comment("Whether herd members keep in touch with low contact rumbles, answer each other, and a calf that",
+                "strays squeals until an adult comes for it.").define("contactRumbles", true);
+        MAMMOTH_HEAT_STRESS = b.comment("Whether its thick coat makes it slow and tire quickly in hot biomes (deserts, badlands, savannas,",
+                "the Nether) - it seeks water and sprays itself to cool off.").define("heatStress", true);
+        MAMMOTH_CHARGE_KNOCK = b.comment("Whether its ridden sprint CHARGE throws aside (and hurts) mobs it runs into that are much smaller",
+                "than it.").define("chargeKnockAside", true);
+        MAMMOTH_MAX_HEALTH = b.comment("Max health of an adult (the Triceratops has 130): ~6 t of mammoth.")
+                .defineInRange("maxHealth", 170.0D, 10.0D, 2000.0D);
+        MAMMOTH_ATTACK_DAMAGE = b.comment("Tusk swing damage (the stomp x1.5 on what is under its feet; the charge's gore x2.0; a calf x0.15).")
+                .defineInRange("attackDamage", 11.0D, 1.0D, 200.0D);
+        MAMMOTH_ARMOR = b.comment("Natural armor points: a thick hide under a dense coat and 10 cm of fat.")
+                .defineInRange("armor", 6.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("elasmotherium");
+        ELASMO_TERRITORIAL = b.comment("Whether a bull (and a cow with a calf at foot) holds a territory: a player who comes too close is warned",
+                "off (the snort, the pawing) and charged if they keep coming. A cow with a calf charges without warning (motherCharges).")
+                .define("territorial", true);
+        ELASMO_WARN_RADIUS = b.comment("How close (blocks) a player may come before it warns them off (x1.5 with calves about).")
+                .defineInRange("warnRadius", 12.0D, 2.0D, 48.0D);
+        ELASMO_NATURAL_BREEDING = b.comment("Whether a well-fed bull and cow breed on their own and lay eggs.").define("naturalBreeding", true);
+        ELASMO_CHARGE_MULTIPLIER = b.comment("The horn's gore at the end of a charge at full gallop, x the attack damage (scaled down by its",
+                "momentum: x0.35 of this from a standstill). The Triceratops' gore is x1.8.").defineInRange("chargeMultiplier", 2.6D, 0.5D, 10.0D);
+        ELASMO_CHARGE_SMASHES = b.comment("Whether a charge at speed smashes leaves, glass, glass panes, snow and ice in its path (mobGriefing too).")
+                .define("chargeSmashes", true);
+        ELASMO_MOTHER_CHARGES = b.comment("Whether a cow with a calf at foot charges a player or a hunter that comes close without warning first.")
+                .define("motherCharges", true);
+        ELASMO_HORN_DUELS = b.comment("Whether rival bulls hold ritual HORN DUELS (squaring up, then horns crossed and fenced, shoving; the",
+                "loser backs off - nobody is killed).").define("hornDuels", true);
+        ELASMO_SNOW_DIGGING = b.comment("Whether it grazes in the snow: it sweeps a snow layer (up to 3 deep) aside with its head and crops the",
+                "grass beneath (the snow is removed; mobGriefing).").define("snowDigging", true);
+        ELASMO_COLD_ADAPTED = b.comment("Whether its woolly coat keeps it from ever freezing (powder snow).").define("coldAdapted", true);
+        ELASMO_OVERHEATS = b.comment("Whether it overheats in hot biomes (temperature over 1.0: deserts, savannas, badlands): running and",
+                "charging tire it twice as fast.").define("overheats", true);
+        ELASMO_TAMING = b.comment("Whether the player a calf imprinted on can TAME it by hand-feeding it (5-8 meals). Tamed, it follows",
+                "them, stays when told (sneak + empty hand), never warns or charges them and defends them.").define("taming", true);
+        ELASMO_RIDING = b.comment("Whether a tamed, saddled adult can be ridden by its owner (one seat; the jump key launches its horn",
+                "charge where the rider looks).").define("riding", true);
+        ELASMO_CHARGE_KNOCK = b.comment("Whether its ridden GALLOP (the sprint key) bowls aside (and hurts) mobs it runs into that are much",
+                "smaller than it (the horn charge always gores what it meets).").define("chargeKnockAside", true);
+        ELASMO_MAX_HEALTH = b.comment("Max health of an adult (the Triceratops has 130): a 3.5 t, 4.5 m rhinoceros.")
+                .defineInRange("maxHealth", 120.0D, 10.0D, 2000.0D);
+        ELASMO_ATTACK_DAMAGE = b.comment("Horn thrust damage (the charge's gore x chargeMultiplier by momentum; a calf x0.15).")
+                .defineInRange("attackDamage", 12.0D, 1.0D, 200.0D);
+        ELASMO_ARMOR = b.comment("Natural armor points (the T. rex has 7): a thick hide under a dense woolly coat.")
+                .defineInRange("armor", 6.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("arsinoitherium");
+        ARSINO_TERRITORIAL = b.comment("Whether an adult warns off players who come too close (it turns its great horns on them, bellows,",
+                "paws the ground) - and comes at them with a horn butt and a shove if they keep coming.").define("territorial", true);
+        ARSINO_WARN_RADIUS = b.comment("How close (blocks) a player may come before it warns them off (x1.5 with calves about).")
+                .defineInRange("warnRadius", 9.0D, 2.0D, 48.0D);
+        ARSINO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own (a calf in an embryo pod - a mammal).")
+                .define("naturalBreeding", true);
+        ARSINO_HORN_CONTESTS = b.comment("Whether rival males hold HORN CONTESTS: the horns shown side-on and tossed, a bellow; the smaller",
+                "show backs down - an even match comes to CLASHING horns, head to head, shoving until one gives way.").define("hornContests", true);
+        ARSINO_BELLOW = b.comment("Whether an adult male gives the deep TERRITORIAL BELLOW now and then (the hollow horns as resonators is",
+                "a speculation): other herds answer, rival males come to contest it, a hunter that isn't starving and is smaller than",
+                "it is warned off.").define("territorialBellow", true);
+        ARSINO_BELLOW_RADIUS = b.comment("How far (blocks) the bellow carries to other Arsinoitherium (and warns small hunters within a third of it).")
+                .defineInRange("bellowRadius", 64.0D, 8.0D, 160.0D);
+        ARSINO_FOOT_DRUM = b.comment("Whether the one that spots a predator DRUMS the ground with its fore feet (low-frequency alarm, like an",
+                "elephant's: its ears were tuned to low sounds) - herd mates far out of sight are alerted.").define("footDrumAlarm", true);
+        ARSINO_SHOVE = b.comment("Whether its horn butt SHOVES the target back several blocks (smaller creatures are bowled over).")
+                .define("shove", true);
+        ARSINO_WADING = b.comment("Whether it goes WADING in shallow water and WALLOWS in mud on warm days (mangrove and swamp country:",
+                "the hide comes out wet and muddy).").define("wading", true);
+        ARSINO_WATER_REFUGE = b.comment("Whether it takes to deep water to escape land predators (it swims well; never from a swimmer).")
+                .define("waterRefuge", true);
+        ARSINO_MAX_HEALTH = b.comment("Max health of an adult (a 1.75 m, 1-2 t embrithopod; the Chasmosaurus has 80, the Triceratops 130).")
+                .defineInRange("maxHealth", 90.0D, 10.0D, 2000.0D);
+        ARSINO_ATTACK_DAMAGE = b.comment("Horn butt damage (x1.25 with the shove; a calf x0.15).")
+                .defineInRange("attackDamage", 8.0D, 1.0D, 200.0D);
+        ARSINO_ARMOR = b.comment("Natural armor points: a thick, hairless hide.").defineInRange("armor", 6.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("megatherium");
+        MEGA_TERRITORIAL = b.comment("Whether an adult Megatherium warns off players who come too close (it rears up on its hind legs and",
+                "tail, claws spread, bellowing) - and comes at them with its claws if they keep coming.").define("territorial", true);
+        MEGA_WARN_RADIUS = b.comment("How close (blocks) a player may come before it warns them off (x1.5 with its calf about).")
+                .defineInRange("warnRadius", 9.0D, 2.0D, 48.0D);
+        MEGA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own (leaving an embryo pod at the den).")
+                .define("naturalBreeding", true);
+        MEGA_REARING_DISPLAY = b.comment("Whether it REARS UP on its hind legs and tail to threaten (warning players off, facing a predator),",
+                "and whether that display makes a predator that isn't starving, a lab hybrid or a giant back off.").define("rearingDisplay", true);
+        MEGA_CLAWS_BLEED = b.comment("Whether its claw swipes leave a bleeding wound (laceration) that deepens with every blow.")
+                .define("clawsBleed", true);
+        MEGA_CLAW_STAB = b.comment("Whether, reared up, it brings both fore claws down together on a big enemy (the stab: x2.2 damage,",
+                "bleeding badly, the enemy staggered) - Farina and Blanco's 'Megatherium, the stabber'.").define("clawStab", true);
+        MEGA_OSSICLE_HIDE = b.comment("Whether its shaggy hide, studded with bony ossicles, takes less from blows, bites and claws (x0.8) and",
+                "from arrows and other projectiles (x0.6).").define("ossicleHide", true);
+        MEGA_KILL_THIEF = b.comment("Whether it is an opportunistic scavenger: it smells a predator's fresh kill, drives the predator off",
+                "it with the rearing display (anything that doesn't dwarf it; a starving one is fought) and feeds on the carcass; it also",
+                "eats raw meat it finds lying about.").define("killThief", true);
+        MEGA_INSECT_HATER = b.comment("Whether it attacks insects on sight (spiders, cave spiders, silverfish, endermites, angry bees) and claws",
+                "them for x2.5 damage; killing one sends it into a two-minute rage (Strength II, Resistance II) - as in ARK.").define("insectHater", true);
+        MEGA_BRANCH_PULLING = b.comment("Whether, browsing high, the branches it hooks down with its claws sometimes drop sticks (or an apple).")
+                .define("branchPulling", true);
+        MEGA_MAX_HEALTH = b.comment("Max health of an adult (the Triceratops has 130, the Therizinosaurus 150): a 4-tonne, 6 m ground sloth.")
+                .defineInRange("maxHealth", 180.0D, 10.0D, 2000.0D);
+        MEGA_ATTACK_DAMAGE = b.comment("Claw swipe damage (the stab x2.2; insects x2.5; a calf x0.15).")
+                .defineInRange("attackDamage", 15.0D, 1.0D, 200.0D);
+        MEGA_ARMOR = b.comment("Natural armor points (the T. rex has 7): a thick hide with bony ossicles under the fur.")
+                .defineInRange("armor", 10.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("coelurus");
+        COEL_ATTACK_PLAYERS = b.comment("Whether the Coelurus hunts players - only under the small hunters' rules ([aggression]",
+                "smallCarnivorePackSize / smallCarnivoreHurtFraction): a group takes on a healthy player, a lone one only a hurt or",
+                "sleeping one.").define("attackPlayers", true);
+        COEL_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders (far bigger than its usual prey).")
+                .define("attackVillagers", false);
+        COEL_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        COEL_DART_ESCAPE = b.comment("The zig-zag escape: running from anything big it darts from side to side and jinks aside with a",
+                "sideways hop when the pursuer closes in. Off: it runs in a straight line like the others.").define("dartEscape", true);
+        COEL_SNATCH = b.comment("The running snatch: a darting lunge at small prey on the run; prey of 10 health or less is gulped down.")
+                .define("snatch", true);
+        COEL_SCAVENGING = b.comment("The kill-skulker: hungry, it waits at the edge of a big predator's kill and darts in once the big one",
+                "has gone.").define("scavenging", true);
+        COEL_FORAGING = b.comment("Hungry with nothing to hunt, it scratches the grass and leaf litter for insects (a snack).")
+                .define("insectForaging", true);
+        COEL_MAX_HEALTH = b.comment("Max health of an adult (the Compsognathus has 6, the Velociraptor 30).")
+                .defineInRange("maxHealth", 14.0D, 2.0D, 2000.0D);
+        COEL_ATTACK_DAMAGE = b.comment("Bite damage (the running snatch x1.4).").defineInRange("attackDamage", 3.0D, 0.5D, 200.0D);
+        COEL_ARMOR = b.comment("Natural armor points (light, hollow bones: none).").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("troodon");
+        TROODON_ATTACK_PLAYERS = b.comment("Whether wild Troodons hunt players - only under the small hunters' rules ([aggression]",
+                "smallCarnivorePackSize / smallCarnivoreHurtFraction): a pack takes on a healthy player, a lone one only a hurt or",
+                "sleeping one (a player it remembers counts one hunter less).").define("attackPlayers", true);
+        TROODON_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay a clutch of paired eggs.")
+                .define("naturalBreeding", true);
+        TROODON_TAMING = b.comment("Whether players can tame one by hand-feeding it (raw rabbit, chicken or cod: about 1 in 4, likelier with",
+                "every meal from the same hand; other meat, fish and eggs less often).").define("taming", true);
+        TROODON_NOCTURNAL = b.comment("Whether it is a night animal: it sleeps through the day, hunts at night, and the dark hides little from",
+                "its huge eyes. Off: it keeps the others' hours and eyes.").define("nocturnal", true);
+        TROODON_VENOM = b.comment("The venomous bite: each bite slows the victim more; the third in a row paralyses it for a moment",
+                "(paralysisTicks) and leaves it dizzy; then it is immune for 10 seconds.").define("venom", true);
+        TROODON_PARALYSIS_TICKS = b.comment("How long the venom's paralysis lasts (ticks; 20 = a second).")
+                .defineInRange("paralysisTicks", 50, 10, 400);
+        TROODON_HIT_AND_RUN = b.comment("Bite and back off (Jurassic Park: The Game): a wild one skips out of reach after a venomous bite",
+                "and circles while the venom works, then goes back in.").define("hitAndRun", true);
+        TROODON_LIGHT_SHY = b.comment("Whether wild ones shy away from a player carrying a light (torch, lantern...) in the dark.")
+                .define("lightShy", true);
+        TROODON_BROODING = b.comment("Whether the male (or a lone female) broods the clutch - sitting on it all day, guarding it - and",
+                "brooded eggs hatch sooner.").define("brooding", true);
+        TROODON_NIGHT_WATCHER = b.comment("The tamed one's gift: in the dark near it its owner sees with its eyes (Night Vision), and the",
+                "monsters it spots in the dark round its owner are marked (they glow).").define("nightWatcher", true);
+        TROODON_MAX_HEALTH = b.comment("Max health of an adult (the Coelurus has 14, the Velociraptor 30).")
+                .defineInRange("maxHealth", 16.0D, 2.0D, 2000.0D);
+        TROODON_ATTACK_DAMAGE = b.comment("Bite damage (the leap x1.3).").defineInRange("attackDamage", 3.0D, 0.5D, 200.0D);
+        TROODON_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("othnielia");
+        OTHN_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        OTHN_TAMING = b.comment("Whether players can tame one by hand-feeding it (ferns or wheat seeds: about 1 in 3; other seeds, wheat",
+                "and carrots less often).").define("taming", true);
+        OTHN_ZIGZAG = b.comment("Whether it escapes in a zig-zag dash: running from danger it cuts sharply left and right, and a blow aimed",
+                "at it in the middle of a cut may miss.").define("zigzagEscape", true);
+        OTHN_GIANT_FOLLOWER = b.comment("Whether wild ones keep to the big plant-eaters (the sauropods, the Stegosaurus): they stay near a herd",
+                "of giants, glean the plants and seeds the giants knock loose, and run to them for cover when a hunter comes.")
+                .define("giantFollower", true);
+        OTHN_FOOT_DODGE = b.comment("Whether it dodges a sauropod's feet: it hops aside from a giant walking over it and is (nearly) never",
+                "trodden on.").define("footDodge", true);
+        OTHN_SENTINEL = b.comment("Whether its alarm call warns the giants too: the sauropods and other big plant-eaters near it turn to",
+                "face the hunter it spotted (the timid ones run) - the herd's early-warning system.").define("sentinel", true);
+        OTHN_LOOKOUT = b.comment("Whether a tamed one is its owner's lookout: a monster or hunting dinosaur coming within 24 blocks of its",
+                "owner gets an alarm call, a warning on screen and a glow.").define("lookout", true);
+        OTHN_RALLY_GIANTS = b.comment("Whether a tamed one's alarm rallies its owner's giants: the plant-eaters imprinted on the owner within",
+                "32 blocks answer it - the big ones turn on the threat, the timid ones run.").define("rallyGiants", true);
+        OTHN_NIGHT_WATCH = b.comment("Whether a tamed one keeps watch while its owner sleeps nearby, and wakes them if a monster comes.")
+                .define("nightWatch", true);
+        OTHN_MAX_HEALTH = b.comment("Max health of an adult (a goat has 10).").defineInRange("maxHealth", 8.0D, 1.0D, 2000.0D);
+        OTHN_ATTACK_DAMAGE = b.comment("Its kick (it fights only to defend itself or its owner).").defineInRange("attackDamage", 1.0D, 0.0D, 200.0D);
+        OTHN_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("zhenyuanopterus");
+        ZHEN_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        ZHEN_FISHING = b.comment("The lake fisher: a hungry one wades into the shallows or settles on the water, lowers its head and sweeps",
+                "its open jaws sideways through the water to trap fish in its needle teeth (real fish in reach are caught first).")
+                .define("fishing", true);
+        ZHEN_SWEEP_CHANCE = b.comment("Chance that a sweep with no real fish in reach still catches one it saw under the surface.")
+                .defineInRange("sweepChance", 0.45D, 0.0D, 1.0D);
+        ZHEN_FLIGHT = b.comment("Whether it flies (the quad launch from the ground or the water, flights to lakes, perching on cliffs and",
+                "treetops, escaping into the air). Off: it walks, wades and swims.").define("flight", true);
+        ZHEN_SNATCH = b.comment("Whether a hungry one snatches what it eats from the air - a fish stranded on the bank, a frog, a tadpole out",
+                "of the water; never anything else, never anyone's pet, never players.").define("snatch", true);
+        ZHEN_FIGHTS_BACK = b.comment("Whether it sometimes bites back at a small attacker on the ground (it always flies from players and big",
+                "predators). Off: it always flies off.").define("fightsBack", true);
+        ZHEN_STAMINA_COST = b.comment("How fast flying tires it (1 = about 40 seconds of flapping from full breath; gliding costs a sixth of",
+                "that; it gets its breath back on the ground, on the water or on a perch).").defineInRange("staminaCost", 1.0D, 0.05D, 20.0D);
+        ZHEN_MAX_HEALTH = b.comment("Max health of an adult (the Pteranodon has 40, the Dimorphodon 8).").defineInRange("maxHealth", 22.0D, 2.0D, 2000.0D);
+        ZHEN_ATTACK_DAMAGE = b.comment("Bite damage: a nip of the needle teeth (it fights only in self-defence).").defineInRange("attackDamage", 3.0D, 0.0D, 200.0D);
+        ZHEN_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("moganopterus");
+        MOGA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        MOGA_WADE_FISHING = b.comment("The heron's way: hungry (or now and then just peckish), it wades into the shallows, stands still over a",
+                "fish with its neck drawn down, and snaps it out of the water with its needle-toothed jaws.").define("wadeFishing", true);
+        MOGA_SKIM_FISHING = b.comment("Skim-fishing: it flies low over open water with its long lower jaw dropped into it and snaps up the fish",
+                "it meets (a real fish entity in reach, else most of the time one it saw from above).").define("skimFishing", true);
+        MOGA_SNATCH = b.comment("Whether a hungry adult snatches small animals from the ground in flight (chickens, rabbits, frogs, the",
+                "young of others; only creatures far smaller than itself - never a player, never farm stock).").define("snatchSmallPrey", true);
+        MOGA_COLONY = b.comment("Colony life: it roosts and nests near others of its kind, flies to join them, and answers their calls.")
+                .define("colony", true);
+        MOGA_NEST_DEFENCE = b.comment("It defends its eggs and young (and itself): anything coming too close to the nest gets the gape and the",
+                "needle teeth. It never hunts players.").define("nestDefence", true);
+        MOGA_SOARING_RANGE = b.comment("How far (blocks) it soars from its colony on its thermal-riding flights over lakes and rivers.")
+                .defineInRange("soaringRange", 96.0D, 16.0D, 512.0D);
+        MOGA_MAX_HEALTH = b.comment("Max health of an adult (the Pteranodon has 40, the Quetzalcoatlus 80).").defineInRange("maxHealth", 44.0D, 4.0D, 2000.0D);
+        MOGA_ATTACK_DAMAGE = b.comment("Needle-tooth snap damage (it fights only to defend itself or its nest).").defineInRange("attackDamage", 6.0D, 0.5D, 200.0D);
+        MOGA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("tropeognathus");
+        TROPEO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs (and a male that wins his",
+                "place at the lek mates with a female watching him).").define("naturalBreeding", true);
+        TROPEO_SKIM_FISHING = b.comment("Whether a hungry one goes skim-fishing: it flies low over open water, the keel of its lower jaw",
+                "cutting the surface, and snatches the fish it meets (real fish entities near the surface, or a catch of its own).")
+                .define("skimFishing", true);
+        TROPEO_DYNAMIC_SOARING = b.comment("The ocean soarer: over water it soars like an albatross - swooping down to the waves and wheeling up",
+                "into the wind - almost without a wingbeat, and gets its breath back on the wing. Off: it flies over the sea like over land.")
+                .define("dynamicSoaring", true);
+        TROPEO_VOYAGES = b.comment("Whether a healthy adult now and then sets out on a long voyage over the sea (Walking with Dinosaurs'",
+                "migration) - out to a far fishing ground and back to its colony.").define("voyages", true);
+        TROPEO_VOYAGE_RANGE = b.comment("How far (blocks) its voyages take it from its colony.").defineInRange("voyageRange", 256.0D, 32.0D, 2048.0D);
+        TROPEO_LEK = b.comment("The lek (Walking with Dinosaurs: the gathering at Cantabria): grown males at their colony with others",
+                "of their kind come into colour - the keels on the snout and the chin flush red - and display to the females.")
+                .define("lek", true);
+        TROPEO_CREST_DUELS = b.comment("Whether two males in colour at the lek fight for their place by slapping their keel crests together",
+                "(all show: no damage, a shove); the loser gives way, the winner may mate with a female watching.").define("crestDuels", true);
+        TROPEO_STORM_SHELTER = b.comment("Whether it comes down and sits out a thunderstorm on the ground (Walking with Dinosaurs).")
+                .define("stormShelter", true);
+        TROPEO_SNATCH = b.comment("Whether a hungry adult snatches small animals from the ground in flight (chickens, rabbits, frogs,",
+                "hatchlings - only things much smaller than itself; never players, never farm stock).").define("snatch", true);
+        TROPEO_DEFENDS_ITSELF = b.comment("Whether it bites back at a player who attacks it (it never hunts players: it is a fish-eater).")
+                .define("defendsItself", true);
+        TROPEO_MAX_HEALTH = b.comment("Max health of an adult (the Pteranodon has 40, the Quetzalcoatlus 80).").defineInRange("maxHealth", 54.0D, 4.0D, 2000.0D);
+        TROPEO_ATTACK_DAMAGE = b.comment("Bite damage (its teeth are for fish).").defineInRange("attackDamage", 7.0D, 1.0D, 200.0D);
+        TROPEO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 1.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("alvarezsaurus");
+        ALVA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        ALVA_DIGGING = b.comment("The insect digger: it claws into dirt, coarse dirt, podzol, rooted dirt, mud and grass after termites and",
+                "grubs and eats what it finds (cosmetic: the ground is not changed).").define("insectDigging", true);
+        ALVA_SILVERFISH_DIGGING = b.comment("It hears silverfish in infested stone, claws the block open (it turns back into plain stone) and",
+                "eats the silverfish. Only when the mobGriefing game rule is on.").define("silverfishDigging", true);
+        ALVA_NOCTURNAL = b.comment("A night forager: it sleeps by day and is active at night.").define("nocturnal", true);
+        ALVA_KEEN_EARS = b.comment("Owl-like ears: it hears faint sounds from 1.5x as far as the other animals.").define("keenEars", true);
+        ALVA_FLOCK_ALARM = b.comment("Its alarm call sends every one of its flock near by bolting from the same danger.").define("flockAlarm", true);
+        ALVA_FIGHTS_BACK = b.comment("A cornered, badly hurt one bites and claws back instead of running (players: [aggression] the small hunters' rule).")
+                .define("fightsBackCornered", true);
+        ALVA_MAX_HEALTH = b.comment("Max health of an adult (the Compsognathus has 6, the Coelurus 14).").defineInRange("maxHealth", 8.0D, 2.0D, 2000.0D);
+        ALVA_ATTACK_DAMAGE = b.comment("Bite / thumb-claw damage.").defineInRange("attackDamage", 1.5D, 0.5D, 200.0D);
+        ALVA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
         b.pop();
         b.push("raphus_rex");
         RAPHUS_ATTACK_PLAYERS = b.comment("Whether the Raphus rex (the DodoRex) attacks players.").define("attackPlayers", true);
@@ -749,6 +1668,33 @@ public final class IndominusConfig {
                 "(slam x0.9, stomp x1.0, tail x0.8).").defineInRange("attackDamage", 15.0D, 1.0D, 200.0D);
         GIGA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 6.0D, 0.0D, 30.0D);
         b.pop();
+        b.push("carcharodontosaurus");
+        CARCHA_ATTACK_PLAYERS = b.comment("Whether the Carcharodontosaurus attacks players on sight.").define("attackPlayers", true);
+        CARCHA_ATTACK_VILLAGERS = b.comment("Whether it attacks villagers and wandering traders on sight.").define("attackVillagers", true);
+        CARCHA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        CARCHA_LACERATION = b.comment("The shredding bite: its serrated blade teeth leave a bleeding wound (Laceration) that deepens with",
+                "every bite and strips Regeneration (the wound won't close); milk cures it.").define("laceration", true);
+        CARCHA_BLOODRAGE = b.comment("Bloodrage (ARK): every kill adds stacks (up to 20: +4 % bite damage each, and faster healing) that",
+                "ebb away slowly, and starts a 10-second killing frenzy (faster; nothing staggers, knocks back or slows it).")
+                .define("bloodrage", true);
+        CARCHA_WAR_CRY = b.comment("The war cry: a roar with 6+ Bloodrage stacks and its mate or young close by spends them all to make",
+                "those faster and stronger for 5 s + 2.5 s a stack (max 55 s).").define("warCry", true);
+        CARCHA_TAIL_SWEEP = b.comment("Whether it sweeps its tail at what stands at its flanks or behind it (or a crowd round it), throwing",
+                "it off its feet.").define("tailSweep", true);
+        CARCHA_WOUND_AND_FOLLOW = b.comment("Wound, then follow (Planet Dinosaur): after biting prey bigger than itself it backs off and",
+                "shadows it while it bleeds, then goes in for the kill.").define("woundAndFollow", true);
+        CARCHA_SCENT_TRACKING = b.comment("Scent: it follows a quarry it can't see (up to 16 blocks), a bleeding one up to 48 blocks away,",
+                "and comes to take other predators' kills.").define("scentTracking", true);
+        CARCHA_MOTION_VISION = b.comment("Eyes for movement: it notices moving creatures sooner and still ones much later.").define("motionVision", true);
+        CARCHA_RIVALRY = b.comment("The rivals of the Kem Kem: it roars a challenge at a Spinosaurus, Giganotosaurus or T. rex (the rival",
+                "answers), and hungry it goes for the kill another predator is feeding on.").define("rivalry", true);
+        CARCHA_PAIR_HUNTING = b.comment("Whether a bonded pair hunt together and share what they see.").define("pairHunting", true);
+        CARCHA_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140, the Giganotosaurus 165).")
+                .defineInRange("maxHealth", 155.0D, 20.0D, 2000.0D);
+        CARCHA_ATTACK_DAMAGE = b.comment("Bite damage before Bloodrage - a slicing bite that bleeds (the tail sweep x0.8).")
+                .defineInRange("attackDamage", 14.0D, 1.0D, 200.0D);
+        CARCHA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 5.0D, 0.0D, 30.0D);
+        b.pop();
         b.push("spinosaurus");
         SPINO_ATTACK_PLAYERS = b.comment("Whether the Spinosaurus hunts players.").define("attackPlayers", true);
         SPINO_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
@@ -776,6 +1722,24 @@ public final class IndominusConfig {
                 .defineInRange("attackDamage", 11.0D, 1.0D, 200.0D);
         CARNO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 5.0D, 0.0D, 30.0D);
         b.pop();
+        b.push("rugops");
+        RUGOPS_ATTACK_PLAYERS = b.comment("Whether the Rugops attacks players (warily: a well-armed, healthy player is sized up first).")
+                .define("attackPlayers", true);
+        RUGOPS_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        RUGOPS_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        RUGOPS_SCAVENGING = b.comment("The scavenger's nose: a hungry Rugops smells deaths within 64 blocks, meat on the ground within 48",
+                "and wounded creatures within 40, and comes for them.").define("scavenging", true);
+        RUGOPS_KILL_STEALING = b.comment("Whether it steals from bigger predators' kills (dashes in, snatches a mouthful and runs) and drives",
+                "smaller ones off theirs.").define("killStealing", true);
+        RUGOPS_FACE_DISPLAY = b.comment("The face display: the nasal crest swells and the face flushes; small creatures scatter.")
+                .define("faceDisplay", true);
+        RUGOPS_OPPORTUNIST = b.comment("The opportunist: it goes for wounded creatures more readily (and bites them harder) and sizes up",
+                "strong ones before it commits.").define("opportunist", true);
+        RUGOPS_MAX_HEALTH = b.comment("Max health of an adult (the Carnotaurus has 90).").defineInRange("maxHealth", 55.0D, 10.0D, 2000.0D);
+        RUGOPS_ATTACK_DAMAGE = b.comment("Bite damage - a weak bite (x1.3 on a wounded quarry; the head-butt x0.7).")
+                .defineInRange("attackDamage", 7.0D, 1.0D, 200.0D);
+        RUGOPS_ARMOR = b.comment("Natural armor points (the armour-like skin of the face).").defineInRange("armor", 4.0D, 0.0D, 30.0D);
+        b.pop();
         b.push("allosaurus");
         ALLO_ATTACK_PLAYERS = b.comment("Whether the Allosaurus hunts players (it hunts animals only when hungry).").define("attackPlayers", true);
         ALLO_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
@@ -792,6 +1756,25 @@ public final class IndominusConfig {
         ALLO_ATTACK_DAMAGE = b.comment("Bite damage (the hatchet bite x1.5 plus the bleeding, the claws x0.75, the tail x0.8).")
                 .defineInRange("attackDamage", 12.0D, 1.0D, 200.0D);
         ALLO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 5.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("metriacanthosaurus");
+        METRIA_ATTACK_PLAYERS = b.comment("Whether the Metriacanthosaurus hunts players (it goes for one as soon as it sees one).")
+                .define("attackPlayers", true);
+        METRIA_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        METRIA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        METRIA_RIDGE_DISPLAY = b.comment("The ridge display: side-on, it raises the flushed ridge along its back and hisses; a smaller",
+                "predator squaring up to it backs down and small creatures scatter.").define("ridgeDisplay", true);
+        METRIA_TERRITORIAL = b.comment("Territory (Jurassic World Evolution: alone or in pairs): it holds a home range, shares it with a mate",
+                "and meets any other adult of its kind there with a head-shoving contest (no deaths: the loser is driven out).")
+                .define("territorial", true);
+        METRIA_FOREST_LEAP = b.comment("The ambush leap: under the trees it springs from cover onto a medium-sized quarry that hasn't seen it",
+                "(heavier blow, slows the quarry).").define("forestLeap", true);
+        METRIA_NIGHT_STALKER = b.comment("Semi-nocturnal: it hunts from dusk through the night, sees well in the dark and rests through the",
+                "middle of the day.").define("nightStalker", true);
+        METRIA_MAX_HEALTH = b.comment("Max health of an adult (the Allosaurus has 110).").defineInRange("maxHealth", 95.0D, 10.0D, 2000.0D);
+        METRIA_ATTACK_DAMAGE = b.comment("Bite damage (the leap x1.4, the claws x0.75, the tail x0.8).")
+                .defineInRange("attackDamage", 11.0D, 1.0D, 200.0D);
+        METRIA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 4.0D, 0.0D, 30.0D);
         b.pop();
         b.push("ceratosaurus");
         CERATO_ATTACK_PLAYERS = b.comment("Whether the Ceratosaurus hunts players (it hunts animals only when hungry).").define("attackPlayers", true);
@@ -835,6 +1818,28 @@ public final class IndominusConfig {
         HERRERA_ATTACK_DAMAGE = b.comment("Bite damage (the pounce x1.3, the ambush bite x1.5, plus the grip's bites).")
                 .defineInRange("attackDamage", 7.0D, 1.0D, 200.0D);
         HERRERA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 3.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("majungasaurus");
+        MAJUNGA_ATTACK_PLAYERS = b.comment("Whether the Majungasaurus hunts players (it hunts animals only when hungry).").define("attackPlayers", true);
+        MAJUNGA_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        MAJUNGA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        MAJUNGA_BITE_AND_HOLD = b.comment("Bite and hold (the short, broad skull and the strong neck, like a big cat's): a bite clamps on - prey",
+                "its size or smaller is pinned, bigger prey is held on to and dragged down (slowed, bleeding) - until it breaks",
+                "free by hurting it, or dies.").define("biteAndHold", true);
+        MAJUNGA_CANNIBALISM = b.comment("Cannibalism (the tooth marks on Majungasaurus bones): a hungry one hunts the young and the wounded of",
+                "other families of its kind, eats the dead of its kind, and fights strangers to the death when it is hungry.",
+                "The parents defend their young against it.").define("cannibalism", true);
+        MAJUNGA_HORN_DISPLAY = b.comment("The horn display: it lowers its head, shows the horn on its forehead and shoves with it at a rival;",
+                "a contest between two that aren't hungry ends when one gives way.").define("hornDisplay", true);
+        MAJUNGA_COVER_AMBUSH = b.comment("The ambush: hungry, it lies in wait in thick cover and bursts out at whatever passes (the first bite",
+                "x1.5, and it holds on).").define("coverAmbush", true);
+        MAJUNGA_SAUROPOD_HUNTER = b.comment("A sauropod hunter (its bite marks on Rapetosaurus bones): hungry, it takes on the young and the",
+                "smaller sauropods, holding on until they weaken.").define("sauropodHunter", true);
+        MAJUNGA_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140, the Carnotaurus 90, the Ceratosaurus 85).")
+                .defineInRange("maxHealth", 85.0D, 10.0D, 2000.0D);
+        MAJUNGA_ATTACK_DAMAGE = b.comment("Bite damage (the ambush bite x1.5, plus the held bites).")
+                .defineInRange("attackDamage", 10.0D, 1.0D, 200.0D);
+        MAJUNGA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 5.0D, 0.0D, 30.0D);
         b.pop();
         b.push("smilodon");
         SMILO_ATTACK_PLAYERS = b.comment("Whether the Smilodon hunts players (it hunts animals only when hungry). One named \"Diego\" never does.")
@@ -956,6 +1961,46 @@ public final class IndominusConfig {
         DIMORPH_ATTACK_DAMAGE = b.comment("Bite damage (the diving strike x1.2, small prey snapped up x2.5).").defineInRange("attackDamage", 3.0D, 0.0D, 200.0D);
         DIMORPH_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
         b.pop();
+        b.push("ludodactylus");
+        LUDO_NEST_DEFENCE = b.comment("Whether it defends its colony's eggs and chicks: anyone who comes near gets the crest display and a",
+                "screech, then the beak - and the colony joins in. Off: it only fights back when attacked.").define("nestDefence", true);
+        LUDO_COLONY_MOBBING = b.comment("Whether one that is attacked (or is defending the nest) screeches and the whole colony mobs the",
+                "attacker from the air. Off: each fights its own battles.").define("colonyMobbing", true);
+        LUDO_FLIGHT = b.comment("Whether it flies (the quad launch, soaring over the coast, perching on cliffs, the fishing dives).",
+                "Off: it walks on its folded wings.").define("flight", true);
+        LUDO_FISHING = b.comment("Whether a hungry one flies out over water and plunges to seize fish in its toothed jaws.").define("fishing", true);
+        LUDO_SNATCH = b.comment("Whether a hungry one snatches small animals from the air - only what is smaller than itself: chickens,",
+                "rabbits, cats, foxes, frogs, hatchlings and the smallest dinosaurs (never anyone's pet, never players) - drops them",
+                "from a height and lands to feed on the kill.").define("snatch", true);
+        LUDO_CREST_DISPLAY = b.comment("Whether males show off their crests at the colony: drawn up tall, toothy jaws agape, head bobbing - to",
+                "females and to rival males (who answer in kind; it never comes to blows).").define("crestDisplay", true);
+        LUDO_LEAF_COUGH = b.comment("The fossil's leaf (the holotype has a leaf stuck in its jaw): now and then one snaps up a leaf by mistake",
+                "and has a coughing, head-shaking fit to get it out again (cosmetic).").define("leafCough", true);
+        LUDO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        LUDO_MAX_HEALTH = b.comment("Max health of an adult (the Pteranodon has 40, the Dimorphodon 8).").defineInRange("maxHealth", 24.0D, 2.0D, 2000.0D);
+        LUDO_ATTACK_DAMAGE = b.comment("Bite damage of the toothed jaws (the strike from the air x1.3).").defineInRange("attackDamage", 4.0D, 0.0D, 200.0D);
+        LUDO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("cearadactylus");
+        CEARA_ATTACK_PLAYERS = b.comment("Whether Cearadactylus defend their nests against players: come near their eggs or chicks and they",
+                "screech a warning; stay, and they dive at you from the air again and again (Crichton's aviary). Players who hit one",
+                "are mobbed either way. Off: they never go for players (they don't hunt people in any case).").define("attackPlayers", true);
+        CEARA_COLONY_MOBBING = b.comment("Whether one's colony call brings every adult around to mob the threat. Off: each fights alone.")
+                .define("colonyMobbing", true);
+        CEARA_FLIGHT = b.comment("Whether it flies (the quad launch, soaring, perching on cliffs and treetops, the skim, the dives).",
+                "Off: it walks about on all fours on the ground.").define("flight", true);
+        CEARA_FISHING = b.comment("Whether a hungry one skims open water for fish - long low passes with the toothed jaw tip in the water.")
+                .define("fishing", true);
+        CEARA_SNATCH = b.comment("Whether a hungry one snatches small animals from the air in its jaws - only what is much smaller than",
+                "itself: chicks, young rabbits, frogs, tadpoles, the smallest hatchlings (never anyone's pet, never players).")
+                .define("snatch", true);
+        CEARA_STAMINA_COST = b.comment("How fast flying tires it (1 = about 35 seconds of flapping from full breath; gliding and skimming",
+                "cost far less; it gets its breath back on a perch or on the ground).").defineInRange("staminaCost", 1.0D, 0.05D, 20.0D);
+        CEARA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        CEARA_MAX_HEALTH = b.comment("Max health of an adult (the Pteranodon has 40, the Dimorphodon 8).").defineInRange("maxHealth", 22.0D, 1.0D, 2000.0D);
+        CEARA_ATTACK_DAMAGE = b.comment("Bite damage (the diving stab x1.0, small prey seized x2).").defineInRange("attackDamage", 5.0D, 0.0D, 200.0D);
+        CEARA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
         b.push("triceratops");
         TRIKE_TERRITORIAL = b.comment("Whether an adult warns off players who come too close (display, snorts, pawing the ground) and",
                 "charges them if they keep coming. Off: it only fights back.").define("territorial", true);
@@ -982,6 +2027,40 @@ public final class IndominusConfig {
                 .defineInRange("maxHealth", 30.0D, 4.0D, 2000.0D);
         GALLI_ATTACK_DAMAGE = b.comment("Damage of its defensive kick (a hatchling x0.15).").defineInRange("attackDamage", 5.0D, 0.0D, 200.0D);
         GALLI_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 1.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("kairuku");
+        KAIRU_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay their single egg.").define("naturalBreeding", true);
+        KAIRU_SWIMMING = b.comment("Whether it flies under water: in deep water it tips forward and beats its flippers like wings, steering straight",
+                "to its fish, diving after it, and racing away from marine predators (off: it only paddles at the surface).").define("swimming", true);
+        KAIRU_PORPOISING = b.comment("Whether, racing along just under the surface (fleeing), it leaps clear of the water in arcs now and then.")
+                .define("porpoising", true);
+        KAIRU_SLIDING = b.comment("Whether it drops onto its belly and toboggans on snow and ice (and down slopes when it flees), much faster than it waddles.")
+                .define("sliding", true);
+        KAIRU_FISHING = b.comment("Whether it dives after fish and squid (and picks up raw fish lying about) when it is hungry.").define("fishing", true);
+        KAIRU_COLONY = b.comment("The colony life: the ecstatic display (the braying chorus), preening each other, the huddle at night and in the cold,",
+                "the chicks' creche and keeping to the coast.").define("colony", true);
+        KAIRU_BROODING = b.comment("Whether the adults take turns standing over their egg (the egg on their feet) - it hatches sooner brooded.")
+                .define("brooding", true);
+        KAIRU_WARMTH = b.comment("Whether a player standing among a huddle of three or more is kept from freezing (powder snow).").define("warmth", true);
+        KAIRU_MAX_HEALTH = b.comment("Max health of an adult.").defineInRange("maxHealth", 20.0D, 1.0D, 2000.0D);
+        KAIRU_ATTACK_DAMAGE = b.comment("Its peck (it never hunts players: it pecks back when hurt up close, and defends its chick).")
+                .defineInRange("attackDamage", 3.0D, 0.0D, 200.0D);
+        KAIRU_ARMOR = b.comment("Natural armor points (dense feathers over thick blubber).").defineInRange("armor", 2.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("ornithomimus");
+        ORNI_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        ORNI_SWERVE = b.comment("The swerving escape: the flock wheels twice as often as the Gallimimus', and with a hunter close behind",
+                "each one jinks aside with a sideways hop. (The stampede itself follows [gallimimus] stampede / trample.)").define("swerve", true);
+        ORNI_WING_DISPLAY = b.comment("The wing display: males court females by spreading and fluttering their feathered arms, and a",
+                "cornered one flings them open at its attacker.").define("wingDisplay", true);
+        ORNI_CORNERED_KICK = b.comment("Run down with nowhere to go, it turns on the hunter (a player too) and kicks - then bolts again.")
+                .define("corneredKick", true);
+        ORNI_FORAGING = b.comment("The omnivore: hungry, it runs down and pecks up chickens, rabbits, frogs, silverfish and endermites, snaps",
+                "up dropped eggs, raids turtle nests and pecks the berries off sweet-berry bushes.").define("foraging", true);
+        ORNI_MAX_HEALTH = b.comment("Max health of an adult (the Gallimimus has 30).").defineInRange("maxHealth", 22.0D, 4.0D, 2000.0D);
+        ORNI_ATTACK_DAMAGE = b.comment("Damage of its peck and kick (the cornered kick x1.4; a hatchling x0.15).")
+                .defineInRange("attackDamage", 4.0D, 0.0D, 200.0D);
+        ORNI_ARMOR = b.comment("Natural armor points (light, hollow bones: none).").defineInRange("armor", 0.0D, 0.0D, 30.0D);
         b.pop();
         b.push("pachycephalosaurus");
         PACHY_TERRITORIAL = b.comment("Whether adults warn off (head down, pawing, snorting), then ram, players who come too close.",
@@ -1032,6 +2111,38 @@ public final class IndominusConfig {
                 .define("barrierDrops", true);
         PACHY_FUTILE_RAMS = b.comment("mobGriefing off: how many times it rams a fence, wall or iron door it cannot open before it",
                 "gives up (0 = it doesn't try).").defineInRange("futileRams", 2, 0, 10);
+        b.pop();
+        b.push("chilesaurus");
+        CHILE_BLUFF = b.comment("Whether it bluffs small hunters (a Compsognathus, a Coelurus, a raptor, a wolf, a fox): it rears up and",
+                "spreads its arms like a meat-eater, the herd joins in, and the hunter may back off. Off: it runs from every hunter.")
+                .define("bluff", true);
+        CHILE_BLUFF_CHANCE = b.comment("The chance a small hunter falls for the bluff (+8 % for each other adult of the herd displaying, -20 % if",
+                "the hunter is hungry).").defineInRange("bluffChance", 0.6D, 0.0D, 1.0D);
+        CHILE_SWIPE = b.comment("Whether, cornered or with its bluff called, it swipes with its blunt claws (a bruising shove: knocked back,",
+                "slowed) before it runs. Off: it only runs.").define("swipe", true);
+        CHILE_HERD_SIZE = b.comment("The most adults that keep together as one herd.").defineInRange("herdSize", 20, 2, 64);
+        CHILE_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        CHILE_MAX_HEALTH = b.comment("Max health of an adult (the Gallimimus has 30, the Hypsilophodon 16).")
+                .defineInRange("maxHealth", 26.0D, 4.0D, 500.0D);
+        CHILE_ATTACK_DAMAGE = b.comment("Claw swipe damage (a hatchling x0.15).").defineInRange("attackDamage", 4.0D, 0.0D, 100.0D);
+        CHILE_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 1.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("mussaurus");
+        MUSS_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        MUSS_HERD_SIZE = b.comment("The most adults that keep together (adults keep to themselves: alone, in pairs or small herds; the",
+                "young keep their own company - the hatchlings' creche, the juveniles' cohort).").defineInRange("herdSize", 6, 1, 64);
+        MUSS_CRECHE_RADIUS = b.comment("How far (blocks) a hatchling on all fours wanders from the nesting ground it hatched at (its creche).")
+                .defineInRange("crecheRadius", 10.0D, 3.0D, 64.0D);
+        MUSS_COLONY_NESTING = b.comment("Whether a female lays her eggs among the other Mussaurus nests near by (or back at the nesting",
+                "ground she hatched at): communal nesting grounds. Off: anywhere near.").define("colonyNesting", true);
+        MUSS_REARING_DISPLAY = b.comment("Whether an adult meets an enemy with the rearing display (up on its hind legs, arms raised,",
+                "thumb claws out) before it fights.").define("rearingDisplay", true);
+        MUSS_THUMB_CLAW_BLEEDS = b.comment("Whether its thumb-claw swipe leaves a bleeding gash (laceration).").define("thumbClawBleeds", true);
+        MUSS_HATCHLING_SPEED = b.comment("A hatchling's (on all fours) speed against an adult's.").defineInRange("hatchlingSpeed", 0.5D, 0.1D, 1.0D);
+        MUSS_MAX_HEALTH = b.comment("Max health of an adult (the Chilesaurus has 26, the Maiasaura 90).")
+                .defineInRange("maxHealth", 60.0D, 4.0D, 2000.0D);
+        MUSS_ATTACK_DAMAGE = b.comment("Thumb-claw swipe damage (the tail swipe 0.8 x; a hatchling x0.15).").defineInRange("attackDamage", 7.0D, 0.0D, 200.0D);
+        MUSS_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 2.0D, 0.0D, 30.0D);
         b.pop();
         b.push("therizinosaurus");
         THERI_TERRITORIAL = b.comment("Whether it warns off, then charges, players who come too close (Jurassic World Dominion). Off: it",
@@ -1111,6 +2222,68 @@ public final class IndominusConfig {
                 .defineInRange("attackDamage", 12.0D, 1.0D, 200.0D);
         ANKY_ARMOR = b.comment("Natural armor points (the T. rex has 7): the osteoderm armour (blows from above and the sides are",
                 "reduced further; the belly is its weak spot).").defineInRange("armor", 16.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("paraceratherium");
+        PARACER_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own (the pair leaves an embryo pod: a mammal).")
+                .define("naturalBreeding", true);
+        PARACER_PROTECTIVE_MOTHERS = b.comment("Whether a mother with a calf is fiercely PROTECTIVE (Walking with Beasts): she warns off players",
+                "and predators that come too close to it, stands over it when a hunter shows up, and goes for whatever hurts it, harder",
+                "and further than she would for herself. Off: it is a placid giant that only fights back.").define("protectiveMothers", true);
+        PARACER_WARN_RADIUS = b.comment("How close (blocks) a player may come to a mother's calf before she warns them off.")
+                .defineInRange("warnRadius", 12.0D, 3.0D, 48.0D);
+        PARACER_CALF_SHELTER = b.comment("Whether a calf keeps close to its mother and, when danger comes, runs in UNDER her - between her long",
+                "legs, where no hunter can reach it without facing her.").define("calfShelter", true);
+        PARACER_NECK_FIGHTS = b.comment("Whether rival males fight for dominance by NECKING, like giraffes: side by side, swinging their long",
+                "necks and heavy heads into each other and shoving, until one gives way (no one is killed).").define("neckFights", true);
+        PARACER_STOMP = b.comment("Whether it fights with the REARING STOMP (it rears up on its hind legs and brings its fore feet down",
+                "on what is in front of it - crushing to anything small) and the hind-leg KICK at what is behind it. Off: only",
+                "the swing of its neck and head.").define("stompAndKick", true);
+        PARACER_DUST_BATHS = b.comment("Whether it takes DUST BATHS on sand, red sand, coarse dirt and the like - lying down and rolling to",
+                "coat itself against the sun and the flies (more often in the heat): it shakes off harmful effects and heals a little.")
+                .define("dustBaths", true);
+        PARACER_DROUGHT_HARDY = b.comment("Whether it is built for the heat and the drought of the Oligocene's dry basins: it drinks half as",
+                "often as other animals, and browses cactus and dead bushes when it must.").define("droughtHardy", true);
+        PARACER_TAMING = b.comment("Whether it can be TAMED: a calf imprints on whoever hatches or first feeds it, and when that player has",
+                "hand-fed it often enough it is theirs (it follows them, waits when told, defends them) - and a grown one can be",
+                "ridden (the biggest mount in the mod).").define("taming", true);
+        PARACER_TAME_FEEDINGS = b.comment("How many times (at least 5 seconds apart) its imprinted player must hand-feed it to tame it.")
+                .defineInRange("tameFeedings", 8, 1, 100);
+        PARACER_RIDING = b.comment("Whether a tamed, saddled adult can be ridden by its owner (two seats: a passenger climbs on behind; the",
+                "jump key rears it for the stomp, held it kicks behind or swings its neck).").define("riding", true);
+        PARACER_CHARGE_KNOCK = b.comment("Whether its ridden heavy TROT (the sprint key) shoulders aside (and hurts) mobs it runs into that are",
+                "much smaller than it.").define("chargeKnockAside", true);
+        PARACER_CALF_GROWTH_DAYS = b.comment("How many Minecraft days a calf takes to grow up (most animals take one: a slow-growing,",
+                "long-lived giant).").defineInRange("calfGrowthDays", 2.5D, 1.0D, 20.0D);
+        PARACER_MAX_HEALTH = b.comment("Max health of an adult (the Triceratops has 130, the Brachiosaurus 360, the Patagotitan 520): the",
+                "largest land mammal ever, 15 tonnes.").defineInRange("maxHealth", 300.0D, 10.0D, 4000.0D);
+        PARACER_ATTACK_DAMAGE = b.comment("Base damage (the rearing stomp x1.6 - x2 on anything small; the hind kick x1.4; the neck swing x1.0;",
+                "a calf x0.15).").defineInRange("attackDamage", 16.0D, 1.0D, 200.0D);
+        PARACER_ARMOR = b.comment("Natural armor points (the T. rex has 7): a thick, folded rhinoceros hide.")
+                .defineInRange("armor", 8.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("vectipelta");
+        VECTI_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        VECTI_CROUCH = b.comment("Whether it drops into its DEFENSIVE CROUCH when a predator comes close, threatens it or fights it: the",
+                "belly pressed to the ground, the spikes out - slow, hard to hurt, and impossible to get under or flip.").define("crouch", true);
+        VECTI_CAN_BE_FLIPPED = b.comment("Whether a big predator (twice its size or more) can roll a standing (not crouched) Vectipelta onto its",
+                "back - helpless for a few seconds, its soft belly taking double damage.").define("canBeFlipped", true);
+        VECTI_SPIKES = b.comment("Whether whatever bites or claws at it up close is hurt by its blade spikes (and bleeds) - more so when it",
+                "is crouched with the spikes turned out.").define("spikes", true);
+        VECTI_SPIKE_DAMAGE = b.comment("Damage the spikes do back (plus 20% of the blow, up to 5 more; x1.4 crouched).")
+                .defineInRange("spikeDamage", 3.0D, 0.0D, 50.0D);
+        VECTI_FLANK_SWING = b.comment("Whether it fights with the FLANK SWING: something beside it gets the shoulder and flank spikes driven",
+                "into it by a sideways lunge of the whole body (as well as the spiked tail).").define("flankSwing", true);
+        VECTI_TAIL_BLEEDS = b.comment("Whether the spiked tail swipe and the flank swing leave a bleeding wound (Laceration, deepens with each",
+                "hit).").define("spikesBleed", true);
+        VECTI_GROUP_SIZE = b.comment("The most adults that keep together (it lives alone or in a small group).")
+                .defineInRange("groupSize", 3, 1, 12);
+        VECTI_MAX_HEALTH = b.comment("Max health of an adult (the Ankylosaurus has 120, the Stegosaurus 110): a small armoured dinosaur.")
+                .defineInRange("maxHealth", 60.0D, 10.0D, 2000.0D);
+        VECTI_ATTACK_DAMAGE = b.comment("Spiked tail swipe damage (the swipe x1.3, the flank swing x1.1; a hatchling x0.15).")
+                .defineInRange("attackDamage", 7.0D, 1.0D, 200.0D);
+        VECTI_ARMOR = b.comment("Natural armor points (the T. rex has 7, the Ankylosaurus 16): osteoderms, the blade spikes and the",
+                "sacral shield over the hips (blows to the hips and arrows are reduced further; the belly is its weak spot).")
+                .defineInRange("armor", 12.0D, 0.0D, 30.0D);
         b.pop();
         b.push("sinoceratops");
         SINO_TERRITORIAL = b.comment("Whether an adult warns off players who come too close (the crowned frill shaken, snorts, pawing",
@@ -1348,6 +2521,36 @@ public final class IndominusConfig {
         DREAD_WARM_NESTS = b.comment("Whether it buries its eggs in soft soil, warm ground (near lava, magma or fire, or a hot land) preferred;",
                 "a heated egg hatches sooner either way.").define("warmNests", true);
         b.pop();
+        b.push("patagotitan");
+        PATAGO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        PATAGO_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140, the Dreadnoughtus 420): the biggest animal in the mod.")
+                .defineInRange("maxHealth", 520.0D, 10.0D, 4000.0D);
+        PATAGO_ATTACK_DAMAGE = b.comment("Tail swipe damage (the titanic stomp up to x1.4 at its centre, less further out; a hatchling x0.15).")
+                .defineInRange("attackDamage", 20.0D, 1.0D, 200.0D);
+        PATAGO_ARMOR = b.comment("Natural armor points (the T. rex has 7): a thick, wrinkled hide - no osteoderms are known from it.")
+                .defineInRange("armor", 10.0D, 0.0D, 30.0D);
+        PATAGO_INFRASOUND = b.comment("The infrasound call: now and then (most at dawn and dusk, when the herd sets off, when a calf is in danger)",
+                "an adult gives a deep, ground-felt rumble that carries a very long way: its herd answers and gathers to it, and every",
+                "other sauropod that hears it looks up and calls back.").define("infrasound", true);
+        PATAGO_INFRASOUND_RANGE = b.comment("How far the infrasound call is heard by other animals (blocks).")
+                .defineInRange("infrasoundRange", 160.0D, 16.0D, 512.0D);
+        PATAGO_MIGRATION = b.comment("Whether the herd now and then sets off on a long trek together, side by side in a broad front (the calves in",
+                "the middle, behind), the leader rumbling to set off and to gather the stragglers.").define("migration", true);
+        PATAGO_TITANIC_STOMP = b.comment("The titanic stomp: too heavy to rear up far, it heaves its fore quarters up and slams them down - every",
+                "creature on the ground round about is knocked off its feet (thrown, slowed, a big one staggers), hurt more the",
+                "closer it stood.").define("titanicStomp", true);
+        PATAGO_GROUND_SHAKE = b.comment("Whether an adult's footfalls shake the ground: dust at its feet, the camera of anyone close by trembles and",
+                "small animals nearby scatter out of its way.").define("groundShake", true);
+        PATAGO_FOREST_TRAMPLING = b.comment("Whether it walks through forests, tearing the leaves out of its way and pushing over trees of up to ten",
+                "logs (needs mobGriefing).").define("forestTrampling", true);
+        PATAGO_HATCHLINGS_HIDE = b.comment("Whether hatchlings keep to the forest - they wander under the trees, and in danger they run for the",
+                "thickest cover and freeze there, nearly invisible to hunters.").define("hatchlingsHide", true);
+        PATAGO_GUARDIAN_PARENTS = b.comment("Whether the adults guard the young (Jurassic World Evolution 3: protective and nurturing): a calf's",
+                "distress cry brings every adult within 64 blocks to fight what hurt it.").define("guardianParents", true);
+        PATAGO_TAIL_SWIPE = b.comment("Whether its long, muscular tail sweeps what it hits aside, sending it flying (a big predator staggers instead).")
+                .define("tailSwipe", true);
+        PATAGO_LONG_LIVED = b.comment("Whether a grown one slowly heals over time when it is not fighting (a long-lived giant).").define("longLived", true);
+        b.pop();
         b.push("mosasaurus");
         MOSA_ATTACK_PLAYERS = b.comment("Whether the Mosasaurus hunts players in the water, in boats and at the water's edge.").define("attackPlayers", true);
         MOSA_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders that come within its reach.").define("attackVillagers", true);
@@ -1403,6 +2606,39 @@ public final class IndominusConfig {
         DUNK_ARMOR = b.comment("Natural armor points (its head and chest shield blunt frontal blows further, see armouredHead).")
                 .defineInRange("armor", 10.0D, 0.0D, 30.0D);
         b.pop();
+        b.push("livyatan");
+        LIVY_ATTACK_PLAYERS = b.comment("Whether the Livyatan goes for players in the water or in boats on sight (an apex predator).").define("attackPlayers", true);
+        LIVY_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders in the water.").define("attackVillagers", true);
+        LIVY_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own (a calf born in the water).").define("naturalBreeding", true);
+        LIVY_ECHOLOCATION = b.comment("Whether it echolocates: while hunting or hungry it sends out click trains that locate everything",
+                "swimming within echoRange - through murky water, darkness and round corners - as if it saw it.").define("echolocation", true);
+        LIVY_ECHO_RANGE = b.comment("How far its clicks locate things (blocks).").defineInRange("echoRange", 48.0D, 8.0D, 128.0D);
+        LIVY_ECHO_REVEAL = b.comment("Whether what its clicks locate (its prey, and you) glows for a moment.").define("echoReveal", true);
+        LIVY_STUN_CLICK = b.comment("Whether it fires a stunning click at close quarry (speculative - the sperm whale \"big bang\" idea): small fish",
+                "and squid in front of it are stunned or killed, swimmers are dazed (nausea, slowness).").define("stunClick", true);
+        LIVY_HEAD_RAM = b.comment("Whether it charges big quarry, rivals and boats and rams them with its great forehead (the spermaceti",
+                "organ as a battering ram, like the whale that sank the Essex): a crushing blow; riders are knocked out of their boats.")
+                .define("headRam", true);
+        LIVY_RAM_DAMAGE = b.comment("Damage multiplier of the head-butt ram (on top of attackDamage).").defineInRange("ramDamageMultiplier", 1.4D, 0.1D, 10.0D);
+        LIVY_BREAK_BOATS = b.comment("Whether a rammed boat breaks apart (off: it is only overturned).").define("breakBoats", true);
+        LIVY_DRAG_UNDER = b.comment("Whether it seizes prey up to a horse's size (and you) and drags it under.").define("dragUnder", true);
+        LIVY_DRAG_SECONDS = b.comment("How long it holds a player under before it lets go (sooner if you hit it hard enough).")
+                .defineInRange("dragUnderSecondsPlayers", 3.0D, 0.5D, 30.0D);
+        LIVY_TEARING_BITE = b.comment("Whether its bite grips and tears: wounds bleed, and a big animal loses a chunk of its health with each bite.")
+                .define("tearingBite", true);
+        LIVY_PODS = b.comment("Whether Livyatans form pods (speculative): they tolerate each other, join each other's hunts and defend",
+                "each other's calves. Off: strangers are rivals that fight.").define("pods", true);
+        LIVY_FIGHTS_MOSASAURUS = b.comment("Whether it goes for a grown Mosasaurus on sight (the two giants of the sea).").define("fightsMosasaurus", true);
+        LIVY_BREACHING = b.comment("Whether it now and then breaches at the surface (a wave that swamps boats close by).").define("breaching", true);
+        LIVY_BREATH_SECONDS = b.comment("How long it holds its breath on a dive before it must surface and blow (seconds).")
+                .defineInRange("breathSeconds", 300, 20, 3600);
+        LIVY_STRANDING = b.comment("Whether it dries out and takes damage when stranded out of the water.").define("strandingDamage", true);
+        LIVY_PLAYER_HIT_CAP = b.comment("The most one of its blows can deal to a player, as a fraction of the player's max health (before armour).",
+                "1.0 = no cap.").defineInRange("playerHitCap", 0.6D, 0.05D, 10.0D);
+        LIVY_MAX_HEALTH = b.comment("Max health of an adult.").defineInRange("maxHealth", 300.0D, 10.0D, 4000.0D);
+        LIVY_ATTACK_DAMAGE = b.comment("Bite damage (the ram and the tear come on top, see above).").defineInRange("attackDamage", 24.0D, 1.0D, 200.0D);
+        LIVY_ARMOR = b.comment("Natural armor points (thick blubber).").defineInRange("armor", 6.0D, 0.0D, 30.0D);
+        b.pop();
         b.push("mutadon");
         TEMP_ATTACK_PLAYERS = b.comment("Whether the Mutadon hunts players.").define("attackPlayers", true);
         TEMP_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
@@ -1456,6 +2692,63 @@ public final class IndominusConfig {
         HYPSI_MAX_HEALTH = b.comment("Max health of an adult (a goat has 10).").defineInRange("maxHealth", 10.0D, 1.0D, 2000.0D);
         HYPSI_ATTACK_DAMAGE = b.comment("Its kick / beak nip (it fights only to defend itself or its owner).").defineInRange("attackDamage", 1.5D, 0.0D, 200.0D);
         HYPSI_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("leaellynasaura");
+        LEAELLYN_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        LEAELLYN_TAMING = b.comment("Whether players can tame one by hand-feeding it (ferns, sweet berries or glow berries: about 1 in 3; other plant food less often).").define("taming", true);
+        LEAELLYN_COLD_RESISTANT = b.comment("Whether it never freezes (powder snow does nothing to it) - the polar dinosaur. (It always walks over powder snow.)").define("coldResistant", true);
+        LEAELLYN_NIGHT_EYES = b.comment("Whether its night eyes spot monsters and small hunters creeping up in the dark at the full range (other prey only half as far).").define("nightEyes", true);
+        LEAELLYN_CLAN_ALARM = b.comment("Whether a wild clan keeps a sentry (clicking \"all clear\" now and then) while the others feed and follow their matriarch,", "and whichever spots a predator (or a player rushing them) calls the alarm - and the whole clan runs.").define("clanAlarm", true);
+        LEAELLYN_DODGE = b.comment("Whether an alert or fleeing one springs aside from a blow aimed at it now and then (the blow misses).").define("dodge", true);
+        LEAELLYN_SNOW_GRAZING = b.comment("Whether it paws thin snow aside to graze the grass under it (mobGriefing must be on for the snow and the grass to go).").define("snowGrazing", true);
+        LEAELLYN_STORM_REST = b.comment("Whether the clan lies down huddled, tails wrapped round them, through a snowstorm (as well as at midday).").define("stormRest", true);
+        LEAELLYN_WARMTH = b.comment("Whether a tamed one keeps its owner warm: within 8 blocks of it they never freeze (powder snow's frost wears off).").define("warmth", true);
+        LEAELLYN_NIGHT_WATCH = b.comment("Whether a tamed one in the dark spots the monsters within 24 blocks of its owner, calls the alarm and makes them glow for 10 s.").define("nightWatch", true);
+        LEAELLYN_MAX_HEALTH = b.comment("Max health of an adult (a rabbit has 3, a goat 10).").defineInRange("maxHealth", 8.0D, 1.0D, 2000.0D);
+        LEAELLYN_ATTACK_DAMAGE = b.comment("Its kick / beak nip (it fights only to defend itself or its owner).").defineInRange("attackDamage", 1.0D, 0.0D, 200.0D);
+        LEAELLYN_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("leptictidium");
+        LEPTI_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        LEPTI_TAMING = b.comment("Whether players can tame one by hand-feeding it (spider eyes: about 1 in 3; raw rabbit, chicken or fish, then berries,",
+                "less often).").define("taming", true);
+        LEPTI_SKITTISH = b.comment("Whether a wild one freezes, rears up on its hind legs to look at anything bigger coming near (a hunter, a monster, a fox,",
+                "a cat, a player walking up), then bolts in zig-zag hops with an alarm squeak and a drum of its feet - and the others near it run too.")
+                .define("skittish", true);
+        LEPTI_FORAGING = b.comment("Whether it snuffles through the leaf litter with its long snout for insects and grubs whenever it is peckish (it has to",
+                "eat all the time: a high metabolism).").define("foraging", true);
+        LEPTI_DODGE = b.comment("Whether an alert or fleeing one hops aside from a blow aimed at it now and then (the blow misses).").define("dodge", true);
+        LEPTI_SNUFFLER = b.comment("The Snuffler: whether a tamed one near its owner sniffs out hidden dangers - silverfish in infested stone, tripwires",
+                "and TNT, sculk sensors and shriekers, monster spawners - points its snout at them, marks the spot and tells its owner where.")
+                .define("snuffler", true);
+        LEPTI_SNUFFLE_RANGE = b.comment("How far round its owner (blocks, sideways; half that up and down) it sniffs them out.").defineInRange("snuffleRange", 10, 3, 24);
+        LEPTI_PEST_CONTROL = b.comment("Whether a tamed one hunts the silverfish and endermites near its owner (its bite kills them fast).")
+                .define("pestControl", true);
+        LEPTI_MAX_HEALTH = b.comment("Max health of an adult (a rabbit has 3).").defineInRange("maxHealth", 5.0D, 1.0D, 2000.0D);
+        LEPTI_ATTACK_DAMAGE = b.comment("Its nip (x4 against silverfish, endermites and tadpoles). It never hunts players.").defineInRange("attackDamage", 1.0D, 0.0D, 200.0D);
+        LEPTI_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("dodo");
+        DODO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay an egg.").define("naturalBreeding", true);
+        DODO_TAMING = b.comment("Whether players can tame one by hand-feeding it (melon slices: about 1 in 2; apples and berries 1 in 4; seeds,",
+                "then carrots, beetroot, potatoes and wheat less often).").define("taming", true);
+        DODO_NAIVE = b.comment("Whether it is fearless of people, as the real dodo was: a wild one never runs from a player - it waddles up",
+                "to look at you, and if you hit it, it squawks, flaps and pecks back. Off: it runs from players like other prey.").define("naive", true);
+        DODO_CLUMSY = b.comment("Whether it trips over its own feet now and then while running away (Ice Age's dodos).").define("clumsy", true);
+        DODO_MELON_CRAZE = b.comment("Whether melons drive it wild (Ice Age): it rushes a melon slice from 20 blocks, the flock squabbles over",
+                "it, and a wild one pecks a melon block to pieces (needs mobGriefing). A tamed one never touches melon blocks.")
+                .define("melonCraze", true);
+        DODO_WING_DISPLAY = b.comment("Whether it flaps its stubby wings in display (greeting, squabbling, bluffing).").define("wingDisplay", true);
+        DODO_LAYS_EGGS = b.comment("Whether a tamed, well-fed female (fed by hand in the last five minutes) lays an egg every few minutes (ARK).")
+                .define("laysEggs", true);
+        DODO_GARDENER = b.comment("The dodo-tree gardener: whether a tamed one near its owner picks up the seeds, saplings, carrots and",
+                "potatoes lying about and plants them - crops in empty farmland, saplings on open ground (needs mobGriefing).")
+                .define("gardener", true);
+        DODO_GIZZARD_SOWN = b.comment("Whether what it plants gets a bone-meal boost at once (\"gizzard-sown\": the tambalacoque legend).")
+                .define("gizzardSown", true);
+        DODO_MAX_HEALTH = b.comment("Max health of an adult (a chicken has 4, a goat 10).").defineInRange("maxHealth", 10.0D, 1.0D, 2000.0D);
+        DODO_ATTACK_DAMAGE = b.comment("Its peck (it fights only to defend itself or its owner).").defineInRange("attackDamage", 1.5D, 0.0D, 200.0D);
+        DODO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 0.0D, 0.0D, 30.0D);
         b.pop();
         b.push("microraptor");
         MICRO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
@@ -1550,6 +2843,123 @@ public final class IndominusConfig {
                 .defineInRange("attackDamage", 9.0D, 1.0D, 200.0D);
         DIMETRO_ARMOR = b.comment("Natural armor points (the T. rex has 7).").defineInRange("armor", 3.0D, 0.0D, 30.0D);
         b.pop();
+        b.push("deinosuchus");
+        DSUCH_ATTACK_PLAYERS = b.comment("Whether the Deinosuchus (the ~10 m \"terror crocodile\") attacks players: on sight with",
+                "[aggression] carnivoresAttackPlayers (the default), otherwise when it is hungry, near its nest, or attacked.")
+                .define("attackPlayers", true);
+        DSUCH_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", false);
+        DSUCH_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        DSUCH_AMBUSH = b.comment("Whether, hungry, it lies in wait in the water off a bank with only its eyes and nostrils out (seen only",
+                "close up) and lunges out at what comes to the water's edge.").define("ambush", true);
+        DSUCH_DEATH_ROLL = b.comment("Whether it seizes what it can hold in its jaws (people, villagers, animals up to a horse, small and",
+                "young dinosaurs), drags it to the water and spins in death rolls.").define("deathRoll", true);
+        DSUCH_DROWN_PREY = b.comment("Whether in deep water it drags what it holds UNDER (it drowns - a held player loses breath fast).")
+                .define("drownPrey", true);
+        DSUCH_SHELL_CRUSHER = b.comment("Whether its bite goes partly through armour (and wears it), cracks a raised shield aside, and",
+                "crushes turtles and armoured dinosaurs (the blunt rear teeth).").define("shellCrusher", true);
+        DSUCH_BASKING = b.comment("Whether, fed, it basks on sunny banks with its jaws agape (healing a little).").define("basking", true);
+        DSUCH_BELLOW = b.comment("Whether it bellows in the water in the morning and at rivals - the water dances on its back - and",
+                "others of its kind answer.").define("bellow", true);
+        DSUCH_NEST_GUARD = b.comment("Whether the female guards her nest (hisses at and attacks intruders), the adults answer a hatchling's",
+                "distress calls, and the mother carries hatchlings down to the water in her jaws.").define("nestGuard", true);
+        DSUCH_NEST_MOUND = b.comment("Whether the female heaps a mound of vegetation (moss carpet and ferns on the free ground) round her",
+                "eggs. Nothing is replaced.").define("nestMound", true);
+        DSUCH_FISHING = b.comment("Whether it snaps fish out of the water.").define("fishing", true);
+        DSUCH_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140, the Spinosaurus 150).")
+                .defineInRange("maxHealth", 130.0D, 10.0D, 2000.0D);
+        DSUCH_ATTACK_DAMAGE = b.comment("Bite damage (the first bite from the water x1.5; plus what goes through armour; a hatchling x0.15).")
+                .defineInRange("attackDamage", 15.0D, 1.0D, 200.0D);
+        DSUCH_ARMOR = b.comment("Natural armor points (its osteoderms; the T. rex has 7, the Ankylosaurus more).")
+                .defineInRange("armor", 10.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("postosuchus");
+        POSTO_ATTACK_PLAYERS = b.comment("Whether the Postosuchus (the Late Triassic's top predator, ~4.6 m) hunts players: on sight",
+                "(with [aggression] carnivoresAttackPlayers; otherwise only when hungry or trespassing on its marked territory) -",
+                "inside its territory after a brief rearing threat display.").define("attackPlayers", true);
+        POSTO_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        POSTO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own (and lay a clutch of eggs).")
+                .define("naturalBreeding", true);
+        POSTO_COVER_AMBUSH = b.comment("The ambush from cover: hungry, it slips into thick foliage (or the dark), sinks low and bursts out at",
+                "whatever passes; the first bite is harder.").define("coverAmbush", true);
+        POSTO_GRAB_AND_SHAKE = b.comment("Bite, grab and shake: prey up to about its own size is seized in the jaws, shaken and flung aside;",
+                "a player is shaken (extra damage, a bleeding wound) and thrown.").define("grabAndShake", true);
+        POSTO_REARING = b.comment("Rearing up on its hind legs: in the threat display, in dominance fights, and to look over cover at a",
+                "noise.").define("rearing", true);
+        POSTO_DOMINANCE_FIGHTS = b.comment("Walking with Dinosaurs: two adults of different families that meet fight for dominance - roaring,",
+                "rearing, shoving and biting (half damage) - until one gives way and leaves; never to the death. Mates don't fight.")
+                .define("dominanceFights", true);
+        POSTO_SCENT_MARKING = b.comment("Walking with Dinosaurs: it marks its territory with scent on trees, logs and rocks; a stranger that",
+                "smells the marks challenges the owner or keeps out.").define("scentMarking", true);
+        POSTO_TERRITORY_RADIUS = b.comment("How far its marked territory reaches round its first mark (blocks).")
+                .defineInRange("territoryRadius", 24, 8, 96);
+        POSTO_SCATTERS_PACKS = b.comment("Walking with Dinosaurs: it drives off packs of small hunters (Coelophysis-sized: Compsognathus,",
+                "Coelurus, Segisaurus... and wolves and foxes) that come near it or its kill - a roar and a rush and they scatter.")
+                .define("scattersPacks", true);
+        POSTO_HERD_STRAGGLERS = b.comment("Walking with Dinosaurs (the Placerias herd): hunting a herd, it picks the member furthest from the",
+                "others, or the weakest.").define("herdStragglers", true);
+        POSTO_DROUGHT = b.comment("Walking with Dinosaurs (the drought): parched in the open sun of a hot, dry land it seeks water far",
+                "and wide; if it finds none it weakens, and in the end it dies of thirst and heat.").define("drought", true);
+        POSTO_MAX_HEALTH = b.comment("Max health of an adult (the Dimetrodon has 55, the Allosaurus 120).")
+                .defineInRange("maxHealth", 75.0D, 10.0D, 2000.0D);
+        POSTO_ATTACK_DAMAGE = b.comment("Bite damage (the ambush bite x1.5; the shake adds to it).")
+                .defineInRange("attackDamage", 11.0D, 1.0D, 200.0D);
+        POSTO_ARMOR = b.comment("Natural armor points (its osteoderms; the T. rex has 7).").defineInRange("armor", 6.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("beelzebufo");
+        BEELZ_ATTACK_PLAYERS = b.comment("Whether the Beelzebufo (the devil frog) goes for players: two or more of them together go for a",
+                "healthy player (see groupSizeForPlayers), a lone one only a hurt or sleeping player ([aggression] smallCarnivoreHurtFraction).",
+                "It always bites the hand that handles it, and what steps on it in the mud.").define("attackPlayers", true);
+        BEELZ_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", false);
+        BEELZ_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own (and lay a clutch of spawn in the water).")
+                .define("naturalBreeding", true);
+        BEELZ_GROUP_FOR_PLAYERS = b.comment("How many adult Beelzebufos (itself included, within 16 blocks) make a group bold enough to go for",
+                "a healthy player.").defineInRange("groupSizeForPlayers", 2, 1, 32);
+        BEELZ_AMBUSH = b.comment("The ambush: hungry (or resting out the day) it buries itself in mud, soft earth or a pond's shallows - only",
+                "its eyes showing - and strikes at whatever comes within reach (a gulp or a leap).").define("ambush", true);
+        BEELZ_LURE = b.comment("The toe lure: buried and hungry, it wriggles the toes of a raised hind foot and small animals come over to look.")
+                .define("lure", true);
+        BEELZ_TONGUE = b.comment("The sticky tongue: it snatches insects (silverfish, endermites, bees, cave spiders), small slimes and small",
+                "animals from up to 4 blocks away.").define("tongue", true);
+        BEELZ_CEMENTING_PASTE = b.comment("ARK's cementing paste: an insect it eats leaves a slime ball (a small slime a slime ball, a magma cube",
+                "magma cream).").define("cementingPaste", true);
+        BEELZ_SWALLOW_WHOLE = b.comment("Its huge mouth swallows small animals whole (chickens, rabbits, frogs, insects, hatchlings): gone in one",
+                "gulp, no carcass. Off: it only bites.").define("swallowWhole", true);
+        BEELZ_INFLATE = b.comment("The threat: it puffs itself up, gapes and screams at something too big to eat (and takes a quarter less damage",
+                "while puffed); come closer and it bites.").define("inflate", true);
+        BEELZ_HEAD_SHIELD = b.comment("The armoured head: a blow from in front loses a quarter of its damage on the bony head shield.")
+                .define("headShield", true);
+        BEELZ_CHORUS = b.comment("The chorus: at night and in the rain near water the males call (heard 48 blocks off) and the others answer;",
+                "females come to the call. A loud noise silences them.").define("chorus", true);
+        BEELZ_BITE_WHEN_HANDLED = b.comment("Handled (right-clicked with an empty hand), it bites - and hangs on.")
+                .define("biteWhenHandled", true);
+        BEELZ_TADPOLES = b.comment("Spawn laid in water hatches into legless tadpoles that live in the water until they grow legs (froglets);",
+                "off: they hatch as froglets.").define("tadpoles", true);
+        BEELZ_MAX_HEALTH = b.comment("Max health of an adult (a vanilla frog has 10).").defineInRange("maxHealth", 22.0D, 2.0D, 2000.0D);
+        BEELZ_ATTACK_DAMAGE = b.comment("Bite damage (the leap strike x1.2; it hangs on and bites again).").defineInRange("attackDamage", 6.0D, 0.0D, 200.0D);
+        BEELZ_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 4.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("guanlong");
+        GUAN_ATTACK_PLAYERS = b.comment("Whether the Guanlong (a small hunter, ~3 m) goes for players - only by the small hunters' rule",
+                "([aggression] smallCarnivorePackSize / smallCarnivoreHurtFraction): a family group, or a hurt or sleeping player.",
+                "It always fights back.").define("attackPlayers", true);
+        GUAN_ATTACK_VILLAGERS = b.comment("Whether a family group hunts villagers and wandering traders.").define("attackVillagers", false);
+        GUAN_NATURAL_BREEDING = b.comment("Whether a bonded male and female breed on their own and lay eggs (their young join the family).")
+                .define("naturalBreeding", true);
+        GUAN_CREST_DISPLAY = b.comment("Whether males show off their crests: rival males from other families duel by display (head-bobbing,",
+                "the crest flushed) until one gives way; a male courts a grown female the same way; it flushes its crest at",
+                "a player or a big animal that comes too close.").define("crestDisplay", true);
+        GUAN_FRAGILE_CREST = b.comment("Whether its thin, hollow crest can crack under a heavy blow (it heals in a few days; a cracked crest",
+                "loses every display duel). It never head-butts.").define("fragileCrest", true);
+        GUAN_FAMILY_CALLS = b.comment("Whether one that finds prey (or is attacked, or whose young is attacked) calls its family:",
+                "every grown member within 32 blocks joins in.").define("familyCalls", true);
+        GUAN_POUNCE = b.comment("Whether it leaps at its quarry (3-8 blocks, up onto ledges too).").define("pounce", true);
+        GUAN_SAUROPOD_WARY = b.comment("Whether it keeps clear of the feet of walking sauropods (the Shishugou 'death pits': small",
+                "theropods drowned in the mud of giant footprints).").define("sauropodWary", true);
+        GUAN_MAX_HEALTH = b.comment("Max health of an adult (the Velociraptor has 30, the Oviraptor 16).")
+                .defineInRange("maxHealth", 24.0D, 4.0D, 2000.0D);
+        GUAN_ATTACK_DAMAGE = b.comment("Bite damage (the pounce x1.3).").defineInRange("attackDamage", 4.0D, 1.0D, 200.0D);
+        GUAN_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 1.0D, 0.0D, 30.0D);
+        b.pop();
         b.push("spinoraptor");
         SPINOR_ATTACK_PLAYERS = b.comment("Whether the Spinoraptor (a lab hybrid: it attacks everything it sees) hunts players.")
                 .define("attackPlayers", true);
@@ -1576,6 +2986,79 @@ public final class IndominusConfig {
                 .defineInRange("maxHealth", 80.0D, 10.0D, 2000.0D);
         SPINOR_ATTACK_DAMAGE = b.comment("Bite damage (the claws x0.8, the pounce x1.4).").defineInRange("attackDamage", 11.0D, 1.0D, 200.0D);
         SPINOR_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 5.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("proceratosaurus");
+        PROCERA_ATTACK_PLAYERS = b.comment("Whether the Proceratosaurus hunts players. A small hunter: only in a group (aggression",
+                "smallCarnivorePackSize) or when you are hurt or asleep.").define("attackPlayers", true);
+        PROCERA_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        PROCERA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        PROCERA_SCISSOR_BITE = b.comment("The scissor bite (Jurassic World: The Game): a bite that lands is followed at once by a second,",
+                "fast snap of its long, slender jaws.").define("scissorBite", true);
+        PROCERA_POUNCE = b.comment("The leap: agile, it leaps at its quarry across open ground and up onto ledges.").define("pounce", true);
+        PROCERA_GROUP_HUNTING = b.comment("Small hunting groups: one that finds prey calls, and up to three others close by join the hunt.",
+                "Off: each hunts alone.").define("groupHunting", true);
+        PROCERA_CREST_DISPLAY = b.comment("The nasal crest display: the crest flushes red and it bobs its head - to warn off a player or a",
+                "bigger animal before it attacks, at a rival, and to court a mate with its call.").define("crestDisplay", true);
+        PROCERA_WARY = b.comment("Wary of the big predators (Jurassic World: The Game: \"it must watch for larger predators, even while",
+                "hunting\"): one that comes near makes it break off its hunt, give the alarm and run with its group.").define("wary", true);
+        PROCERA_MAX_HEALTH = b.comment("Max health of an adult (a glass cannon: the Velociraptor has 30, the Herrerasaurus 50).")
+                .defineInRange("maxHealth", 24.0D, 4.0D, 2000.0D);
+        PROCERA_ATTACK_DAMAGE = b.comment("Bite damage (the scissor snap x0.6 after it, the leap x1.2).").defineInRange("attackDamage", 6.0D, 1.0D, 200.0D);
+        PROCERA_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 1.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("achillobator");
+        ACHILLO_ATTACK_PLAYERS = b.comment("Whether the Achillobator (a wild carnivore: it attacks players on sight) hunts players.")
+                .define("attackPlayers", true);
+        ACHILLO_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        ACHILLO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        ACHILLO_PACK_CALLS = b.comment("Whether one that finds prey (or is attacked) barks, and every other Achillobator within 48 blocks",
+                "barks back and joins the hunt (they flank together).").define("packCalls", true);
+        ACHILLO_LEADS_RAPTORS = b.comment("Whether its bark also brings the Velociraptors close by into its hunt (Path of Titans: the big",
+                "raptor that leads the small ones); it leaves Velociraptors alone unless one goes for it.").define("leadsRaptors", true);
+        ACHILLO_HEAVY_POUNCE = b.comment("Whether its heavy pounce knocks down and pins prey up to twice its size (they stagger, slowed).")
+                .define("heavyPounce", true);
+        ACHILLO_SICKLE_CLAWS = b.comment("Whether its pounce and its talon kick leave a bleeding wound (Laceration) from the sickle claws;",
+                "milk cures it.").define("sickleClaws", true);
+        ACHILLO_DOMINANCE_FIGHTS = b.comment("Whether adults now and then hold a ritual dominance fight (hissing, claw swipes, shoves - no",
+                "real wounds): the loser submits and the winner leads the pack.").define("dominanceFights", true);
+        ACHILLO_MATE_DISPLAY = b.comment("Whether one ready to breed spreads its feathered arms and tail in a display and gives its mate call",
+                "(others ready to breed come to it).").define("mateDisplay", true);
+        ACHILLO_MAX_HEALTH = b.comment("Max health of an adult (the Velociraptor has 30, the Spinoraptor 80).")
+                .defineInRange("maxHealth", 60.0D, 10.0D, 2000.0D);
+        ACHILLO_ATTACK_DAMAGE = b.comment("Bite damage (the claws x0.8, the talon kick x1.15, the pounce x1.5).")
+                .defineInRange("attackDamage", 9.0D, 1.0D, 200.0D);
+        ACHILLO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 4.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("titanis");
+        TITANIS_ATTACK_PLAYERS = b.comment("Whether the Titanis (a wild carnivore: it attacks players on sight) hunts players.")
+                .define("attackPlayers", true);
+        TITANIS_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        TITANIS_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        TITANIS_HATCHET_STRIKES = b.comment("The hatchet: in reach it chops down with its beak 2 to 4 times in quick succession, each blow",
+                "harder than the last (a blow on a raised shield knocks it aside, as an axe does); then, from a big quarry, it skips back",
+                "out of reach and circles before going back in (attack and retreat).").define("hatchetStrikes", true);
+        TITANIS_GRAB_AND_SLAM = b.comment("Whether small prey (12 health or less, well under its size: chickens, rabbits, foxes, cats, the",
+                "smallest dinosaurs, hatchlings) is seized in the beak, slammed against the ground twice and swallowed whole.")
+                .define("grabAndSlam", true);
+        TITANIS_TALON_KICK = b.comment("Whether it kicks with its hooked toe claws close in (a hop and a raking kick that knocks back).")
+                .define("talonKick", true);
+        TITANIS_GRASS_AMBUSH = b.comment("Whether a hungry one slips into long grass or ferns, crouches and waits, and bursts out at a quarry",
+                "passing close (the first strike harder).").define("grassAmbush", true);
+        TITANIS_PAIR_HUNTING = b.comment("Whether pairs hunt together: one that goes for a quarry whistles; its partner (the nearest other",
+                "adult within 48 blocks) answers, runs wide round to the far side of the quarry and lies low there while the first drives",
+                "the quarry toward it (the flusher and the ambusher). A partner also comes to the aid of one that is attacked.")
+                .define("pairHunting", true);
+        TITANIS_DISPLAY = b.comment("Whether it raises its crest, spreads its small clawed wings, fans its tail and clacks its beak at a",
+                "player or a bigger animal before it attacks (and at a smaller hunter whose kill it takes).").define("display", true);
+        TITANIS_KILL_THIEF = b.comment("Whether a hungry one marches up to a smaller predator on its kill (within 40 blocks), displays and",
+                "drives it off, and eats the kill itself.").define("killThief", true);
+        TITANIS_DUST_BATH = b.comment("Whether it now and then takes a dust bath on sand, dirt or gravel by day (cosmetic).")
+                .define("dustBath", true);
+        TITANIS_MAX_HEALTH = b.comment("Max health of an adult (the Velociraptor has 30, the Achillobator 60).")
+                .defineInRange("maxHealth", 40.0D, 10.0D, 2000.0D);
+        TITANIS_ATTACK_DAMAGE = b.comment("Strike damage (each blow of a flurry +15 %, the ambush strike x1.6, the talon kick x1.1).")
+                .defineInRange("attackDamage", 8.0D, 1.0D, 200.0D);
+        TITANIS_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 1.0D, 0.0D, 30.0D);
         b.pop();
         b.push("oviraptor");
         OVI_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own, build a nest and lay eggs.")
@@ -1708,6 +3191,35 @@ public final class IndominusConfig {
         b.push("handbook");
         GIVE_HANDBOOK = b.comment("Give every player the Paleontologist's Handbook (a field guide to every animal in the mod) the",
                 "first time they join a world. It can also be crafted: Book + Egg + Bone.").define("giveHandbookOnFirstJoin", true);
+        b.pop();
+        b.push("hyaenodon");
+        HYAENO_ATTACK_PLAYERS = b.comment("Whether the Hyaenodon hunts players: a pack of them on sight (see packSizeForPlayers), a lone one only",
+                "a hurt or sleeping player ([aggression] smallCarnivoreHurtFraction).").define("attackPlayers", true);
+        HYAENO_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        HYAENO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own (and leave an embryo pod at the den).")
+                .define("naturalBreeding", true);
+        HYAENO_PACK_FOR_PLAYERS = b.comment("How many adult Hyaenodons (itself included, within 24 blocks) make a pack bold enough to hunt a",
+                "healthy player.").defineInRange("packSizeForPlayers", 2, 1, 32);
+        HYAENO_PACK_HUNTING = b.comment("Packs: one that starts a hunt whoops and the pack joins in (driving, flanking, cutting off); with its",
+                "pack it takes big game (horses, cows, plant-eaters up to ~3x its size); it calls the hungry pack to its kills.")
+                .define("packHunting", true);
+        HYAENO_LUNGE = b.comment("The lunge: a short leap at its quarry, jaws first.").define("lunge", true);
+        HYAENO_BONE_CRUSHER = b.comment("The bone-crushing bite: half the armour's protection is bitten through, the armour is worn down, a",
+                "raised shield is cracked aside (down for 5 s), the shearing teeth now and then leave a bleeding gash; it eats bones.")
+                .define("boneCrusher", true);
+        HYAENO_SCAVENGING = b.comment("Scavenging: hungry, it smells kills from 48 blocks away and takes any its owner has left unguarded.")
+                .define("scavenging", true);
+        HYAENO_MOBBING = b.comment("Kill-stealing: a pack that outweighs a predator (no giant: up to ~4.5x one Hyaenodon) mobs it off its kill",
+                "until it gives up (it has lost a fifth of its health or is below half) and leaves the carcass to them.")
+                .define("mobbing", true);
+        HYAENO_PECKING_ORDER = b.comment("The pecking order at a kill: the higher-ranked feeds first and snaps lower-ranked ones off the carcass;",
+                "two of close rank squabble (a nip; the winner moves up). Pups are never driven off.").define("peckingOrder", true);
+        HYAENO_WHOOPS = b.comment("The pack whoops together at dusk.").define("whoops", true);
+        HYAENO_MAX_HEALTH = b.comment("Max health of an adult (the Smilodon has 55, the Velociraptor 30).")
+                .defineInRange("maxHealth", 45.0D, 10.0D, 2000.0D);
+        HYAENO_ATTACK_DAMAGE = b.comment("Bite damage (the lunge x1.15; plus what goes through armour).")
+                .defineInRange("attackDamage", 7.0D, 1.0D, 200.0D);
+        HYAENO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 2.0D, 0.0D, 30.0D);
         b.pop();
         b.push("logging");
         VERBOSE_LOGGING = b.comment("Log the detailed AI trace (sounds heard and reactions, sightings, states, actions, attacks, hunt",
@@ -1865,6 +3377,813 @@ public final class IndominusConfig {
 
     public static double distortusArmor() {
         return getD(DREX_ARMOR, 10.0D);
+    }
+
+    // ---- [segisaurus]
+
+    public static boolean segiAttackPlayers() {
+        return get(SEGI_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean segiNaturalBreeding() {
+        return get(SEGI_NATURAL_BREEDING, true);
+    }
+
+    public static boolean segiTaming() {
+        return get(SEGI_TAMING, true);
+    }
+
+    public static boolean segiScout() {
+        return get(SEGI_SCOUT, true);
+    }
+
+    public static boolean segiExcavating() {
+        return get(SEGI_EXCAVATING, true);
+    }
+
+    public static boolean segiDigging() {
+        return get(SEGI_DIGGING, true);
+    }
+
+    public static int segiDigMinutes() {
+        try {
+            return SEGI_DIG_MINUTES.get();
+        } catch (IllegalStateException e) {
+            return 6;
+        }
+    }
+
+    public static boolean segiHeatShelter() {
+        return get(SEGI_HEAT_SHELTER, true);
+    }
+
+    public static boolean segiSandBath() {
+        return get(SEGI_SAND_BATH, true);
+    }
+
+    public static double segiMaxHealth() {
+        return getD(SEGI_MAX_HEALTH, 8.0D);
+    }
+
+    public static double segiAttackDamage() {
+        return getD(SEGI_ATTACK_DAMAGE, 2.0D);
+    }
+
+    public static double segiArmor() {
+        return getD(SEGI_ARMOR, 0.0D);
+    }
+
+    // ---- [maiasaura]
+
+    public static boolean maiaNaturalBreeding() {
+        return get(MAIA_NATURAL_BREEDING, true);
+    }
+
+    public static double maiaMaxHealth() {
+        return getD(MAIA_MAX_HEALTH, 90.0D);
+    }
+
+    public static double maiaAttackDamage() {
+        return getD(MAIA_ATTACK_DAMAGE, 7.5D);
+    }
+
+    public static double maiaArmor() {
+        return getD(MAIA_ARMOR, 4.0D);
+    }
+
+    public static boolean maiaColonyNesting() {
+        return get(MAIA_COLONY_NESTING, true);
+    }
+
+    public static boolean maiaBuildNests() {
+        return get(MAIA_BUILD_NESTS, true);
+    }
+
+    /** How long a hatchling stays in its nest (ticks). */
+    public static int maiaNestlingTicks() {
+        return (int) Math.round(getD(MAIA_NESTLING_MINUTES, 6.0D) * 1200.0D);
+    }
+
+    public static boolean maiaParentFeeding() {
+        return get(MAIA_PARENT_FEEDING, true);
+    }
+
+    public static boolean maiaNestDefence() {
+        return get(MAIA_NEST_DEFENCE, true);
+    }
+
+    public static boolean maiaColonyMobbing() {
+        return get(MAIA_COLONY_MOBBING, true);
+    }
+
+    public static boolean maiaMigration() {
+        return get(MAIA_MIGRATION, true);
+    }
+
+    public static int maiaMigrationDays() {
+        return (int) Math.round(getD(MAIA_MIGRATION_DAYS, 4.0D));
+    }
+
+    public static int maiaMigrationDistance() {
+        return (int) Math.round(getD(MAIA_MIGRATION_DISTANCE, 140.0D));
+    }
+
+    // ---- [zhenyuanopterus]
+
+    public static boolean zhenNaturalBreeding() {
+        return get(ZHEN_NATURAL_BREEDING, true);
+    }
+
+    public static boolean zhenFishing() {
+        return get(ZHEN_FISHING, true);
+    }
+
+    public static double zhenSweepChance() {
+        return getD(ZHEN_SWEEP_CHANCE, 0.45D);
+    }
+
+    public static boolean zhenFlight() {
+        return get(ZHEN_FLIGHT, true);
+    }
+
+    public static boolean zhenSnatch() {
+        return get(ZHEN_SNATCH, true);
+    }
+
+    public static boolean zhenFightsBack() {
+        return get(ZHEN_FIGHTS_BACK, true);
+    }
+
+    public static double zhenStaminaCost() {
+        return getD(ZHEN_STAMINA_COST, 1.0D);
+    }
+
+    public static double zhenMaxHealth() {
+        return getD(ZHEN_MAX_HEALTH, 22.0D);
+    }
+
+    public static double zhenAttackDamage() {
+        return getD(ZHEN_ATTACK_DAMAGE, 3.0D);
+    }
+
+    public static double zhenArmor() {
+        return getD(ZHEN_ARMOR, 0.0D);
+    }
+
+    // ---- [moganopterus]
+
+    public static boolean mogaNaturalBreeding() {
+        return get(MOGA_NATURAL_BREEDING, true);
+    }
+
+    public static boolean mogaWadeFishing() {
+        return get(MOGA_WADE_FISHING, true);
+    }
+
+    public static boolean mogaSkimFishing() {
+        return get(MOGA_SKIM_FISHING, true);
+    }
+
+    public static boolean mogaSnatch() {
+        return get(MOGA_SNATCH, true);
+    }
+
+    public static boolean mogaColony() {
+        return get(MOGA_COLONY, true);
+    }
+
+    public static boolean mogaNestDefence() {
+        return get(MOGA_NEST_DEFENCE, true);
+    }
+
+    public static double mogaSoaringRange() {
+        return getD(MOGA_SOARING_RANGE, 96.0D);
+    }
+
+    public static double mogaMaxHealth() {
+        return getD(MOGA_MAX_HEALTH, 44.0D);
+    }
+
+    public static double mogaAttackDamage() {
+        return getD(MOGA_ATTACK_DAMAGE, 6.0D);
+    }
+
+    public static double mogaArmor() {
+        return getD(MOGA_ARMOR, 0.0D);
+    }
+
+    // ---- [tropeognathus]
+
+    public static boolean tropeoNaturalBreeding() {
+        return get(TROPEO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean tropeoSkimFishing() {
+        return get(TROPEO_SKIM_FISHING, true);
+    }
+
+    public static boolean tropeoDynamicSoaring() {
+        return get(TROPEO_DYNAMIC_SOARING, true);
+    }
+
+    public static boolean tropeoVoyages() {
+        return get(TROPEO_VOYAGES, true);
+    }
+
+    public static double tropeoVoyageRange() {
+        return getD(TROPEO_VOYAGE_RANGE, 256.0D);
+    }
+
+    public static boolean tropeoLek() {
+        return get(TROPEO_LEK, true);
+    }
+
+    public static boolean tropeoCrestDuels() {
+        return get(TROPEO_CREST_DUELS, true);
+    }
+
+    public static boolean tropeoStormShelter() {
+        return get(TROPEO_STORM_SHELTER, true);
+    }
+
+    public static boolean tropeoSnatch() {
+        return get(TROPEO_SNATCH, true);
+    }
+
+    public static boolean tropeoDefendsItself() {
+        return get(TROPEO_DEFENDS_ITSELF, true);
+    }
+
+    public static double tropeoMaxHealth() {
+        return getD(TROPEO_MAX_HEALTH, 54.0D);
+    }
+
+    public static double tropeoAttackDamage() {
+        return getD(TROPEO_ATTACK_DAMAGE, 7.0D);
+    }
+
+    public static double tropeoArmor() {
+        return getD(TROPEO_ARMOR, 1.0D);
+    }
+
+    // ---- [deinotherium]
+
+    public static boolean deinoTerritorial() {
+        return get(DEINO_TERRITORIAL, true);
+    }
+
+    public static double deinoWarnRadius() {
+        return getD(DEINO_WARN_RADIUS, 12.0D);
+    }
+
+    public static boolean deinoNaturalBreeding() {
+        return get(DEINO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean deinoCalfRing() {
+        return get(DEINO_CALF_RING, true);
+    }
+
+    public static boolean deinoBarkStripping() {
+        return get(DEINO_BARK_STRIPPING, true);
+    }
+
+    public static boolean deinoBranchPulling() {
+        return get(DEINO_BRANCH_PULLING, true);
+    }
+
+    public static boolean deinoBathing() {
+        return get(DEINO_BATHING, true);
+    }
+
+    public static boolean deinoMusth() {
+        return get(DEINO_MUSTH, true);
+    }
+
+    public static int deinoMusthIntervalDays() {
+        try {
+            return DEINO_MUSTH_INTERVAL_DAYS.get();
+        } catch (IllegalStateException e) {
+            return 6;
+        }
+    }
+
+    public static boolean deinoWaterholeDominance() {
+        return get(DEINO_WATERHOLE_DOMINANCE, true);
+    }
+
+    public static boolean deinoRallyCall() {
+        return get(DEINO_RALLY_CALL, true);
+    }
+
+    public static boolean deinoTuskHook() {
+        return get(DEINO_TUSK_HOOK, true);
+    }
+
+    public static boolean deinoSolitaryBulls() {
+        return get(DEINO_SOLITARY_BULLS, true);
+    }
+
+    public static double deinoMaxHealth() {
+        return getD(DEINO_MAX_HEALTH, 220.0D);
+    }
+
+    public static double deinoAttackDamage() {
+        return getD(DEINO_ATTACK_DAMAGE, 14.0D);
+    }
+
+    public static double deinoArmor() {
+        return getD(DEINO_ARMOR, 6.0D);
+    }
+
+    // ---- [chasmosaurus]
+
+    public static boolean chasmoTerritorial() {
+        return get(CHASMO_TERRITORIAL, true);
+    }
+
+    public static double chasmoWarnRadius() {
+        return getD(CHASMO_WARN_RADIUS, 10.0D);
+    }
+
+    public static boolean chasmoNaturalBreeding() {
+        return get(CHASMO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean chasmoCalfRing() {
+        return get(CHASMO_CALF_RING, true);
+    }
+
+    public static boolean chasmoFrillFlush() {
+        return get(CHASMO_FRILL_FLUSH, true);
+    }
+
+    public static boolean chasmoIntimidation() {
+        return get(CHASMO_INTIMIDATION, true);
+    }
+
+    public static boolean chasmoBluffCharge() {
+        return get(CHASMO_BLUFF_CHARGE, true);
+    }
+
+    public static boolean chasmoDisplayContests() {
+        return get(CHASMO_DISPLAY_CONTESTS, true);
+    }
+
+    public static boolean chasmoCourtship() {
+        return get(CHASMO_COURTSHIP, true);
+    }
+
+    public static boolean chasmoBeakBite() {
+        return get(CHASMO_BEAK_BITE, true);
+    }
+
+    public static boolean chasmoMixedHerds() {
+        return get(CHASMO_MIXED_HERDS, true);
+    }
+
+    public static double chasmoMaxHealth() {
+        return getD(CHASMO_MAX_HEALTH, 80.0D);
+    }
+
+    public static double chasmoAttackDamage() {
+        return getD(CHASMO_ATTACK_DAMAGE, 7.0D);
+    }
+
+    public static double chasmoArmor() {
+        return getD(CHASMO_ARMOR, 5.0D);
+    }
+
+    // ---- [mammoth]
+
+    public static boolean mammothTerritorial() {
+        return get(MAMMOTH_TERRITORIAL, true);
+    }
+
+    public static double mammothWarnRadius() {
+        return getD(MAMMOTH_WARN_RADIUS, 12.0D);
+    }
+
+    public static boolean mammothNaturalBreeding() {
+        return get(MAMMOTH_NATURAL_BREEDING, true);
+    }
+
+    public static boolean mammothCalfRing() {
+        return get(MAMMOTH_CALF_RING, true);
+    }
+
+    public static boolean mammothRiding() {
+        return get(MAMMOTH_RIDING, true);
+    }
+
+    public static boolean mammothTaming() {
+        return get(MAMMOTH_TAMING, true);
+    }
+
+    public static boolean mammothTrunkFetch() {
+        return get(MAMMOTH_TRUNK_FETCH, true);
+    }
+
+    public static boolean mammothSnowSweep() {
+        return get(MAMMOTH_SNOW_SWEEP, true);
+    }
+
+    public static boolean mammothTrunkSpray() {
+        return get(MAMMOTH_TRUNK_SPRAY, true);
+    }
+
+    public static boolean mammothMourning() {
+        return get(MAMMOTH_MOURNING, true);
+    }
+
+    public static boolean mammothContactRumbles() {
+        return get(MAMMOTH_CONTACT_RUMBLES, true);
+    }
+
+    public static boolean mammothHeatStress() {
+        return get(MAMMOTH_HEAT_STRESS, true);
+    }
+
+    public static boolean mammothChargeKnock() {
+        return get(MAMMOTH_CHARGE_KNOCK, true);
+    }
+
+    public static double mammothMaxHealth() {
+        return getD(MAMMOTH_MAX_HEALTH, 170.0D);
+    }
+
+    public static double mammothAttackDamage() {
+        return getD(MAMMOTH_ATTACK_DAMAGE, 11.0D);
+    }
+
+    public static double mammothArmor() {
+        return getD(MAMMOTH_ARMOR, 6.0D);
+    }
+
+    // ---- [elasmotherium]
+
+    public static boolean elasmoTerritorial() {
+        return get(ELASMO_TERRITORIAL, true);
+    }
+
+    public static double elasmoWarnRadius() {
+        return getD(ELASMO_WARN_RADIUS, 12.0D);
+    }
+
+    public static boolean elasmoNaturalBreeding() {
+        return get(ELASMO_NATURAL_BREEDING, true);
+    }
+
+    public static double elasmoChargeMultiplier() {
+        return getD(ELASMO_CHARGE_MULTIPLIER, 2.6D);
+    }
+
+    public static boolean elasmoChargeSmashes() {
+        return get(ELASMO_CHARGE_SMASHES, true);
+    }
+
+    public static boolean elasmoMotherCharges() {
+        return get(ELASMO_MOTHER_CHARGES, true);
+    }
+
+    public static boolean elasmoHornDuels() {
+        return get(ELASMO_HORN_DUELS, true);
+    }
+
+    public static boolean elasmoSnowDigging() {
+        return get(ELASMO_SNOW_DIGGING, true);
+    }
+
+    public static boolean elasmoColdAdapted() {
+        return get(ELASMO_COLD_ADAPTED, true);
+    }
+
+    public static boolean elasmoOverheats() {
+        return get(ELASMO_OVERHEATS, true);
+    }
+
+    public static boolean elasmoTaming() {
+        return get(ELASMO_TAMING, true);
+    }
+
+    public static boolean elasmoRiding() {
+        return get(ELASMO_RIDING, true);
+    }
+
+    public static boolean elasmoChargeKnock() {
+        return get(ELASMO_CHARGE_KNOCK, true);
+    }
+
+    public static double elasmoMaxHealth() {
+        return getD(ELASMO_MAX_HEALTH, 120.0D);
+    }
+
+    public static double elasmoAttackDamage() {
+        return getD(ELASMO_ATTACK_DAMAGE, 12.0D);
+    }
+
+    public static double elasmoArmor() {
+        return getD(ELASMO_ARMOR, 6.0D);
+    }
+
+    // ---- [arsinoitherium]
+
+    public static boolean arsinoTerritorial() {
+        return get(ARSINO_TERRITORIAL, true);
+    }
+
+    public static double arsinoWarnRadius() {
+        return getD(ARSINO_WARN_RADIUS, 9.0D);
+    }
+
+    public static boolean arsinoNaturalBreeding() {
+        return get(ARSINO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean arsinoHornContests() {
+        return get(ARSINO_HORN_CONTESTS, true);
+    }
+
+    public static boolean arsinoBellow() {
+        return get(ARSINO_BELLOW, true);
+    }
+
+    public static double arsinoBellowRadius() {
+        return getD(ARSINO_BELLOW_RADIUS, 64.0D);
+    }
+
+    public static boolean arsinoFootDrum() {
+        return get(ARSINO_FOOT_DRUM, true);
+    }
+
+    public static boolean arsinoShove() {
+        return get(ARSINO_SHOVE, true);
+    }
+
+    public static boolean arsinoWading() {
+        return get(ARSINO_WADING, true);
+    }
+
+    public static boolean arsinoWaterRefuge() {
+        return get(ARSINO_WATER_REFUGE, true);
+    }
+
+    public static double arsinoMaxHealth() {
+        return getD(ARSINO_MAX_HEALTH, 90.0D);
+    }
+
+    public static double arsinoAttackDamage() {
+        return getD(ARSINO_ATTACK_DAMAGE, 8.0D);
+    }
+
+    public static double arsinoArmor() {
+        return getD(ARSINO_ARMOR, 6.0D);
+    }
+
+    // ---- [megatherium]
+
+    public static boolean megaTerritorial() {
+        return get(MEGA_TERRITORIAL, true);
+    }
+
+    public static double megaWarnRadius() {
+        return getD(MEGA_WARN_RADIUS, 9.0D);
+    }
+
+    public static boolean megaNaturalBreeding() {
+        return get(MEGA_NATURAL_BREEDING, true);
+    }
+
+    public static boolean megaRearingDisplay() {
+        return get(MEGA_REARING_DISPLAY, true);
+    }
+
+    public static boolean megaClawsBleed() {
+        return get(MEGA_CLAWS_BLEED, true);
+    }
+
+    public static boolean megaClawStab() {
+        return get(MEGA_CLAW_STAB, true);
+    }
+
+    public static boolean megaOssicleHide() {
+        return get(MEGA_OSSICLE_HIDE, true);
+    }
+
+    public static boolean megaKillThief() {
+        return get(MEGA_KILL_THIEF, true);
+    }
+
+    public static boolean megaInsectHater() {
+        return get(MEGA_INSECT_HATER, true);
+    }
+
+    public static boolean megaBranchPulling() {
+        return get(MEGA_BRANCH_PULLING, true);
+    }
+
+    public static double megaMaxHealth() {
+        return getD(MEGA_MAX_HEALTH, 180.0D);
+    }
+
+    public static double megaAttackDamage() {
+        return getD(MEGA_ATTACK_DAMAGE, 15.0D);
+    }
+
+    public static double megaArmor() {
+        return getD(MEGA_ARMOR, 10.0D);
+    }
+
+    // ---- [alvarezsaurus]
+
+    public static boolean alvaNaturalBreeding() {
+        return get(ALVA_NATURAL_BREEDING, true);
+    }
+
+    public static boolean alvaDigging() {
+        return get(ALVA_DIGGING, true);
+    }
+
+    public static boolean alvaSilverfishDigging() {
+        return get(ALVA_SILVERFISH_DIGGING, true);
+    }
+
+    public static boolean alvaNocturnal() {
+        return get(ALVA_NOCTURNAL, true);
+    }
+
+    public static boolean alvaKeenEars() {
+        return get(ALVA_KEEN_EARS, true);
+    }
+
+    public static boolean alvaFlockAlarm() {
+        return get(ALVA_FLOCK_ALARM, true);
+    }
+
+    public static boolean alvaFightsBack() {
+        return get(ALVA_FIGHTS_BACK, true);
+    }
+
+    public static double alvaMaxHealth() {
+        return getD(ALVA_MAX_HEALTH, 8.0D);
+    }
+
+    public static double alvaAttackDamage() {
+        return getD(ALVA_ATTACK_DAMAGE, 1.5D);
+    }
+
+    public static double alvaArmor() {
+        return getD(ALVA_ARMOR, 0.0D);
+    }
+
+    // ---- [coelurus]
+
+    public static boolean coelAttackPlayers() {
+        return get(COEL_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean coelAttackVillagers() {
+        return get(COEL_ATTACK_VILLAGERS, false);
+    }
+
+    public static boolean coelNaturalBreeding() {
+        return get(COEL_NATURAL_BREEDING, true);
+    }
+
+    public static boolean coelDartEscape() {
+        return get(COEL_DART_ESCAPE, true);
+    }
+
+    public static boolean coelSnatch() {
+        return get(COEL_SNATCH, true);
+    }
+
+    public static boolean coelScavenging() {
+        return get(COEL_SCAVENGING, true);
+    }
+
+    public static boolean coelForaging() {
+        return get(COEL_FORAGING, true);
+    }
+
+    public static double coelMaxHealth() {
+        return getD(COEL_MAX_HEALTH, 14.0D);
+    }
+
+    public static double coelAttackDamage() {
+        return getD(COEL_ATTACK_DAMAGE, 3.0D);
+    }
+
+    public static double coelArmor() {
+        return getD(COEL_ARMOR, 0.0D);
+    }
+
+    // ---- [troodon]
+
+    public static boolean troodonAttackPlayers() {
+        return get(TROODON_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean troodonNaturalBreeding() {
+        return get(TROODON_NATURAL_BREEDING, true);
+    }
+
+    public static boolean troodonTaming() {
+        return get(TROODON_TAMING, true);
+    }
+
+    public static boolean troodonNocturnal() {
+        return get(TROODON_NOCTURNAL, true);
+    }
+
+    public static boolean troodonVenom() {
+        return get(TROODON_VENOM, true);
+    }
+
+    public static int troodonParalysisTicks() {
+        try {
+            return TROODON_PARALYSIS_TICKS.get();
+        } catch (IllegalStateException e) {
+            return 50;
+        }
+    }
+
+    public static boolean troodonHitAndRun() {
+        return get(TROODON_HIT_AND_RUN, true);
+    }
+
+    public static boolean troodonLightShy() {
+        return get(TROODON_LIGHT_SHY, true);
+    }
+
+    public static boolean troodonBrooding() {
+        return get(TROODON_BROODING, true);
+    }
+
+    public static boolean troodonNightWatcher() {
+        return get(TROODON_NIGHT_WATCHER, true);
+    }
+
+    public static double troodonMaxHealth() {
+        return getD(TROODON_MAX_HEALTH, 16.0D);
+    }
+
+    public static double troodonAttackDamage() {
+        return getD(TROODON_ATTACK_DAMAGE, 3.0D);
+    }
+
+    public static double troodonArmor() {
+        return getD(TROODON_ARMOR, 0.0D);
+    }
+
+    // ---- [othnielia]
+
+    public static boolean othnNaturalBreeding() {
+        return get(OTHN_NATURAL_BREEDING, true);
+    }
+
+    public static boolean othnTaming() {
+        return get(OTHN_TAMING, true);
+    }
+
+    public static boolean othnZigzag() {
+        return get(OTHN_ZIGZAG, true);
+    }
+
+    public static boolean othnGiantFollower() {
+        return get(OTHN_GIANT_FOLLOWER, true);
+    }
+
+    public static boolean othnFootDodge() {
+        return get(OTHN_FOOT_DODGE, true);
+    }
+
+    public static boolean othnSentinel() {
+        return get(OTHN_SENTINEL, true);
+    }
+
+    public static boolean othnLookout() {
+        return get(OTHN_LOOKOUT, true);
+    }
+
+    public static boolean othnRallyGiants() {
+        return get(OTHN_RALLY_GIANTS, true);
+    }
+
+    public static boolean othnNightWatch() {
+        return get(OTHN_NIGHT_WATCH, true);
+    }
+
+    public static double othnMaxHealth() {
+        return getD(OTHN_MAX_HEALTH, 8.0D);
+    }
+
+    public static double othnAttackDamage() {
+        return getD(OTHN_ATTACK_DAMAGE, 1.0D);
+    }
+
+    public static double othnArmor() {
+        return getD(OTHN_ARMOR, 0.0D);
     }
 
     // ---- [raphus_rex]
@@ -2209,6 +4528,48 @@ public final class IndominusConfig {
         return getD(CARNO_ARMOR, 5.0D);
     }
 
+    // ---- [rugops]
+
+    public static boolean rugopsAttackPlayers() {
+        return get(RUGOPS_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean rugopsAttackVillagers() {
+        return get(RUGOPS_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean rugopsNaturalBreeding() {
+        return get(RUGOPS_NATURAL_BREEDING, true);
+    }
+
+    public static boolean rugopsScavenging() {
+        return get(RUGOPS_SCAVENGING, true);
+    }
+
+    public static boolean rugopsKillStealing() {
+        return get(RUGOPS_KILL_STEALING, true);
+    }
+
+    public static boolean rugopsFaceDisplay() {
+        return get(RUGOPS_FACE_DISPLAY, true);
+    }
+
+    public static boolean rugopsOpportunist() {
+        return get(RUGOPS_OPPORTUNIST, true);
+    }
+
+    public static double rugopsMaxHealth() {
+        return getD(RUGOPS_MAX_HEALTH, 55.0D);
+    }
+
+    public static double rugopsAttackDamage() {
+        return getD(RUGOPS_ATTACK_DAMAGE, 7.0D);
+    }
+
+    public static double rugopsArmor() {
+        return getD(RUGOPS_ARMOR, 4.0D);
+    }
+
     public static boolean alloAttackPlayers() {
         return get(ALLO_ATTACK_PLAYERS, true);
     }
@@ -2247,6 +4608,48 @@ public final class IndominusConfig {
 
     public static double alloArmor() {
         return getD(ALLO_ARMOR, 5.0D);
+    }
+
+    // ---- [metriacanthosaurus]
+
+    public static boolean metriaAttackPlayers() {
+        return get(METRIA_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean metriaAttackVillagers() {
+        return get(METRIA_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean metriaNaturalBreeding() {
+        return get(METRIA_NATURAL_BREEDING, true);
+    }
+
+    public static boolean metriaRidgeDisplay() {
+        return get(METRIA_RIDGE_DISPLAY, true);
+    }
+
+    public static boolean metriaTerritorial() {
+        return get(METRIA_TERRITORIAL, true);
+    }
+
+    public static boolean metriaForestLeap() {
+        return get(METRIA_FOREST_LEAP, true);
+    }
+
+    public static boolean metriaNightStalker() {
+        return get(METRIA_NIGHT_STALKER, true);
+    }
+
+    public static double metriaMaxHealth() {
+        return getD(METRIA_MAX_HEALTH, 95.0D);
+    }
+
+    public static double metriaAttackDamage() {
+        return getD(METRIA_ATTACK_DAMAGE, 11.0D);
+    }
+
+    public static double metriaArmor() {
+        return getD(METRIA_ARMOR, 4.0D);
     }
 
     public static boolean ceratoAttackPlayers() {
@@ -2355,6 +4758,50 @@ public final class IndominusConfig {
 
     public static double herreraArmor() {
         return getD(HERRERA_ARMOR, 3.0D);
+    }
+
+    public static boolean majungaAttackPlayers() {
+        return get(MAJUNGA_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean majungaAttackVillagers() {
+        return get(MAJUNGA_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean majungaNaturalBreeding() {
+        return get(MAJUNGA_NATURAL_BREEDING, true);
+    }
+
+    public static boolean majungaBiteAndHold() {
+        return get(MAJUNGA_BITE_AND_HOLD, true);
+    }
+
+    public static boolean majungaCannibalism() {
+        return get(MAJUNGA_CANNIBALISM, true);
+    }
+
+    public static boolean majungaHornDisplay() {
+        return get(MAJUNGA_HORN_DISPLAY, true);
+    }
+
+    public static boolean majungaCoverAmbush() {
+        return get(MAJUNGA_COVER_AMBUSH, true);
+    }
+
+    public static boolean majungaSauropodHunter() {
+        return get(MAJUNGA_SAUROPOD_HUNTER, true);
+    }
+
+    public static double majungaMaxHealth() {
+        return getD(MAJUNGA_MAX_HEALTH, 85.0D);
+    }
+
+    public static double majungaAttackDamage() {
+        return getD(MAJUNGA_ATTACK_DAMAGE, 10.0D);
+    }
+
+    public static double majungaArmor() {
+        return getD(MAJUNGA_ARMOR, 5.0D);
     }
 
     public static boolean smiloAttackPlayers() {
@@ -2601,6 +5048,92 @@ public final class IndominusConfig {
         return getD(DIMORPH_ARMOR, 0.0D);
     }
 
+    // ---- [ludodactylus]
+
+    public static boolean ludoNestDefence() {
+        return get(LUDO_NEST_DEFENCE, true);
+    }
+
+    public static boolean ludoColonyMobbing() {
+        return get(LUDO_COLONY_MOBBING, true);
+    }
+
+    public static boolean ludoFlight() {
+        return get(LUDO_FLIGHT, true);
+    }
+
+    public static boolean ludoFishing() {
+        return get(LUDO_FISHING, true);
+    }
+
+    public static boolean ludoSnatch() {
+        return get(LUDO_SNATCH, true);
+    }
+
+    public static boolean ludoCrestDisplay() {
+        return get(LUDO_CREST_DISPLAY, true);
+    }
+
+    public static boolean ludoLeafCough() {
+        return get(LUDO_LEAF_COUGH, true);
+    }
+
+    public static boolean ludoNaturalBreeding() {
+        return get(LUDO_NATURAL_BREEDING, true);
+    }
+
+    public static double ludoMaxHealth() {
+        return getD(LUDO_MAX_HEALTH, 24.0D);
+    }
+
+    public static double ludoAttackDamage() {
+        return getD(LUDO_ATTACK_DAMAGE, 4.0D);
+    }
+
+    public static double ludoArmor() {
+        return getD(LUDO_ARMOR, 0.0D);
+    }
+
+    public static boolean cearaAttackPlayers() {
+        return get(CEARA_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean cearaColonyMobbing() {
+        return get(CEARA_COLONY_MOBBING, true);
+    }
+
+    public static boolean cearaFlight() {
+        return get(CEARA_FLIGHT, true);
+    }
+
+    public static boolean cearaFishing() {
+        return get(CEARA_FISHING, true);
+    }
+
+    public static boolean cearaSnatch() {
+        return get(CEARA_SNATCH, true);
+    }
+
+    public static double cearaStaminaCost() {
+        return getD(CEARA_STAMINA_COST, 1.0D);
+    }
+
+    public static boolean cearaNaturalBreeding() {
+        return get(CEARA_NATURAL_BREEDING, true);
+    }
+
+    public static double cearaMaxHealth() {
+        return getD(CEARA_MAX_HEALTH, 22.0D);
+    }
+
+    public static double cearaAttackDamage() {
+        return getD(CEARA_ATTACK_DAMAGE, 5.0D);
+    }
+
+    public static double cearaArmor() {
+        return getD(CEARA_ARMOR, 0.0D);
+    }
+
     public static boolean trikeTerritorial() {
         return get(TRIKE_TERRITORIAL, true);
     }
@@ -2659,6 +5192,85 @@ public final class IndominusConfig {
 
     public static double galliArmor() {
         return getD(GALLI_ARMOR, 1.0D);
+    }
+
+    // ---- [kairuku]
+
+    public static boolean kairuNaturalBreeding() {
+        return get(KAIRU_NATURAL_BREEDING, true);
+    }
+
+    public static boolean kairuSwimming() {
+        return get(KAIRU_SWIMMING, true);
+    }
+
+    public static boolean kairuPorpoising() {
+        return get(KAIRU_PORPOISING, true);
+    }
+
+    public static boolean kairuSliding() {
+        return get(KAIRU_SLIDING, true);
+    }
+
+    public static boolean kairuFishing() {
+        return get(KAIRU_FISHING, true);
+    }
+
+    public static boolean kairuColony() {
+        return get(KAIRU_COLONY, true);
+    }
+
+    public static boolean kairuBrooding() {
+        return get(KAIRU_BROODING, true);
+    }
+
+    public static boolean kairuWarmth() {
+        return get(KAIRU_WARMTH, true);
+    }
+
+    public static double kairuMaxHealth() {
+        return getD(KAIRU_MAX_HEALTH, 20.0D);
+    }
+
+    public static double kairuAttackDamage() {
+        return getD(KAIRU_ATTACK_DAMAGE, 3.0D);
+    }
+
+    public static double kairuArmor() {
+        return getD(KAIRU_ARMOR, 2.0D);
+    }
+
+    // ---- [ornithomimus]
+    public static boolean orniNaturalBreeding() {
+        return get(ORNI_NATURAL_BREEDING, true);
+    }
+
+    public static boolean orniSwerve() {
+        return get(ORNI_SWERVE, true);
+    }
+
+    public static boolean orniWingDisplay() {
+        return get(ORNI_WING_DISPLAY, true);
+    }
+
+    public static boolean orniCorneredKick() {
+        return get(ORNI_CORNERED_KICK, true);
+    }
+
+    public static boolean orniForaging() {
+        return get(ORNI_FORAGING, true);
+    }
+
+    public static double orniMaxHealth() {
+        return getD(ORNI_MAX_HEALTH, 22.0D);
+    }
+
+    public static double orniAttackDamage() {
+        return getD(ORNI_ATTACK_DAMAGE, 4.0D);
+    }
+
+    public static double orniArmor() {
+        return getD(ORNI_ARMOR, 0.0D);
     }
 
     public static boolean pachyTerritorial() {
@@ -2760,6 +5372,88 @@ public final class IndominusConfig {
         } catch (IllegalStateException e) {
             return 2;
         }
+    }
+
+    public static boolean chileBluff() {
+        return get(CHILE_BLUFF, true);
+    }
+
+    public static double chileBluffChance() {
+        return getD(CHILE_BLUFF_CHANCE, 0.6D);
+    }
+
+    public static boolean chileSwipe() {
+        return get(CHILE_SWIPE, true);
+    }
+
+    public static int chileHerdSize() {
+        try {
+            return CHILE_HERD_SIZE.get();
+        } catch (IllegalStateException e) {
+            return 20;
+        }
+    }
+
+    public static boolean chileNaturalBreeding() {
+        return get(CHILE_NATURAL_BREEDING, true);
+    }
+
+    public static double chileMaxHealth() {
+        return getD(CHILE_MAX_HEALTH, 26.0D);
+    }
+
+    public static double chileAttackDamage() {
+        return getD(CHILE_ATTACK_DAMAGE, 4.0D);
+    }
+
+    public static double chileArmor() {
+        return getD(CHILE_ARMOR, 1.0D);
+    }
+
+    // ---- [mussaurus]
+
+    public static boolean mussNaturalBreeding() {
+        return get(MUSS_NATURAL_BREEDING, true);
+    }
+
+    public static int mussHerdSize() {
+        try {
+            return MUSS_HERD_SIZE.get();
+        } catch (IllegalStateException e) {
+            return 6;
+        }
+    }
+
+    public static double mussCrecheRadius() {
+        return getD(MUSS_CRECHE_RADIUS, 10.0D);
+    }
+
+    public static boolean mussColonyNesting() {
+        return get(MUSS_COLONY_NESTING, true);
+    }
+
+    public static boolean mussRearingDisplay() {
+        return get(MUSS_REARING_DISPLAY, true);
+    }
+
+    public static boolean mussThumbClawBleeds() {
+        return get(MUSS_THUMB_CLAW_BLEEDS, true);
+    }
+
+    public static double mussHatchlingSpeed() {
+        return getD(MUSS_HATCHLING_SPEED, 0.5D);
+    }
+
+    public static double mussMaxHealth() {
+        return getD(MUSS_MAX_HEALTH, 60.0D);
+    }
+
+    public static double mussAttackDamage() {
+        return getD(MUSS_ATTACK_DAMAGE, 7.0D);
+    }
+
+    public static double mussArmor() {
+        return getD(MUSS_ARMOR, 2.0D);
     }
 
     public static boolean theriTerritorial() {
@@ -2976,6 +5670,126 @@ public final class IndominusConfig {
 
     public static double ankyArmor() {
         return getD(ANKY_ARMOR, 16.0D);
+    }
+
+    // ---- [paraceratherium]
+
+    public static boolean paracerNaturalBreeding() {
+        return get(PARACER_NATURAL_BREEDING, true);
+    }
+
+    public static boolean paracerProtectiveMothers() {
+        return get(PARACER_PROTECTIVE_MOTHERS, true);
+    }
+
+    public static double paracerWarnRadius() {
+        return getD(PARACER_WARN_RADIUS, 12.0D);
+    }
+
+    public static boolean paracerCalfShelter() {
+        return get(PARACER_CALF_SHELTER, true);
+    }
+
+    public static boolean paracerNeckFights() {
+        return get(PARACER_NECK_FIGHTS, true);
+    }
+
+    public static boolean paracerStompAndKick() {
+        return get(PARACER_STOMP, true);
+    }
+
+    public static boolean paracerDustBaths() {
+        return get(PARACER_DUST_BATHS, true);
+    }
+
+    public static boolean paracerDroughtHardy() {
+        return get(PARACER_DROUGHT_HARDY, true);
+    }
+
+    public static boolean paracerTaming() {
+        return get(PARACER_TAMING, true);
+    }
+
+    public static boolean paracerRiding() {
+        return get(PARACER_RIDING, true);
+    }
+
+    public static boolean paracerChargeKnock() {
+        return get(PARACER_CHARGE_KNOCK, true);
+    }
+
+    public static int paracerTameFeedings() {
+        try {
+            return PARACER_TAME_FEEDINGS.get();
+        } catch (IllegalStateException e) {
+            return 8;
+        }
+    }
+
+    public static double paracerCalfGrowthDays() {
+        return getD(PARACER_CALF_GROWTH_DAYS, 2.5D);
+    }
+
+    public static double paracerMaxHealth() {
+        return getD(PARACER_MAX_HEALTH, 300.0D);
+    }
+
+    public static double paracerAttackDamage() {
+        return getD(PARACER_ATTACK_DAMAGE, 16.0D);
+    }
+
+    public static double paracerArmor() {
+        return getD(PARACER_ARMOR, 8.0D);
+    }
+
+    // ---- [vectipelta]
+
+    public static boolean vectiNaturalBreeding() {
+        return get(VECTI_NATURAL_BREEDING, true);
+    }
+
+    public static boolean vectiCrouch() {
+        return get(VECTI_CROUCH, true);
+    }
+
+    public static boolean vectiCanBeFlipped() {
+        return get(VECTI_CAN_BE_FLIPPED, true);
+    }
+
+    public static boolean vectiSpikes() {
+        return get(VECTI_SPIKES, true);
+    }
+
+    public static double vectiSpikeDamage() {
+        return getD(VECTI_SPIKE_DAMAGE, 3.0D);
+    }
+
+    public static boolean vectiFlankSwing() {
+        return get(VECTI_FLANK_SWING, true);
+    }
+
+    public static boolean vectiSpikesBleed() {
+        return get(VECTI_TAIL_BLEEDS, true);
+    }
+
+    public static int vectiGroupSize() {
+        try {
+            return VECTI_GROUP_SIZE.get();
+        } catch (IllegalStateException e) {
+            return 3;
+        }
+    }
+
+    public static double vectiMaxHealth() {
+        return getD(VECTI_MAX_HEALTH, 60.0D);
+    }
+
+    public static double vectiAttackDamage() {
+        return getD(VECTI_ATTACK_DAMAGE, 7.0D);
+    }
+
+    public static double vectiArmor() {
+        return getD(VECTI_ARMOR, 12.0D);
     }
 
     public static double hadrosaurAlarmRadius() {
@@ -3402,6 +6216,62 @@ public final class IndominusConfig {
         return get(DREAD_WARM_NESTS, true);
     }
 
+    public static boolean patagoNaturalBreeding() {
+        return get(PATAGO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean patagoInfrasound() {
+        return get(PATAGO_INFRASOUND, true);
+    }
+
+    public static boolean patagoMigration() {
+        return get(PATAGO_MIGRATION, true);
+    }
+
+    public static boolean patagoTitanicStomp() {
+        return get(PATAGO_TITANIC_STOMP, true);
+    }
+
+    public static boolean patagoGroundShake() {
+        return get(PATAGO_GROUND_SHAKE, true);
+    }
+
+    public static boolean patagoForestTrampling() {
+        return get(PATAGO_FOREST_TRAMPLING, true);
+    }
+
+    public static boolean patagoHatchlingsHide() {
+        return get(PATAGO_HATCHLINGS_HIDE, true);
+    }
+
+    public static boolean patagoGuardianParents() {
+        return get(PATAGO_GUARDIAN_PARENTS, true);
+    }
+
+    public static boolean patagoTailSwipe() {
+        return get(PATAGO_TAIL_SWIPE, true);
+    }
+
+    public static boolean patagoLongLived() {
+        return get(PATAGO_LONG_LIVED, true);
+    }
+
+    public static double patagoMaxHealth() {
+        return getD(PATAGO_MAX_HEALTH, 520.0D);
+    }
+
+    public static double patagoAttackDamage() {
+        return getD(PATAGO_ATTACK_DAMAGE, 20.0D);
+    }
+
+    public static double patagoArmor() {
+        return getD(PATAGO_ARMOR, 10.0D);
+    }
+
+    public static double patagoInfrasoundRange() {
+        return getD(PATAGO_INFRASOUND_RANGE, 160.0D);
+    }
+
     public static boolean mosaAttackPlayers() {
         return get(MOSA_ATTACK_PLAYERS, true);
     }
@@ -3528,6 +6398,98 @@ public final class IndominusConfig {
 
     public static double dunkArmor() {
         return getD(DUNK_ARMOR, 10.0D);
+    }
+
+    public static boolean livyAttackPlayers() {
+        return get(LIVY_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean livyAttackVillagers() {
+        return get(LIVY_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean livyNaturalBreeding() {
+        return get(LIVY_NATURAL_BREEDING, true);
+    }
+
+    public static boolean livyEcholocation() {
+        return get(LIVY_ECHOLOCATION, true);
+    }
+
+    public static double livyEchoRange() {
+        return getD(LIVY_ECHO_RANGE, 48.0D);
+    }
+
+    public static boolean livyEchoReveal() {
+        return get(LIVY_ECHO_REVEAL, true);
+    }
+
+    public static boolean livyStunClick() {
+        return get(LIVY_STUN_CLICK, true);
+    }
+
+    public static boolean livyHeadRam() {
+        return get(LIVY_HEAD_RAM, true);
+    }
+
+    public static double livyRamDamage() {
+        return getD(LIVY_RAM_DAMAGE, 1.4D);
+    }
+
+    public static boolean livyBreakBoats() {
+        return get(LIVY_BREAK_BOATS, true);
+    }
+
+    public static boolean livyDragUnder() {
+        return get(LIVY_DRAG_UNDER, true);
+    }
+
+    public static double livyDragSecondsPlayers() {
+        return getD(LIVY_DRAG_SECONDS, 3.0D);
+    }
+
+    public static boolean livyTearingBite() {
+        return get(LIVY_TEARING_BITE, true);
+    }
+
+    public static boolean livyPods() {
+        return get(LIVY_PODS, true);
+    }
+
+    public static boolean livyFightsMosasaurus() {
+        return get(LIVY_FIGHTS_MOSASAURUS, true);
+    }
+
+    public static boolean livyBreaching() {
+        return get(LIVY_BREACHING, true);
+    }
+
+    public static int livyBreathSeconds() {
+        try {
+            return LIVY_BREATH_SECONDS.get();
+        } catch (IllegalStateException e) {
+            return 300;
+        }
+    }
+
+    public static boolean livyStranding() {
+        return get(LIVY_STRANDING, true);
+    }
+
+    public static double livyPlayerHitCap() {
+        return getD(LIVY_PLAYER_HIT_CAP, 0.6D);
+    }
+
+    public static double livyMaxHealth() {
+        return getD(LIVY_MAX_HEALTH, 300.0D);
+    }
+
+    public static double livyAttackDamage() {
+        return getD(LIVY_ATTACK_DAMAGE, 24.0D);
+    }
+
+    public static double livyArmor() {
+        return getD(LIVY_ARMOR, 6.0D);
     }
 
     public static boolean tempAttackPlayers() {
@@ -3742,6 +6704,158 @@ public final class IndominusConfig {
         return getD(HYPSI_ARMOR, 0.0D);
     }
 
+    public static boolean leaellynNaturalBreeding() {
+        return get(LEAELLYN_NATURAL_BREEDING, true);
+    }
+
+    public static boolean leaellynTaming() {
+        return get(LEAELLYN_TAMING, true);
+    }
+
+    public static boolean leaellynColdResistant() {
+        return get(LEAELLYN_COLD_RESISTANT, true);
+    }
+
+    public static boolean leaellynNightEyes() {
+        return get(LEAELLYN_NIGHT_EYES, true);
+    }
+
+    public static boolean leaellynClanAlarm() {
+        return get(LEAELLYN_CLAN_ALARM, true);
+    }
+
+    public static boolean leaellynDodge() {
+        return get(LEAELLYN_DODGE, true);
+    }
+
+    public static boolean leaellynSnowGrazing() {
+        return get(LEAELLYN_SNOW_GRAZING, true);
+    }
+
+    public static boolean leaellynStormRest() {
+        return get(LEAELLYN_STORM_REST, true);
+    }
+
+    public static boolean leaellynWarmth() {
+        return get(LEAELLYN_WARMTH, true);
+    }
+
+    public static boolean leaellynNightWatch() {
+        return get(LEAELLYN_NIGHT_WATCH, true);
+    }
+
+    public static double leaellynMaxHealth() {
+        return getD(LEAELLYN_MAX_HEALTH, 8.0D);
+    }
+
+    public static double leaellynAttackDamage() {
+        return getD(LEAELLYN_ATTACK_DAMAGE, 1.0D);
+    }
+
+    public static double leaellynArmor() {
+        return getD(LEAELLYN_ARMOR, 0.0D);
+    }
+
+    // ---- [dodo]
+
+    public static boolean dodoNaturalBreeding() {
+        return get(DODO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean dodoTaming() {
+        return get(DODO_TAMING, true);
+    }
+
+    public static boolean dodoNaive() {
+        return get(DODO_NAIVE, true);
+    }
+
+    public static boolean dodoClumsy() {
+        return get(DODO_CLUMSY, true);
+    }
+
+    public static boolean dodoMelonCraze() {
+        return get(DODO_MELON_CRAZE, true);
+    }
+
+    public static boolean dodoWingDisplay() {
+        return get(DODO_WING_DISPLAY, true);
+    }
+
+    public static boolean dodoLaysEggs() {
+        return get(DODO_LAYS_EGGS, true);
+    }
+
+    public static boolean dodoGardener() {
+        return get(DODO_GARDENER, true);
+    }
+
+    public static boolean dodoGizzardSown() {
+        return get(DODO_GIZZARD_SOWN, true);
+    }
+
+    public static double dodoMaxHealth() {
+        return getD(DODO_MAX_HEALTH, 10.0D);
+    }
+
+    public static double dodoAttackDamage() {
+        return getD(DODO_ATTACK_DAMAGE, 1.5D);
+    }
+
+    public static double dodoArmor() {
+        return getD(DODO_ARMOR, 0.0D);
+    }
+
+    // ---- [leptictidium]
+
+    public static boolean leptiNaturalBreeding() {
+        return get(LEPTI_NATURAL_BREEDING, true);
+    }
+
+    public static boolean leptiTaming() {
+        return get(LEPTI_TAMING, true);
+    }
+
+    public static boolean leptiSkittish() {
+        return get(LEPTI_SKITTISH, true);
+    }
+
+    public static boolean leptiForaging() {
+        return get(LEPTI_FORAGING, true);
+    }
+
+    public static boolean leptiDodge() {
+        return get(LEPTI_DODGE, true);
+    }
+
+    public static boolean leptiSnuffler() {
+        return get(LEPTI_SNUFFLER, true);
+    }
+
+    public static int leptiSnuffleRange() {
+        try {
+            return LEPTI_SNUFFLE_RANGE.get();
+        } catch (IllegalStateException e) {
+            return 10;
+        }
+    }
+
+    public static boolean leptiPestControl() {
+        return get(LEPTI_PEST_CONTROL, true);
+    }
+
+    public static double leptiMaxHealth() {
+        return getD(LEPTI_MAX_HEALTH, 5.0D);
+    }
+
+    public static double leptiAttackDamage() {
+        return getD(LEPTI_ATTACK_DAMAGE, 1.0D);
+    }
+
+    public static double leptiArmor() {
+        return getD(LEPTI_ARMOR, 0.0D);
+    }
+
     public static boolean microceraNaturalBreeding() {
         return get(MICROCERA_NATURAL_BREEDING, true);
     }
@@ -3872,6 +6986,206 @@ public final class IndominusConfig {
 
     public static double dimetroArmor() {
         return getD(DIMETRO_ARMOR, 3.0D);
+    }
+
+    public static boolean dsuchAttackPlayers() {
+        return get(DSUCH_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean dsuchAttackVillagers() {
+        return get(DSUCH_ATTACK_VILLAGERS, false);
+    }
+
+    public static boolean dsuchNaturalBreeding() {
+        return get(DSUCH_NATURAL_BREEDING, true);
+    }
+
+    public static boolean dsuchAmbush() {
+        return get(DSUCH_AMBUSH, true);
+    }
+
+    public static boolean dsuchDeathRoll() {
+        return get(DSUCH_DEATH_ROLL, true);
+    }
+
+    public static boolean dsuchDrownPrey() {
+        return get(DSUCH_DROWN_PREY, true);
+    }
+
+    public static boolean dsuchShellCrusher() {
+        return get(DSUCH_SHELL_CRUSHER, true);
+    }
+
+    public static boolean dsuchBasking() {
+        return get(DSUCH_BASKING, true);
+    }
+
+    public static boolean dsuchBellow() {
+        return get(DSUCH_BELLOW, true);
+    }
+
+    public static boolean dsuchNestGuard() {
+        return get(DSUCH_NEST_GUARD, true);
+    }
+
+    public static boolean dsuchNestMound() {
+        return get(DSUCH_NEST_MOUND, true);
+    }
+
+    public static boolean dsuchFishing() {
+        return get(DSUCH_FISHING, true);
+    }
+
+    public static double dsuchMaxHealth() {
+        return getD(DSUCH_MAX_HEALTH, 130.0D);
+    }
+
+    public static double dsuchAttackDamage() {
+        return getD(DSUCH_ATTACK_DAMAGE, 15.0D);
+    }
+
+    public static double dsuchArmor() {
+        return getD(DSUCH_ARMOR, 10.0D);
+    }
+
+    // ---- Postosuchus
+
+    public static boolean postoAttackPlayers() {
+        return get(POSTO_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean postoAttackVillagers() {
+        return get(POSTO_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean postoNaturalBreeding() {
+        return get(POSTO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean postoCoverAmbush() {
+        return get(POSTO_COVER_AMBUSH, true);
+    }
+
+    public static boolean postoGrabAndShake() {
+        return get(POSTO_GRAB_AND_SHAKE, true);
+    }
+
+    public static boolean postoRearing() {
+        return get(POSTO_REARING, true);
+    }
+
+    public static boolean postoDominanceFights() {
+        return get(POSTO_DOMINANCE_FIGHTS, true);
+    }
+
+    public static boolean postoScentMarking() {
+        return get(POSTO_SCENT_MARKING, true);
+    }
+
+    public static int postoTerritoryRadius() {
+        try {
+            return POSTO_TERRITORY_RADIUS.get();
+        } catch (IllegalStateException e) {
+            return 24;
+        }
+    }
+
+    public static boolean postoScattersPacks() {
+        return get(POSTO_SCATTERS_PACKS, true);
+    }
+
+    public static boolean postoHerdStragglers() {
+        return get(POSTO_HERD_STRAGGLERS, true);
+    }
+
+    public static boolean postoDrought() {
+        return get(POSTO_DROUGHT, true);
+    }
+
+    public static double postoMaxHealth() {
+        return getD(POSTO_MAX_HEALTH, 75.0D);
+    }
+
+    public static double postoAttackDamage() {
+        return getD(POSTO_ATTACK_DAMAGE, 11.0D);
+    }
+
+    public static double postoArmor() {
+        return getD(POSTO_ARMOR, 6.0D);
+    }
+
+    // ---- Beelzebufo
+
+    public static boolean beelzAttackPlayers() {
+        return get(BEELZ_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean beelzAttackVillagers() {
+        return get(BEELZ_ATTACK_VILLAGERS, false);
+    }
+
+    public static boolean beelzNaturalBreeding() {
+        return get(BEELZ_NATURAL_BREEDING, true);
+    }
+
+    public static int beelzGroupForPlayers() {
+        try {
+            return BEELZ_GROUP_FOR_PLAYERS.get();
+        } catch (IllegalStateException e) {
+            return 2;
+        }
+    }
+
+    public static boolean beelzAmbush() {
+        return get(BEELZ_AMBUSH, true);
+    }
+
+    public static boolean beelzLure() {
+        return get(BEELZ_LURE, true);
+    }
+
+    public static boolean beelzTongue() {
+        return get(BEELZ_TONGUE, true);
+    }
+
+    public static boolean beelzCementingPaste() {
+        return get(BEELZ_CEMENTING_PASTE, true);
+    }
+
+    public static boolean beelzSwallowWhole() {
+        return get(BEELZ_SWALLOW_WHOLE, true);
+    }
+
+    public static boolean beelzInflate() {
+        return get(BEELZ_INFLATE, true);
+    }
+
+    public static boolean beelzHeadShield() {
+        return get(BEELZ_HEAD_SHIELD, true);
+    }
+
+    public static boolean beelzChorus() {
+        return get(BEELZ_CHORUS, true);
+    }
+
+    public static boolean beelzBiteWhenHandled() {
+        return get(BEELZ_BITE_WHEN_HANDLED, true);
+    }
+
+    public static boolean beelzTadpoles() {
+        return get(BEELZ_TADPOLES, true);
+    }
+
+    public static double beelzMaxHealth() {
+        return getD(BEELZ_MAX_HEALTH, 22.0D);
+    }
+
+    public static double beelzAttackDamage() {
+        return getD(BEELZ_ATTACK_DAMAGE, 6.0D);
+    }
+
+    public static double beelzArmor() {
+        return getD(BEELZ_ARMOR, 4.0D);
     }
 
     public static boolean foodChainEnabled() {
@@ -4038,6 +7352,51 @@ public final class IndominusConfig {
         return get(PREY_HERD_ALARM, true);
     }
 
+    // ---- [guanlong]
+    public static boolean guanAttackPlayers() {
+        return get(GUAN_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean guanAttackVillagers() {
+        return get(GUAN_ATTACK_VILLAGERS, false);
+    }
+
+    public static boolean guanNaturalBreeding() {
+        return get(GUAN_NATURAL_BREEDING, true);
+    }
+
+    public static boolean guanCrestDisplay() {
+        return get(GUAN_CREST_DISPLAY, true);
+    }
+
+    public static boolean guanFragileCrest() {
+        return get(GUAN_FRAGILE_CREST, true);
+    }
+
+    public static boolean guanFamilyCalls() {
+        return get(GUAN_FAMILY_CALLS, true);
+    }
+
+    public static boolean guanPounce() {
+        return get(GUAN_POUNCE, true);
+    }
+
+    public static boolean guanSauropodWary() {
+        return get(GUAN_SAUROPOD_WARY, true);
+    }
+
+    public static double guanMaxHealth() {
+        return getD(GUAN_MAX_HEALTH, 24.0D);
+    }
+
+    public static double guanAttackDamage() {
+        return getD(GUAN_ATTACK_DAMAGE, 4.0D);
+    }
+
+    public static double guanArmor() {
+        return getD(GUAN_ARMOR, 1.0D);
+    }
+
     // ---- [spinoraptor]
     public static boolean spinorAttackPlayers() {
         return get(SPINOR_ATTACK_PLAYERS, true);
@@ -4094,6 +7453,280 @@ public final class IndominusConfig {
 
     public static double spinorArmor() {
         return getD(SPINOR_ARMOR, 5.0D);
+    }
+
+    // ---- [proceratosaurus]
+    public static boolean proceraAttackPlayers() {
+        return get(PROCERA_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean proceraAttackVillagers() {
+        return get(PROCERA_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean proceraNaturalBreeding() {
+        return get(PROCERA_NATURAL_BREEDING, true);
+    }
+
+    public static boolean proceraScissorBite() {
+        return get(PROCERA_SCISSOR_BITE, true);
+    }
+
+    public static boolean proceraPounce() {
+        return get(PROCERA_POUNCE, true);
+    }
+
+    public static boolean proceraGroupHunting() {
+        return get(PROCERA_GROUP_HUNTING, true);
+    }
+
+    public static boolean proceraCrestDisplay() {
+        return get(PROCERA_CREST_DISPLAY, true);
+    }
+
+    public static boolean proceraWary() {
+        return get(PROCERA_WARY, true);
+    }
+
+    public static double proceraMaxHealth() {
+        return getD(PROCERA_MAX_HEALTH, 24.0D);
+    }
+
+    public static double proceraAttackDamage() {
+        return getD(PROCERA_ATTACK_DAMAGE, 6.0D);
+    }
+
+    public static double proceraArmor() {
+        return getD(PROCERA_ARMOR, 1.0D);
+    }
+
+    // ---- [carcharodontosaurus]
+    public static boolean carchaAttackPlayers() {
+        return get(CARCHA_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean carchaAttackVillagers() {
+        return get(CARCHA_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean carchaNaturalBreeding() {
+        return get(CARCHA_NATURAL_BREEDING, true);
+    }
+
+    public static boolean carchaLaceration() {
+        return get(CARCHA_LACERATION, true);
+    }
+
+    public static boolean carchaBloodrage() {
+        return get(CARCHA_BLOODRAGE, true);
+    }
+
+    public static boolean carchaWarCry() {
+        return get(CARCHA_WAR_CRY, true);
+    }
+
+    public static boolean carchaTailSweep() {
+        return get(CARCHA_TAIL_SWEEP, true);
+    }
+
+    public static boolean carchaWoundAndFollow() {
+        return get(CARCHA_WOUND_AND_FOLLOW, true);
+    }
+
+    public static boolean carchaScentTracking() {
+        return get(CARCHA_SCENT_TRACKING, true);
+    }
+
+    public static boolean carchaMotionVision() {
+        return get(CARCHA_MOTION_VISION, true);
+    }
+
+    public static boolean carchaRivalry() {
+        return get(CARCHA_RIVALRY, true);
+    }
+
+    public static boolean carchaPairHunting() {
+        return get(CARCHA_PAIR_HUNTING, true);
+    }
+
+    public static double carchaMaxHealth() {
+        return getD(CARCHA_MAX_HEALTH, 155.0D);
+    }
+
+    public static double carchaAttackDamage() {
+        return getD(CARCHA_ATTACK_DAMAGE, 14.0D);
+    }
+
+    public static double carchaArmor() {
+        return getD(CARCHA_ARMOR, 5.0D);
+    }
+
+    // ---- [achillobator]
+    public static boolean achilloAttackPlayers() {
+        return get(ACHILLO_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean achilloAttackVillagers() {
+        return get(ACHILLO_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean achilloNaturalBreeding() {
+        return get(ACHILLO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean achilloPackCalls() {
+        return get(ACHILLO_PACK_CALLS, true);
+    }
+
+    public static boolean achilloLeadsRaptors() {
+        return get(ACHILLO_LEADS_RAPTORS, true);
+    }
+
+    public static boolean achilloHeavyPounce() {
+        return get(ACHILLO_HEAVY_POUNCE, true);
+    }
+
+    public static boolean achilloSickleClaws() {
+        return get(ACHILLO_SICKLE_CLAWS, true);
+    }
+
+    public static boolean achilloDominanceFights() {
+        return get(ACHILLO_DOMINANCE_FIGHTS, true);
+    }
+
+    public static boolean achilloMateDisplay() {
+        return get(ACHILLO_MATE_DISPLAY, true);
+    }
+
+    public static double achilloMaxHealth() {
+        return getD(ACHILLO_MAX_HEALTH, 60.0D);
+    }
+
+    public static double achilloAttackDamage() {
+        return getD(ACHILLO_ATTACK_DAMAGE, 9.0D);
+    }
+
+    public static double achilloArmor() {
+        return getD(ACHILLO_ARMOR, 4.0D);
+    }
+
+    // ---- [titanis]
+    public static boolean titanisAttackPlayers() {
+        return get(TITANIS_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean titanisAttackVillagers() {
+        return get(TITANIS_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean titanisNaturalBreeding() {
+        return get(TITANIS_NATURAL_BREEDING, true);
+    }
+
+    public static boolean titanisHatchetStrikes() {
+        return get(TITANIS_HATCHET_STRIKES, true);
+    }
+
+    public static boolean titanisGrabAndSlam() {
+        return get(TITANIS_GRAB_AND_SLAM, true);
+    }
+
+    public static boolean titanisTalonKick() {
+        return get(TITANIS_TALON_KICK, true);
+    }
+
+    public static boolean titanisGrassAmbush() {
+        return get(TITANIS_GRASS_AMBUSH, true);
+    }
+
+    public static boolean titanisPairHunting() {
+        return get(TITANIS_PAIR_HUNTING, true);
+    }
+
+    public static boolean titanisDisplay() {
+        return get(TITANIS_DISPLAY, true);
+    }
+
+    public static boolean titanisKillThief() {
+        return get(TITANIS_KILL_THIEF, true);
+    }
+
+    public static boolean titanisDustBath() {
+        return get(TITANIS_DUST_BATH, true);
+    }
+
+    public static double titanisMaxHealth() {
+        return getD(TITANIS_MAX_HEALTH, 40.0D);
+    }
+
+    public static double titanisAttackDamage() {
+        return getD(TITANIS_ATTACK_DAMAGE, 8.0D);
+    }
+
+    public static double titanisArmor() {
+        return getD(TITANIS_ARMOR, 1.0D);
+    }
+
+    // ---- Hyaenodon
+
+    public static boolean hyaenoAttackPlayers() {
+        return get(HYAENO_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean hyaenoAttackVillagers() {
+        return get(HYAENO_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean hyaenoNaturalBreeding() {
+        return get(HYAENO_NATURAL_BREEDING, true);
+    }
+
+    public static int hyaenoPackSizeForPlayers() {
+        try {
+            return HYAENO_PACK_FOR_PLAYERS.get();
+        } catch (IllegalStateException e) {
+            return 2;
+        }
+    }
+
+    public static boolean hyaenoPackHunting() {
+        return get(HYAENO_PACK_HUNTING, true);
+    }
+
+    public static boolean hyaenoLunge() {
+        return get(HYAENO_LUNGE, true);
+    }
+
+    public static boolean hyaenoBoneCrusher() {
+        return get(HYAENO_BONE_CRUSHER, true);
+    }
+
+    public static boolean hyaenoScavenging() {
+        return get(HYAENO_SCAVENGING, true);
+    }
+
+    public static boolean hyaenoMobbing() {
+        return get(HYAENO_MOBBING, true);
+    }
+
+    public static boolean hyaenoPeckingOrder() {
+        return get(HYAENO_PECKING_ORDER, true);
+    }
+
+    public static boolean hyaenoWhoops() {
+        return get(HYAENO_WHOOPS, true);
+    }
+
+    public static double hyaenoMaxHealth() {
+        return getD(HYAENO_MAX_HEALTH, 45.0D);
+    }
+
+    public static double hyaenoAttackDamage() {
+        return getD(HYAENO_ATTACK_DAMAGE, 7.0D);
+    }
+
+    public static double hyaenoArmor() {
+        return getD(HYAENO_ARMOR, 2.0D);
     }
 
     private static boolean get(ModConfigSpec.BooleanValue value, boolean fallback) {

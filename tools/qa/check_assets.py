@@ -20,7 +20,7 @@ it checks what the game will actually load, whatever generator produced it. Pyth
    cubes, texture size), with every texture of its layer folder that the Java requests:
    - size: the PNG must be (texW * k) x (texH * k) for one integer k (the model's declared texture size);
    - UV: every face rectangle of every cube must lie inside the texture;
-   - holes: in a skin (not *_glow / *_flush / *_display / scars), every texel of every face must be opaque
+   - holes: in a skin (not *_glow / *_flush / *_display / *_musth / *_wet / scars), every texel of every face must be opaque
      (alpha >= 26, the cutout threshold) - a transparent texel there is a hole in the animal;
    - stale layout: opaque texels of a skin or overlay OUTSIDE every face rectangle mean the PNG was painted for
      another UV layout (the model was re-emitted without rebuilding the textures, or the other way round);
@@ -28,7 +28,7 @@ it checks what the game will actually load, whatever generator produced it. Pyth
    - glow: *_glow.png must only light parts the model's glow pass draws (its unlit(...) list, written by
      part_lists.py) - glow on other parts never shows, a listed part without glow is drawn for nothing (stale list);
      lit texels are reported per part, and big lit areas on non-eye cubes are flagged (glow lighting the wrong area);
-   - overlays (*_flush, *_display, scars) must not be empty.
+   - overlays (*_flush, *_display, *_wet, scars) must not be empty.
 3. FLOATING GEOMETRY at the rest pose (the PartPose offsets/rotations of createBodyLayer, composed down the part
    tree exactly like ModelPart: translate, then rotate Z*Y*X): every cube is an oriented box; two cubes touch when
    their boxes, grown by --tol (default 0.3 model px), overlap (separating-axis test). The largest connected set is
@@ -494,7 +494,7 @@ def texel_box(u0, v0, fw, fh, k):
 
 def is_overlay(fn):
     b = os.path.basename(fn)[:-4]
-    return b.endswith(('_glow', '_flush', '_display')) or b in ('scars', 'camouflage')
+    return b.endswith(('_glow', '_flush', '_display', '_musth', '_wet')) or b in ('scars', 'camouflage')   # (_wet: the Arsinoitherium's wet hide)
 
 
 def check_textures(md, req):

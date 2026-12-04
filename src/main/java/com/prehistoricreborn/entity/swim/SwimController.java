@@ -64,9 +64,11 @@ public final class SwimController {
         return p != null && IndominusConfig.swimRealSwimming() ? p : null;
     }
 
-    /** Lying in wait on the bottom (the Spinosaurus' and the Ceratosaurus' ambushes own the body meanwhile). */
+    /** Lying in wait on the bottom (the Spinosaurus' and the Ceratosaurus' ambushes own the body meanwhile; the
+     *  Deinosuchus dragging its prey under). */
     public static boolean paused(IndominusRex rex) {
-        return rex instanceof Spinosaurus s && s.isLurking() || rex instanceof Ceratosaurus c && c.isLurking();
+        return rex instanceof Spinosaurus s && s.isLurking() || rex instanceof Ceratosaurus c && c.isLurking()
+                || rex instanceof com.prehistoricreborn.entity.Deinosuchus d && d.controlsOwnDepth();   // (dragging its prey under)
     }
 
     /** Floating on its own (and not vanilla's): a live real swimmer in the water, not lying in wait. */

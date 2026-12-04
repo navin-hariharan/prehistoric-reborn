@@ -361,10 +361,7 @@ def sprites():
                 c.px(ox + i, 50 + j, mix(fill_top, fill_bottom, j / (h - 1)))
         c.bevel(ox, 50, w, h, rim, rim)
         c.bevel(ox + 1, 51, w - 2, h - 2, mix(fill_top, rgb('#ffffff'), 0.3), mix(fill_bottom, rgb('#000000'), 0.35))
-        arrows = ["....#.....", "...##.....", "..#######.", "...##.....", "....#.....",
-                  ".....#....", ".....##...", ".#######..", ".....##...", ".....#...."]
         # two arrows: right-pointing above, left-pointing below
-        top = ["...#...", "#######", "...#..."]
         for j, row in enumerate(["....#..", "#######", "....#.."]):
             for i, ch in enumerate(row):
                 if ch == '#': c.px(ox + 4 + i, 50 + 3 + j, AMBER_TOP)

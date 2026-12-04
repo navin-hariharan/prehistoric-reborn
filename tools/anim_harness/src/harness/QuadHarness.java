@@ -43,6 +43,8 @@ public final class QuadHarness {
     };
     /** A plant-eater: run the feeding layer's meals (FeedTest) - off for the meat-eaters on the rig. */
     static boolean feeds = true;
+    /** The fore feet may leave the ground for the high plants (FeedTest's standsUp: the Megatherium rears up to browse). */
+    static boolean standsUp = false;
     /** Called every tick of a meal with the plant's height (model units): a sauropod's harness sets the neck's reach. */
     static java.util.function.BiConsumer<IndominusRex, Float> feedPrep = (r, up) -> {
     };
@@ -105,7 +107,7 @@ public final class QuadHarness {
             phase = "feeding";
             FeedTest.prep = feedPrep;
             fed = FeedTest.run(posesFile, model, rex, QuadHarness::tick, QuadHarness::snap, () -> FeedTest.animatorOf(model),
-                    FeedTest.QUAD_FEET, false, factory);
+                    FeedTest.QUAD_FEET, standsUp, factory);
         }
         extra.run();
         phase = "death";

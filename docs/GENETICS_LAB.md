@@ -48,7 +48,7 @@ Permission level 2 (server operators, or single player with cheats on):
 
 ## Formulas
 
-All 52 animals, in three tiers: **stage 1** (26) needs only Minecraft animals; **stage 2** (18) adds
+All 92 animals, in three tiers: **stage 1** (39) needs only Minecraft animals; **stage 2** (45) adds
 the DNA of an animal you have hatched (so hatch that one first); the eight **hybrids**
 (the film and game monsters) mix lab animals' DNA - the T. rex's, the Oviraptor's, the Indominus rex's - with Minecraft
 animals', or two lab animals' (the Spinoraptor and the Ankylodocus).
@@ -63,9 +63,12 @@ animals', or two lab animals' (the Spinoraptor and the Ankylodocus).
 | 1 | Allosaurus | Chicken + Wolf + Hoglin |
 | 1 | Ceratosaurus | Chicken + Fox + Hoglin |
 | 1 | Herrerasaurus | Chicken + Fox + Cat |
+| 1 | Proceratosaurus | Chicken + Fox + Parrot |
+| 1 | Guanlong | Chicken + Parrot + Wolf |
 | 1 | Compsognathus | Chicken + Rabbit + Silverfish |
 | 1 | Hypsilophodon | Chicken + Rabbit + Goat |
 | 1 | Microraptor | Chicken + Parrot + Bat |
+| 1 | Megatherium | Panda + Polar Bear + Armadillo |
 | 1 | Pteranodon | Parrot + Phantom + Salmon |
 | 1 | Dimorphodon | Parrot + Bat + Cod |
 | 1 | Triceratops | Chicken + Cow + Goat |
@@ -80,25 +83,62 @@ animals', or two lab animals' (the Spinoraptor and the Ankylodocus).
 | 1 | Mosasaurus | Dolphin + Guardian + Turtle |
 | 1 | Dunkleosteus | Cod + Guardian + Pufferfish |
 | 1 | Smilodon | Ocelot + Wolf + Polar Bear |
+| 1 | Hyaenodon | Wolf + Fox + Hoglin |
+| 1 | Titanis | Chicken + Wolf + Ravager |
+| 1 | Woolly Mammoth | Sniffer + Polar Bear + Llama |
+| 1 | Elasmotherium | Goat + Horse + Polar Bear |
+| 1 | Paraceratherium | Horse + Camel + Llama |
 | 1 | Dimetrodon | Frog + Armadillo + Hoglin |
+| 1 | Deinosuchus | Turtle + Hoglin + Cod |
+| 1 | Beelzebufo | Frog + Slime + Turtle |
+| 1 | Leptictidium | Rabbit + Fox + Armadillo |
+| 1 | Dodo | Chicken + Parrot + Pig |
+| 1 | Kairuku | Chicken + Dolphin + Salmon |
 | 2 · + a hatched animal | Tyrannosaurus rex | Dilophosaurus + Ravager + Chicken |
 | 2 | Vastatosaurus rex | T. rex + Ravager + Hoglin |
 | 2 | Giganotosaurus | T. rex + Ravager + Polar Bear |
+| 2 | Carcharodontosaurus | Allosaurus + Ravager + Wolf |
 | 2 | Spinosaurus | Baryonyx + Ravager + Axolotl |
+| 2 | Metriacanthosaurus | Allosaurus + Fox + Goat |
 | 2 | Styracosaurus | Triceratops + Goat + Armadillo |
 | 2 | Sinoceratops | Triceratops + Mooshroom + Goat |
 | 2 | Diplodocus | Brachiosaurus + Llama + Sniffer |
 | 2 | Therizinosaurus | Gallimimus + Panda + Polar Bear |
+| 2 | Ornithomimus | Gallimimus + Parrot + Fox |
 | 2 | Apatosaurus | Brachiosaurus + Cow + Sniffer |
 | 2 | Camarasaurus | Brachiosaurus + Camel + Goat |
 | 2 | Corythosaurus | Parasaurolophus + Parrot + Sheep |
 | 2 | Edmontosaurus | Parasaurolophus + Cow + Turtle |
 | 2 | Lambeosaurus | Parasaurolophus + Goat + Llama |
+| 2 | Maiasaura | Parasaurolophus + Chicken + Turtle |
+| 2 | Chasmosaurus | Triceratops + Sheep + Parrot |
+| 2 | Deinotherium | Mammoth + Panda + Mooshroom |
+| 2 | Arsinoitherium | Elasmotherium + Goat + Turtle |
+| 2 | Postosuchus | Deinosuchus + Wolf + Horse |
 | 2 | Suchomimus | Baryonyx + Cod + Frog |
+| 2 | Coelurus | Compsognathus + Rabbit + Fox |
+| 2 | Segisaurus | Dilophosaurus + Rabbit + Camel |
+| 2 | Chilesaurus | Gallimimus + Fox + Goat |
+| 2 | Troodon | Velociraptor + Fox + Cave Spider |
+| 2 | Othnielia | Hypsilophodon + Rabbit + Parrot |
+| 2 | Alvarezsaurus | Compsognathus + Armadillo + Silverfish |
+| 2 | Leaellynasaura | Hypsilophodon + Fox + Polar Bear |
+| 2 | Moganopterus | Pteranodon + Salmon + Axolotl |
+| 2 | Tropeognathus | Pteranodon + Dolphin + Phantom |
+| 2 | Ludodactylus | Pteranodon + Axolotl + Cod |
+| 2 | Mussaurus | Brachiosaurus + Rabbit + Turtle |
+| 2 | Vectipelta | Ankylosaurus + Pufferfish + Rabbit |
 | 2 | Mamenchisaurus | Diplodocus + Llama + Camel |
 | 2 | Nigersaurus | Diplodocus + Sheep + Rabbit |
 | 2 | Dreadnoughtus | Brachiosaurus + Ravager + Camel |
+| 2 | Patagotitan | Dreadnoughtus + Sniffer + Panda |
+| 2 | Rugops | Carnotaurus + Fox + Armadillo |
+| 2 | Majungasaurus | Carnotaurus + Goat + Hoglin |
 | 2 | Quetzalcoatlus | Pteranodon + Phantom + Camel |
+| 2 | Zhenyuanopterus | Pteranodon + Salmon + Frog |
+| 2 | Cearadactylus | Dimorphodon + Salmon + Parrot |
+| 2 | Achillobator | Velociraptor + Polar Bear + Parrot |
+| 2 | Livyatan | Mosasaurus + Dolphin + Squid |
 | Hybrid · the film monsters | Indominus rex | T. rex + Oviraptor + Squid + Frog |
 | Hybrid | Indoraptor | Indominus rex + Dilophosaurus + Wolf |
 | Hybrid | Scorpios rex | T. rex + Spider + Cave Spider |
@@ -128,8 +168,10 @@ Every animal carries genes (`genetics/DinosaurGenes.java`):
 - **Genetic code and DNA quality** go with the DNA from the blood sample to the hatchling (a sample of one of your
   dinosaurs carries its code). The DNA items' tooltips show species, quality, code and sex.
 - **Wild:** every hatchling is wild, lab-grown or not, and nobody owns it: a hunter hunts like any other, its maker
-  included. To own one, tame it: the six small pets (Oviraptor, Compsognathus, Microraptor, Protoceratops,
-  Hypsilophodon, Microceratus) by hand-feeding their favourite food, the Pteranodon by hatching it yourself or with
+  included. To own one, tame it: the twelve small pets (Oviraptor, Compsognathus, Segisaurus, Microraptor, Troodon,
+  Protoceratops, Microceratus, Hypsilophodon, Othnielia, Leaellynasaura, Dodo and Leptictidium) by hand-feeding their
+  favourite food, the ground mounts (Woolly Mammoth, Elasmotherium, Paraceratherium) by hand-feeding
+  (see each one's section in the README), the Pteranodon by hatching it yourself or with
   fish. A Velociraptor imprints on the player beside it when it hatches (partly tame), and the plant-eaters' calves
   imprint on whoever hatches or first feeds them (they follow you, but nobody owns them).
 
@@ -140,12 +182,14 @@ speed limit.
 
 | Kind | Species | How it works |
 |---|---|---|
-| Male and female | every other species (43) | A breeding pair must be one male and one female. |
+| Male and female | every other species (86) | A breeding pair must be one male and one female. |
 | Sex-changing | Dilophosaurus, Velociraptor, Indominus rex, Indoraptor | Male and female too, but (the frog DNA of Jurassic Park) a group with no animal of the other sex can see one of them change sex: checked once a Minecraft day, 1 in 3. Jade shows "can change sex". |
 | Sex unconfirmed | Scorpios rex, Distortus rex | No sexes and no pairs. An adult lays an egg alone: never within 5 Minecraft days of the last one, then 1 in 7 each day (about every 12 days), and not while 4 or more of its kind live within 64 blocks. The hatchling clones its genes (with mutation). The Scorpios also lays when well fed. |
 
-The Mosasaurus gives birth to live young in the water and the Smilodon (a mammal) is grown in an embryo pod instead of
-an egg; the lab still makes an egg (or pod) for both.
+The Mosasaurus and the Livyatan (a whale) give birth to live young in the water. The ten mammals - the Smilodon,
+Hyaenodon, Woolly Mammoth, Elasmotherium, Paraceratherium, Arsinoitherium, Deinotherium, Megatherium, Leptictidium and
+Livyatan - are grown in an embryo pod instead of an egg (the Livyatan's is an aquatic one that can lie under water);
+the lab makes an egg or a pod for every species.
 
 In the Incubator each egg has a temperature slider (drag it): above 50 degrees hatches a male, otherwise a
 female. Eggs of the asexual species hatch with no sex.

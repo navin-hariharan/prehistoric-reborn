@@ -308,7 +308,7 @@ public class Smilodon extends IndominusRex {
         float mine = this.getBbWidth() * this.getBbHeight();
         float theirs = e.getBbWidth() * e.getBbHeight();
         boolean weak = e.getHealth() < e.getMaxHealth() * 0.4F || e.hasEffect(ModEffects.LACERATION);
-        int pride = IndominusConfig.smiloPrideHunting() ? this.prideNearby(24.0D) : 0;
+        int pride = IndominusConfig.smiloPrideHunting() ? this.prideNearbyCached() : 0;
         if (e instanceof HerbivoreDinosaur h) {
             if (h.isBaby()) return theirs <= mine * MAX_PRIDE_PREY;
             if (theirs <= mine * MAX_LONE_PREY && (h.smallSpecies() || weak)) return true;
@@ -326,6 +326,17 @@ public class Smilodon extends IndominusRex {
     public int prideNearby(double range) {
         return this.level().getEntitiesOfClass(Smilodon.class, this.getBoundingBox().inflate(range),
                 s -> s != this && s.isAlive() && !s.isBaby() && this.isAlly(s) && !s.isRetreating()).size();
+    }
+
+    private int prideCache, prideCacheTick = Integer.MIN_VALUE;
+
+    /** prideNearby(24) looked up at most once a second (isPrey asks it for every candidate the target scan weighs). */
+    private int prideNearbyCached() {
+        if (this.tickCount - this.prideCacheTick >= 20 || this.tickCount < this.prideCacheTick) {
+            this.prideCacheTick = this.tickCount;
+            this.prideCache = this.prideNearby(24.0D);
+        }
+        return this.prideCache;
     }
 
     /** Its pride (every pridemate in range, cubs included): Jade. */

@@ -4,7 +4,6 @@ import com.prehistoricreborn.client.model.PteranodonModel;
 import com.prehistoricreborn.entity.IndominusAction;
 import com.prehistoricreborn.entity.IndominusRex;
 import com.prehistoricreborn.entity.IndominusState;
-import com.prehistoricreborn.entity.anim.IndominusAnimState;
 import net.minecraft.client.model.geom.ModelPart;
 
 import com.prehistoricreborn.entity.flight.SnatchPhase;

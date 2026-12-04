@@ -220,6 +220,12 @@ public class Spinosaurus extends IndominusRex {
         return this.provokedBy(e) && strongEnough;
     }
 
+    /** A fish-eater: raw fish lying about - or held out to it - is food too (and what its hatchlings can eat). */
+    @Override
+    public boolean isFood(net.minecraft.world.item.ItemStack stack) {
+        return Pteranodon.isFish(stack) || super.isFood(stack);
+    }
+
     /** Fish and squid are food too (when it is hungry); everything else as for the other big predators. */
     @Override
     public boolean isPrey(LivingEntity entity) {

@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.ModelPart;
  * The FEEDING layer ({@link FeedingAnimator}) for the two-legged plant-eaters, whose models are generated from the shared
  * biped template (IndominusRexModel.java.tpl, which is left alone): applied by their renderers' Posed models after the
  * template's own setupAnim (GallimimusRenderer, HypsilophodonRenderer, MicroceratusRenderer, PachycephalosaurusRenderer,
- * TherizinosaurusRenderer) and by the anim harness (the template's FEED head-dip is taken out while it aims - the values
+ * TherizinosaurusRenderer, ChilesaurusRenderer) and by the anim harness (the template's FEED head-dip is taken out while it aims - the values
  * mirror IndominusRexModel.java.tpl's FEED state). The head goes to the plant - the trunk bowing forward at the hips to
  * crop the ground, straightening up to reach a branch -, the jaws bite, tug, chew, the throat swallows; the
  * Therizinosaurus reaches up with its long arms and drags the branch down to its beak.
@@ -30,6 +30,8 @@ public final class BipedFeedPoser {
     public static final Spec PACHYCEPHALOSAURUS = new Spec(2.0F, -18.25F, 5.25F, -18.25F, true, 0.0F);
     /** The long-armed browser: it hooks the branches with its claws and pulls them down. */
     public static final Spec THERIZINOSAURUS = new Spec(-0.75F, -17.25F, 2.25F, -17.25F, false, 1.0F);
+    /** Leaf-shaped teeth behind a short beak: it crops, then chews. */
+    public static final Spec CHILESAURUS = new Spec(-0.75F, -13.75F, 2.0F, -13.75F, true, 0.0F);
     public static final Spec MICROCERATUS = new Spec(1.25F, -23.75F, 4.5F, -23.75F, true, 0.0F);
 
     private final FeedingAnimator animator;

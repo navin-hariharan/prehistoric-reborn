@@ -89,13 +89,13 @@ public final class PursuitPlanner {
     /** How a species runs its prey down. */
     public enum Style {
         /** Raptors, Dilophosaurus, Compsognathus, Allosaurus, Indoraptor: keep pace for a long time, lead the quarry. */
-        PURSUIT(30.0D, 0.6F, 0, true),
+        PURSUIT(30.0D, 0.6F, 0),
         /** Carnotaurus: built for speed - long straight bursts, tires quickly, commits to its line. */
-        SPRINTER(40.0D, 1.4F, 0, false),
+        SPRINTER(40.0D, 1.4F, 0),
         /** Smilodon, Herrerasaurus, the spinosaurs: a short explosive rush; if it doesn't connect it breaks off. */
-        AMBUSHER(24.0D, 1.6F, 220, true),
+        AMBUSHER(24.0D, 1.6F, 220),
         /** The big theropods: heavy and slow to turn - they cut across to where the quarry will be. */
-        BRUTE(45.0D, 1.0F, 0, false);
+        BRUTE(45.0D, 1.0F, 0);
 
         /** Longest lead (ticks) it predicts the quarry's line for. */
         public final double maxLead;
@@ -103,14 +103,11 @@ public final class PursuitPlanner {
         public final float staminaUse;
         /** Ticks of losing ground before it breaks off the chase (0: never on that account). */
         public final int giveUpLosing;
-        /** Agile enough to lunge / hop the last gap. */
-        public final boolean agile;
 
-        Style(double maxLead, float staminaUse, int giveUpLosing, boolean agile) {
+        Style(double maxLead, float staminaUse, int giveUpLosing) {
             this.maxLead = maxLead;
             this.staminaUse = staminaUse;
             this.giveUpLosing = giveUpLosing;
-            this.agile = agile;
         }
     }
 
@@ -277,7 +274,6 @@ public final class PursuitPlanner {
         private double cz;
         private double lastAng;
         private double swept;
-        private int sightings;
         private int sign;
         private int hold;
         private int tricks;
@@ -294,7 +290,6 @@ public final class PursuitPlanner {
                 this.cz = oz;
                 this.lastAng = Math.atan2(pz - oz, px - ox);
                 this.swept = 0.0D;
-                this.sightings = 0;
                 return;
             }
             if (Math.hypot(px - this.cx, pz - this.cz) > 3.0D) {
@@ -307,7 +302,6 @@ public final class PursuitPlanner {
             while (step < -Math.PI) step += Math.PI * 2.0D;
             this.lastAng = a;
             this.swept = this.swept * 0.98D + step;
-            this.sightings++;
             if (Math.abs(this.swept) > Math.toRadians(150.0D)) {
                 int s = this.swept > 0.0D ? 1 : -1;
                 if (this.hold <= 0 || s != this.sign) this.tricks++;

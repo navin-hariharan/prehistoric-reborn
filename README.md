@@ -4,18 +4,18 @@
 
 # Prehistoric Reborn
 
-**Fifty-two prehistoric animals - nine film- and game-inspired lab hybrids, 36 dinosaurs, three flying reptiles, two giants of the sea, a sail-backed synapsid and a sabre-toothed cat - with real senses, smart AI and a full procedural animation system, for Minecraft 1.21.1 on NeoForge.**
+**Ninety-two prehistoric animals - nine film- and game-inspired lab hybrids, 56 dinosaurs, three prehistoric birds, eight flying reptiles, three giants of the sea, nine mammals, a sail-backed synapsid, two croc-line reptiles and a giant frog - with real senses, smart AI and a full procedural animation system, for Minecraft 1.21.1 on NeoForge.**
 
 <a href="https://github.com/navin-hariharan/prehistoric-reborn/releases/latest"><img src="https://img.shields.io/badge/version-1.0.0-2ea44f?style=for-the-badge" alt="Version"></a>
 <img src="https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=for-the-badge" alt="Minecraft 1.21.1">
 <img src="https://img.shields.io/badge/NeoForge-21.1.1%2B-e04e14?style=for-the-badge" alt="NeoForge 21.1.1+">
 <img src="https://img.shields.io/badge/Java-21-b07219?style=for-the-badge" alt="Java 21">
 <a href="LICENSE.md"><img src="https://img.shields.io/badge/licence-MIT-blue?style=for-the-badge" alt="Licence: MIT"></a>
-<a href="docs/Dinosaurs-list.md"><img src="https://img.shields.io/badge/animals-52%20of%20125-f0a500?style=for-the-badge" alt="52 of 125 planned animals"></a>
+<a href="docs/Dinosaurs-list.md"><img src="https://img.shields.io/badge/animals-92%20of%20125-f0a500?style=for-the-badge" alt="92 of 125 planned animals"></a>
 
-<img src="docs/images/lineup.png" alt="All 52 animals side by side at their true in-game sizes" width="100%">
+<img src="docs/images/lineup.png" alt="All 92 animals side by side at their true in-game sizes" width="100%">
 
-<sub>All 52 animals at their true in-game sizes, from the Microraptor to the Dreadnoughtus</sub>
+<sub>All 92 animals at their true in-game sizes, from the Microraptor to the Dreadnoughtus</sub>
 
 **[⬇️ Download](https://github.com/navin-hariharan/prehistoric-reborn/releases/latest)** · **[📜 Changelog](CHANGELOG.md)** · **[🗺️ Roadmap](docs/Dinosaurs-list.md)** · **[🖼️ Pictures](docs/README.md)** · **[🧬 Genetics lab](docs/GENETICS_LAB.md)** · **[🐞 Report a bug](https://github.com/navin-hariharan/prehistoric-reborn/issues)** · **[🛒 CurseForge & Modrinth page](docs/marketplaces.md)**
 
@@ -34,26 +34,31 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 | Group | | The animals |
 |:--|:--:|:--|
 | 🧬 Lab-made hybrids | 9 | [Indominus rex](#indominus-rex), [Scorpios rex](#scorpios-rex-e750), [Distortus rex](#distortus-rex-d-rex), [Vastatosaurus rex](#vastatosaurus-rex-v-rex), [Indoraptor](#indoraptor), [Mutadon](#mutadon), [Spinoraptor](#spinoraptor), [Ankylodocus](#ankylodocus) and [Raphus rex](#raphus-rex-dodorex) - the killers kill everything they see; the Ankylodocus is a plant-eater that only defends itself |
-| 🥩 Carnivores | 14 | [Tyrannosaurus rex](#tyrannosaurus-rex), [Giganotosaurus](#giganotosaurus), [Spinosaurus](#spinosaurus), [Baryonyx](#baryonyx), [Suchomimus](#suchomimus), [Allosaurus](#allosaurus), [Carnotaurus](#carnotaurus), [Ceratosaurus](#ceratosaurus), [Herrerasaurus](#herrerasaurus), [Dilophosaurus](#dilophosaurus), [Velociraptor](#velociraptor), [Compsognathus](#compsognathus), [Microraptor](#microraptor) and [Smilodon](#smilodon) (a mammal) |
-| 🍖 Omnivores | 2 | [Oviraptor](#oviraptor) and [Gallimimus](#gallimimus) |
-| 🌿 Herbivores | 21 | [Triceratops](#triceratops), [Styracosaurus](#styracosaurus), [Sinoceratops](#sinoceratops), [Protoceratops](#protoceratops), [Microceratus](#microceratus), [Stegosaurus](#stegosaurus), [Ankylosaurus](#ankylosaurus), [Pachycephalosaurus](#pachycephalosaurus), [Hypsilophodon](#hypsilophodon), [Therizinosaurus](#therizinosaurus), [Parasaurolophus](#parasaurolophus), [Corythosaurus](#corythosaurus), [Edmontosaurus](#edmontosaurus), [Lambeosaurus](#lambeosaurus), [Brachiosaurus](#brachiosaurus), [Diplodocus](#diplodocus), [Apatosaurus](#apatosaurus), [Mamenchisaurus](#mamenchisaurus), [Camarasaurus](#camarasaurus), [Nigersaurus](#nigersaurus) and [Dreadnoughtus](#dreadnoughtus) |
-| 🌊 Prehistoric creatures (not dinosaurs) | 6 | [Pteranodon](#pteranodon), [Quetzalcoatlus](#quetzalcoatlus), [Dimorphodon](#dimorphodon), [Mosasaurus](#mosasaurus), [Dunkleosteus](#dunkleosteus) and [Dimetrodon](#dimetrodon) |
+| 🥩 Carnivores | 24 | [Tyrannosaurus rex](#tyrannosaurus-rex), [Giganotosaurus](#giganotosaurus), [Carcharodontosaurus](#carcharodontosaurus), [Spinosaurus](#spinosaurus), [Baryonyx](#baryonyx), [Suchomimus](#suchomimus), [Allosaurus](#allosaurus), [Metriacanthosaurus](#metriacanthosaurus), [Carnotaurus](#carnotaurus), [Ceratosaurus](#ceratosaurus), [Majungasaurus](#majungasaurus), [Rugops](#rugops), [Herrerasaurus](#herrerasaurus), [Dilophosaurus](#dilophosaurus), [Proceratosaurus](#proceratosaurus), [Guanlong](#guanlong), [Coelurus](#coelurus), [Alvarezsaurus](#alvarezsaurus), [Velociraptor](#velociraptor), [Achillobator](#achillobator), [Compsognathus](#compsognathus), [Segisaurus](#segisaurus), [Microraptor](#microraptor) and [Troodon](#troodon) |
+| 🍖 Omnivores | 3 | [Oviraptor](#oviraptor), [Gallimimus](#gallimimus) and [Ornithomimus](#ornithomimus) |
+| 🌿 Herbivores | 29 | [Triceratops](#triceratops), [Styracosaurus](#styracosaurus), [Sinoceratops](#sinoceratops), [Chasmosaurus](#chasmosaurus), [Protoceratops](#protoceratops), [Microceratus](#microceratus), [Stegosaurus](#stegosaurus), [Ankylosaurus](#ankylosaurus), [Vectipelta](#vectipelta), [Pachycephalosaurus](#pachycephalosaurus), [Hypsilophodon](#hypsilophodon), [Othnielia](#othnielia), [Leaellynasaura](#leaellynasaura), [Therizinosaurus](#therizinosaurus), [Chilesaurus](#chilesaurus), [Mussaurus](#mussaurus), [Parasaurolophus](#parasaurolophus), [Corythosaurus](#corythosaurus), [Edmontosaurus](#edmontosaurus), [Lambeosaurus](#lambeosaurus), [Maiasaura](#maiasaura), [Brachiosaurus](#brachiosaurus), [Diplodocus](#diplodocus), [Apatosaurus](#apatosaurus), [Mamenchisaurus](#mamenchisaurus), [Camarasaurus](#camarasaurus), [Nigersaurus](#nigersaurus), [Dreadnoughtus](#dreadnoughtus) and [Patagotitan](#patagotitan) |
+| 🐦 Prehistoric birds | 3 | [Titanis](#titanis) (a terror bird), [Dodo](#dodo) (a pet) and [Kairuku](#kairuku) (a giant penguin) - birds are living dinosaurs; these three are prehistoric ones |
+| 🪽 Flying reptiles (pterosaurs) | 8 | [Pteranodon](#pteranodon) (the flying mount), [Quetzalcoatlus](#quetzalcoatlus), [Dimorphodon](#dimorphodon), [Zhenyuanopterus](#zhenyuanopterus), [Moganopterus](#moganopterus), [Tropeognathus](#tropeognathus), [Ludodactylus](#ludodactylus) and [Cearadactylus](#cearadactylus) - not dinosaurs |
+| 🌊 Sea creatures | 3 | [Mosasaurus](#mosasaurus) (a marine reptile), [Dunkleosteus](#dunkleosteus) (an armoured fish) and [Livyatan](#livyatan) (a whale) - never leave the water |
+| 🦣 Mammals | 9 | [Smilodon](#smilodon) (sabre-toothed cat), [Hyaenodon](#hyaenodon) (a hyaenodont), [Woolly Mammoth](#woolly-mammoth) (a ground mount), [Elasmotherium](#elasmotherium) (a ground mount), [Paraceratherium](#paraceratherium) (a ground mount), [Arsinoitherium](#arsinoitherium), [Deinotherium](#deinotherium), [Megatherium](#megatherium) and [Leptictidium](#leptictidium) (a pet) |
+| 🐊 Other reptiles and an amphibian | 4 | [Dimetrodon](#dimetrodon) (a sail-backed synapsid), [Deinosuchus](#deinosuchus) (a crocodilian), [Postosuchus](#postosuchus) (a croc-line archosaur) and [Beelzebufo](#beelzebufo) (a giant frog, an amphibian) |
 
-- **Pets (6):** [Oviraptor](#oviraptor), [Compsognathus](#compsognathus), [Microraptor](#microraptor), [Protoceratops](#protoceratops), [Hypsilophodon](#hypsilophodon) and [Microceratus](#microceratus) - see [Small pets and companions](#small-pets-and-companions). The **Velociraptor** can be partly tamed by raising it, and herbivore calves imprint on whoever hatches them.
+- **Pets (12):** [Oviraptor](#oviraptor), [Compsognathus](#compsognathus), [Segisaurus](#segisaurus), [Microraptor](#microraptor), [Troodon](#troodon), [Protoceratops](#protoceratops), [Microceratus](#microceratus), [Hypsilophodon](#hypsilophodon), [Othnielia](#othnielia), [Leaellynasaura](#leaellynasaura), [Dodo](#dodo) and [Leptictidium](#leptictidium) - see [Small pets and companions](#small-pets-and-companions). The **Velociraptor** can be partly tamed by raising it, and herbivore calves imprint on whoever hatches them.
 - **The one flying mount:** the [Pteranodon](#pteranodon) - see [The flying mount](#the-flying-mount).
-- **Fliers:** the Pteranodon, Quetzalcoatlus, Dimorphodon and Mutadon fly; the Microraptor glides. **Swimmers:** the Mosasaurus (a marine reptile) and the Dunkleosteus (an armoured fish) never leave the water.
-- **Not dinosaurs (7):** the three pterosaurs, the Mosasaurus, the Dunkleosteus, the Dimetrodon (a synapsid) and the Smilodon (a mammal).
+- **The three ground mounts:** the [Woolly Mammoth](#woolly-mammoth), the [Elasmotherium](#elasmotherium) and the [Paraceratherium](#paraceratherium) - tamed, saddled and ridden on the ground-mount framework (`entity/mount`: `GroundMount`, `RiddenWalk`, `WalkMountProfile`).
+- **Fliers (9):** the eight pterosaurs - Pteranodon, Quetzalcoatlus, Dimorphodon, Zhenyuanopterus, Moganopterus, Tropeognathus, Ludodactylus and Cearadactylus - and the Mutadon fly; the Microraptor glides. **Swimmers:** the Mosasaurus (a marine reptile), the Dunkleosteus (an armoured fish) and the Livyatan (a whale) never leave the water; the Kairuku "flies" under water, and the Deinosuchus and the Beelzebufo live at the water's edge.
+- **Not dinosaurs (24):** the eight pterosaurs, the Mosasaurus (a marine reptile), the Dunkleosteus (a fish), the Livyatan (a whale), the nine mammals (Smilodon, Hyaenodon, Woolly Mammoth, Elasmotherium, Paraceratherium, Arsinoitherium, Deinotherium, Megatherium and Leptictidium), the Dimetrodon (a synapsid), the Deinosuchus (a crocodilian), the Postosuchus (a croc-line archosaur) and the Beelzebufo (an amphibian). (The three birds - Titanis, Dodo and Kairuku - are dinosaurs' living descendants.)
 
 ## Contents
 
 - [The animals](#the-animals) · [In motion](#in-motion) · [Install](#install-players)
 - [Genetics lab](#genetics-lab) · [Paleontologist's Handbook](#paleontologists-handbook) · [Jade and JEI](#jade-and-jei) · [Creative tab](#creative-tab) · [Configuration](#configuration)
 - [Shared systems](#shared-systems): [the shared brain](#the-shared-brain) · [animation](#animation-system) · [small pets](#small-pets-and-companions) · [the flying mount](#the-flying-mount) · [the food chain](#food-chain--vanilla-mobs) · [herbivores and the quadruped rig](#herbivore-brain-and-quadruped-rig) · [hadrosaurs](#hadrosaur-brain-and-rig) · [sauropods](#sauropod-body-and-animation-layer) · [swimmers](#swimmers) · [river fishing](#river-fishing) · [logging](#logging)
-- [Lab-made hybrids](#lab-made-hybrids): [Indominus rex](#indominus-rex) · [Scorpios rex](#scorpios-rex-e750) · [Distortus rex](#distortus-rex-d-rex) · [Vastatosaurus rex](#vastatosaurus-rex-v-rex) · [Indoraptor](#indoraptor) · [Mutadon](#mutadon) · [Spinoraptor](#spinoraptor) · [Ankylodocus](#ankylodocus) · [Raphus rex](#raphus-rex-dodorex)
-- [Carnivores](#carnivores): [Tyrannosaurus rex](#tyrannosaurus-rex) · [Giganotosaurus](#giganotosaurus) · [Spinosaurus](#spinosaurus) · [Baryonyx](#baryonyx) · [Suchomimus](#suchomimus) · [Allosaurus](#allosaurus) · [Carnotaurus](#carnotaurus) · [Ceratosaurus](#ceratosaurus) · [Herrerasaurus](#herrerasaurus) · [Dilophosaurus](#dilophosaurus) · [Velociraptor](#velociraptor) · [Compsognathus](#compsognathus) · [Microraptor](#microraptor) · [Smilodon](#smilodon)
-- [Omnivores](#omnivores): [Oviraptor](#oviraptor) · [Gallimimus](#gallimimus)
-- [Herbivores](#herbivores): [Triceratops](#triceratops) · [Styracosaurus](#styracosaurus) · [Sinoceratops](#sinoceratops) · [Protoceratops](#protoceratops) · [Microceratus](#microceratus) · [Stegosaurus](#stegosaurus) · [Ankylosaurus](#ankylosaurus) · [Pachycephalosaurus](#pachycephalosaurus) · [Hypsilophodon](#hypsilophodon) · [Therizinosaurus](#therizinosaurus) · [Parasaurolophus](#parasaurolophus) · [Corythosaurus](#corythosaurus) · [Edmontosaurus](#edmontosaurus) · [Lambeosaurus](#lambeosaurus) · [Brachiosaurus](#brachiosaurus) · [Diplodocus](#diplodocus) · [Apatosaurus](#apatosaurus) · [Mamenchisaurus](#mamenchisaurus) · [Camarasaurus](#camarasaurus) · [Nigersaurus](#nigersaurus) · [Dreadnoughtus](#dreadnoughtus)
-- [Prehistoric creatures (not dinosaurs)](#prehistoric-creatures-not-dinosaurs): [Pteranodon](#pteranodon) · [Quetzalcoatlus](#quetzalcoatlus) · [Dimorphodon](#dimorphodon) · [Mosasaurus](#mosasaurus) · [Dunkleosteus](#dunkleosteus) · [Dimetrodon](#dimetrodon)
+- [Lab-made hybrids](#lab-made-hybrids): [Indominus rex](#indominus-rex) · [Scorpios rex (E750)](#scorpios-rex-e750) · [Distortus rex (D-Rex)](#distortus-rex-d-rex) · [Vastatosaurus rex (V-Rex)](#vastatosaurus-rex-v-rex) · [Indoraptor](#indoraptor) · [Mutadon](#mutadon) · [Spinoraptor](#spinoraptor) · [Ankylodocus](#ankylodocus) · [Raphus rex (DodoRex)](#raphus-rex-dodorex)
+- [Carnivores](#carnivores): [Tyrannosaurus rex](#tyrannosaurus-rex) · [Giganotosaurus](#giganotosaurus) · [Carcharodontosaurus](#carcharodontosaurus) · [Spinosaurus](#spinosaurus) · [Baryonyx](#baryonyx) · [Suchomimus](#suchomimus) · [Allosaurus](#allosaurus) · [Metriacanthosaurus](#metriacanthosaurus) · [Carnotaurus](#carnotaurus) · [Ceratosaurus](#ceratosaurus) · [Herrerasaurus](#herrerasaurus) · [Proceratosaurus](#proceratosaurus) · [Rugops](#rugops) · [Coelurus](#coelurus) · [Guanlong](#guanlong) · [Majungasaurus](#majungasaurus) · [Alvarezsaurus](#alvarezsaurus) · [Dilophosaurus](#dilophosaurus) · [Velociraptor](#velociraptor) · [Achillobator](#achillobator) · [Compsognathus](#compsognathus) · [Segisaurus](#segisaurus) · [Microraptor](#microraptor) · [Troodon](#troodon) · [Smilodon](#smilodon) · [Hyaenodon](#hyaenodon) · [Titanis](#titanis) · [Postosuchus](#postosuchus)
+- [Omnivores](#omnivores): [Oviraptor](#oviraptor) · [Gallimimus](#gallimimus) · [Ornithomimus](#ornithomimus)
+- [Herbivores](#herbivores): [Triceratops](#triceratops) · [Styracosaurus](#styracosaurus) · [Sinoceratops](#sinoceratops) · [Chasmosaurus](#chasmosaurus) · [Elasmotherium](#elasmotherium) · [Arsinoitherium](#arsinoitherium) · [Megatherium](#megatherium) · [Protoceratops](#protoceratops) · [Microceratus](#microceratus) · [Stegosaurus](#stegosaurus) · [Ankylosaurus](#ankylosaurus) · [Vectipelta](#vectipelta) · [Pachycephalosaurus](#pachycephalosaurus) · [Hypsilophodon](#hypsilophodon) · [Othnielia](#othnielia) · [Dodo](#dodo) · [Leaellynasaura](#leaellynasaura) · [Therizinosaurus](#therizinosaurus) · [Chilesaurus](#chilesaurus) · [Mussaurus](#mussaurus) · [Parasaurolophus](#parasaurolophus) · [Corythosaurus](#corythosaurus) · [Edmontosaurus](#edmontosaurus) · [Lambeosaurus](#lambeosaurus) · [Maiasaura](#maiasaura) · [Brachiosaurus](#brachiosaurus) · [Diplodocus](#diplodocus) · [Apatosaurus](#apatosaurus) · [Mamenchisaurus](#mamenchisaurus) · [Camarasaurus](#camarasaurus) · [Nigersaurus](#nigersaurus) · [Dreadnoughtus](#dreadnoughtus) · [Patagotitan](#patagotitan) · [Deinotherium](#deinotherium)
+- [Prehistoric creatures (not dinosaurs)](#prehistoric-creatures-not-dinosaurs): [Pteranodon](#pteranodon) · [Quetzalcoatlus](#quetzalcoatlus) · [Dimorphodon](#dimorphodon) · [Zhenyuanopterus](#zhenyuanopterus) · [Moganopterus](#moganopterus) · [Tropeognathus](#tropeognathus) · [Ludodactylus](#ludodactylus) · [Cearadactylus](#cearadactylus) · [Mosasaurus](#mosasaurus) · [Dunkleosteus](#dunkleosteus) · [Livyatan](#livyatan) · [Dimetrodon](#dimetrodon) · [Deinosuchus](#deinosuchus) · [Woolly Mammoth](#woolly-mammoth) · [Paraceratherium](#paraceratherium) · [Beelzebufo](#beelzebufo) · [Leptictidium](#leptictidium) · [Kairuku](#kairuku)
 - [Releases and changelog](#releases-and-changelog-maintainers) · [Build](#build-developers) · [Tools](#tools-tools) · [Repository files](#repository-files) · [Credits and licences](#credits-and-licences)
 
 ## The animals
@@ -115,11 +120,11 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 <p><b><a href="#raphus-rex-dodorex">Raphus rex (DodoRex)</a></b></p>
 <p><sub>dodo beak that crushes shields · hooks and flings · feather display · lured by fruit</sub></p>
 </td>
-<td align="center" valign="top" width="50%"></td>
+<td width="50%"></td>
 </tr>
 </table>
 
-### Carnivores (14)
+### Carnivores (24)
 
 <table>
 <tr>
@@ -136,26 +141,38 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><a href="#carcharodontosaurus"><img src="docs/images/carcharodontosaurus/card.png" alt="Carcharodontosaurus" width="100%"></a></p>
+<p><b><a href="#carcharodontosaurus">Carcharodontosaurus</a></b></p>
+<p><sub>shark-toothed bite that bleeds and won't close · Bloodrage and killing frenzy · war cry · tail sweep · follows the blood trail · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><a href="#spinosaurus"><img src="docs/images/spinosaurus/card.png" alt="Spinosaurus" width="100%"></a></p>
 <p><b><a href="#spinosaurus">Spinosaurus</a></b></p>
 <p><sub>the great sail · lies in wait under the water · bursts out at the bank · catches fish · hunts down every T. rex · 4 colours</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#baryonyx"><img src="docs/images/baryonyx/card.png" alt="Baryonyx" width="100%"></a></p>
 <p><b><a href="#baryonyx">Baryonyx</a></b></p>
 <p><sub>hooks fish out of rivers · swims after you · fire doesn't stop it · siblings avenge each other · 4 colours</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#suchomimus"><img src="docs/images/suchomimus/card.png" alt="Suchomimus" width="100%"></a></p>
 <p><b><a href="#suchomimus">Suchomimus</a></b></p>
 <p><sub>the crocodile mimic · stands in the shallows like a heron · snaps fish out of the river · drags you into the water · gives way to the Spinosaurus · 4 colours</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#allosaurus"><img src="docs/images/allosaurus/card.png" alt="Allosaurus" width="100%"></a></p>
 <p><b><a href="#allosaurus">Allosaurus</a></b></p>
 <p><sub>gaping hatchet bite that bleeds · lets giants bleed out · hunts in loose groups · raids camps at night · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#metriacanthosaurus"><img src="docs/images/metriacanthosaurus/card.png" alt="Metriacanthosaurus" width="100%"></a></p>
+<p><b><a href="#metriacanthosaurus">Metriacanthosaurus</a></b></p>
+<p><sub>raises and flushes the ridge along its back · territorial, alone or in pairs · head-shoving contests · leaps from forest cover · night hunter · 4 colours</sub></p>
 </td>
 </tr>
 <tr>
@@ -172,6 +189,18 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><a href="#majungasaurus"><img src="docs/images/majungasaurus/card.png" alt="Majungasaurus" width="100%"></a></p>
+<p><b><a href="#majungasaurus">Majungasaurus</a></b></p>
+<p><sub>the cannibal of Madagascar · bites and holds on · ambushes from cover · horn display · hunts young sauropods · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#rugops"><img src="docs/images/rugops/card.png" alt="Rugops" width="100%"></a></p>
+<p><b><a href="#rugops">Rugops</a></b></p>
+<p><sub>scavenger that smells blood · steals kills · flushing face crest · picks on the wounded, sizes up the strong · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><a href="#herrerasaurus"><img src="docs/images/herrerasaurus/card.png" alt="Herrerasaurus" width="100%"></a></p>
 <p><b><a href="#herrerasaurus">Herrerasaurus</a></b></p>
 <p><sub>one of the first dinosaurs · ambushes from cover and at night · pounces · grips its prey in its jaws · a loner · 4 colours</sub></p>
@@ -184,14 +213,50 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><a href="#proceratosaurus"><img src="docs/images/proceratosaurus/card.png" alt="Proceratosaurus" width="100%"></a></p>
+<p><b><a href="#proceratosaurus">Proceratosaurus</a></b></p>
+<p><sub>an early tyrannosaur · fast scissor bites · leaps · hunts in small groups · crest display · wary of big predators · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#guanlong"><img src="docs/images/guanlong/card.png" alt="Guanlong" width="100%"></a></p>
+<p><b><a href="#guanlong">Guanlong</a></b></p>
+<p><sub>the "crowned dragon", an early tyrannosaur · crest display duels and courtship · fragile crest · hunts in families · leaps · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#coelurus"><img src="docs/images/coelurus/card.png" alt="Coelurus" width="100%"></a></p>
+<p><b><a href="#coelurus">Coelurus</a></b></p>
+<p><sub>long-legged sprinter · zig-zag escape · running snatch · picks insects · waits at the big hunters' kills · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#alvarezsaurus"><img src="docs/images/alvarezsaurus/card.png" alt="Alvarezsaurus" width="100%"></a></p>
+<p><b><a href="#alvarezsaurus">Alvarezsaurus</a></b></p>
+<p><sub>one-claw insect digger · claws silverfish out of infested stone · night forager with owl-like ears · flock alarm · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><a href="#velociraptor"><img src="docs/images/velociraptor/card.png" alt="Velociraptor" width="100%"></a></p>
 <p><b><a href="#velociraptor">Velociraptor</a></b></p>
 <p><sub>pack hunter · flanks · pounces · opens doors · imprints on you · the clicker · 4 colours</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><a href="#achillobator"><img src="docs/images/achillobator/card.png" alt="Achillobator" width="100%"></a></p>
+<p><b><a href="#achillobator">Achillobator</a></b></p>
+<p><sub>the giant feathered raptor of the Gobi · a heavy pounce that knocks prey down · the talon kick · leads the Velociraptors · feather displays and dominance fights · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><a href="#compsognathus"><img src="docs/images/compsognathus/card.png" alt="Compsognathus" width="100%"></a></p>
 <p><b><a href="#compsognathus">Compsognathus</a></b></p>
 <p><sub>timid alone, bold in a pack · swarms the weak · venomous nips · a pet that fetches, warns you of monsters and harasses your foes · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#segisaurus"><img src="docs/images/segisaurus/card.png" alt="Segisaurus" width="100%"></a></p>
+<p><b><a href="#segisaurus">Segisaurus</a></b></p>
+<p><sub>pet · Dune Scout: excavates suspicious sand, digs up finds, hears unseen mobs · shelters from the midday heat · sand baths · 4 colours</sub></p>
 </td>
 </tr>
 <tr>
@@ -201,14 +266,14 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 <p><sub>the four-winged glider · climbs trees, glides down and strikes from above · drawn to lanterns · a pet that rides on your shoulder, slows your fall and spots hidden monsters · 4 colours</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
-<p><a href="#smilodon"><img src="docs/images/smilodon/card.png" alt="Smilodon" width="100%"></a></p>
-<p><b><a href="#smilodon">Smilodon</a></b></p>
-<p><sub>the sabre-toothed cat (a mammal) · stalks and pounces from cover · pins its prey, then the sabre stab · hunts big game with its pride · cares for its wounded · Ice Age's Diego · 4 coats</sub></p>
+<p><a href="#troodon"><img src="docs/images/troodon/card.png" alt="Troodon" width="100%"></a></p>
+<p><b><a href="#troodon">Troodon</a></b></p>
+<p><sub>the big-eyed night hunter · eye-shine in the dark · paralysing venom, bite and back off · remembers who hurt it · the brooding male · a pet that lends you its night eyes and marks monsters in the dark · 4 colours</sub></p>
 </td>
 </tr>
 </table>
 
-### Omnivores (2)
+### Omnivores (3)
 
 <table>
 <tr>
@@ -223,9 +288,17 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 <p><sub>the fastest runner · flocks that wheel together · stampedes that bowl you over and leap logs · races riders · prey for the T. rex · 4 colours</sub></p>
 </td>
 </tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#ornithomimus"><img src="docs/images/ornithomimus/card.png" alt="Ornithomimus" width="100%"></a></p>
+<p><b><a href="#ornithomimus">Ornithomimus</a></b></p>
+<p><sub>feathered bird mimic · wing display · swerving escape · cornered kick · pecks up chickens, eggs and berries · 4 colours</sub></p>
+</td>
+<td width="50%"></td>
+</tr>
 </table>
 
-### Herbivores (21)
+### Herbivores (29)
 
 <table>
 <tr>
@@ -247,28 +320,40 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 <p><sub>gentle and curious: sniffs and licks you when you lie down · calmed by food · rams free of a biting predator · stampedes from lab hybrids · 4 colours</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><a href="#chasmosaurus"><img src="docs/images/chasmosaurus/card.png" alt="Chasmosaurus" width="100%"></a></p>
+<p><b><a href="#chasmosaurus">Chasmosaurus</a></b></p>
+<p><sub>the long, open display frill flushes with colour, tilted and waved · bluffs first: the mock charge that pulls up short · frill contests · courting · a sharp beak · rings its calves · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><a href="#protoceratops"><img src="docs/images/protoceratops/card.png" alt="Protoceratops" width="100%"></a></p>
 <p><b><a href="#protoceratops">Protoceratops</a></b></p>
 <p><sub>the Fighting Dinosaurs' ceratopsian, sheep-sized · clamps its parrot beak on a raptor and holds on (broken bone) · raptors back off from its frill display · nesting colonies, eggs buried in sand · crops dead bushes and cacti · a pet that guards you, digs up finds in sand and gravel and excavates suspicious blocks · 4 colours</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#microceratus"><img src="docs/images/microceratus/card.png" alt="Microceratus" width="100%"></a></p>
 <p><b><a href="#microceratus">Microceratus</a></b></p>
 <p><sub>the tiniest ceratopsian · skittish herds that scatter every which way and hide in the undergrowth · eats ferns, flowers, berries - and your litter (Jurassic World) · a pet that forages berries and mushrooms for you, warns you of danger from afar and runs rings round your attackers · 4 colours</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#stegosaurus"><img src="docs/images/stegosaurus/card.png" alt="Stegosaurus" width="100%"></a></p>
 <p><b><a href="#stegosaurus">Stegosaurus</a></b></p>
 <p><sub>thagomizer swing that bleeds · plates flush red when alarmed · easily startled · guards its calves · 4 colours</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#ankylosaurus"><img src="docs/images/ankylosaurus/card.png" alt="Ankylosaurus" width="100%"></a></p>
 <p><b><a href="#ankylosaurus">Ankylosaurus</a></b></p>
 <p><sub>the living tank · arrows glance off its armour · bone-breaking tail club · hunkers down · can be flipped onto its back · stampedes · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#vectipelta"><img src="docs/images/vectipelta/card.png" alt="Vectipelta" width="100%"></a></p>
+<p><b><a href="#vectipelta">Vectipelta</a></b></p>
+<p><sub>small spiky ankylosaur of the Isle of Wight · blade spikes cut whatever bites it · sacral shield · belly-down crouch, can't be flipped · spiked tail and flank swing, no club · 4 colours</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
 <p><a href="#pachycephalosaurus"><img src="docs/images/pachycephalosaurus/card.png" alt="Pachycephalosaurus" width="100%"></a></p>
@@ -283,9 +368,33 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 <p><sub>the little gazelle of the fern brakes · herds with a lookout that raise the alarm · zig-zag escape sprint that makes blows miss · forages ferns, roots and berries, raids farms · a pet that speeds you up as you run together, digs up roots for you and leads you home with a compass · 4 colours</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><a href="#othnielia"><img src="docs/images/othnielia/card.png" alt="Othnielia" width="100%"></a></p>
+<p><b><a href="#othnielia">Othnielia</a></b></p>
+<p><sub>lives in the sauropods' shadow · gleans round their feet and hops out from under them · its sentinel's alarm warns the giants too · zig-zag escape · a pet that warns you of monsters, rallies your giants and wakes you if one comes at night · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#leaellynasaura"><img src="docs/images/leaellynasaura/card.png" alt="Leaellynasaura" width="100%"></a></p>
+<p><b><a href="#leaellynasaura">Leaellynasaura</a></b></p>
+<p><sub>the polar dinosaur of Dinosaur Cove · enormous night eyes · never freezes, walks on powder snow, grazes under the snow · a tail three times its length wrapped round it at rest · clans follow a matriarch, a sentry clicks "all clear" · a pet that keeps you warm and spots monsters in the dark · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><a href="#therizinosaurus"><img src="docs/images/therizinosaurus/card.png" alt="Therizinosaurus" width="100%"></a></p>
 <p><b><a href="#therizinosaurus">Therizinosaurus</a></b></p>
 <p><sub>metre-long scythe claws that bleed · impales giants · territorial · near-blind: keep still and it loses you · pulls branches down · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#chilesaurus"><img src="docs/images/chilesaurus/card.png" alt="Chilesaurus" width="100%"></a></p>
+<p><b><a href="#chilesaurus">Chilesaurus</a></b></p>
+<p><sub>the "platypus dinosaur": a plant-eater on a hunter's frame · bluffs small hunters - rears up, arms spread, the herd joins in · big herds · blunt-claw swipe when cornered · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#mussaurus"><img src="docs/images/mussaurus/card.png" alt="Mussaurus" width="100%"></a></p>
+<p><b><a href="#mussaurus">Mussaurus</a></b></p>
+<p><sub>the "mouse lizard": hatchlings walk on all fours and rise onto two legs as they grow · herds by age - hatchling creche, juvenile cohort, solitary adults · communal nesting grounds · rears up to browse · thumb-claw and tail swipes · 4 colours</sub></p>
 </td>
 </tr>
 <tr>
@@ -314,51 +423,88 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><a href="#maiasaura"><img src="docs/images/maiasaura/card.png" alt="Maiasaura" width="100%"></a></p>
+<p><b><a href="#maiasaura">Maiasaura</a></b></p>
+<p><sub>good mother · nesting colonies · feeds its nestlings · mobs egg thieves · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><a href="#brachiosaurus"><img src="docs/images/brachiosaurus/card.png" alt="Brachiosaurus" width="100%"></a></p>
 <p><b><a href="#brachiosaurus">Brachiosaurus</a></b></p>
 <p><sub>true scale, the tallest animal in the mod · browses the tree tops · rears up and lands with a thud · eats from your hand - and sneezes · the herd song · 4 colours</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#diplodocus"><img src="docs/images/diplodocus/card.png" alt="Diplodocus" width="100%"></a></p>
 <p><b><a href="#diplodocus">Diplodocus</a></b></p>
 <p><sub>one of the longest dinosaurs, true scale · the whip crack: the lash strikes 13 blocks behind · rears up in a tripod · sweeps its neck across the ground · hatchlings hide in the forest · 4 colours</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#apatosaurus"><img src="docs/images/apatosaurus/card.png" alt="Apatosaurus" width="100%"></a></p>
 <p><b><a href="#apatosaurus">Apatosaurus</a></b></p>
 <p><sub>whip-tailed sauropod, true scale · supersonic tail crack · the herd mourns its dead · stampedes from fire · calves in the middle · ground-shaking steps · 4 colours</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#mamenchisaurus"><img src="docs/images/mamenchisaurus/card.png" alt="Mamenchisaurus" width="100%"></a></p>
 <p><b><a href="#mamenchisaurus">Mamenchisaurus</a></b></p>
 <p><sub>the longest neck of any animal, true scale · feeds from one spot across rivers and ravines · loves bamboo · the lookout's alarm · stampedes in the roundup · tail club · 4 colours</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#camarasaurus"><img src="docs/images/camarasaurus/card.png" alt="Camarasaurus" width="100%"></a></p>
 <p><b><a href="#camarasaurus">Camarasaurus</a></b></p>
 <p><sub>the commonest Morrison sauropod, true scale · spoon teeth for tough plants · herds migrate in a column · trumpeting calls · calves hide · crushing stomp · 4 colours</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#nigersaurus"><img src="docs/images/nigersaurus/card.png" alt="Nigersaurus" width="100%"></a></p>
 <p><b><a href="#nigersaurus">Nigersaurus</a></b></p>
 <p><sub>the "Mesozoic cow" · a vacuum-cleaner head with 500 teeth · mows paths through the grass · sheds its teeth · swims to escape · prey for the big hunters · 4 colours</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#dreadnoughtus"><img src="docs/images/dreadnoughtus/card.png" alt="Dreadnoughtus" width="100%"></a></p>
 <p><b><a href="#dreadnoughtus">Dreadnoughtus</a></b></p>
-<p><sub>the titanosaur that fears nothing, the heaviest animal in the mod · osteoderm armour · a tail swipe that sends you flying · earth-shaking steps · walks through forests · throat-sac display · eggs in warm ground · 4 colours</sub></p>
+<p><sub>the titanosaur that fears nothing, one of the two heaviest animals in the mod · osteoderm armour · a tail swipe that sends you flying · earth-shaking steps · walks through forests · throat-sac display · eggs in warm ground · 4 colours</sub></p>
 </td>
-<td valign="top" width="50%"></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#patagotitan"><img src="docs/images/patagotitan/card.png" alt="Patagotitan" width="100%"></a></p>
+<p><b><a href="#patagotitan">Patagotitan</a></b></p>
+<p><sub>the giant of Patagonia, the biggest animal in the mod (~34 blocks) · an infrasound call heard far away that other sauropods answer · herds trek side by side · a titanic stomp that knocks everything off its feet · guards its calves · calves hide in the forest · 4 colours</sub></p>
+</td>
+<td width="50%"></td>
 </tr>
 </table>
 
-### Prehistoric creatures (not dinosaurs) (6)
+### Prehistoric birds (3)
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#titanis"><img src="docs/images/titanis/card.png" alt="Titanis" width="100%"></a></p>
+<p><b><a href="#titanis">Titanis</a></b></p>
+<p><sub>the terror bird · hatchet strikes with a huge hooked beak, attack and retreat · grabs small prey and slams it against the ground · one of the fastest runners · pairs hunt together: one flushes, one ambushes · ambush from long grass · crest-and-wing display · steals kills · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#dodo"><img src="docs/images/dodo/card.png" alt="Dodo" width="100%"></a></p>
+<p><b><a href="#dodo">Dodo</a></b></p>
+<p><sub>the flightless giant pigeon of Mauritius, true scale · fearless of people · waddles, trips over its own feet · mad about melons (Ice Age): the flock squabbles over every slice · wing-flap display · a pet that plants your seeds and saplings, and they sprout at once · tamed hens lay eggs · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#kairuku"><img src="docs/images/kairuku/card.png" alt="Kairuku" width="100%"></a></p>
+<p><b><a href="#kairuku">Kairuku</a></b></p>
+<p><sub>the giant penguin of Oligocene New Zealand - a bird, not a dinosaur · ~1.3 blocks tall, a long spear of a bill, the longest flippers of any penguin · flies under water after fish and squid, porpoises away from sea predators · waddles, and toboggans on its belly over snow and ice · braying ecstatic display, mutual preening, the egg on its feet, huddles that keep you warm · 4 plumages</sub></p>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+### Flying reptiles (pterosaurs) (8)
 
 <table>
 <tr>
@@ -380,25 +526,151 @@ dinosaur DNA in the [Genetics Lab](#genetics-lab) and hatch the egg.
 <p><sub>the little toothed pterosaur · clings to trunks and cliffs · short frantic flights · snaps up insects and fish · the swarm mobs whatever threatens its nest · 4 colours</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><a href="#zhenyuanopterus"><img src="docs/images/zhenyuanopterus/card.png" alt="Zhenyuanopterus" width="100%"></a></p>
+<p><b><a href="#zhenyuanopterus">Zhenyuanopterus</a></b></p>
+<p><sub>the lake fisher · a fish trap of needle teeth · sweeps its open jaws sideways through the water · sits on the water like a duck · the quad launch off land or water · roosts on cliffs and treetops · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#moganopterus"><img src="docs/images/moganopterus/card.png" alt="Moganopterus" width="100%"></a></p>
+<p><b><a href="#moganopterus">Moganopterus</a></b></p>
+<p><sub>the big fishing pterosaur · the needle head: a comb of fish-trap teeth · wades and strikes like a heron · skim-fishing · rides the thermals · colonies · defends its nest with the gape · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#tropeognathus"><img src="docs/images/tropeognathus/card.png" alt="Tropeognathus" width="100%"></a></p>
+<p><b><a href="#tropeognathus">Tropeognathus</a></b></p>
+<p><sub>the keel-jawed ocean soarer, true scale · soars the sea like an albatross · skim-fishes with its chin keel · long voyages · the lek: keels flush red, crest-slapping duels · 4 colours</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#ludodactylus"><img src="docs/images/ludodactylus/card.png" alt="Ludodactylus" width="100%"></a></p>
+<p><b><a href="#ludodactylus">Ludodactylus</a></b></p>
+<p><sub>the "toy finger": a Pteranodon crest on a toothed snout · fishing dives · the quad launch · cliff colonies that mob intruders · clockwork crest display · coughs up leaves · 4 colours</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#cearadactylus"><img src="docs/images/cearadactylus/card.png" alt="Cearadactylus" width="100%"></a></p>
+<p><b><a href="#cearadactylus">Cearadactylus</a></b></p>
+<p><sub>the toothed fish-grabber · skims the water, jaws open, with a rosette of interlocking fangs · perches on cliffs and treetops · the quad launch · its colony dives on nest intruders · 4 colours</sub></p>
+</td>
+</tr>
+</table>
+
+### Sea creatures (3)
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><a href="#mosasaurus"><img src="docs/images/mosasaurus/card.png" alt="Mosasaurus" width="100%"></a></p>
 <p><b><a href="#mosasaurus">Mosasaurus</a></b></p>
 <p><sub>giant of the lagoon · never leaves the water · leaps out at prey · drags you under · capsizes boats · 4 colours</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#dunkleosteus"><img src="docs/images/dunkleosteus/card.png" alt="Dunkleosteus" width="100%"></a></p>
 <p><b><a href="#dunkleosteus">Dunkleosteus</a></b></p>
 <p><sub>armoured Devonian fish · bony blades cut through armour and shields · suction-fast jaws · lies in wait and lunges · soft rear · coughs up bones · 4 colours</sub></p>
 </td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#livyatan"><img src="docs/images/livyatan/card.png" alt="Livyatan" width="100%"></a></p>
+<p><b><a href="#livyatan">Livyatan</a></b></p>
+<p><sub>the raptorial sperm whale · the biggest teeth of any animal, in both jaws · surfaces to blow · echolocates you through murky water · stunning click · rams boats with its forehead · grip and tear, drags you under · pods · fights the Mosasaurus · 4 colours</sub></p>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+### Mammals (9)
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#smilodon"><img src="docs/images/smilodon/card.png" alt="Smilodon" width="100%"></a></p>
+<p><b><a href="#smilodon">Smilodon</a></b></p>
+<p><sub>the sabre-toothed cat (a mammal) · stalks and pounces from cover · pins its prey, then the sabre stab · hunts big game with its pride · cares for its wounded · Ice Age's Diego · 4 coats</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#hyaenodon"><img src="docs/images/hyaenodon/card.png" alt="Hyaenodon" width="100%"></a></p>
+<p><b><a href="#hyaenodon">Hyaenodon</a></b></p>
+<p><sub>the giant hyaenodont (a mammal) · a huge, long skull · pack hunter that flanks and whoops · bone-crushing bite through armour, cracks shields · mobs other hunters off their kills · pecking order at the carcass · 4 coats</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#woolly-mammoth"><img src="docs/images/mammoth/card.png" alt="Woolly Mammoth" width="100%"></a></p>
+<p><b><a href="#woolly-mammoth">Woolly Mammoth</a></b></p>
+<p><sub>the woolly giant of the Ice Age (a mammal) · tusk swing that throws you aside · stomps · the trunk fetches, sniffs and sprays out fires · never freezes, slow in the heat · matriarch herds ring their calves and mourn their dead · tamed with apples, saddled: a charging mount for two · 4 coats</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#elasmotherium"><img src="docs/images/elasmotherium/card.png" alt="Elasmotherium" width="100%"></a></p>
+<p><b><a href="#elasmotherium">Elasmotherium</a></b></p>
+<p><sub>the "Siberian unicorn", a giant woolly rhino (a mammal) · the horn charge: paws, snorts, then a long straight gallop - the faster, the harder · bulls' horn duels · mothers charge without warning · sweeps snow aside to graze · tamed by its imprinted friend, saddled: a galloping mount, the jump key its horn charge · 4 coats</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#paraceratherium"><img src="docs/images/paraceratherium/card.png" alt="Paraceratherium" width="100%"></a></p>
+<p><b><a href="#paraceratherium">Paraceratherium</a></b></p>
+<p><sub>the largest land mammal ever · browses the tree tops with its prehensile lip · its calf shelters under it, the mother guards it fiercely · necking duels · rearing stomp and hind kick · dust baths, drought-hardy · tamed by hand-feeding, saddled: the biggest mount (two seats) · 4 coats</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#arsinoitherium"><img src="docs/images/arsinoitherium/card.png" alt="Arsinoitherium" width="100%"></a></p>
+<p><b><a href="#arsinoitherium">Arsinoitherium</a></b></p>
+<p><sub>a mammal: the two-horned giant of the Eocene mangroves · the horn butt that shoves you back · horn contests, clashing horns · the territorial bellow · the foot-drum alarm · wades, wallows and swims · a lab-grown embryo pod · 4 colourings</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#deinotherium"><img src="docs/images/deinotherium/card.png" alt="Deinotherium" width="100%"></a></p>
+<p><b><a href="#deinotherium">Deinotherium</a></b></p>
+<p><sub>the hoe-tusker (a mammal) · tusks on the lower jaw curving down: hooks, rakes and shoves · feeds with its trunk, strips bark, pulls down branches · ears spread, head shaken, then a devastating charge · musth bulls · mud baths · 4 hides</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#megatherium"><img src="docs/images/megatherium/card.png" alt="Megatherium" width="100%"></a></p>
+<p><b><a href="#megatherium">Megatherium</a></b></p>
+<p><sub>the giant ground sloth (a mammal) · walks on its knuckles · rears up on a tripod of hind legs and tail to browse and to threaten · bleeding claw swipes, the two-handed stab · stands its ground against any hunter · steals kills · hates insects · 4 coats</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#leptictidium"><img src="docs/images/leptictidium/card.png" alt="Leptictidium" width="100%"></a></p>
+<p><b><a href="#leptictidium">Leptictidium</a></b></p>
+<p><sub>the little hopping mammal of the Messel rainforest - not a dinosaur · a long twitching snout, big ears, a very long tail · hops on its long hind legs, potters on all fours · freezes, rears up, then bolts with an alarm squeak and a drum of its feet · always snuffling for grubs · a pet that sniffs out hidden dangers - infested stone, tripwires, TNT, sculk, spawners · 4 colours</sub></p>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
+
+### Other reptiles and an amphibian (4)
+
+<table>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><a href="#dimetrodon"><img src="docs/images/dimetrodon/card.png" alt="Dimetrodon" width="100%"></a></p>
 <p><b><a href="#dimetrodon">Dimetrodon</a></b></p>
 <p><sub>the sail-backed synapsid - not a dinosaur · basks side-on to the morning sun, its sail flushing warm · sluggish when cold, fast and fierce when warm · sprawling, swinging walk · lies in wait at the water's edge and in the dark (the Dominion amber mine) · fangs that grip and teeth that slice · warns you off with a sail display · 4 colours</sub></p>
 </td>
+<td align="center" valign="top" width="50%">
+<p><a href="#deinosuchus"><img src="docs/images/deinosuchus/card.png" alt="Deinosuchus" width="100%"></a></p>
+<p><b><a href="#deinosuchus">Deinosuchus</a></b></p>
+<p><sub>the "terror crocodile" - a giant alligatoroid, not a dinosaur · lies in wait with only its eyes and nostrils above the water · lunges at what comes to drink · seizes, drags under and DEATH-ROLLS · shell-crushing bite through armour · basks agape · bellows, the water dancing on its back · guards its nest mound, carries its hatchlings · 4 hides</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><a href="#postosuchus"><img src="docs/images/postosuchus/card.png" alt="Postosuchus" width="100%"></a></p>
+<p><b><a href="#postosuchus">Postosuchus</a></b></p>
+<p><sub>the Late Triassic's top predator (a croc-line archosaur) · ambush from cover · bite, grab and shake · rears up on its hind legs to threaten and fight · scent-marks its territory, dominance fights · scatters small hunter packs · dies of thirst in a drought · 4 skins</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><a href="#beelzebufo"><img src="docs/images/beelzebufo/card.png" alt="Beelzebufo" width="100%"></a></p>
+<p><b><a href="#beelzebufo">Beelzebufo</a></b></p>
+<p><sub>the devil frog (an amphibian) · buries itself in the mud and lures with its toes · swallows small animals whole · sticky tongue: insects give cementing paste · leaps · armoured head · puffs up and screams · night chorus · spawn, tadpoles, froglets · 4 skins</sub></p>
+</td>
 </tr>
 </table>
-
 More pictures of every animal (side, front, head and every skin) are in [`docs/`](docs/README.md). The full plan of 125 animals is in the [roadmap](docs/Dinosaurs-list.md).
 
 ## In motion
@@ -513,7 +785,7 @@ Settings are in `config/prehistoricreborn-common.toml`, with a section per anima
 
 ## Genetics lab
 
-**No animal spawns in the world.** Every one of the 52 is grown in the lab from DNA (or placed with a spawn egg in
+**No animal spawns in the world.** Every one of the 92 is grown in the lab from DNA (or placed with a spawn egg in
 creative) and hatched from its egg; there is no world generation either. A modpack that wants wild animals can still
 add them with an ordinary NeoForge `add_spawns` biome modifier in a datapack: the spawn rules (on the ground, under open
 sky) are registered for every species.
@@ -523,9 +795,12 @@ the DNA into dinosaur DNA, grow an embryo, calcify it into an egg and incubate i
 Seven machines with the original lab machine models (newly textured and animated) and their own jungle-research-station menus, which
 need no power. The formulas come in three tiers:
 
-- **Stage 1** (26 species): Minecraft animals only - the Oviraptor is Chicken + Parrot, the Triceratops Chicken + Cow + Goat.
-- **Stage 2** (18 species): adds the DNA of an animal you have hatched - the T. rex needs a Dilophosaurus, the
-  Spinosaurus a Baryonyx, the sauropods a Brachiosaurus or a Diplodocus, the duck-bills a Parasaurolophus.
+- **Stage 1** (39 species): Minecraft animals only - the Oviraptor is Chicken + Parrot, the Triceratops Chicken + Cow + Goat,
+  the Woolly Mammoth Sniffer + Polar Bear + Llama.
+- **Stage 2** (45 species): adds the DNA of an animal you have hatched - the T. rex needs a Dilophosaurus, the
+  Spinosaurus a Baryonyx, the sauropods a Brachiosaurus or a Diplodocus, the duck-bills a Parasaurolophus, most
+  pterosaurs a Pteranodon, the Deinotherium a Mammoth and the Postosuchus a Deinosuchus. The Vastatosaurus rex, though a
+  lab-made hybrid, is a stage-2 formula (T. rex + Ravager + Hoglin).
 - **Hybrids** (8): the Indominus rex, Indoraptor, Scorpios rex, Distortus rex, Mutadon and Raphus rex, which mix a lab animal's
   DNA (the T. rex's, the Oviraptor's, the Indominus') with Minecraft animals', and the Spinoraptor and the Ankylodocus,
   which mix two lab animals' (Spinosaurus + Velociraptor, Ankylosaurus + Diplodocus).
@@ -541,7 +816,7 @@ hatchling is wild: nobody owns it until it is tamed. Every formula, the machines
 
 Every player gets the **Paleontologist's Handbook** the first time they join a world (config `[handbook]`
 `giveHandbookOnFirstJoin`); craft another from a Book, an Egg and a Bone. It is a 3D leather-bound book: right-click
-it for a field guide: a clickable contents (grouped into the guide, small dinosaurs, hunters, lab hybrids, fliers,
+it for a field guide: a clickable contents (grouped into the guide, small animals, hunters, lab hybrids, fliers,
 plant-eaters, duck-bills, sauropods, the seas and the operator commands), then chapters on getting DNA, making a
 dinosaur step by step, the formulas, taming, breeding and genes, staying alive, the food chain, and one chapter per
 animal. Turn pages with the arrows, the mouse wheel or the arrow keys; click a page number (or press Backspace) to go
@@ -569,12 +844,12 @@ Items are grouped into **collapsible sections**. Each section starts on its own 
 
 | Section | Contents |
 |:--|:--|
-| Lab-Made Hybrids | Indominus rex, Scorpios rex, Distortus rex, Vastatosaurus rex, Indoraptor, Mutadon, Spinoraptor, Ankylodocus and Raphus rex spawn eggs |
-| Natural · Carnivores | Tyrannosaurus rex, Dilophosaurus, Velociraptor, Baryonyx, Giganotosaurus, Spinosaurus, Carnotaurus, Allosaurus, Ceratosaurus, Herrerasaurus, Smilodon, Suchomimus, Compsognathus and Microraptor spawn eggs |
-| Natural · Herbivores | Triceratops, Stegosaurus, Ankylosaurus, Parasaurolophus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Styracosaurus, Sinoceratops, Protoceratops, Pachycephalosaurus, Therizinosaurus, Corythosaurus, Edmontosaurus, Lambeosaurus, Hypsilophodon and Microceratus spawn eggs |
-| Natural · Omnivores | Oviraptor and Gallimimus spawn eggs |
-| Prehistoric Creatures | Pteranodon, Quetzalcoatlus, Dimorphodon, Mosasaurus, Dunkleosteus and Dimetrodon spawn eggs |
-| Eggs | every animal's egg (some are clutches - the Oviraptor's in a twig nest - and the Smilodon's is an embryo pod) |
+| Lab-Made Hybrids (9) | Indominus rex, Scorpios rex, Distortus rex, Vastatosaurus rex, Indoraptor, Mutadon, Spinoraptor, Ankylodocus and Raphus rex spawn eggs |
+| Natural · Carnivores (27) | Tyrannosaurus rex, Dilophosaurus, Velociraptor, Baryonyx, Giganotosaurus, Spinosaurus, Carcharodontosaurus, Carnotaurus, Rugops, Allosaurus, Metriacanthosaurus, Ceratosaurus, Herrerasaurus, Proceratosaurus, Guanlong, Majungasaurus, Smilodon, Hyaenodon, Suchomimus, Compsognathus, Achillobator, Titanis, Coelurus, Segisaurus, Troodon, Alvarezsaurus and Microraptor spawn eggs |
+| Natural · Herbivores (35) | Triceratops, Stegosaurus, Ankylosaurus, Parasaurolophus, Brachiosaurus, Diplodocus, Mamenchisaurus, Apatosaurus, Camarasaurus, Nigersaurus, Dreadnoughtus, Styracosaurus, Sinoceratops, Chasmosaurus, Woolly Mammoth, Deinotherium, Elasmotherium, Arsinoitherium, Megatherium, Protoceratops, Pachycephalosaurus, Therizinosaurus, Chilesaurus, Mussaurus, Corythosaurus, Edmontosaurus, Lambeosaurus, Vectipelta, Paraceratherium, Maiasaura, Patagotitan, Hypsilophodon, Othnielia, Leaellynasaura and Microceratus spawn eggs |
+| Natural · Omnivores (3) | Oviraptor, Gallimimus and Ornithomimus spawn eggs |
+| Prehistoric Creatures (18) | Pteranodon, Quetzalcoatlus, Dimorphodon, Mosasaurus, Dunkleosteus, Livyatan, Zhenyuanopterus, Moganopterus, Tropeognathus, Ludodactylus, Leptictidium, Dodo, Kairuku, Cearadactylus, Deinosuchus, Postosuchus, Beelzebufo and Dimetrodon spawn eggs |
+| Eggs (92) | every animal's egg, one per species (some are clutches - the Oviraptor's in a twig nest - and the mammals' are embryo pods) |
 | Tools & Weapons | the Targeting Laser and the Raptor Clicker |
 | Items | the Paleontologist's Handbook, the seven lab machines and the lab's items (syringes, test tubes, discs, DNA, petri dish, peat moss, Hatched Egg) |
 
@@ -585,15 +860,15 @@ The art is cut from the design image `tools/creative_tab_art/source/panel_design
 ## Configuration
 
 Everything is in `config/prehistoricreborn-common.toml` (a common config: on a server, the server's file counts). It has
-one section per animal (52 of them, named after the animal's id: `[indominus_rex]`, `[tyrannosaurus_rex]`,
+one section per animal (92 of them, named after the animal's id: `[indominus_rex]`, `[tyrannosaurus_rex]`,
 `[velociraptor]`, ...), two shared sections and eight general ones:
 
 - **Every animal's section** has `naturalBreeding` (well-fed adults pair up and breed on their own), `maxHealth`,
   `attackDamage` and `armor`. The hunters add `attackPlayers` and `attackVillagers`; the pets `taming`; and each animal
   has switches for its own abilities (the spit, the grab, the breach, the pet's companion ability...). Each animal's
   section is listed at the end of its part of this page.
-- **`[hadrosaurs]`** (`alarmRadius`, `alarmMessages`, `trample`) is shared by the four duck-bills, **`[sauropods]`**
-  (`rearing`, `sneeze`, `trample`) by the seven long-necks.
+- **`[hadrosaurs]`** (`alarmRadius`, `alarmMessages`, `trample`) is shared by the five duck-bills, **`[sauropods]`**
+  (`rearing`, `sneeze`, `trample`) by the nine long-necks.
 - **`[food_chain]`**: `enabled`, `huntVanillaAnimals`, `fightHostileMobs`, `vanillaMobsReact`, `villagersArePrey`,
   `fliersSnatchMonsters` (all default true) - see [Food chain & vanilla mobs](#food-chain--vanilla-mobs).
 - **`[swimming]`**: `realSwimming` (default true), `diving` (default true) and water-speed multipliers
@@ -639,7 +914,7 @@ Every land animal moves with the movement layer in `entity/locomotion` (on the s
   down 4-6 blocks (the Microraptor glides down 10). The big theropods (T. rex, Indominus, Giganotosaurus, Spinosaurus,
   Allosaurus, Carnotaurus, Ceratosaurus, Baryonyx, Suchomimus, the Distortus and Vastatosaurus rexes, the
   Therizinosaurus) step up 1.5 blocks and stride over 1-block gaps; the duck-bills stride 1-block gaps; sauropods,
-  ceratopsians, the Stegosaurus, Ankylosaurus and Dimetrodon never leave the ground and walk round. Every leap is
+  ceratopsians, the Stegosaurus, Ankylosaurus, Dimetrodon and Deinosuchus never leave the ground and walk round. Every leap is
   solved in Minecraft's own air physics (`LeapMath`) so it lands on the cell it aimed for, checked block by block along
   its arc first; a hop onto a ledge springs up and only drives forward once its feet are above the edge. The animal
   turns to face the leap, crouches (the stalking crouch, feet planted), launches, tucks its legs in the air (arms
@@ -724,25 +999,29 @@ The other body plans have their own templates on the same engine: the quadruped,
 
 ### Small pets and companions
 
-Six small dinosaurs can be pets: the **Oviraptor**, the **Compsognathus**, the **Microraptor**, the **Protoceratops**, the
-**Hypsilophodon** and the **Microceratus** (they share one pet system, `entity/pet/`). The **Pteranodon** is the one [flying mount](#the-flying-mount), and a
-**Velociraptor** can be partly tamed by raising it ([imprinting](#velociraptor)). Every small pet:
+Twelve small animals can be pets - ten small dinosaurs, a bird and a mammal: the **Oviraptor**, the **Compsognathus**, the
+**Segisaurus**, the **Microraptor**, the **Troodon**, the **Protoceratops**, the **Microceratus**, the **Hypsilophodon**, the
+**Othnielia**, the **Leaellynasaura**, the **Dodo** and the **Leptictidium** (they share one pet system, `entity/pet/`). The
+**Pteranodon** is the one [flying mount](#the-flying-mount), the Woolly Mammoth, Elasmotherium and Paraceratherium are
+ground mounts, and a **Velociraptor** can be partly tamed by raising it ([imprinting](#velociraptor)). Every small pet:
 
 | | |
 |---|---|
 | Taming | **Hand-feed a wild one its food.** Each species has its own **feeding preferences**: favourite foods tame it best, others less often, some it eats but never takes as friendship (Jade shows what a wild one likes). Hearts when it works, smoke when it doesn't; a hatchling is twice as easy to win over; not while it is angry with you. |
 | Orders | **Right-click** (with anything but its food): **sit** / stand up. **Sneak + right-click**: **wander** about here (it stays within 16 blocks) / follow you again. The order shows on your action bar. Name tags and leads work as on any animal. |
 | Loyal | It **follows** you (and pops up beside you if it falls far behind), **defends you** (whatever hurts you, whatever you attack - never your other pets, never a creeper), **never hurts you** (your blows do nothing), **never sees you as a threat** (no warning, hiss, startle or running from you, your mount, your other pets, your team or what you throw; it greets you when you come back), and its foods **heal** it. Two of yours fed a favourite food **breed**; the chicks are yours too. You get its death message. |
-| Its own use | Each has a **companion ability**: the Oviraptor brings you eggs; the Compsognathus fetches dropped items, keeps watch for monsters and hunts in a pack; the Microraptor rides on your shoulder, slows your fall to a glide and spots monsters hidden from you; the Protoceratops guards you (raptors back off from it), digs up finds in sand and gravel and digs out suspicious blocks for you; the Hypsilophodon is your running mate (Speed I while you sprint together), digs up roots for you and leads you home with a compass; the Microceratus forages berries and mushrooms for you, warns you of danger from far off and runs rings round your attackers. |
+| Its own use | Each has a **companion ability**: the Oviraptor brings you eggs; the Compsognathus fetches dropped items, keeps watch for monsters and hunts in a pack; the Segisaurus is a dune scout - it excavates suspicious sand, digs up finds and hears mobs you cannot see; the Microraptor rides on your shoulder, slows your fall to a glide and spots monsters hidden from you; the Protoceratops guards you (raptors back off from it), digs up finds in sand and gravel and digs out suspicious blocks for you; the Hypsilophodon is your running mate (Speed I while you sprint together), digs up roots for you and leads you home with a compass; the Othnielia warns you of monsters, rallies your giants and wakes you if one comes at night; the Leaellynasaura keeps you from freezing and in the dark makes the monsters near you glow; the Leptictidium (a mammal) sniffs out hidden dangers near you - silverfish in infested stone, tripwires, TNT, sculk sensors and shriekers, monster spawners - and hunts the silverfish; the Dodo (a bird) is the gardener - it plants the seeds and saplings lying about near you, and what it plants sprouts at once (a tamed hen also lays eggs); the Microceratus forages berries and mushrooms for you, warns you of danger from far off and runs rings round your attackers; the Troodon is a night watcher - in the dark near it you see with its eyes (Night Vision) and the monsters it spots in the dark glow - and its bite is venomous. |
 | Body language | An idle, curious one **cocks its head** at you or at something lying nearby, one side then the other, like a bird. |
 | Jade | Who tamed it, its orders, what it carries - or, wild, what it likes to eat. |
 
 ### The flying mount
 
-The **Pteranodon** is the one rideable animal: tame it, saddle it, and fly (see [Pteranodon](#pteranodon) for the controls). It is ridden through `entity/mount/`: `FlyingMount` (the interface a rideable flier implements),
+The **Pteranodon** is the one flying mount: tame it, saddle it, and fly (see [Pteranodon](#pteranodon) for the controls). It is ridden through `entity/mount/`: `FlyingMount` (the interface a rideable flier implements),
 `RiddenFlight` (controls, physics, stamina, the water rule, the stamina read-out) and `FlyingMountEvents` (no mid-air
 dismount) - a later rideable flier plugs in the same way; see the doc comment of `FlyingMount`. (The Quetzalcoatlus is
-no mount: it only reads `FlyingMount` to knock riders off their Pteranodons.)
+no mount: it only reads `FlyingMount` to knock riders off their Pteranodons.) The three ground mounts - the
+[Woolly Mammoth](#woolly-mammoth), the [Elasmotherium](#elasmotherium) and the [Paraceratherium](#paraceratherium) -
+ride on the same package's `GroundMount` / `RiddenWalk` / `WalkMountProfile` (see the doc comment of `GroundMount`).
 
 ### The snatch (flying hunters)
 
@@ -755,7 +1034,12 @@ at the carcass and feed. Who takes what:
 | Quetzalcoatlus | yes (one it is hunting) | sheep, pigs, goats, wolves, turtles, calves, cows, mooshrooms, llamas, small dinosaurs and hatchlings - the small stuff it still swallows whole on the ground | its beak |
 | Pteranodon | yes (wild adults) | pigs, sheep, goats, wolves, turtles, armadillos, chickens, rabbits, frogs, cats, foxes, young animals, small dinosaurs and hatchlings | its feet - or its beak for the small ones |
 | Mutadon | yes (one it is hunting) | sheep, pigs, goats, cows, wolves, chickens, rabbits, small dinosaurs and hatchlings | its feet |
+| Zhenyuanopterus | never | only what it eats: a fish stranded on the bank, a frog, a tadpole out of the water | its needle-toothed jaws |
 | Dimorphodon | never | only what is smaller than itself: chicks, young rabbits, kittens, fox kits, silverfish, endermites, stranded tadpoles, Microraptors, Microceratus, the smallest hatchlings | its jaws - or its feet for the heavier ones |
+| Moganopterus | never | a fish specialist: only small prey (smallOnly, lift 0.3) - chickens, rabbits, frogs, tadpoles, axolotls, the young of others, the smallest dinosaurs and hatchlings; never anyone's pet | the tips of its jaws |
+| Tropeognathus | never | small animals only (`smallOnly`): chickens, rabbits, frogs, axolotls, silverfish, young animals, the smallest dinosaurs and hatchlings - never farm stock | its toothed jaws |
+| Ludodactylus | never | only what is smaller than itself (0.75 x 0.9, lift 0.27): chickens, rabbits, frogs, cats, foxes, young animals, the smallest dinosaurs and hatchlings | its toothed jaws |
+| Cearadactylus | never | small prey only (lift 0.13): chickens, rabbits, frogs, tadpoles, a fish flapping on the bank, Compsognathus and the smallest hatchlings - never a cat, a fox or anything bigger | the rosette of fangs at its jaw tip (never its weak feet) |
 
 **Only ever something smaller than itself.** Every flier compares the real, scaled hitboxes of both: the victim's body
 volume (width x width x height) must be under 3/4 of the flier's own, and within what its wings lift (its `SnatchProfile`
@@ -778,8 +1062,8 @@ leashed, nothing in water or under a roof (it needs open sky). See [Food chain &
 | After the fall | A player: it flies off and **leaves you alone** for a few minutes. An animal that **died**: it comes down beside the carcass and **feeds** - grips, pulls and tears with a shake of the head, and every third mouthful swallows, head up, throat working - **eating the meat it dropped** (the wool, leather and feathers are left), then it is fed and healed. An animal that survived: it grabs it again for a higher drop, or lands and finishes it. |
 | Struggling free | A player in its grip can **hit it** (each blow loosens the grip; a few hard ones and it lets go) or **press sneak again and again** (the dismount key: each press is a struggle - the action bar shows how close you are). It also lets go when it is hurt badly, comes down in the water, is knocked out of the sky (a Dimorphodon hit by an arrow) or runs out of breath - and you still never die of the fall. |
 | Multiplayer | The grip is vanilla riding: no position packets of the mod's own, no desync. A victim who logs off, dies, teleports or changes dimension simply ends the snatch; logging back in in its grip, it carries on. Nothing is ever held inside a block: it climbs clear, or lets go onto free space. |
-| Animations | Per species, layered by its poser over the shared rig (`SnatchAnimator` with the species' tuning; `PteranodonPoser`, `QuetzalcoatlusPoser`, `MutadonPoser`, `DimorphodonPoser`): the stoop (feet / beak reaching), the braking flare, laden flight (legs clutching the prey under the body or the neck hanging down holding it in the beak; heavier, deeper wingbeats and a heaving body; jolts when the prey struggles; a long tail swinging for balance), the release (grip open, upstroke, head down to watch), the landing at the kill and the feeding (dip and grip, pull and tear with a shake, the swallow). The Mutadon mantles its half-spread wings over its kill and pins it with a foot; the pterosaurs brace on their folded wings; the Quetzalcoatlus gulps with its beak raised like a stork. All in the anim harness (`SnatchSeq`). |
-| Config | Per species: `[pteranodon]` `snatch`, `snatchPlayers`; `[quetzalcoatlus]` `snatch`, `snatchPlayers`; `[mutadon]` `snatch`, `snatchPlayers`; `[dimorphodon]` `snatch`. |
+| Animations | Per species, layered by its poser over the shared rig (`SnatchAnimator` with the species' tuning; `PteranodonPoser`, `QuetzalcoatlusPoser`, `MutadonPoser`, `DimorphodonPoser`, `ZhenyuanopterusPoser`): the stoop (feet / beak reaching), the braking flare, laden flight (legs clutching the prey under the body or the neck hanging down holding it in the beak; heavier, deeper wingbeats and a heaving body; jolts when the prey struggles; a long tail swinging for balance), the release (grip open, upstroke, head down to watch), the landing at the kill and the feeding (dip and grip, pull and tear with a shake, the swallow). The Mutadon mantles its half-spread wings over its kill and pins it with a foot; the pterosaurs brace on their folded wings; the Quetzalcoatlus gulps with its beak raised like a stork. All in the anim harness (`SnatchSeq`). |
+| Config | Per species: `[pteranodon]` `snatch`, `snatchPlayers`; `[quetzalcoatlus]` `snatch`, `snatchPlayers`; `[mutadon]` `snatch`, `snatchPlayers`; `[dimorphodon]` `snatch`; `[zhenyuanopterus]` `snatch`. |
 
 A new flier plugs in by implementing `SnatchingFlier` (its own flight: take off, land, steer to a fly target; its
 `SnatchProfile` - what it lifts, the grip points measured on its model, dive and drop heights - and a synced phase
@@ -820,17 +1104,138 @@ Players, villagers and wandering traders are handled in code (each hunter's `att
 | Hunter | Vanilla prey its size allows |
 |---|---|
 | Compsognathus, Microraptor | silverfish, endermites, tadpoles, chicks (their own lists; packs of compys also go for weakened players) |
+| Beelzebufo | whatever it can swallow whole: chickens, rabbits, frogs, tadpoles, axolotls, silverfish, endermites, bees and cave spiders (its tongue), small slimes, the hatchlings of other animals (its own lists; it does not chase far: an ambush hunter) |
 | Dimorphodon | fish at the surface, silverfish, endermites, tadpoles, frogs, rabbits, chicks (it pecks them on the ground) |
-| Velociraptor, Dilophosaurus, Indoraptor | chickens, rabbits, frogs, foxes, cats, ocelots, armadillos, axolotls, pigs, sheep, goats, wolves, turtles, fish |
+| Zhenyuanopterus | fish and tadpoles (swept up in the water), frogs - nothing else |
+| Tropeognathus | fish and squid at the surface (skim-fishing), chickens, rabbits, frogs, the young of other animals, the smallest dinosaurs and hatchlings |
+| Ludodactylus | fish at the surface (its fishing dives), frogs, tadpoles, rabbits, chickens, young animals and the smallest hatchlings |
+| Cearadactylus | fish above all (skimming passes over open water), frogs, tadpoles, rabbits, chicks and the young of small animals |
+| Velociraptor, Dilophosaurus, Indoraptor, Hyaenodon, Titanis | chickens, rabbits, frogs, foxes, cats, ocelots, armadillos, axolotls, pigs, sheep, goats, wolves, turtles, fish (a Hyaenodon pack takes more - horses, cows, camels: its own rules) |
 | Smilodon, Herrerasaurus, Dimetrodon | the above + cows and mooshrooms (Herrerasaurus, Dimetrodon: llamas, pandas; Herrerasaurus: polar bears, hoglins); Smilodon prides take more (its own rules) |
+| Postosuchus | pigs, sheep, goats, cows and mooshrooms (the *Placerias*-sized plant-eaters), the smaller dinosaurs and calves; it picks the straggler of a herd and drives off packs of small hunters (its own rules) |
 | Ceratosaurus, Carnotaurus, Allosaurus, Baryonyx, Suchomimus, Spinosaurus, T. rex, Giganotosaurus, V-Rex | everything up to horses, donkeys, mules, llamas, pandas, polar bears, sniffers, hoglins; from the Carnotaurus up, camels |
+| Deinosuchus | everything up to horses, donkeys, mules, llamas, pandas, polar bears, sniffers, hoglins (no camels: too tall for its low frame), turtles (it crushes the shells), fish, and in the water dolphins and squid; whatever comes to the water's edge |
 | Pteranodon | fish, and small animals on the ground (its own rule), and what it snatches (see above) |
+| Moganopterus | fish (wading and skim-fishing), and only the smallest animals besides: chickens, rabbits, frogs, tadpoles, the young of others |
 | Quetzalcoatlus, Mutadon | on the ground like a big hunter (the Quetzalcoatlus up to horses, the Mutadon up to cows, llamas, pandas), and what they snatch |
 | plant-eaters, Oviraptor | nothing (they eat plants / eggs) |
 
 A young animal (calf, foal, piglet, cub) is small prey whatever its kind. Prey is still only taken when the hunter is
 hungry or needs to heal, within its reach (nothing flying, nothing in deep water, nothing perched high), and the
 predators' own rules come on top (the Allosaurus' group hunts, the Smilodon's pride, the Spinosaurus' fishing...).
+
+**What every animal eats** (from `tools/foodchain_check`, which checks each line against the code): every one of the 92
+has a vanilla food source in an ordinary world - no other dinosaurs needed. Hunger never kills (a starving animal just
+stops healing and breeding, and goes looking for food); eating resets it, heals and, for well-fed adults, brings on the
+breeding mood.
+
+- **Plant-eaters** graze and browse through the shared feeding by height (`HerbivoreGrazeGoal` on `PlantFood`): grass,
+  ferns, flowers, ripe crops, berry bushes, shrubs, leaves, tall stems, water plants - and the bare turf itself, even
+  under a thin snow cover (pawed away), so there is food on any grassy block; every feeding envelope reaches the ground.
+  The small plant-eating pets have their own grazing (ferns, grass, roots, berries, dead bushes and cactus...).
+- **Hunters** take vanilla animals their size allows, and eat meat (fish for the fishers) lying about. The
+  **insect-eaters** dig or snuffle their food out of the ground (Alvarezsaurus, Leptictidium, Segisaurus on sand,
+  Compsognathus and Coelurus in the grass, the Oviraptor on any dirt), so they never depend on silverfish.
+- **Hatchlings** of the hunters can't hunt: the wild young of a hunter's kind within 24 blocks come to feed at its kill,
+  and they eat the meat (or fish) their parents' prey drops - each hunter eats the drops of its own prey (checked).
+  Plant-eating calves graze with an envelope scaled to their size; Maiasaura and Kairuku parents feed their chicks.
+- **Tamed** animals still graze, or eat the food lying about them; the hand foods below are what each takes from your
+  hand (to tame a pet, heal it, grow a hatchling or breed a fed pair).
+
+| Animal | Diet | Wild food (vanilla) | Hand-fed (also tamed / breeding) |
+|---|---|---|---|
+| Indominus rex | carnivore (hybrid) | any vanilla animal up to camels; fish and squid at the water | raw meat, cooked meat, rotten flesh |
+| Tyrannosaurus rex | carnivore | any vanilla animal up to camels, sniffers, hoglins | raw meat, cooked meat, rotten flesh |
+| Scorpios rex | carnivore (hybrid) | any vanilla animal up to horses and camels | raw meat, cooked meat, rotten flesh |
+| Distortus rex | carnivore (hybrid) | any vanilla animal up to camels | raw meat, cooked meat, rotten flesh |
+| Raphus rex | omnivore (hybrid) | any vanilla animal up to camels; fruit and seeds lying about | raw meat, cooked meat, seeds, pitcher pod, rotten flesh, apple, golden apple, enchanted golden apple, melon slice, glistering melon slice, melon, sweet berries, glow berries, chorus fruit |
+| Vastatosaurus rex | carnivore (hybrid) | vanilla animals up to horses and camels; scavenges every kill nearby | raw meat, cooked meat, rotten flesh |
+| Indoraptor | carnivore (hybrid) | chickens, rabbits, foxes, pigs, sheep, goats, wolves, turtles, fish | raw meat, cooked meat, rotten flesh |
+| Dilophosaurus | carnivore | chickens, rabbits, foxes, pigs, sheep, goats, wolves, turtles | raw meat, cooked meat, rotten flesh |
+| Velociraptor | carnivore | chickens, rabbits, foxes, pigs, sheep, goats, wolves, turtles | raw meat, cooked meat, rotten flesh |
+| Baryonyx | piscivore / carnivore | fish (river fishing); vanilla animals up to horses | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Giganotosaurus | carnivore | any vanilla animal up to camels | raw meat, cooked meat, rotten flesh |
+| Rugops | scavenger / carnivore | carcasses it smells (anything that dies within ~64 blocks), other hunters' kills; vanilla animals up to cows, wounded ones first | raw meat, cooked meat, rotten flesh |
+| Carcharodontosaurus | carnivore | any vanilla animal up to camels; steals other hunters' kills | raw meat, cooked meat, rotten flesh |
+| Carnotaurus | carnivore | any vanilla animal up to camels | raw meat, cooked meat, rotten flesh |
+| Allosaurus | carnivore | vanilla animals up to horses (the biggest in a group or bleeding) | raw meat, cooked meat, rotten flesh |
+| Metriacanthosaurus | carnivore | any vanilla animal up to camels | raw meat, cooked meat, rotten flesh |
+| Ceratosaurus | carnivore | vanilla animals up to horses; fish at the water's edge | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Herrerasaurus | carnivore | chickens to cows, llamas, pandas; small plant-eaters | raw meat, cooked meat, rotten flesh |
+| Proceratosaurus | carnivore | chickens, rabbits, frogs, foxes, cats | raw meat, cooked meat, rotten flesh |
+| Majungasaurus | carnivore | vanilla animals up to horses and llamas; sauropods | raw meat, cooked meat, rotten flesh |
+| Mammoth | herbivore | grass, hay, crops, berries and low plants with its trunk; grass under thin snow | hay block, apple, wheat, sweet berries, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Smilodon | carnivore | chickens to cows (a pride: horses, camels) | raw meat, cooked meat, rotten flesh |
+| Hyaenodon | carnivore / scavenger | chickens to sheep (a pack: cows, horses, camels); bones; others' kills | raw meat, cooked meat, bone, rotten flesh |
+| Suchomimus | piscivore / carnivore | fish (river fishing); vanilla animals up to horses | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Compsognathus | carnivore (small) | rabbits, chicks, silverfish, endermites; insects in the grass; scavenges kills | raw meat, raw fish, cooked meat / fish, spider eye, rotten flesh |
+| Segisaurus | carnivore / insectivore (small) | rabbits, frogs, tadpoles, chicks, silverfish, endermites; beetles out of the sand | raw meat, cooked meat, spider eye, fermented spider eye, cod, salmon, rotten flesh |
+| Coelurus | carnivore (small) | chickens, rabbits, frogs, silverfish; insects in grass and leaf litter; scavenges | raw meat, cooked meat, rotten flesh |
+| Chilesaurus | herbivore | grass, ferns, shrubs, leaves (low browse) | seeds, leaves (any), glow berries, moss block, sweet berries, wheat, hay block, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Mussaurus | herbivore | leaves and tall plants (high browse), grass and ferns | leaves (any), glow berries, moss block, sugar cane, bamboo, vine, wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Troodon | carnivore (omnivore by hand) | chickens, rabbits, frogs, silverfish, endermites | raw meat, raw fish, cooked meat / fish, egg, spider eye, sweet berries, glow berries |
+| Tropeognathus | piscivore (pterosaur) | fish and squid at the surface (skim-fishing); chickens, rabbits, frogs | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Alvarezsaurus | insectivore | termites, ants and grubs it digs out of the ground; silverfish, endermites, tadpoles | raw meat, cooked meat, rotten flesh |
+| Microraptor | carnivore / piscivore (small) | fish in the shallows, frogs, rabbits, chicks, bats, silverfish | raw fish, cooked meat / fish, chicken, rabbit, spider eye, egg |
+| Protoceratops | herbivore | dead bushes, cactus tops, ferns, grass, flowers (desert-friendly) | seeds, dead bush, cactus, beetroot, short grass, fern, sweet berries, wheat, carrot, apple, melon slice, potato |
+| Hypsilophodon | herbivore | ferns, roots (rooted dirt, crops' roots), grass, moss, flowers | seeds, sweet berries, carrot, potato, beetroot, apple, glow berries, melon slice, wheat, kelp, dried kelp, fern, large fern, short grass, tall grass, hanging roots |
+| Othnielia | herbivore | ferns, grass, roots, moss, azalea, flowers | seeds, saplings, fern, large fern, wheat, carrot, sweet berries, glow berries, apple, short grass, tall grass, hanging roots, moss carpet |
+| Leptictidium | insectivore (mammal) | beetles and grubs snuffled out of leaf litter and soil; silverfish, endermites, tadpoles; dropped seeds and spider eyes | seeds, spider eye, rabbit, chicken, cod, salmon, sweet berries, glow berries, apple, melon slice, fermented spider eye |
+| Dodo | herbivore (fruit) | berry bushes, melons, grass, ferns; fallen fruit and seeds | seeds, melon slice, apple, sweet berries, glow berries, carrot, beetroot, potato, wheat, short grass |
+| Leaellynasaura | herbivore | ferns, grass, moss, flowers; grass under thin snow | seeds, fern, large fern, sweet berries, glow berries, apple, carrot, beetroot, melon slice, wheat, kelp, dried kelp, short grass, tall grass, moss carpet, hanging roots |
+| Microceratus | herbivore | ferns, grass, flowers, berries | sweet berries, glow berries, apple, melon slice, carrot, beetroot, wheat, fern, short grass, dandelion, poppy, cornflower, oxeye daisy, azure bluet, allium, blue orchid, lily of the valley, oak leaves, bread, cookie, pumpkin pie, baked potato |
+| Pteranodon | piscivore (pterosaur) | fish (fishing dives); small animals on the ground; what it snatches | raw fish, cooked fish |
+| Quetzalcoatlus | carnivore (pterosaur) | stalks vanilla animals on the ground up to horses; snatches | raw meat, cooked meat, rotten flesh |
+| Dimorphodon | insectivore / piscivore (pterosaur) | fish at the surface, bees, silverfish, frogs, rabbits, chicks | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Zhenyuanopterus | piscivore (pterosaur) | fish and tadpoles swept up from the water; frogs | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Moganopterus | piscivore (pterosaur) | fish (wading and skim-fishing); chickens, rabbits, frogs, tadpoles | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Ludodactylus | piscivore (pterosaur) | fish (fishing dives), frogs, tadpoles, rabbits, chickens | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Cearadactylus | piscivore (pterosaur) | fish (skimming passes), frogs, tadpoles, rabbits, chicks | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Triceratops | herbivore | grass, ferns, flowers, crops, berries, low leaves | wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Styracosaurus | herbivore | shrubs, low leaves, ferns, grass, crops, berries | wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Sinoceratops | herbivore | shrubs, low leaves, ferns, grass, crops, berries | wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Chasmosaurus | herbivore | shrubs, low leaves, ferns, grass, crops, berries | wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Deinotherium | herbivore | leaves (it pulls branches down), tall plants, bamboo, cane, shrubs, grass | leaves (any), melon slice, sugar cane, bamboo, glow berries, wheat, hay block, sweet berries, apple, carrot, beetroot, fern, short grass, large fern, kelp |
+| Elasmotherium | herbivore | grass, ferns, flowers, crops, berries; grass under thin snow | wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Arsinoitherium | herbivore | shrubs, low leaves, ferns, grass, water plants | mangrove propagule, mangrove leaves, lily pad, oak leaves, jungle leaves, glow berries, wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Megatherium | herbivore | leaves (it rears to pull branches), fruit, berries, cactus, grass | leaves (any), apple, melon slice, melon, sweet berries, glow berries, cactus, wheat, hay block, carrot, beetroot, fern, short grass, large fern, kelp |
+| Gallimimus | omnivore | shrubs, low leaves, grass, berries; silverfish and endermites it snaps up | seeds, glow berries, egg, spider eye, potato, wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Ornithomimus | omnivore | grass, ferns, berries, crops; chicks, rabbits, frogs, tadpoles, silverfish it pecks up | seeds, sweet berries, chicken, rabbit, turtle egg, cod, glow berries, egg, spider eye, potato, wheat, hay block, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Kairuku | piscivore (penguin) | fish and squid it dives for | raw fish |
+| Pachycephalosaurus | herbivore | shrubs, low leaves, ferns, grass, berries | seeds, glow berries, sweet berries, golden apple, chorus fruit, wheat, hay block, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Stegosaurus | herbivore | shrubs, low leaves, ferns, grass, crops | sweet berries, glow berries, moss block, oak leaves, birch leaves, wheat, hay block, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Ankylosaurus | herbivore | grass, ferns, flowers, crops, berries, moss | moss block, potato, wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp, glow berries, chorus fruit |
+| Vectipelta | herbivore | shrubs, low leaves, ferns, grass | sweet berries, moss block, oak leaves, spruce leaves, azalea leaves, wheat, hay block, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Paraceratherium | herbivore | the tree tops (high browse), tall plants, shrubs, grass | leaves (any), cactus, glow berries, wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Parasaurolophus | herbivore | shrubs, leaves on its hind legs, ferns, grass, crops | wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Corythosaurus | herbivore | shrubs, leaves on its hind legs, conifer needles, ferns, grass | seeds, saplings, spruce leaves, glow berries, wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Edmontosaurus | herbivore | shrubs, leaves on its hind legs, ferns, grass, crops | saplings, spruce leaves, stick, dead bush, wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Maiasaura | herbivore | shrubs, leaves, ferns, grass, crops (nestlings are fed by the adults) | moss carpet, sweet berries, wheat, hay block, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Lambeosaurus | herbivore | berries and flowers first, shrubs, leaves on its hind legs, grass | glow berries, small flowers (any), spore blossom, flowering azalea, flowering azalea leaves, wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Brachiosaurus | herbivore | the tree tops (it rears up), tall plants, grass and ferns below | leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Diplodocus | herbivore | the tree tops, tall plants, grass and ferns (neck sweep) | leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Ankylodocus | herbivore (hybrid) | the tree tops, tall plants, grass and ferns | saplings, moss block, leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Mamenchisaurus | herbivore | leaves out of reach of others (its long neck), tall plants, grass | bamboo, sugar cane, leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Apatosaurus | herbivore | the tree tops, tall plants, grass and ferns | leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Nigersaurus | herbivore | grass, ferns and water plants at the ground (a mower), moss | seeds, tall grass, moss carpet, seagrass, leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Camarasaurus | herbivore | the tree tops, and tough fare: dead bushes, cacti, bamboo, cane, vines | stick, cactus, dead bush, bamboo, sugar cane, vine, azalea, flowering azalea, saplings (any), leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Dreadnoughtus | herbivore | the tree tops, tall plants, grass and ferns | leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Patagotitan | herbivore | the tree tops, tall plants, grass and ferns | leaves (any), wheat, hay block, sweet berries, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Dimetrodon | carnivore (synapsid) | fish (river fishing); chickens to cows, llamas, pandas - when it is warm enough | raw meat, raw fish, cooked meat, rotten flesh |
+| Deinosuchus | carnivore (crocodilian) | fish (river fishing); whatever comes to drink up to horses; turtles; dolphins and squid | raw meat, raw fish, cooked meat, rotten flesh |
+| Postosuchus | carnivore (rauisuchian) | pigs, sheep, goats, cows - the herd's straggler | raw meat, cooked meat, rotten flesh |
+| Beelzebufo | carnivore (frog) | whatever it can swallow: chickens, rabbits, frogs, insects (bees, silverfish, cave spiders), small slimes | raw meat, cooked meat, rotten flesh |
+| Therizinosaurus | herbivore | the tree tops (high browse) with its claws, tall plants, grass | leaves (any), sweet berries, glow berries, chorus fruit, bamboo, wheat, hay block, apple, carrot, beetroot, melon slice, fern, short grass, large fern, kelp |
+| Mosasaurus | carnivore (marine) | anything smaller in the water: fish, squid, dolphins, turtles | raw meat, raw fish, cooked fish, rotten flesh |
+| Dunkleosteus | carnivore (marine fish) | anything smaller in the water: fish, squid, dolphins, turtles | raw meat, raw fish, cooked fish, rotten flesh |
+| Livyatan | carnivore (marine mammal) | anything smaller in the water: fish, squid, dolphins, turtles | raw meat, raw fish, cooked fish, rotten flesh |
+| Oviraptor | omnivore (egg thief) | eggs (from chickens it scares, turtle nests, other dinosaurs' nests); seeds, shoots and insects pecked from the ground | egg |
+| Mutadon | carnivore (hybrid flier) | vanilla animals up to cows and llamas, snatched or on the ground | raw meat, cooked meat, rotten flesh |
+| Spinoraptor | carnivore (hybrid) | chickens to cows, llamas and pandas; fish from the water | raw meat, raw fish, cooked meat / fish, rotten flesh |
+| Achillobator | carnivore | chickens, rabbits, pigs, sheep, goats, cows | raw meat, cooked meat, rotten flesh |
+| Titanis | carnivore (terror bird) | chickens, rabbits, foxes, pigs, sheep, goats; others' kills | raw meat, cooked meat, rotten flesh |
+| Guanlong | carnivore (small) | chickens, rabbits, frogs, foxes, cats, pigs | raw meat, cooked meat, rotten flesh |
+| Spinosaurus | piscivore / carnivore | fish and squid (fishing in rivers and the sea); vanilla animals up to camels | raw meat, raw fish, cooked meat / fish, rotten flesh |
 
 **Monsters**: a natural predator (not hungry - it's a fight) takes on a monster that comes close or goes for it, its
 young, its pack or its owner, if it's the right size: a Velociraptor fights zombies, skeletons, spiders and illagers; a
@@ -872,8 +1277,8 @@ prey and the herds keep grazing until they see it (then they bolt).
 default; each species' own `attackPlayers` still applies): the T. rex, Giganotosaurus, Spinosaurus, Baryonyx, Suchomimus,
 Allosaurus, Carnotaurus, Ceratosaurus, Herrerasaurus, Dilophosaurus, Velociraptor, the Smilodon, the Dimetrodon (inside
 its territory after a brief sail display - the warning, then the attack; outside it at once, warm enough to hunt), the
-Pteranodon and the Quetzalcoatlus (on foot too, hungry or not), the Mosasaurus and the Dunkleosteus (in and at their
-water), and the lab hybrids as always. **The small hunters** - Compsognathus, Microraptor, Dimorphodon - attack a player
+Pteranodon and the Quetzalcoatlus (on foot too, hungry or not), the Mosasaurus, the Dunkleosteus and the Livyatan (in
+and at their water), and the lab hybrids as always. **The small hunters** - Compsognathus, Microraptor, Dimorphodon - attack a player
 only with `smallCarnivorePackSize` (3) or more of their kind about, or when the player is hurt to
 `smallCarnivoreHurtFraction` (half) or less, or asleep; otherwise they skulk, peer and follow. The Oviraptor (an
 omnivore egg-thief) never hunts you, but a player who keeps coming at its nest after its threat display is pecked.
@@ -887,7 +1292,8 @@ pack swarms only at 6 or when you are weak, a Dimorphodon only round its nest.
 (0.5), `stealthForgetSeconds` (30: how long a quarry that saw a hunter stays "aware" - chased, never stalked).
 **Check:** `tools/anim_harness/run.sh` runs `StealthTest` (the view cone and its edges, occlusion, the awareness memory
 and its timings, the small hunters' rule). **Check**: `tools/foodchain_check/run.sh` checks every
-1.21.1 living entity type is classified, every tag id is real, no contradictions, and the size tables above.
+1.21.1 living entity type is classified, every tag id is real, no contradictions, and the size tables above; and that
+every registered animal has a vanilla food source (checked against its code) and eats what its own prey drops.
 
 **Logs:** "… keeps away from …" (debug, DangerAvoidGoal), "… sees … - runs" (debug, brain-driven animals and villagers), "dropped … - not something it eats" (fliers).
 
@@ -898,8 +1304,8 @@ Every other animal has its own **sound response** (`entity/sound/SoundResponse`,
 
 | Response | Who | What it does with a sound it can't place |
 |---|---|---|
-| **Run** (`PREY_FLEE`) | Hypsilophodon, Gallimimus, the duck-bills (Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus), Protoceratops, Microceratus, and wild Oviraptors and Compsognathus | A **startle** and an **alarm call** (at most once per `alarmCallCooldownSeconds`, the herd taking turns), then it **runs straight away from where the sound came from** - not the way it was facing - bending round walls and drops but never back toward it, 12 to 24 blocks (further the closer and louder it was); up to 8 herd-mates within 16 blocks run too, a few ticks apart. Then it **stops, turns and watches** the spot until `calmSeconds` pass without another sound, and grazes again. Another frightening sound sends it off again; it never comes back to look. The Gallimimus flock **stampedes**, the Hypsilophodon **zig-zags**, the duck-bills **honk**, calves run to the adults. |
-| **Stand** (`STAND_GROUND`) | Triceratops, Styracosaurus, Sinoceratops, Ankylosaurus, Stegosaurus, Therizinosaurus, Pachycephalosaurus and the sauropods | It **turns to face the sound**, head up, with an alert display (rate-limited like the call); the herd's **calves come in to the adults**, and against a creature the ring-forming species **ring up** round them. It does not walk toward it. A blast still sets the stampeding species off; the Pachycephalosaurus still goes for whoever rings a bell, blows a horn or plays a note block. |
+| **Run** (`PREY_FLEE`) | Hypsilophodon, Leaellynasaura, Leptictidium, Kairuku, Gallimimus, Chilesaurus, Ornithomimus, the duck-bills (Parasaurolophus, Corythosaurus, Edmontosaurus, Lambeosaurus), Protoceratops, Microceratus, and wild Oviraptors and Compsognathus | A **startle** and an **alarm call** (at most once per `alarmCallCooldownSeconds`, the herd taking turns), then it **runs straight away from where the sound came from** - not the way it was facing - bending round walls and drops but never back toward it, 12 to 24 blocks (further the closer and louder it was); up to 8 herd-mates within 16 blocks run too, a few ticks apart. Then it **stops, turns and watches** the spot until `calmSeconds` pass without another sound, and grazes again. Another frightening sound sends it off again; it never comes back to look. The Gallimimus flock **stampedes**, the Hypsilophodon **zig-zags**, the duck-bills **honk**, calves run to the adults. |
+| **Stand** (`STAND_GROUND`) | Triceratops, Styracosaurus, Sinoceratops, Chasmosaurus, Deinotherium, Elasmotherium, the Arsinoitherium, Paraceratherium, Megatherium, Ankylosaurus, Stegosaurus, Therizinosaurus, Pachycephalosaurus, the sauropods and the grown Mussaurus (its young run) | It **turns to face the sound**, head up, with an alert display (rate-limited like the call); the herd's **calves come in to the adults**, and against a creature the ring-forming species **ring up** round them. It does not walk toward it. A blast still sets the stampeding species off; the Pachycephalosaurus still goes for whoever rings a bell, blows a horn or plays a note block. |
 | **Investigate** (`INVESTIGATE`) | Every hunter - the Microraptor and the Dimorphodon too (a blast or a lit fuse close by flushes the Dimorphodon into the air first) | Freeze, walk over, sniff and look round, as the Indominus does. |
 | **Calm** (`CALM`) | A tamed pet within 16 blocks of its owner, or told to sit | A glance toward it - no startle, no flight, no going over. |
 
@@ -1064,7 +1470,7 @@ The duck-bills (Parasaurolophus, Corythosaurus, Edmontosaurus and Lambeosaurus) 
 
 ### Sauropod body and animation layer
 
-The long-necked giants (Apatosaurus, Diplodocus, Camarasaurus, Mamenchisaurus, Dreadnoughtus, Nigersaurus and the
+The long-necked giants (Apatosaurus, Diplodocus, Camarasaurus, Mamenchisaurus, Dreadnoughtus, Patagotitan, Nigersaurus and the
 lab hybrid Ankylodocus) reuse what was made with the Brachiosaurus:
 
 - **`entity/sauropod/`** - `SauropodDinosaur` (extends `HerbivoreDinosaur`): a species gives its **body plan**
@@ -1087,7 +1493,7 @@ lab hybrid Ankylodocus) reuse what was made with the Brachiosaurus:
 
 ### Swimmers
 
-The Mosasaurus and the Dunkleosteus share `entity/marine/MarineAnimal` (3-D swimming
+The Mosasaurus, the Dunkleosteus and the Livyatan share `entity/marine/MarineAnimal` (3-D swimming
 and its move control, staying in deep enough water, breathing air or water, stranding and drying out, a 3-D bite from
 the real mouth position, seizing and dragging prey under, the breach, blood scent, live birth or eggs on the bottom,
 food thrown into the water), its goals in `entity/marine/ai/` (hunt, swim about, breathe, rest, feed, stranded),
@@ -1114,6 +1520,11 @@ keep-afloat (vanilla's float: slow in the water, out as soon as they can).
 | the seven sauropods | floating high, fore-limb punting, neck up like a snorkel | 50 % | buoyant (air-filled bones), "manus-only" swim tracks |
 | Dimetrodon | limbs folded back, body and tail sweeping like a crocodile | 75 % | a synapsid of swamps and deltas that ate fish |
 | Smilodon | a big cat's dog-paddle, head high | 55 % | big cats swim well |
+| Hyaenodon | the same dog-paddle, head high | 50 % | most big land mammals swim |
+| Deinosuchus | legs folded back, the deep tail sweeping; floats with only the eyes and nostrils out, cruises under, drags prey down | 180 % | a giant alligatoroid of the coasts (The Isle: the slowest on land, among the fastest submerged) |
+| Postosuchus | limbs folded back, body and tail sweeping like a crocodile, back and head out | 60 % | a croc-line archosaur of the Triassic river plains |
+| Beelzebufo | the frog kick: both hind legs together, the arms laid back (a tadpole sculls with its tail) | 130 % | a frog: faster in the water than on land (ARK); floats with only its eyes out, dives freely |
+| Arsinoitherium | all four legs paddling, the back awash, head and horns out; no detour round a river, it lingers in the water | 80 % | an Eocene mangrove and swamp browser (semi-aquatic habits suggested from its fore limbs) |
 
 A real swimmer is brought to its own speed in the water (`SwimController#beforeTravel` adds just the thrust vanilla's
 water physics lack, so a stroll, a chase or a herd crossing a river all swim in proportion to the animal), floats
@@ -1134,7 +1545,7 @@ sequence and fails on a pop; `tools/docs_images/render_swim.py <animal>` draws t
 
 ### River fishing
 
-Three hunters fish in rivers and lakes with one shared component (`entity/RiverFishing` + `ai/RiverFishingGoal`), each in its own style: the **Baryonyx** wades in and gaffs fish out with its thumb claw, the **Suchomimus** stands over the water like a heron and snaps them out sideways, the **Spinoraptor** holds still over the water and snaps them up in its crocodile snout, and the **Dimetrodon** catches them in the shallows. The Spinosaurus, Ceratosaurus, Pteranodon, Dimorphodon, Microraptor and the swimmers catch fish their own way.
+Three hunters fish in rivers and lakes with one shared component (`entity/RiverFishing` + `ai/RiverFishingGoal`), each in its own style: the **Baryonyx** wades in and gaffs fish out with its thumb claw, the **Suchomimus** stands over the water like a heron and snaps them out sideways, the **Spinoraptor** holds still over the water and snaps them up in its crocodile snout, and the **Dimetrodon** catches them in the shallows; the **Moganopterus** wades in, draws its neck down over the water like a heron and snaps them out in its needle teeth. The Spinosaurus, Ceratosaurus, Pteranodon, Dimorphodon, Zhenyuanopterus (the sideways sweep of its fish-trap jaws), Microraptor and the swimmers catch fish their own way.
 
 ### Logging
 
@@ -1680,7 +2091,7 @@ The DodoRex of *ARK: Survival Evolved* (2015): a lab-made hybrid of the **T. rex
 
 ## Carnivores
 
-Natural predators: they hunt when they are hungry (about a minute after their last meal) or hurt, go for players and villagers on sight (configurable; the small ones only in a group or when you are hurt - [Who attacks players](#who-attacks-players)) and fight back when attacked. The Compsognathus and the Microraptor are also small pets; the Smilodon is a mammal, the sabre-toothed cat.
+Natural predators: they hunt when they are hungry (about a minute after their last meal) or hurt, go for players and villagers on sight (configurable; the small ones only in a group or when you are hurt - [Who attacks players](#who-attacks-players)) and fight back when attacked. The Compsognathus, the Segisaurus, the Microraptor and the Troodon are also small pets. Four here are not dinosaurs: the Smilodon (the sabre-toothed cat) and the Hyaenodon are mammals, the Titanis is a terror bird and the Postosuchus a croc-line archosaur.
 
 ### Tyrannosaurus rex
 
@@ -1758,6 +2169,50 @@ the shared stomp recordings.
 
 **Logs:** "ROARS a challenge at …", "ANSWERS the challenge of …", "goes looking for its rival …", "smells the kill of … and comes to STEAL it", "SLAMS into …", "LACERATES …", "SUBMITS to … - the dominance fight is over", "is hit in the FACE - rears back", "abandons … - the FLARE draws it away", "picks up the SCENT of …".
 
+
+### Carcharodontosaurus
+
+*Carcharodontosaurus saharicus*, the "shark-toothed lizard": the giant hunter of the **Kem Kem beds** of Cretaceous
+North Africa (~12-13 m, rivalling its cousin the Giganotosaurus) and the land-bound rival of the river-hunting
+Spinosaurus (*Planet Dinosaur*, *ARK*, *Jurassic World Evolution*). Built on the Giganotosaurus' frame but its own
+animal: a **very long, low skull** with a triangular snout and a big dark antorbital opening, a **rough, keratin-capped
+ridge along the snout**, low rough bosses over the eyes, a nuchal crest, and the **teeth** - among the largest of any
+meat-eater, thin, flat and serrated like a shark's ("steak knives", their serrated keels painted on). No film spikes: a
+single low row of keeled scutes down the back. Same senses and AI as the others (the shared rig), plus:
+
+| | |
+|---|---|
+| Body | ~16 blocks from snout to tail tip, ~5.5 blocks to the top of the head (model scale 1.15: a little smaller than the Giganotosaurus, bigger than the T. rex). 155 health, armor 5, bite 14 (before Bloodrage), speed 0.33. |
+| Temperament | A **natural predator**: players and villagers on sight; every big meat-eater is a rival; animals and small dinosaurs when it is hungry - and a big plant-eater too once it is **bleeding**. It only breaks off a fight to heal below 25 % (never in a frenzy). |
+| The shredding bite | Every bite leaves a **Laceration** that **deepens with each bite** (I to III), and the shredded wound **won't close**: the bite strips **Regeneration** (ARK's "Shredded"). Milk stops the bleeding. |
+| Bloodrage | (ARK) Every kill - jaws, tail or feet - adds **Bloodrage**: 1 stack, 3 for a big animal or a person, 5 for a giant, up to **20**. Each stack is **+4 % bite damage** and faster healing (0.06 health a second per stack). It ebbs: a stack every 30 s, every 10 s once it has gone two minutes without a kill. A bonded mate close by gets half the stacks. Jade shows it. |
+| The killing frenzy | Every kill throws it into a **10-second frenzy**: **25 % faster**, and nothing **staggers, rocks, knocks back or slows** it. Its head drops low and level, its jaws hang open panting, its tail stiffens and its **eyes blaze** (CarcharodontosaurusPoser, the eye-shine drawn twice). |
+| The war cry | With **6+ stacks** and its **mate or young** within 32 blocks, its roar becomes a **war cry**: it spends all its Bloodrage to give them **Speed** (II at 14+) and **Strength** for 5 s + 2.5 s a stack (max 55 s). |
+| The tail sweep | Something at its **flank or behind it** - or a **crowd** of three or more round it - gets the **tail sweep**, which throws whatever it hits off its feet (every 6-10 s). |
+| Wound, then follow | (*Planet Dinosaur*'s Ouranosaurus hunt) On prey **bigger than itself** it bites, **backs off** to 10-18 blocks and **shadows** the bleeding animal for 5-8 s (twice at most), then goes in for the kill once it is below 40 %. |
+| The blood trail | It follows a quarry it can't see by scent (16 blocks) - a **bleeding** one from **48 blocks**; rain cuts that down. Idle and hungry (or with Bloodrage in it) it picks up a blood trail and follows it. |
+| Eyes for movement | (Stevens 2006: crocodile-like binocular vision that judges distance by motion) It spots anything **moving fast** sooner; a creature that **keeps still** is picked out much more slowly. In a chase it is an **ambusher** (it waits, then rushes). |
+| The rivals of the Kem Kem | It **roars a challenge** at a **Spinosaurus**, a **Giganotosaurus**, a **T. rex** or a strange Carcharodontosaurus before it fights, and the rival **answers**. Hungry, it comes to **take the kill** another hunter is feeding on (*Planet Dinosaur*'s carcass fight). |
+| Dominance | A fight with its **own kind** - or with its bigger cousin the **Giganotosaurus** - ends when the loser (below 40 %) **backs down** and walks away; the winner roars and lets it go. |
+| The pair | (*Jurassic World Evolution*'s groups of 2-3, ARK's mated pair) A bonded mate within 32 blocks **joins its hunts**, and the two **share what they see** of their quarry. |
+| Sexes | Male and female; well-fed adults pair up and lay big sand-coloured eggs streaked with rust. Never tamed, never ridden. Lab formula: **Allosaurus + Ravager + Wolf** (an allosauroid). Drops 8-15 beef, 4-9 bones, 2-5 leather and 1-3 flint (shed teeth). |
+| Colours | **Kem Kem** (sandy ochre with dark brown bands, a rust-red face and nasal ridge, amber eyes), **Sirocco** (pale sand-white with dusky rosettes and a dark eye mask), **Tethys** (mangrove olive mottled black, a yellowish belly) and **Bloodrage** (after ARK's berserker: charcoal with crimson bands, a blood-red face, ember eyes and blood on its teeth). A hatchling takes a parent's colours. |
+
+**Sounds:** its own recordings from the sound library (`tools/sound_library/dinosaurs/carcharodontosaurus/`). The
+library has 10 files but only **6 different recordings** (`growl` = `hiss_3`, `hiss_1` = `living_1` = `living_2`,
+`hiss_2` = `hurt`) and **no death, attack, threat or hatchling call**, so those are made from its own recordings
+(`tools/sound_tools/library_sounds.py`): the roars as they are; the **war cry** (two roars lower, with a long echo); the
+**threat hiss** (the growl and the hurt cry higher, high-passed, with a fast tremolo); the **bite** (the sharp onsets of
+the roars and the growl, higher); the **death** (the hurt cry lower and darker with its tail stretched, and a roar
+slowed right down with an echo); the **hatchling squeaks** (the living call and the growl much higher). Heavy footsteps
+from the shared stomp recordings.
+
+**Pictures:** [`docs/images/carcharodontosaurus/`](docs/images/carcharodontosaurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[carcharodontosaurus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `laceration`, `bloodrage`, `warCry`, `tailSweep`, `woundAndFollow`, `scentTracking`, `motionVision`, `rivalry`, `pairHunting`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "KILLED …: Bloodrage …, killing frenzy", "WAR CRY: … stacks spent", "TAIL SWEEP at …", "SHREDS …", "backs off and lets … BLEED", "goes back in on … - it has bled long enough", "picks up the BLOOD TRAIL of …", "ROARS a challenge at …", "ANSWERS the challenge of …", "smells the kill of … and comes to TAKE it", "joins its mate … on …", "BACKS DOWN to … - the fight is over".
+
 ### Spinosaurus
 
 The great sail-backed river hunter: the villain of *Jurassic Park III* (2001), which beat the T. rex and stalked the
@@ -1776,7 +2231,7 @@ the others, plus:
 | The rivalry | **It hunts down every T. rex.** An adult T. rex within 48 blocks that it hears, scents or sees is sought out and fought - it squares up and bellows a challenge first (config `rexRivalry`). A beaten rex, down to a quarter of its health, gets the film's finisher: the jaws close on its neck and **snap** it. (Beware: the T. rex calls the others for help.) |
 | A swimmer | It swims nearly as fast as it walks and **holds its breath about two minutes**; unlike the others it is in no hurry to leave the water. By day it walks to **rivers and lakes** within 24 blocks and **stalks along the banks**, wading and swimming from one stretch to the next. It drinks as it swims. |
 | The ambush from the water | In deep water it **sinks low** - only the sail showing above the surface - and **lies in wait** for up to a minute (longer when hungry), turning its head slowly to watch the bank. Spot it? Back off. Whatever it sees there, it **creeps closer along the bottom**, then **bursts out of the water** in a lunge (3 to 11 blocks, a splash and a roar): x1.3 damage and a moment of slowness (config `waterAmbush`). |
-| Fishing | Hungry, it **catches fish and squid** - in the water with them or from the bank - and swallows them on the spot (config `fishing`). |
+| Fishing | Hungry, it **catches fish and squid** - in the water with them or from the bank - and swallows them on the spot (config `fishing`). Raw fish lying about, or held out to it, it eats too - so do its hatchlings. |
 | Claws | Unlike the T. rex it uses its arms: a **claw swipe** that **pins** smaller prey (slowness) as well as the bite, stomp and tail swing. |
 | Sexes | Male and female. Well-fed adults pair up and lay big sandy-ochre, rust-blotched eggs; a stranger of its own kind is a territorial rival, as for the Indominus. Lab formula: **Baryonyx + Ravager + Axolotl** (stage 2: hatch a Baryonyx first). |
 | Colours | **Isla Sorna** (the film: grey-brown with a rust-red, dark-barred sail), **Kem Kem** (sandy ochre, an ochre sail barred dark brown), **Nile** (dark olive like a Nile crocodile, an olive sail with pale yellow bars and spots) and **Crimson** (dark slate with a scarlet, black-rimmed display sail). A hatchling takes a parent's colours; Jade shows the colours and whether it is lying in wait. |
@@ -1895,6 +2350,43 @@ recording (attacks), hurt and death cries; heavy footsteps made from the shared 
 
 **Logs:** "GAPES its jaws for the hatchet bite at …", "HATCHET BITE on …", "backs off to let … BLEED", "goes back in on … (it has bled long enough)", "joins … against …", "squabbles over the kill with … - … backs off", "smells the camp at …", "GIVES UP on … (shot in the face / takes a beating) - slinks away", "STAMPEDES away from …", "is badly hurt - it LIMPS".
 
+### Metriacanthosaurus
+
+The "moderately-spined lizard" of Late Jurassic England (the Oxford Clay of Weymouth, Dorset, ~160 million years ago;
+~8 m) - an allosauroid cousin of China's *Yangchuanosaurus*, first named *Megalosaurus parkeri* and given its own genus
+by Alick Walker in 1964. In *Jurassic Park* (1993) it is an embryo in InGen's cold storage on Isla Nublar; the Jurassic
+World park exhibited it; *Jurassic World Evolution* 1 and 2 make it an aggressive, mostly solitary carnivore that lives
+alone or in pairs, leaps onto medium-sized prey and settles disputes in head-shoving matches. Built on the Allosaurus'
+frame, with its own **deep, blunt skull** (only the back of the real animal is known: drawn after its relatives) - a
+low, knobbly **nasal crest** up the snout and a rounded **boss over each eye**, painted in a bright display colour -
+and **the ridge**: neural spines about one and a half times the height of the vertebrae, a low hump of skin from the
+shoulders, highest over the hips, down the root of the tail. Same senses and AI as the others, plus:
+
+| | |
+|---|---|
+| Body | Hips about 2 blocks up, ~10 blocks from snout to tail tip (an Allosaurus is 11), 95 health, bite 11, armor 4, speed 0.35. Bites, rakes with its claws, stomps and swings its tail. |
+| Highly aggressive | It goes for a **player as soon as it sees one** (config); animals and smaller dinosaurs when it is hungry or needs to heal; villagers (config); and it fights back. |
+| The ridge display | Squaring up to a quarry or a rival a little way off, it **turns side-on, raises the ridge along its back - flushed red with blood - and hisses** (the template's display, MetriacanthosaurusPoser stretching the ridge up a third from its buried root, the `_flush.png` overlay pulsing over it). **Small creatures scatter**; a **smaller predator** squaring up to it **backs down**. The attack follows. Config `ridgeDisplay`. |
+| Territory, alone or in pairs | *Evolution*'s social group of 0-2: it **settles a home range** (32 blocks) and shares it only with a **mate** (an unbonded adult of the other sex may pair up with it). Any other adult of its kind that comes in is met with the display and a **head-shoving contest** (*Evolution 2*): they close in skull to skull and **shove** - no damage, no grudge - until one has won two more shoves than the other (the fitter, healthier animal wins more); the loser **submits and is driven out** and settles elsewhere. At **dusk** it **calls from its range**. Config `territorial`. |
+| The leap from cover | It hunts in dense forest: under the trees (a forest, taiga or jungle, or leaves overhead), creeping up on a medium-sized quarry (players included) that **hasn't seen it**, it **springs from cover** 4-11 blocks onto it - 1.4x its bite and **bowled over** (slowness III for 2 s). Out in the open, or on a quarry that knows it is there, it leaps far less often. Config `forestLeap`. |
+| A night hunter | It **hunts from dusk through the night**, **sees well in the dark** and **rests through the middle of the day** (the time to walk past its forest); at night a low growl now and then. Config `nightStalker`. |
+| Rivals | The other big carnivores. Its own kind are never fought to the death (the contest). |
+| Sexes | Male and female. A well-fed pair lays big, pale buff eggs blotched rust-brown. Lab formula: **Allosaurus + Fox + Goat** (stage 2). |
+| Colours | *Jurassic World Evolution*'s skins by name, in this mod's own reading: **Woodland** (olive-brown with dark bands, blood-red crests), **Vivid** (slate blue barred near-black, flame-orange crests and ridge, spotted), **Coastal** (sandy grey with dark rosettes, the Oxford Clay shore) and **Taiga** (charcoal grey with pale bands, dark red crests). A hatchling takes a parent's colours. |
+
+**Sounds:** the Metriacanthosaurus recordings from the sound library (`tools/sound_library/dinosaurs/metriacanthosaurus/`)
+used whole: the four calls (ambient), the two roars, the territorial call (its dusk call), the threat, three hurt and
+three death cries. Derived from those recordings only (`tools/sound_tools/library_sounds.py`): the ridge-display hiss
+(call 3 lower, with a tremolo), the low growl of the night stalker (calls 2 and 1 lower, low-passed), the bite snarls
+(the sharp onsets of roar 1, the threat and call 4, higher) and the hatchling's chirps (call 4 and a hurt cry much
+higher); heavy footsteps made from the shared stomp recordings.
+
+**Pictures:** [`docs/images/metriacanthosaurus/`](docs/images/metriacanthosaurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[metriacanthosaurus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `ridgeDisplay`, `territorial`, `forestLeap`, `nightStalker`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "RAISES ITS RIDGE at …", "… backs down from …'s display", "settles a home range at …", "CHALLENGES … in its range - a head-shoving contest", "SHOVES … (drives it back / is held)", "WINS the head-shoving contest - … gives way and is driven out", "CALLS at dusk from its range", "LEAPS from cover onto …", "lands its LEAP on …".
+
 ### Carnotaurus
 
 The horned "meat-eating bull" of Late Cretaceous Patagonia - the charging hunter of *Jurassic World: Fallen Kingdom*
@@ -1999,6 +2491,231 @@ and roars, a little higher; light, quick footsteps (walking and running) made fr
 
 **Logs:** "slips into cover at … to lie in wait", "BURSTS out of cover at …", "POUNCES on …", "AMBUSH BITE on …", "GRIPS … in its jaws", "tears at … and lets go", "loses its grip on …", "GIVES IN to … and slinks off", "runs from …".
 
+### Proceratosaurus
+
+One of the **oldest tyrannosaurs** - a distant cousin of the T. rex - from the Middle Jurassic of England (the late
+Bathonian, about 166 million years ago). It is known from a **single skull**, found at Minchinhampton in Gloucestershire
+and first named *Megalosaurus bradleyi* (Woodward, 1910); Friedrich von Huene gave it its own genus in 1926, thinking
+its broken nasal crest made it an ancestor of *Ceratosaurus*, and Rauhut and colleagues (2010) showed it is an early
+tyrannosauroid, a close relative of *Guanlong*. Small and light - **about 3 m long and 28-36 kg** - with a **long, low
+skull**, **very large nostrils** (a fifth of the skull's length) under a **nasal crest** that rose from the snout and
+overhung the bar between the nostrils (its full shape is lost; it is reconstructed after *Guanlong*'s: a rounded prow over
+the nostrils, a low keel behind), **stout D-shaped front teeth** (the tyrannosaur trademark) and narrow serrated blades
+behind them, a lower jaw a little shorter than the skull, and a light **coat of filament fuzz** (proto-feathers, as in
+*Dilong* and *Yutyrannus*). In *Jurassic World: The Game* it is a VIP carnivore, "a glass-cannon battler" whose "long,
+slender jaws allow fast, scissor-like bites" and which "must watch for larger predators, even while hunting". It runs
+on the same senses and AI as the others (the shared rig: the Herrerasaurus' frame at about half its size), plus:
+
+| | |
+|---|---|
+| Body | Hips about 0.7 blocks up, ~3.6 blocks from snout to tail tip (a Compsognathus is ~0.8, a Velociraptor ~5), 24 health, bite 6, armor 1, speed 0.38 - **a glass cannon**: it bites hard for its size but is easily killed. The **agile gait**: it leaps gaps of up to 4 blocks, hops 2 blocks up and drops 5 without harm. |
+| The scissor bite | Its long, slender jaws snap twice: **a bite that lands is followed at once by a second, quick snap** (x0.6) - and its leap's landing too. Config `scissorBite`. |
+| The leap | It **leaps at its quarry** from 2 to 6.5 blocks away across open ground, and up onto a ledge (up to 2.5 blocks); it lands claws and jaws first (x1.2) and the quarry stumbles. Config `pounce`. |
+| Small hunting groups | Proceratosaurus **never fight each other**. One that finds prey (or is attacked) **calls**, and **up to three others** close by (24 blocks) join the hunt; they share what they see and take up pack roles round the quarry. A **healthy player is only attacked by a group** (the small hunters' rule: [aggression] `smallCarnivorePackSize`, 3 by default) - but a player who is **hurt** (half health or less) or **asleep** is attacked even by one. Config `groupHunting`. |
+| The crest display | Before it takes on **a player or a bigger animal** (4-20 blocks away) it **stops, holds its head high and bobs it** - quick nods, the head tilted to show the crest off - **hissing, while its nasal crest flushes red** (the renderer fades in a flush texture over the crest and the snout, pulsing); others of its group after the same quarry display with it. A pair **courts the same way, with their mate calls**. The fuzz down its neck and back bristles in its threat display. Config `crestDisplay`. |
+| Wary of the big predators | It keeps watch **even while it hunts**: a meat-eater much bigger than itself that comes within 14 blocks (one awake that can see it, or one coming for it or its group) makes it **break off its hunt, give the alarm** and **run - its whole group with it**. Bitten by one, it runs at once. Config `wary`. |
+| Prey | Hungry, it takes small prey for its size: chickens, rabbits, the smallest dinosaurs, hatchlings - and fights back against whatever attacks it. |
+| Sexes | Male and female. A well-fed pair lays buff eggs streaked dark brown. Lab formula: **Chicken + Fox + Parrot** (the parrot for the crest and its display). Never tamed (not a pet, not a mount). |
+| Colours | Its real colours are unknown: four natural schemes - **Cotswold** (rufous brown with a darker back, dark bands, a cream belly; an ivory crest edged rust), **Oolite** (pale limestone buff with brown bands and a dark band through the eye), **Fernbrake** (olive mottled dark, a yellow crest) and **Firecrest** (slate grey with a black mask and a flame-orange crest). A hatchling takes a parent's colours. |
+
+**Sounds:** the Proceratosaurus recordings from the sound library (`tools/sound_library/dinosaurs/proceratosaurus/`),
+all of them whole: its chirrups (living), its two mate calls (the courtship, the contact call at dusk and dawn, the
+hunting call), its two threat hisses (the crest display, the alarm), its two snaps, three hurt cries and its death. It
+has **no roar recording**: its roar is **derived from its own threat calls**, played lower (0.86-0.9) and low-passed at
+4 kHz; the scissor bite's quick second snap adds a third snap (its second snap played higher, 1.12). Light, quick
+footsteps (walking and running) made from the shared stomp recordings.
+
+**Pictures:** [`docs/images/proceratosaurus/`](docs/images/proceratosaurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[proceratosaurus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `scissorBite`, `pounce`, `groupHunting`, `crestDisplay`, `wary`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "LEAPS at …", "SCISSOR SNAP at …" (debug), "CALLS its group against … (n join)", "CREST DISPLAY at …", "spots … - breaks off and runs", "RUNS from …".
+
+### Rugops
+
+*Rugops primus*, the **"wrinkle face"** of Late Cretaceous Niger (the Echkar Formation, about 95 million years ago;
+described by Paul Sereno, Jeffrey Wilson and Jack Conrad in 2004): a **small abelisaurid**, about 4.4-6 m long, with a
+**short, tall, blunt skull**, a **deeply wrinkled face**, a rough, **armour-like papillate texture over the snout** and a
+**row of seven pits down each nasal bone** - perhaps the anchors of a crest or of display skin. Its bite was light and
+Sereno suggested it **may have been mostly a scavenger**; BBC's *Planet Dinosaur* shows one living off a Spinosaurus'
+scraps, and the *Jurassic World* website lists Rugops among the Indominus rex's DNA. Built on the abelisaurid frame (the
+shared rig, its own head and proportions), on the same senses and AI as the others, plus:
+
+| | |
+|---|---|
+| Body | Hips about 1.55 blocks up, ~7.4 blocks from snout to tail tip (a Herrerasaurus is ~7, a Carnotaurus 10), 55 health, a **weak bite (7)**, armor 4, speed 0.34. Tiny abelisaurid arms (no claw swipe). Many small slicing teeth in a U-shaped row. |
+| A scavenger's nose | When **anything dies within ~64 blocks** a hungry Rugops **smells the blood** and comes to feed on the carcass; it scents **meat on the ground from 48 blocks** and a **wounded creature (below half health) from 40** - and it can **follow a bleeding quarry by scent** where it can't see it. It sniffs the wind. Config `scavenging`. |
+| The kill thief | A **bigger predator feeding on its kill** draws it in: it creeps to the edge, **shows its face**, waits for the owner to look away, then **dashes in, snatches a mouthful** (fed and healed) and **runs off with the meat in its jaws** - the owner often chases it. A **smaller or equal predator** at a carcass is simply **driven off** by the display. Config `killStealing`. |
+| The face display | The fleshy **crest along its nasals swells** and the **crest and the wrinkled face flush** bright (scarlet, crimson, orange or electric blue by scheme); it turns its head to show the face and hisses. Small creatures and smaller predators **scatter**. Config `faceDisplay`. |
+| An opportunist | Like every carnivore it **attacks players on sight** (config) - at once if you are **wounded** or **unarmed and unarmoured**, and it **bites the wounded harder (x1.3)**. A **strong** quarry (well armoured, or armed and armoured, and healthy) it **sizes up**: it keeps its distance, circles, displays and growls, and **commits** only when you are hurt, **turn your back**, or **another Rugops joins** it (or after ten seconds). Hurt it badly while it hesitates and it **gives up**. Injured animals are fair game even when it isn't hungry. Config `opportunist`. |
+| Rivals | Two strangers of its kind settle it with **low, shoving head-butts** with their rough snouts (Delcourt 2018) - the loser **yields**. To the **giant predators it is prey**: it gives way to them (except to steal their meal). |
+| Sexes | Male and female; a well-fed pair lays sandy, rust-speckled eggs. Lab formula: **Carnotaurus + Fox + Armadillo** (stage 2: hatch a Carnotaurus first). Never tamed, not a mount. |
+| Colours | **Echkar** (sandy ochre, brown bands, a brick-red face and crest flushing scarlet), **Vulture** (sooty grey-brown, a raw-pink face and crest flushing crimson), **Sahara** (pale sand with faint rosettes, an orange face flushing gold) and **Tegama** (olive with dark bands, a blue-grey face and crest flushing electric blue). A hatchling takes a parent's colours. |
+
+**Sounds:** only the Rugops recordings from the sound library (`tools/sound_library/dinosaurs/rugops/`: one attack call,
+two death and two hurt cries, four calls). It has no roar, threat or growl recordings, so those are derived from its
+own: the roar from its longest calls and the attack call played lower; the display hiss from two calls with a fast
+tremolo; the carcass call and the growls from calls played lower through a low-pass; the snaps from the attack call's
+onset; the hatchling's squeak and the sniff from calls and hurt cries played much higher. Footsteps from the shared
+stomp recordings.
+
+**Pictures:** [`docs/images/rugops/`](docs/images/rugops) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[rugops]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `scavenging`, `killStealing`, `faceDisplay`, `opportunist`, `maxHealth`, `attackDamage`, `armor`.
+
+### Coelurus
+
+*Coelurus fragilis* - "hollow tail", for its thin-walled, hollow vertebrae - a small coelurosaur of the Late Jurassic
+**Morrison Formation** (Reed's Quarry 13 at Como Bluff, Wyoming; named by O. C. Marsh in 1879, the skeleton restudied
+by John Ostrom in 1980), 155-152 million years ago: about **2.4 m long**, most of it a long, thin tail, **13-20 kg**, its
+hips 0.7 m up on **long, slender legs with a very long metatarsus** (nearly as long as the thigh - faster than its
+stockier neighbour *Ornitholestes*), **long arms with long, slender fingers** and hooked claws, a long neck of elongate,
+hollow vertebrae. Its skull is unknown: the model's long, low head follows its relatives. It shared the floodplains
+with the Allosaurus, the Ceratosaurus, Torvosaurus and the big sauropods and ate what it could catch - lizards, small
+mammals, insects. In *Jurassic World* it is a Dino Rivals figure (white, striped dark blue, a red head). It runs on the
+same senses and AI as the others (the shared rig, so every animation carries over), a natural predator, plus:
+
+| | |
+|---|---|
+| Body | Hips ~0.67 blocks up, ~2.4 blocks from snout to tail tip, the head ~1.1 blocks up (between the Hypsilophodon and the Velociraptor). 14 health, bite 3, no armor, **speed 0.40** (the Gallimimus' pace). **Light, hollow bones**: no knockback resistance - a blow sends it flying - and it drops 6 blocks unhurt; it leaps 4-block gaps like the raptors. |
+| The running snatch | It hunts **small prey only**: rabbits, chickens, frogs, tadpoles, silverfish, endermites, foxes and cats, and the smallest dinosaurs and hatchlings (a Compsognathus, a Microraptor). It runs them down and takes them with a **darting, low lunge on the run** from 2-5 blocks (1.4x); prey of 10 health or less is **gulped down** there and then. Config `snatch`. |
+| Insects | Hungry with nothing to hunt, it **scratches** through the grass and the leaf litter and **snaps up insects** (a snack: a third of a meal). Config `insectForaging`. |
+| The kill-skulker | It shadows the big hunters: a **big predator's kill** within 40 blocks and it skulks round to the **far side, ~11 blocks out, and waits**, watching the big one (silent). Once the big one has moved off it **darts in to scavenge**; if the big one turns on it, it runs. Config `scavenging`. |
+| Flighty: the zig-zag | Anything **much bigger** that comes for it or comes within ~7 blocks - a big dinosaur, a monster twice its size - and a player who **rushes it** or walks right up to it sends it off with an **alarm shriek** in a **darting zig-zag**: every half second or so it cuts to the other side of its line away from the pursuer, and with the hunter on its tail it **jinks aside with a sideways hop**. Hurt by something big it runs (cornered and badly hurt, it may bite back). Config `dartEscape`. |
+| With you | The **small hunters' rule** ([aggression] `carnivoresAttackPlayers`, `smallCarnivorePackSize`, `smallCarnivoreHurtFraction`): a group of them (3 by default) takes on a healthy player; a lone one only goes for a badly hurt or sleeping player. Otherwise it keeps its distance. Villagers are left alone (config `attackVillagers`). |
+| Its own kind | **Tolerant**: no rivals, loose groups gather at a kill. Male and female; a well-fed pair lays a clutch of **four elongated eggs in two pairs** (one or two chicks hatch). Lab formula: **Compsognathus + Rabbit + Fox** (stage 2: the compy's DNA). Never tamed. |
+| Colours | **Dino Rivals** (Mattel's *Jurassic World* Coelurus: white, a dark blue band down the neck, back and half the tail with red along the spine, a red head and red knees - scaly, no feather coat) and three **feathered** schemes with a coat of fine filament feathers (a mane down the neck and back, "trousers", a fringe on the arms and along the tail): **Morrison** (sandy, streaked brown, a dark eye-stripe and a ringed tail), **Conifer** (dark olive-brown spangled pale) and **Como Bluff** (ash-grey barred black, a white throat, a rust face). A hatchling takes a parent's colours. |
+
+**Animation:** `CoelurusPoser` on top of the shared rig: the sprint (neck reaching forward, arms folded in, the tail
+straight out), the stiff tail swung out wide against each turn as a **balancing pole** in the zig-zag (the body banks a
+little), and the threat (neck drawn back, jaws parted, arms spread with the hooked claws out; the feather coat bristles).
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/coelurus/`: death x2,
+hurt x2, living x3, threat): the three calls as its chirrups, the hurt and death cries; the rest made from them - its
+contact call (two calls a little lower), the alarm (a call and the hiss, higher, high-passed), the cornered hiss-rattle
+(the hiss lower with a tremolo), the snaps (the sharp onsets of the hiss, a call and a hurt cry, higher) and the
+hatchling's cheeps (two calls much higher); light, pattering footsteps made from the shared stomp recordings.
+
+**Pictures:** [`docs/images/coelurus/`](docs/images/coelurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[coelurus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `dartEscape`, `snatch`, `scavenging`, `insectForaging`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "bolts from …", "RUNS from …", "JINKS aside from …", "SNATCHES at …", "gulps down …", "snaps at an insect", "skulks round …'s kill and waits", "darts in to the kill (… has gone)", "darts in to scavenge …'s kill".
+
+### Guanlong
+
+The **"crowned dragon"** (*Guanlong wucaii*, Xu et al. 2006, *Nature*; *wucaii*, "multicoloured", after the Wucaiwan
+badlands of Xinjiang, China): **one of the earliest tyrannosaurs**, from the Late Jurassic Shishugou Formation, about
+160 million years ago - some 90 million years before *T. rex* - and a common carnivore of *Jurassic World: The Game*.
+A **small, light hunter about 3 m long** with long runner's legs, **long arms with three fingers** (later tyrannosaurs
+lost the third), small D-shaped front teeth, a coat of simple **filament feathers** (its relative *Dilong* had them)
+and, along its snout, a **tall, thin, hollow crest** pierced by big air-filled openings - as fragile as paper and almost
+certainly for show. It runs on the same senses and AI as the others (and the shared rig, so every animation carries
+over), plus:
+
+| | |
+|---|---|
+| Body | Hips about 0.85 blocks up, the crest ~1.45, ~3.3 blocks from snout to tail tip (an Oviraptor is ~3, a Velociraptor ~5), 24 health, bite 4, armor 1, speed 0.36 - quick and light. It hops up onto ledges and leaps gaps up to 4 blocks. |
+| The crest display | It shows its crest **side-on, bobbing its head** - a quick dip and lift, over and over, jaws parting on each dip - while the **crest flushes bright** with blood (the renderer draws `<skin>_flush.png` over it, pulsing with the bob), calling. It flares it at a **player or a big animal** it squares up to before it attacks. Config `crestDisplay`. |
+| Rivals: the display duel | Two grown **males from different families** don't fight on sight: they walk up side by side and **display** - two or three bouts - and the **lesser crest gives way** (the smaller or weaker animal, or a cracked crest) and walks off. Between **near equals in good shape** it can come to blows: **bites only**, until one gives in at half health and slinks off. |
+| Courtship | A male shows his crest to a **grown, unpaired female** of another family the same way; if she likes it (a fine, whole crest) they **bond** and start a family. |
+| The fragile crest | It **never head-butts** (a head-butt becomes a bite). A **heavy blow** (a third of its health in one hit) can **crack the crest**: it sits knocked askew, hardly flushes and **loses every duel** until it heals, three days later. Config `fragileCrest`. |
+| Families | The bonded pair and their young share a family (the adult and the young Guanlong were found together, one on top of the other). One that **finds prey calls**, and its grown family within 32 blocks **joins the hunt**; they share what they see. **Hurt one - or its young - and the whole family comes for you.** Config `familyCalls`. |
+| An agile small hunter | It **leaps at its quarry** from 3 to 8 blocks (up onto a ledge too) and clutches it with its long three-fingered hands (slowed; small prey pinned). It hunts chickens, rabbits and the smallest dinosaurs. **Players: the small hunters' rule** - only a **family group** ([aggression] `smallCarnivorePackSize`) or a player **badly hurt or asleep** is attacked; a lone one fights back if you hit it. Config `pounce`, `attackPlayers`. |
+| Wary of sauropods | It **keeps out from under the feet** of a walking sauropod (the Shishugou "death pits": small theropods, Guanlong among them, drowned in the mud of giant footprints). Config `sauropodWary`. |
+| Sexes | Male and female. A bonded pair lays pale eggs blotched rust and slate; the young join the family. Lab formula: **Chicken + Parrot + Wolf**. Never tamed. |
+| Colours | **Wucaiwan** (rust-ochre with a cream belly and a darker back, a scarlet crest edged yellow), **Shishugou** (drab woodland grey-brown, spotted, with a blue, cassowary-like crest), **Crowned Dragon** (near black flecked with gold, a crimson crest rimmed gold) and **Steppe** (pale sandy buff with dark rosettes, an orange barred crest). A hatchling takes a parent's colours - and has a **small crest**, like the juvenile fossil. |
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/guanlong/`: four calls, two
+hurt cries, two death cries). The **missing** calls are **made from them** (`tools/sound_tools/library_sounds.py`): the
+**family call** (calls 1 and 4 a little lower, with a short echo), the **roar** (calls 2 and 3 lower and muffled), the
+**threat hiss** (a death cry and call 3, slowed with a fast rattle), the **crest-display call** (calls 4 and 2 pulsed at
+the head-bob's rate), the **snaps** (the sharp starts of the hurt cry, call 2 and a death cry, higher) and the
+**hatchling's peep** (call 4 and a hurt cry much higher); light, quick footsteps from the shared stomp recordings.
+
+**Pictures:** [`docs/images/guanlong/`](docs/images/guanlong) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[guanlong]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `crestDisplay`, `fragileCrest`, `familyCalls`, `pounce`, `sauropodWary`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "squares up to the rival male …", "shows his crest to …", "GIVES WAY to …", "… and … come to BLOWS over their territory", "ACCEPTS the crest display of … - a bonded pair", "is not impressed by …'s crest", "CRACKS its crest", "CALLS its family against …", "answers the call of … - joins in against …", "DEFENDS its young … from …", "LEAPS at …".
+
+### Majungasaurus
+
+The top predator of Late Cretaceous Madagascar - the Maevarano Formation, about 70 million years ago - and the only
+dinosaur with direct proof of **cannibalism** (its own tooth marks on the bones of its kind). An abelisaurid, a cousin of
+the Carnotaurus, but built quite differently: a **short, tall and broad skull** (the widest of its family) with
+**rough, fused nasal bones** and a **single rounded horn on its forehead** (no brow horns), small eyes under a heavy
+brow, a robust lower jaw with more teeth than its cousins, a **thick, short neck**, a long, deep body on **short, very
+stocky legs** and **vestigial arms** whose fused fingers could not move. Seen in *Planet Dinosaur* (a female and her
+young kill and eat a male), *Jurassic Fight Club* and the *Jurassic World Evolution* games. It runs on the same senses
+and AI as the others (and the shared T. rex rig, so every animation carries over), with MajungasaurusPoser on top, plus:
+
+| | |
+|---|---|
+| Body | Hips about 1.7 blocks up, ~8.5 blocks from snout to tail tip (a Carnotaurus is ~10, a Ceratosaurus 9), 85 health, bite 10, armor 5, speed 0.31 - **strength, not speed**: hard to knock back, it gives up a long chase. |
+| Bite and hold | Its short, broad skull and strong neck killed the way a big cat does: a bite that lands **clamps on**. Prey **its size or smaller** (a player, a villager, a sheep, a raptor) is **pinned in its jaws** and worried again and again for 3-4 seconds, then torn at; **bigger prey** (a young sauropod, a duck-bill, up to 3.5x its size) is **held on to at the flank** - slowed and **bleeding** (Laceration) while it keeps pace - for 5-7 seconds. **Hit it hard to break free** (8 damage pinned, 14 held on); a heavy blow from anything else makes it let go. Config `biteAndHold`. |
+| Cannibalism | Hungry, it hunts the **hatchlings and the wounded** of other families of its kind - and, **starving**, any stranger of its kind - and the hungry ones nearby **come to eat the dead of their kind**. **Parents defend their young** against a cannibal, and the young **keep away from strange adults**. Config `cannibalism`. |
+| The horn display | Facing a rival - another of its kind or a big hunter - it **lowers its head, shows the horn on its forehead and nods it**, rumbling (also its threat display), then **shoves with it** (the hollow horn was for show and shoving: a knock-back blow, half strength against its own kind). Two that **aren't hungry** settle it there: the **weaker gives way** and slinks off; one that loses a shoving contest gives way too. A hungry one fights to the death. Config `hornDisplay`. |
+| The ambush | Hungry, it **settles into thick cover**, sinks low and waits in silence (one to two minutes); whatever passes within 10 blocks gets a **short, explosive rush** - the **first bite 1.5x**, and it holds on. Config `coverAmbush`. |
+| A sauropod hunter | Its bite marks are on *Rapetosaurus* bones: hungry, it takes on **young sauropods and the small ones** (up to 2.5x its size) besides the usual prey (sheep, pigs, cows, horses, llamas, the small dinosaurs), and holds on until they weaken. Config `sauropodHunter`. |
+| Temperament | A natural predator: with `carnivoresAttackPlayers` on (the default) it **hunts you on sight**. Tiny arms: **no claw swipe**. Strangers of its kind are rivals. |
+| Sexes | Male and female. A well-fed pair lays chalky pale-grey eggs speckled brown and blotched rust-red. Lab formula: **Carnotaurus + Goat + Hoglin** (stage 2). Never tamed, never ridden. |
+| Colours | **Evolution** (the games' animal: grey-brown with dark brown stripes and a row of white scutes down the back), **Maevarano** (dusty ochre with rust bands and a red display flush on its face and horn), **Tsingy** (charcoal slate barred near-black) and **Mahajanga** (olive brown mottled dark, the dry forest). A hatchling takes a parent's colours. |
+
+**Sounds:** the Majungasaurus recordings from the sound library (`tools/sound_library/dinosaurs/majungasaurus/`: breathing,
+calling, death, hurt, living x3, roar, threat), used whole; what it has no recording for is made from its own: the bites
+are the opening snaps of its threat, roar and hurt cries cut short and pitched up, the growl through clenched jaws while
+it holds on (and the horn display's rumble) its idle calls slowed and muffled, a second roar the roar a little lower;
+heavy footsteps from the shared stomp recordings.
+
+**Pictures:** [`docs/images/majungasaurus/`](docs/images/majungasaurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[majungasaurus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `biteAndHold`, `cannibalism`, `hornDisplay`, `coverAmbush`, `sauropodHunter`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "settles into cover at … to lie in wait", "BURSTS out of cover at …", "AMBUSH BITE on …", "BITES AND HOLDS …", "tears at … and lets go", "loses its hold on …", "lowers its head and shows its HORN to …", "GIVES WAY to … and slinks off", "DEFENDS its young … against the cannibal …", "smells the dead … - comes to feed on its own kind", "runs from the cannibal …".
+
+### Alvarezsaurus
+
+*Alvarezsaurus calvoi* - named by **José Bonaparte in 1991** for the historian Don Gregorio Álvarez - a small
+alvarezsaurid of the Late Cretaceous **Bajo de la Carpa Formation** (Neuquén, Patagonia), 86-83 million years ago: about
+**1-1.4 m long**, half of it tail, **~3 kg**, on **long runner's legs** with an unusually long metatarsus. Its family -
+*Mononykus*, *Shuvuuia* - had **very short, powerfully built arms ending in one enlarged thumb claw**, best explained as a
+digging tool for tearing into termite and ant nests (as an anteater does), a small, bird-like skull with tiny teeth, and
+the **big eyes and barn-owl hearing of a night forager** (Choiniere et al. 2021, *Science*). *Prehistoric Planet*
+("Deserts") shows a fluffy alvarezsaurid "coloured like a barn owl". It runs on the same senses and AI as the others (the
+shared rig, so every animation carries over), a small insectivore, plus:
+
+| | |
+|---|---|
+| Body | Hips ~0.41 blocks up, ~1.3 blocks from snout to tail tip, the head ~0.6 blocks up (between the Compsognathus and the Hypsilophodon). 8 health, bite 1.5, no armor, **speed 0.38**; it drops 6 blocks unhurt and leaps 3-block gaps. |
+| The insect digger | Idle and peckish - at night, its active time, or when hungry - it picks a patch of **dirt, coarse dirt, podzol, rooted dirt, mud, grass or mycelium** within 6 blocks, goes there and **digs with its thumb claw**: three chopping strokes, dust and clods flying, a snuffle into the hole; two times in three it finds a nest and **eats** (half a meal, one time in two). Purely cosmetic: the ground is not changed. Config `insectDigging`. |
+| The silverfish hunter | Its ears pick up **silverfish inside infested stone** within 8 blocks: it goes there, **claws the block open** (it turns back into its plain stone) and snaps up the **silverfish** that bolts out. Only with the `mobGriefing` game rule on. Config `silverfishDigging`. |
+| Prey | **Insects and tiny things only**: silverfish, endermites, tadpoles - nothing as big as a chicken or a rabbit. |
+| A night forager | It **sleeps by day** and comes out at night (config `nocturnal`); its big eyes see almost as well in the dark as by day, and with its **owl-like ears** faint sounds - footsteps, a creature's call - carry **1.5x as far** for it (config `keenEars`). |
+| Skittish | Anything big that comes for it or within ~6 blocks, or a player who rushes it or walks up to it, sends it **bolting**, with a **sideways hop** when the pursuer is on its tail - and its **alarm call** sends every one of its flock within 14 blocks running from the same danger (config `flockAlarm`). |
+| With you | Players: the **small hunters' rule** (`[aggression]` `carnivoresAttackPlayers`, `smallCarnivorePackSize`, `smallCarnivoreHurtFraction`) - a **flock** of three or more takes on a healthy player, a **lone** one only a **hurt** (half health or less) or **sleeping** player; otherwise it bolts from you. It never hunts villagers. A **cornered**, badly hurt one hisses and **bites and claws back** instead of running (config `fightsBackCornered`). |
+| Its own kind | **Small flocks**, no rivals. Male and female; a well-fed pair lays a **small clutch** (one or two chicks hatch). Lab formula: **Compsognathus + Armadillo + Silverfish** (stage 2: the compy's DNA). Never tamed. |
+| Colours | Every scheme in a coat of **soft filament feathers** (a mane down the neck and back, "trousers", short fringes on the stubby arms, a fringe along the tail) with an **owl-like facial disc** round the big eyes: **Barn Owl** (*Prehistoric Planet*'s alvarezsaurid: golden buff veiled grey with fine white spots, a white face rimmed brown, white below, dark eyes), **Neuquén** (sandy-rufous streaked dark, a ringed tail), **Nightjar** (grey-brown, barred and spangled, a red eye-shine) and **Ochre** (the red laterite of the termite mounds: rust with a dark saddle and eye-stripe). A hatchling takes a parent's colours. |
+
+**Animation:** `AlvarezsaurusPoser` on top of the shared rig: **the one-claw dig** (the body tips forward, the head goes
+down to the hole snuffling, and the stubby arms take turns to strike down and hook back with the thumb claw), the sprint
+(head low, the arms folded tight, the tail straight out) and the cornered threat (rearing a little, neck drawn back,
+gaping, the thumb claws held up in front of the chest).
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/alvarezsaurus/`: calling,
+death, hurt x3, living x5, mate_call, threat): the five living calls as its peeps and trills, the mate call, the threat,
+the hurt and death cries; the rest made from them - its contact call (the calling recording lower and fuller: the library's
+calling and living_3 are the same file, so the call is reworked to differ), the alarm (a call and the threat, higher,
+high-passed), the cornered rattle (the threat lower with a tremolo), the snaps (sharp onsets of the threat, a hurt cry and
+a call, higher), a second, darker death cry, the hatchling's cheeps (two calls much higher) and the digging snuffle (short,
+low-passed grunts cut from two calls); tiny, pattering footsteps made from the shared stomp recordings.
+
+**Pictures:** [`docs/images/alvarezsaurus/`](docs/images/alvarezsaurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[alvarezsaurus]`:** `naturalBreeding`, `insectDigging`, `silverfishDigging`, `nocturnal`, `keenEars`, `flockAlarm`, `fightsBackCornered`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "bolts from …", "sounds the alarm at …", "JINKS aside from …", "goes to dig at …", "digs out insects at …", "claws open infested stone at … - a silverfish!", "is cornered - it fights back at …".
+
 ### Dilophosaurus
 
 A slender, light, crested pack hunter of the Early Jurassic, with the folding neck frill and the venom spit the films gave it. The look is this mod's own: a sandy-ochre hide with dark umber saddles over the back and tail, a cream throat and belly, the real animal's **two thin parallel crests** along the top of the head (bone-white with dark rims; they lift when it is roused), and a **neck frill** of teal-blue membrane on golden ribs with a row of pale eye-spots. It runs on the same senses and AI as the others, plus:
@@ -2055,6 +2772,45 @@ from the shared stomp recordings.
 
 **Logs:** "BARKS for the pack against …", "answers the bark of …", "runs WIDE to flank …", "POUNCES on …", "OPENS a door with its claws at …", "IMPRINTS on …", "goes after … for its trainer …", "TESTS its trainer … (looked away too long)", "is CALMED by the clicker", "ignores the clicker: its trainer isn't facing it".
 
+### Achillobator
+
+*Achillobator giganticus* ("Achilles' hero", for the big Achilles-tendon scar on its foot bone), the **giant raptor** of
+Mongolia's Late Cretaceous Bayan Shireh Formation (~96-89 million years ago; Perle, Norell & Clark, 1999): 5-6 m long,
+250-350 kg - twice the length of a Velociraptor and **unusually robust for a dromaeosaur**: a deep, heavy maxilla, a
+femur longer than the tibia - built for power, not for long chases. Feathered, as its relatives' fossils show. In
+*Path of Titans* (2024) it is the largest raptor, with a pounce, a talon kick and abilities to **lead the smaller
+raptors**; it is also in *Jurassic World Play* and the *Jurassic World: Rebirth* toy line. It runs on the same senses
+and AI as the others (the Velociraptor's frame, so every animation carries over), plus:
+
+| | |
+|---|---|
+| Body | The raptor frame built robust: hips ~1.45 blocks up, **~5.4 blocks** from snout to tail tip; a big, **deep skull** with heavy jaws and bigger serrated teeth, a thick neck, a barrel chest, **massive thighs**, the raised **sickle claw**; a **coat of feathers** (a ruff, plumes down the back, feathered thighs, a fringe down the tail), **flight feathers on the arms** and a **fan of plumes** at the tail tip. 60 health, bite 9, armor 4, speed 0.33 (a little slower than the Velociraptor). |
+| Skins | Four, a hatchling takes a parent's: **Rebirth** (the *Jurassic World: Rebirth* figure: rust orange, a black mantle from the crown down the back, a peach throat, tangerine tail plumes, green eyes), **Gobi** (sandy buff barred dark brown, a pale breast - the semi-arid Gobi plains), **Eagle** (a golden eagle's dark brown with a golden nape) and **Goshawk** (slate grey above, a pale barred breast, fiery orange eyes). |
+| A wild carnivore | It **attacks players on sight**, hunts animals and smaller dinosaurs when hungry and fights back when attacked. It leaves the **Velociraptor** alone unless one goes for it. |
+| The pack | Achillobators never fight in earnest. One that finds prey **barks**, every other within 48 blocks barks back and joins in; they share what they see and hunt with the pack's plan ([Hunting tactics](#hunting-tactics)). Attacked, it barks for help. |
+| The raptor leader | *Path of Titans*: its bark also brings the **Velociraptors** close by into its hunt (each by its own rules: an imprinted raptor won't go for its trainer). |
+| The heavy pounce | From 4 to 10 blocks it **leaps, sickle claws first**; its weight **knocks down and pins prey up to twice its size** (a dinosaur staggers; heavy slowness) and the sickle claws leave a **bleeding wound** (Laceration, deeper with each strike; milk cures it). |
+| The talon kick | Close in it **hops and kicks** with both sickle claws (a bleeding wound too). |
+| An ambusher | Built for power, not sustained speed: it **stalks close and pounces** rather than running its quarry down, and feints at a player who watches it. It leaps gaps of 3 blocks (drops of 5) - less than the lighter raptors. |
+| The display | Before it goes for a player or something bigger than itself it **spreads its feathered arms and lifts and sways its tail fan**, its coat bristling, and hisses. |
+| The mate call | One **ready to breed** gives the same display with its far-carrying **mate call** - others ready to breed come to it; now and then one calls at dawn. |
+| Dominance fights | Now and then two adults close together **square off**: hisses, claw swipes and chest shoves (a push, no real wounds), with its fight calls. The loser **submits**; the winner **leads the pack**, and the others keep near it (Jade shows the leader). Anything that attacks or a quarry breaks the fight up. |
+| Habits | Active by day, sleeps at night. Male and female; a well-fed pair lays rust-brown, dark-blotched eggs. Never spawns in the world. Lab formula: **Velociraptor + Polar Bear + Parrot** (hatch a Velociraptor first). |
+
+**Sounds:** only the Achillobator recordings (`tools/sound_library/dinosaurs/achillobator/`: attack ×2, bark ×3,
+death, fight, hurt ×3, living ×5, mate call), with the shared stomp recordings for its footsteps. Used whole: idle
+calls, the pack bark, the attack screeches, hurt, death and the mate call. **Made from its own recordings**
+(`tools/sound_tools/library_sounds.py`): the **roar** (the two attack screeches and living_2 slowed to 0.82-0.86,
+low-passed, one with a short echo), the **threat hiss** (attack_2 and living_3 high-passed with a fast tremolo, a
+feather rattle), the **dominance-fight bouts** (the 8-second fight recording cut in three), the **hatchling's chirps**
+(living_4 and bark_3 pitched up to 1.75-1.8) and the **breath** (living_1 and living_5 slowed to 0.62-0.66, low-passed).
+
+**Pictures:** [`docs/images/achillobator/`](docs/images/achillobator) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[achillobator]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `packCalls`, `leadsRaptors`, `heavyPounce`, `sickleClaws`, `dominanceFights`, `mateDisplay`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "BARKS for the pack against …", "answers the bark of …", "follows the lead of …", "POUNCES on …", "KNOCKS DOWN and pins …", "TALON KICK at …", "spreads its feathers at …", "gives its MATE CALL", "CHALLENGES … - a dominance fight", "WINS the dominance fight against … - it leads the pack", "keeps near its pack leader …".
+
 ### Compsognathus
 
 The "compy" of *The Lost World: Jurassic Park* - one of the smallest dinosaurs, a chicken-sized hunter of the Late
@@ -2090,6 +2846,53 @@ squeals and the death cry. Its footsteps are the quiet step sound of whatever it
 **Config `[compsognathus]`:** `attackPlayers`, `naturalBreeding`, `taming`, `venom`, `fetch`, `sentinel`, `hoarding`, `maxHealth`, `attackDamage`, `armor`.
 
 **Logs:** "TAMED by …", "fed by … - calls, N more come to beg", "… and its pack mob … for the food", "(pack of N) sees … is easy prey - SWARM", "leaps at …", "warns … of …", "spots … - alarm, the pack runs", "goes to scavenge …'s kill", "snaps at an insect", "picks up …", "brings … …".
+
+### Segisaurus
+
+*Segisaurus halli* - "Tsegi lizard" - a small coelophysoid of the **Early Jurassic of Arizona** (the Navajo Sandstone,
+~190 million years ago), found in 1933 by **Max Littlesalt** in Tsegi Canyon and named by Charles Camp in 1936 (restudied
+by Carrano, Hutchinson and Sampson in 2005): about **a metre long, 4-7 kg**, light and fast on long, powerful legs, with
+long arms, hollow bones and a **furcula** (Camp's "clavicles": a wishbone like a bird's). It lived among the great dunes
+of a sand sea, mostly on insects and small animals; its skeleton was found crouched like a **"sitting hen"**. In the
+*Jurassic Park* canon InGen worked on its genome (48% when Isla Nublar fell) and planned it a paddock in the south of the
+island; it runs through *The Lost World: Jurassic Park* on the Game Gear (blue with a yellow belly) and *Jurassic World
+Evolution 2* ("depends on speed and cleverness"). Its own model on the shared rig (the skull is unknown: reconstructed
+after *Coelophysis*): the long, low head with the **kinked coelophysoid upper jaw** (a downturned premaxilla, a toothless
+notch, then the maxilla), a long S-curved neck, a stout chest, long arms with three clawed fingers and a small fourth,
+long powerful legs, a coat of fine filaments. It runs on the same senses and AI as the others, plus:
+
+| | |
+|---|---|
+| Body | Hips ~0.36 blocks up, ~1.15 blocks from snout to tail tip (a little bigger than the Compsognathus). 8 health, bite 2 (the leap x1.25), **speed 0.38**, nimble (it turns on the spot), drops 5 blocks unhurt. |
+| The hunter | Small prey only: **rabbits, chicks, frogs, tadpoles, silverfish, endermites**, taken with a **little leap** from 1-3.5 blocks; small prey is swallowed whole. Hungry and idle it **snaps up insects** - on sand it **scratches beetles out of the sand**. |
+| With you (wild) | The **small hunters' rule** ([aggression] `carnivoresAttackPlayers`, `smallCarnivorePackSize`, `smallCarnivoreHurtFraction`): a **flock** takes on a healthy player, a lone one only a badly hurt or sleeping player. Otherwise it keeps its distance, **runs** when you rush it and **peers** at you from afar. Hurt one and its flock (2+) comes for you - if the rule allows. |
+| The midday heat | In a hot biome (a desert, badlands, a savanna; ~10:30-15:30) it gets **out of the noon sun**: into the **shade** of an overhang or a tree within 12 blocks, or it **scrapes a hollow** in the sand (gravel, dirt) and **hunkers down** in it like a sitting hen until the heat passes. Caught in the open it **pants** - jaws ajar, throat fluttering (gular flutter). A tamed one following you stays with you (and pants). Config `heatShelter`. |
+| The sand bath | On sand, gravel or dry dirt it **dust-bathes** - rolling, flicking sand through its coat with its arms, sweeping its tail - then **shakes it off**: it **clears its harmful effects** and heals a little (a poisoned or slowed one bathes much sooner). Config `sandBath`. |
+| Fear of the big ones | A big predator close by (or one hunting it) gets the **alarm call** and the flock scatters. |
+| Taming and diet | **Raw rabbit or chicken** (its favourite, about **1 in 3**; a tamed pair fed it breeds), **spider eyes** (bugs) and **other raw meat or fish** less often, **cooked meat** rarely, **rotten flesh** (eaten, but it won't win it over). |
+| Dune Scout: excavating (pet) | Following you, it **sniffs out suspicious sand and suspicious gravel** within 10 blocks, runs over and **excavates it with its claws** - ten strokes, the vanilla brushing: the archaeology loot **pops out** as if you had brushed it (desert pyramids and wells, trail ruins), and it brings it to you. Needs the `mobGriefing` game rule. Config `excavating`. |
+| Dune Scout: finds (pet) | On **desert sand** it now and then (every ~6 minutes, config `digMinutes`) stops, **digs**, and turns up a **find** - bones, bone meal, string, rabbit hide, flint, gold or iron nuggets, a rabbit's foot, rarely a **pottery sherd** or an emerald (loot table `prehistoricreborn:gameplay/segisaurus_dig`) - and **brings it to your feet**. Config `digging`. |
+| Dune Scout: its ears (pet) | A **hostile mob coming for you that you can't see** - over a dune, round a corner, up to 20 blocks off - gets an **alarm call** and a **warning on your screen** saying **which way and how far** ("Segisaurus hears a Husk to the north-east, 14 blocks away!"); a **creeper** is always called out, and **glows**. Config `scout`. |
+| Pet | It **defends you**, never runs from you, sits, follows or wanders at your word; your tamed Segisaurus help each other. |
+| Sexes | Male and female; a pair lays **four small sand-cream eggs buried deep in a scrape of dune sand** (one or two chicks). Lab formula: **Dilophosaurus + Rabbit + Camel** (stage 2: its Early Jurassic Arizona cousin's DNA). |
+| Colours | **Navajo** (the dune sand: ochre-gold streaked rust, a cream breast, a dark eye-stripe, a barred tail), **Tsegi Canyon** (red rock: rust-red barred darker, a dusky face), **Game Gear** (*The Lost World*, 1997: a blue body and a yellow belly - scaly, no filament coat) and **Ghost Dune** (cream-white, faint grey bars, a black mask through the eye). A hatchling takes a parent's. |
+
+**Animation:** `SegisaurusPoser` on top of the shared rig: the **sand bath** (rolling side to side in the rest crouch,
+arms flicking out and in, head rubbed along the ground, the tail sweeping), **digging** (tipped forward, the snout
+probing the sand, the arms scraping in turn) and the **gular flutter** (jaws ajar, the throat fluttering fast).
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/segisaurus/`: death x2,
+hurt, living x3, threat): the three calls as its chirrups, the hurt and death cries, the hiss; the rest made from them -
+its contact call (two calls a little lower), the alarm (a call and the hiss, higher, high-passed), the cornered
+hiss-rattle (the hiss lower with a tremolo), the snaps (the sharp onsets of the hiss, a call and the hurt cry, higher),
+a second, sharper yelp (the hurt cry higher, band-limited), the hatchling's cheeps (two calls much higher) and the dune
+scout's "found it" chirp (the rising note of a call, higher). Its footsteps are the quiet step sound of the sand.
+
+**Pictures:** [`docs/images/segisaurus/`](docs/images/segisaurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[segisaurus]`:** `attackPlayers`, `naturalBreeding`, `taming`, `scout`, `excavating`, `digging`, `digMinutes`, `heatShelter`, `sandBath`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "TAMED by …", "(flock of N) goes for …", "leaps at …", "hears … coming for …", "sniffs out … at …", "excavated it: the find pops out for …", "digs in the sand for …", "heads for the shade at …", "rests out the heat …", "takes a sand bath", "shakes off the sand (N effects cleared)", "spots … - alarm, the flock runs".
 
 ### Microraptor
 
@@ -2133,6 +2936,51 @@ whatever it scampers over.
 
 **Logs:** "TAMED by …", "spreads its wings and glides", "launches into a glide toward …", "strikes … out of its glide", "scrambles up through the leaves", "goes to roost in the tree at …", "hops up onto …'s shoulder", "hops off its owner's shoulder (…)", "spreads its wings on …'s shoulder - a gentle glide down", "spots … hidden from …", "is drawn to the light at …", "knocks down the lantern at …".
 
+### Troodon
+
+*Troodon formosus* (*Stenonychosaurus*) - "wounding tooth", for its many small, coarsely serrated teeth (Leidy named it
+from a single tooth in 1856) - a feathered troodontid of the Late Cretaceous of North America (Alberta's Dinosaur Park
+Formation, Montana, and the Arctic Prince Creek Formation of Alaska): about **2.4 m long and 50 kg** on long, slender
+legs. For its size it had one of the **largest brains of any dinosaur**, and **huge eyes facing partly forward** - depth
+vision, for hunting in low light. Toe II carried a big **retractable sickle claw**, held up off the ground. Its clutches
+of **paired eggs** lie in dish-shaped nests, and the adults found on them were most likely the **males** (Varricchio et
+al. 2008). *Jurassic Park: The Game* made it a **venomous night hunter with glowing eyes** that roams in packs, bites,
+backs off and stalks its victim while the venom works; *Jurassic World Evolution* gives it the **Nocturnal** trait;
+ARK's knocks you out at night and The Isle's stacks its venom bite by bite. Its own model on the shared rig (so every
+animation carries over): a broad, domed braincase, the eyeballs set ahead of it beside a narrow, toothy snout (their
+fronts show: it looks forward), long folding arms with a fan of wing feathers, the raised sickle claws, a tail fan.
+Built on the [small-pet](#small-pets-and-companions) code, plus:
+
+| | |
+|---|---|
+| Body | Hips ~0.77 blocks up, ~2.4 blocks from snout to tail tip, the head ~1.2 blocks up (between the Coelurus and the Velociraptor). 16 health, bite 3, no armor, speed 0.37; it leaps 4-block gaps and drops 5 blocks unhurt. |
+| Nocturnal | It **sleeps through the day** and hunts from dusk to dawn. Its eyes catch the light: the eye-shine (the whole eyeball - the tapetum lucidum) is a faint gleam by day and **glows brightly in the dark**. The dark hides little from it (its sight range hardly shrinks at night). Config `nocturnal`. |
+| The venomous bite | Every bite that lands slows the victim more (Slowness I, II, III); the **third in a row paralyses** it for 2.5 s (it can hardly move or swing) and leaves it dizzy (Nausea); then it is immune for 10 s. Config `venom`, `paralysisTicks`. |
+| Bite and back off | A wild one bites a bigger victim and **skips out of reach**, circling it 6 blocks off while the venom works - then goes back in (*Jurassic Park: The Game*). Small prey it just snaps up. Config `hitAndRun`. |
+| The pack | Wild ones keep together; it creeps up **low** on its quarry in the dark, **clicking softly** to its pack. Players only under the **small hunters' rule** (a pack takes on a healthy player, a lone one only a hurt or sleeping one); small prey: rabbits, chickens, frogs, silverfish, endermites. A big predator close by: an alarm shriek and the pack runs. Config `attackPlayers`. |
+| Clever | Hurt one and **it - and its pack - remembers you** (up to 8 players): alone it won't take you on again (you count one hunter less) and it keeps **well out of reach**; feeding it by hand makes it forgive. It **shies away from a torch or lantern** carried toward it in the dark, hissing (config `lightShy`). |
+| The brooding male | The **male** (or a lone female) sits on the clutch **all day** and for spells at night, low over the eggs, **hissing** at anything that comes near - too near (2.5 blocks), and it bites. **Brooded eggs hatch sooner**; a pair of chicks hatches. A pet broods only while you are near and never warns you. Config `brooding`. |
+| Taming and diet | **Raw rabbit, chicken or cod** (about **1 in 4**; a tamed pair fed them breeds), other raw meat, fish, **eggs** and spider eyes less often, cooked meat rarely; berries it nibbles (an omnivore, maybe) but they never win it over. A **quick learner**: every meal from the same hand that didn't win it over makes the next likelier to (up to +35%). |
+| The night watcher (pet) | In the dark near it (16 blocks) **you see with its eyes** (Night Vision); the **monsters it spots in the dark** round you within 24 blocks (up to three) are marked - a soft click, a line on your screen, and **they glow** for 7 s. It **defends you with its venomous bite**. Config `nightWatcher`. |
+| Colours | **Evolution** (the *Jurassic World* games' look: scaly, pale grey with a blue tint, irregular dark stripes over the back, a rust-red belly, white eye-shine - no feather coat) and three **feathered** schemes (a ruff and plumes, "trousers", the wing and tail fans): **Dinosaur Park** (warm brown streaked darker, a dark mask, a ringed tail; green-gold eye-shine), **Prince Creek** (the Arctic coat: snowy white speckled black, yellow eyes) and **Dusk** (charcoal barred black and spangled, an owl's pale facial disc, red eye-shine). A hatchling takes a parent's colours (in snowy biomes the spawn egg favours Prince Creek). |
+
+**Animation:** `TroodonPoser` on top of the shared rig: the long arms **folded** like a bird's wings at rest, the sprint
+(neck forward, arms tight, the tail stiff and swung against hard turns), the **night stalk** (low and level, the head held
+still and forward, eyes on the quarry) and the **mantling threat** (head drawn back, gaping, the wings swung out and spread).
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/troodon/`: calling, death,
+hurt x3, living x3, mate_call, threat): the living calls as its trills, the calling, the mate call, the threat hiss, the
+hurt and death cries; the rest made from them - a deeper call, the alarm (the call and a trill higher, high-passed), the
+rattling hiss (the threat lower with a tremolo), the snaps (the sharp onsets of the threat, a trill and a hurt cry,
+higher), the **night clicks** (the first tenth of a second of two trills, much higher, band-passed), a deeper, darker
+death cry and the hatchling's cheeps (two trills much higher); light footsteps made from the shared stomp recordings.
+
+**Pictures:** [`docs/images/troodon/`](docs/images/troodon) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[troodon]`:** `attackPlayers`, `naturalBreeding`, `taming`, `nocturnal`, `venom`, `paralysisTicks`, `hitAndRun`, `lightShy`, `brooding`, `nightWatcher`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "TAMED by …", "learns to trust … (meal …)", "PARALYSES … with its venom", "bites … and backs off", "goes back in on …", "(pack of …) goes for …", "(and its pack) will remember …", "goes to brood its clutch at …", "hisses at … over its clutch", "spots … in the dark round …".
+
 ### Smilodon
 
 The sabre-toothed cat - **not a dinosaur but a mammal**, the big cat of the Ice Age Americas: *Smilodon fatalis* of the
@@ -2172,9 +3020,152 @@ recordings, played very quietly.
 
 **Logs:** "slips into cover at … to lie in wait", "BURSTS out of cover at …", "POUNCES on …", "AMBUSH BITE on …", "WRESTLES … down and pins it", "drives its sabres into …", "SNAPS A SABRE on … - a Half Tooth now", "loses its hold on …", "joins … against …", "defends its wounded pridemate … from …", "ROARS at dusk - its pride answers", "GIVES IN to … and slinks off".
 
+### Hyaenodon
+
+*Hyaenodon gigas* - **not a dinosaur, not a dog, cat or hyena, but a mammal** of an extinct order of its own, the
+**hyaenodonts** (the old "creodonts"): a giant hypercarnivore of the late Eocene and Oligocene of Asia, one of the biggest
+meat-eating land mammals of its time - about **1 m at the shoulder**, ~2.1 m from the nose to the rump plus a long tail,
+~200 kg (heavier than a lion by some estimates). Its **skull was huge** (~50-60 cm, against 25-35 cm for the American
+*H. horridus*): long and low, with a tall **sagittal crest** and flaring cheekbones over the jaw muscles, long canines
+flattened side to side and **three pairs of blade-like shearing cheek teeth** (a dog or cat has one); dental wear on
+*H. gigas* points to **bone-cracking**. Short, sturdy legs, walking **semi-plantigrade** (half flat-footed), and a long tail.
+**Walking with Beasts** ("Land of Giants", Oligocene Mongolia) shows hyaenodonts circling a newborn *Indricotherium* calf
+until its mother drives them off; in **ARK** (*Hyaenodon dirus*) one is a coward alone and bold in a pack, drawn to
+wounded prey and fresh carcasses. (The fossils suggest it may have hunted alone - the mod follows the films and games
+and makes it a pack animal.) Its own model on the shared quadruped rig, with its own poses laid on top
+(`HyaenodonPoser`: the bone-crushing bite, the lunge, the whoop, the snarl, the mob display, tearing at a carcass, the
+stalk); it runs on the same senses and AI as the others, plus:
+
+| | |
+|---|---|
+| Body | About 1.05 blocks at the shoulder, ~2.7 blocks from nose to tail tip (the long head a quarter of it): 45 health, bite 7, armor 2, speed 0.35 - a mid-sized pursuit hunter (the shared chase: it runs its quarry down rather than waiting in ambush). |
+| Born in the lab | A mammal lays no eggs: like the Smilodon, the lab grows the pup in an **embryo pod** (a frosted, egg-shaped artificial womb, the curled pup showing through) that incubates and hatches like an egg; a breeding pair leaves a pod at its den (the item is `hyaenodon_egg`, named "Hyaenodon Embryo Pod"). |
+| The pack | Every Hyaenodon is a packmate. One that starts a hunt **whoops** and the pack joins in, with the shared **pack tactics**: one drives the quarry, the others **run wide to its flanks** and cut it off, then all close in from different sides; they share what they see. A pack attacked by anything turns on it together. With its pack it takes **big game** - horses, cows, camels, plant-eaters up to ~3x its size; alone, sheep, goats, pigs, small dinosaurs and calves. Config `packHunting`. |
+| Players | **A pack (2 or more adults within 24 blocks) hunts you on sight**; a lone one only when you are hurt (the `[aggression] smallCarnivoreHurtFraction`) or asleep - otherwise it keeps its distance (ARK's "bold in numbers"). Config `packSizeForPlayers` (default 2), `attackPlayers`. |
+| The bone-crushing bite | Its jaws crack bone: **half the protection your armour gave against the bite is bitten through** anyway, **the armour itself is worn down** (2-4 durability a piece), a **raised shield is cracked aside** (down for 5 s, like an axe blow - and the bite goes on through), and the shearing teeth now and then leave a **bleeding gash** (Laceration; milk cures it). The armoured dinosaurs' armor counts for less too. Config `boneCrusher`. |
+| The lunge | From 2.5-6 blocks it **springs low and flat at its quarry, jaws first** (x1.15). Config `lunge`. |
+| A thief at the kill | Hungry, it **smells a kill from 48 blocks** away. A carcass its owner has left unguarded (more than 16 blocks off) it just goes and eats; a predator still on its kill, the **pack MOBS**: a hiss and a cocked tail, then they circle, yip and dart in to bite until the owner **gives up its kill** (it has lost a fifth of its health, or is below half), backs off and leaves the carcass to them, while the pack whoops. Only a predator **the pack outweighs** - never a giant (more than ~4.5x one Hyaenodon: a T. rex or a Spinosaurus is left alone); badly hurt, a mobber breaks off. Config `scavenging`, `mobbing`. |
+| The pecking order | Each has a **rank**. At a kill the higher-ranked feeds first and **snaps a lower-ranked one off the carcass** - it cringes back and waits its turn; two of **nearly the same rank squabble** (snarls, a nip, never to the death) and the **winner moves up**. Pups inherit something of their parents' standing, feed with the adults and are never driven off. Jade shows its place in the order. Config `peckingOrder`. |
+| Whoops | A kill **calls the hungry pack** (pups too) to share it; the pack **whoops together at dusk**; mobbing and squabbling, it yips. Config `whoops`. |
+| A bone-eater | Bones are food: drop one and it cracks it and swallows it (a way to keep a hungry pack busy). Raw and rotten meat too. |
+| Sounds and noise | A scavenger: a noise may be a kill to take - it comes over to look (`INVESTIGATE`). |
+| Sexes | Male and female (pairs breed with any adult of the other sex). Lab formula: **Wolf + Fox + Hoglin** (stage 1). Never tamed, never a mount. |
+| Coats | The colour of a hyaenodont is unknown; these follow the big hunters of open country: **Land of Giants** (Walking with Beasts' *H. gigas*: grizzled grey-brown, a darker back, faint bars over the haunches), **White River** (*H. horridus* of the badlands: sandy tawny with a spotted hyena's dark spots), **Brindle** (a warm russet coat with a striped hyena's dark stripes down the flanks and across the legs) and **Tundra** (the cold-steppe coat of ARK's *H. dirus*: pale silver-grey with faint spots; likelier in the cold). Every coat has the long **dark muzzle**, black lips, a dark ridge of coarse fur down the nape and spine, dark ear backs, darker lower legs and a tail that darkens to its tip, and a faint eye-shine at night. A pup takes a parent's coat. |
+
+**Sounds:** the Hyaenodon recordings from the sound library (`tools/sound_library/dinosaurs/hyaenodon/`: calling,
+death x2, hurt x2, living x3, threat), used whole for its growls (the long run of calls in living 2 cut in two), the
+whoop, the threat, hurt and death cries; made from them: a deeper whoop (pitched down, low-passed) and an answering
+call, the pack's **excited yips and giggles** (the short calls pitched up, one with a fast tremolo), the **snap and
+crunch** of the bite (the sharp onsets of three calls, pitched up, one low-passed), the pups' squeals (pitched up much
+higher) and a rumbling breath at rest (pitched down, low-passed); padded footsteps (walking and running) made from the
+shared stomp recordings. None is missing.
+
+**Pictures:** [`docs/images/hyaenodon/`](docs/images/hyaenodon) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[hyaenodon]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `packSizeForPlayers`, `packHunting`, `lunge`, `boneCrusher`, `scavenging`, `mobbing`, `peckingOrder`, `whoops`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "LUNGES at …", "CRACKS the shield of … aside with its jaws", "joins … against …", "smells the unguarded kill of … and comes to eat it", "leads its pack (…) to MOB … off its kill", "… has had enough - it ABANDONS its kill to the Hyaenodon pack", "(rank …) snaps … (rank …) off the carcass - it waits its turn", "… and … SQUABBLE over the carcass - … wins", "WHOOPS at dusk - its pack answers".
+
+### Titanis
+
+*Titanis walleri*, the **terror bird** of North America - **a bird, not a dinosaur of the old kind** (birds are the
+dinosaurs that survived): a flightless predator of the family **Phorusrhacidae**, the "terror birds" that ruled South
+America for millions of years, and the **only one known to have crossed into North America** in the Great American
+Interchange - fossils from **Florida** (the Santa Fe River, ~2.2-1.8 million years ago) and **Texas** (~5 million
+years ago). About **2 m tall and ~150 kg**, with **one of the largest skulls of any bird** (~36-56 cm): tall, narrow and
+rigid, ending in a huge **hooked beak**. Studies of its relatives read the beak as a **hatchet** - built for repeated,
+well-aimed downward blows in an attack-and-retreat pattern - and small prey shaken and battered against the ground, as
+its living relatives the **seriemas** still do; it ran on long, slender legs (a seriema's raised, hooked toe claw), and
+its small wings were stoutly built, with a clawed digit. **Walking with Beasts** ("Sabre Tooth") shows the last terror
+birds of South America giving way to the *Smilodon*; **Prehistoric Park** has a terror bird driven off its kill by a
+*Smilodon*, and its dust baths; in **ARK** the Terror Bird is a fast, aggressive runner that hunts in groups; in
+**Carnivores: Ice Age** *Titanis* snaps its beak in warning and screeches. Its own model on the shared biped rig built as
+a bird (`TitanisPoser`: the folded wings, the hatchet strike, the sprint with the wings out for balance, low in the
+grass, the display); it runs on the same senses and AI as the others, plus:
+
+| | |
+|---|---|
+| Body | Hips ~1.06 blocks up, the crown ~1.95, ~2 blocks from the hook of the beak to the tail plumes; a short, deep, feathered body with no bony tail (a fan of plumes), a long S-curved neck, small clawed wings, long scaly legs. 40 health, strike 8, armor 1, speed 0.40 - **one of the fastest runners in the mod** (the Gallimimus' pace): it runs its quarry down. |
+| Players | A wild carnivore of its size: **it attacks you on sight**. Config `attackPlayers`. |
+| The hatchet | In reach it chops down with its beak **2 to 4 times in quick succession, each blow 15 % harder** than the last; a blow on a **raised shield knocks it aside** (down for 4 s, as an axe does). Then, from a big quarry, it often **skips back out of reach and circles** for a couple of seconds before going back in (attack and retreat). Config `hatchetStrikes`. |
+| Grab and slam | Small prey (12 health or less, well under its size: chickens, rabbits, foxes, cats, the smallest dinosaurs, hatchlings) is **seized in the beak, slammed against the ground twice** (a puff of dirt) and **swallowed whole**. A hard blow makes it drop what it holds. Config `grabAndSlam`. |
+| The talon kick | Close in, a hop and a raking kick with the hooked toe claws that knocks the target back (x1.1). Config `talonKick`. |
+| The long grass | Hungry, it slips into **tall grass, ferns or bushes**, crouches low and waits (silent); a quarry passing within ~9 blocks gets the burst and an **ambush strike (x1.6)**. Config `grassAmbush`. |
+| Pairs | One that goes for a quarry **whistles**; its partner (the nearest other adult within 48 blocks, a mate first) **whistles back, runs wide round to the far side of the quarry and lies low there** while the first drives the quarry toward it - **the flusher and the ambusher**; the ambusher bursts out when the quarry comes within ~5 blocks. Hurt one, and its partner comes. Config `pairHunting`. |
+| Whistles | Shrill, whistling contact calls: a pair apart calls to each other and answers. |
+| The display | Before it goes for a player or a bigger animal it **raises its nuchal crest, spreads its small clawed wings, fans its tail plumes and clacks its beak**, screeching. Config `display`. |
+| A kill thief | Hungry, it **marches up to a smaller predator on its kill** (within 40 blocks), displays - and the smaller hunter gives up the kill and runs; it eats it. Config `killThief`. |
+| Dust baths | Now and then, idle by day on sand, dirt or gravel, it takes a dust bath (a crouch, a shake, a cloud of dust). Config `dustBath`. |
+| Sounds and noise | A bold hunter and a kill thief: a noise may be a meal - it comes over to look (`INVESTIGATE`). |
+| Sexes | Male and female; pairs breed and lay eggs (big, round, cream-buff and finely speckled). Lab formula: **Chicken + Wolf + Ravager** (stage 1). Never tamed, never a mount. |
+| Colours | The colours of a terror bird are unknown; these follow its relatives, the series and the games: **Seriema** (after the living seriemas: grey-brown, finely vermiculated, a buff-white belly, barred wings, a red beak and red legs, blue-grey skin round a pale eye), **Flecked** (sooty black-brown spangled white on every feather tip, a pale horn beak, dark legs, red eyes), **Sabre Tooth** (the Walking with Beasts look: slate grey-black with a paler ash-grey head and neck, a yellow horn beak, grey legs) and the **Display morph** (rufous-chestnut, a black-and-white barred neck, a crimson crest, cobalt-blue facial skin, an orange beak, white wing patches, a banded tail fan). A chick takes a parent's colours. |
+
+**Sounds:** the Titanis recordings from the sound library (`tools/sound_library/dinosaurs/titanis/`: death, hurt x2,
+living x6, threat), used whole for its trills, the threat screech, hurt and death cries; made from them: the shrill,
+**whistling contact call** (living 2, 6 and 3 played higher through a high-pass, with a short ringing echo), the
+**display screech** (living 4 lower with a fast rattle, and the middle of the threat), the **strike** (the sharp onsets
+of three calls, higher), the **beak clack** (a ~35 ms slice of the sharpest onsets played very high through a steep
+high-pass, doubled by a short echo: clack-clack), a darker death cry and the **chick's peeps** (three calls played much
+higher); quick, springy footsteps (walking and running) made from the shared stomp recordings. None is missing.
+
+**Pictures:** [`docs/images/titanis/`](docs/images/titanis) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[titanis]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `hatchetStrikes`, `grabAndSlam`, `talonKick`, `grassAmbush`, `pairHunting`, `display`, `killThief`, `dustBath`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "HATCHET STRIKES at … (… blows)", "skips back from … after its flurry", "SEIZES … in its beak", "SLAMS … against the ground", "swallows … whole", "TALON KICK at …", "WHISTLES - … answers and runs wide to ambush …", "slips into the long grass at … to lie in wait", "BURSTS out of … at …", "AMBUSH STRIKE on …", "raises its crest and spreads its wings at …", "spots … on its kill - goes to take it", "DRIVES … off its kill and takes it", "comes to the aid of its partner … against …".
+
+### Postosuchus
+
+*Postosuchus kirkpatricki* - **not a dinosaur but a rauisuchian**, a "croc-line" archosaur (a pseudosuchian: closer to
+crocodiles than to any dinosaur), the **top predator of the Late Triassic** of Texas and Arizona (the Dockum Group's Post
+Quarry, the Chinle Formation; ~225-205 million years ago): about **4.5-5 m** long and half a tonne. Its **skull was big
+and deep** (the holotype's ~55 cm long), narrow in front, with a large antorbital opening, a heavy brow and **dagger-like,
+serrated teeth** of different sizes - some enlarged into hooked fangs; **two rows of thick osteoderms** ran down its neck
+and back onto the tail. It stood **pillar-erect**, the legs straight under the body, the fore limbs only ~64 % the length
+of the hind ones, the hand with a single claw on its first finger: a quadruped that could rise up and walk on its hind
+legs (Peyer et al. 2008; Weinbaum 2013 and Hartman et al. 2022 make it mostly bipedal). The gut of *P. alisonae* held an
+aetosaur, a dicynodont and a cynodont. **Walking with Dinosaurs** ("New Blood") shows a female hunting a *Placerias*
+herd, driving off a *Coelophysis* pack and dying in the dry season; **Jurassic World Evolution 3** makes it an ambush
+predator that walks on two legs. Its own model on the shared quadruped rig, with its own poses laid on top
+(`PostosuchusPoser`: rearing up on its hind legs - baked into the rest pose, the hind feet planted - the threat display,
+the roar, the grab and shake, the ambush burst, the dominance shove, scent marking, panting, the stalk); it runs on the
+same senses and AI as the others, plus:
+
+| | |
+|---|---|
+| Body | ~1.15 blocks at the hips, ~4.5 blocks from the snout to the tail tip, the back sloping down to the shoulders: 75 health, bite 11, armor 6 (its osteoderms), speed 0.3. |
+| Players | **It hunts you on sight** (`[aggression] carnivoresAttackPlayers`). Inside its marked territory it first **rears up in a threat display** - up on its hind legs, jaws agape, the osteoderms raised, a hiss - and attacks ~2.5 s later. Config `attackPlayers`, `rearing`. |
+| Rearing up | A facultative biped: it **rears up on its hind legs** in the threat display, in dominance fights (roaring and shoving from up there) and, hearing a noise, to **look over the cover**. The hind feet stay planted; the short fore legs come off the ground. Config `rearing`. |
+| The ambush from cover | Hungry, it slips into **thick foliage (or the dark)**, sinks low and waits; whatever passes within ~7 blocks gets the **burst** - a driving lunge, the first bite **x1.5**. Config `coverAmbush`. |
+| Bite, grab and shake | The serrated teeth leave a **bleeding wound** now and then (Laceration; milk cures it). Prey up to about its own size is **seized in the jaws, shaken** (the head thrashing like a crocodile's) and **flung aside**; you are seized, shaken (extra damage, a gash) and **thrown**. Config `grabAndShake`. |
+| Herd stragglers | Hunting a herd (the *Placerias* of WWD - pigs, cows, sheep, the mod's plant-eaters) it switches early in the chase to **the member furthest from the others, or the weakest**. Config `herdStragglers`. |
+| Driving off small hunters | A **pack of small hunters** (Compsognathus, Coelurus, Segisaurus... and wolves and foxes - the *Coelophysis* of WWD) that comes near it, or one at its kill, is **roared at and rushed - and scatters**. Config `scattersPacks`. |
+| Territory | Now and then it **scent-marks** a tree trunk, a log or a rock in its range (up to 8 marks, saved; Jade shows how many). A stranger of its kind that smells the marks **keeps out** (if it is the weaker) or **marks over them** - and the owner comes to fight it. Config `scentMarking`, `territoryRadius` (24). |
+| Dominance fights | Two adults of different families that meet **fight for dominance**: roaring, rearing, shoving and biting at half strength until one (the one that has lost ~30 % of its health) **gives way** and leaves the ground to the winner - **never to the death**. Mates don't fight. Config `dominanceFights`. |
+| The drought | Thirsty in the open sun of a **hot, dry land** (desert, badlands, savanna) it **pants** and **searches far and wide** (40 blocks) for water. If it finds none it weakens (slowness, weakness) and in the end **dies of thirst and heat** - Walking with Dinosaurs' dry season. Keep water near its pen. Config `drought`. |
+| Water | It swims like its crocodile cousins: the tail sweeping, the back and the head out. |
+| Sounds and noise | An ambush hunter: it comes over to look at a noise (`INVESTIGATE`), and may rear up to see over the cover. |
+| Sexes | Male and female; it lays eggs (a leathery, ochre, brown-blotched egg). Lab formula: **Deinosuchus + Wolf + Horse** (stage 2: the Deinosuchus must be hatched first). Never tamed, never a mount. |
+| Skins | **New Blood** (Walking with Dinosaurs' tan animal with dark brown bands over the back), **Chinle** (the brick red of the Triassic red beds, dark-saddled), **Shadow** (a dark charcoal ambusher, its osteoderm keels rust-tipped) and **Savage Strike** (Jurassic World's Postosuchus figure: deep blue with black markings, a white belly and lower jaw, a magenta mouth). Every skin has the paired osteoderm rows (dark roots, pale worn keels), the antorbital and mandibular openings, bared gums along the jaw and a faint eye-shine at night. A hatchling takes a parent's skin. |
+
+**Sounds:** the sound library has **only five Postosuchus recordings** (`tools/sound_library/dinosaurs/postosuchus/`:
+attack, call x2, death x2), used whole for its roar (call 1, 2), the bite and the death cries. **Everything else had to be
+derived from those five** (no other animal's recordings): the ambient growls (the calls pitched down and low-passed, and
+the grumbling middles of the death cries), a booming answering roar (call 1 lower, with an echo), the dominance **growl**
+(pitched well down, low-passed, trembled), the **hiss** of the threat display (call 2 high-passed and fluttered) and a
+snarl (the attack, lower, high-passed), two more jaw snaps, the **hurt** cries (the onsets of the death cries and call 2,
+pitched up), the **hatchling** chirps (pitched up much higher) and its **breathing** (the fading ends of the death cries,
+low). Footsteps (walking and running) from the shared stomp recordings.
+
+**Pictures:** [`docs/images/postosuchus/`](docs/images/postosuchus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[postosuchus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `coverAmbush`, `grabAndShake`, `rearing`, `dominanceFights`, `scentMarking`, `territoryRadius`, `scattersPacks`, `herdStragglers`, `drought`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "slips into cover at … to lie in wait", "BURSTS out of cover at …", "AMBUSH BITE on …", "SEIZES … in its jaws", "shakes … and flings it aside", "SEIZES … and SHAKES and throws them", "picks out … - the straggler of the herd", "DRIVES OFF a pack of … small hunters", "scent-marks its territory at …", "smells the marks of … and keeps out of its territory / OVERMARKS them", "… and … FIGHT FOR DOMINANCE", "GIVES WAY to … and leaves its ground", "rears up in a threat display at … in its territory", "is parched and heads for water at …", "is dying of thirst and heat".
+
 ## Omnivores
 
-Neither is a danger to you: the Oviraptor only fights back (and is a pet), the Gallimimus runs.
+None is a danger to you: the Oviraptor only fights back (and is a pet), the Gallimimus and the Ornithomimus run (an Ornithomimus kicks when cornered).
 
 ### Oviraptor
 
@@ -2237,9 +3228,47 @@ death cries; light running footsteps from the shared stomp recordings.
 
 **Logs:** "spots … - ALARM", "RUNS from …", "PANICS - the flock bolts", "LEAPS a N-block obstacle", "bowls over …", "is SNATCHED by …", "KICKS …", "races alongside …", "snaps up …", "IMPRINTS on …".
 
+### Ornithomimus
+
+The "bird mimic" (Ornithomimus edmontonicus / velox, Marsh 1890) of the Late Cretaceous of western North America -
+the Horseshoe Canyon and Dinosaur Park formations of Alberta, the Denver Formation of Colorado: about **3.8 m long and
+170 kg**, a smaller, lighter cousin of the Gallimimus. A small head with **very big eyes** and a **pointed, toothless
+beak** (the Gallimimus' is broad and duck-like), a long slender neck, **long arms with long hands** (three nearly
+equal fingers - branch hooks), very long legs (the tibia a fifth longer than the femur) and a shorter tail. Its fossils
+keep the **feathers** (Zelenitsky et al. 2012; Van der Reest, Wolfe & Currie 2016): a shaggy coat at every age,
+**ostrich-like plumes on the tail**, bare legs from mid-thigh down - and, on the adults only, **wing-like fans of long
+vaned feathers on the forearms** (pennibrachia), most likely for display. In games: *Jurassic World Alive* (feathered,
+winged), *Jurassic World Evolution 3* (feathered; skittish, social groups of 6-7). Built on the **Gallimimus** (the
+flock, the stampede that turns together, the leaps, the alarm) and made its own:
+
+| | |
+|---|---|
+| Body | Hips ~1.3 blocks up, the head ~2.5 blocks up, ~4.7 blocks from beak to tail tip. **22 health**, no armor, a 4-damage peck / kick. |
+| Faster still | Movement speed **0.42** (the Gallimimus 0.40) and the nimblest turner of the plant-eaters. |
+| Small, skittish flocks | Up to **7** keep together behind the oldest adult. Its huge eyes see a hunter coming from **36 blocks** - further than any other plant-eater - and the flock bolts and turns together like the Gallimimus', leaping logs and fences and bowling over what is in the way. Explosions, a roar, fire and lava set it running. |
+| The swerving escape | Its flock **wheels twice as often** as the Gallimimus' and harder (30-65°), and with a hunter within 9 blocks each swerve is a **sideways hop** - a jink. Config `swerve`. |
+| The wing display | A male courts a female by **spreading his feathered arms** - the vaned feathers turned flat to the front, hanging from the outstretched arms like two curtains, fluttering - with the plumed tail raised, calling. Chicks have only down: **no arm fans**. Config `wingDisplay`. |
+| Cornered | Run down with nowhere left to go (the hunter within 3.5 blocks and it is not getting away), it **flings its wings open** at the hunter, hisses and **kicks** (x1.4, a big knockback) - then bolts again. Otherwise it never picks a fight, a player included; hit up close it may kick before it runs (as the Gallimimus). Config `corneredKick`. |
+| Omnivore | It grazes and eats seeds like the Gallimimus, and hungry it **runs down and pecks up small animals** - chickens, rabbits, frogs, tadpoles, silverfish and endermites (nothing bigger than a chicken, never a pet) - **snaps up dropped eggs**, **raids turtle nests** an egg at a time and **pecks the ripe berries off sweet-berry bushes** (those two only with the `mobGriefing` game rule on). Feed it berries, seeds, eggs, raw chicken or rabbit by hand. Config `foraging`. |
+| Prey | Every big hunter takes it when hungry; a big predator's bite snatches one from the flock. |
+| Not | A pet, a mount or a rider-racer (that is the Gallimimus). A chick **imprints** on whoever hatches or first feeds it. |
+| Sexes | Male and female. A pair lays big, glossy cream eggs speckled with brown, in pairs, in a scrape of riverbank sand. Lab formula: **Gallimimus + Parrot + Fox** (stage 2: the parrot's display feathers, the fox's chicken-and-egg thieving). |
+| Colours | All feathered: **Alberta** (warm brown, a cream breast, black arm fans with a white band - the display's flash), **Pied** (sooty black with snow-white arm fans and tail plumes, the bare legs, face and beak flushed pink: a breeding bird), **Dusk** (slate grey-blue, a pale grey breast, barred arm fans) and **Badlands** (rufous and sand, streaked dark, dark-tipped arm fans). A chick takes a parent's colours. |
+
+**Sounds:** its own recordings only (`tools/sound_library/dinosaurs/ornithomimus/`: death, hurt x3, living x4): the
+clucking chatter of the flock, the contact / courtship call (lower), the alarm honk (higher, filtered), the rattling
+hiss of the cornered display (lower, tremolo), the grunt of the peck and kick (the onsets) and the chick's peeps (much
+higher); light running footsteps from the shared stomp recordings.
+
+**Pictures:** [`docs/images/ornithomimus/`](docs/images/ornithomimus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[ornithomimus]`:** `naturalBreeding`, `swerve`, `wingDisplay`, `corneredKick`, `foraging`, `maxHealth`, `attackDamage`, `armor` (the stampede and trample follow `[gallimimus]`).
+
+**Logs:** "JINKS aside", "spreads its wings at …", "is CORNERED by … - wings up, then the kick", "KICKS … and bolts", "pecks up …", "snaps up an egg / berries off the ground", "raids a turtle nest", "pecks the berries off a bush" (and the Gallimimus' flock lines).
+
 ## Herbivores
 
-Most are built on the shared [herbivore brain](#herbivore-brain-and-quadruped-rig): peaceful unless provoked, they graze, herd, warn and defend their calves; calves imprint on whoever hatches or first feeds them. The Protoceratops, Microceratus and Hypsilophodon are small pets; the hadrosaurs and the sauropods have their own shared rigs.
+Most are built on the shared [herbivore brain](#herbivore-brain-and-quadruped-rig): peaceful unless provoked, they graze, herd, warn and defend their calves; calves imprint on whoever hatches or first feeds them. The Protoceratops, Microceratus, Hypsilophodon, Othnielia, Leaellynasaura and Dodo are small pets; the hadrosaurs and the sauropods have their own shared rigs. Six here are not dinosaurs: the Elasmotherium, Arsinoitherium, Megatherium and Deinotherium are mammals (the Elasmotherium a ground mount), and the Dodo is a bird.
 
 ### Triceratops
 
@@ -2350,6 +3379,175 @@ bleat (some of them at other pitches), its hurt and death cries; heavy footsteps
 **Config `[sinoceratops]`:** `territorial`, `warnRadius`, `naturalBreeding`, `calfRing`, `foodCalms`, `curious`, `breakFree`, `crownShield`, `stampede`, `fearsFire`, `mixedHerds`, `maxHealth`, `attackDamage`, `armor`.
 
 **Logs:** "is CURIOUS about …", "LICKS …", "CALMS down (…)", "is CALMED by …'s food", "BREAKS FREE of … with a headbutt", "- the herd STAMPEDES from …", "knocks … aside in the stampede", "runs headlong into a WALL", "backs away from the heat at …", "RINGS UP round N calves against …", "WARNS … off", "squares up to CHARGE …", "GORES …", "IMPRINTS on …".
+
+### Chasmosaurus
+
+The "opening lizard" (*Chasmosaurus belli*, Lambe 1914; and the "*russelli*" form) of the Late Cretaceous Dinosaur
+Park Formation of Alberta - a chasmosaurine ceratopsian 4.3-4.8 m long and 1.5-2 t, named for the **two huge openings
+in its very long frill**. In *Jurassic World Evolution* 1 and 2 (reddish brown, the frill faded blue streaked with
+red), *Jurassic World: Primal Ops* and the Kenner *Lost World* toys. A long, low head with a hooked beak, a **short
+nasal horn** and **short brow horns** (usually stubs in *C. belli*, long in some - the old "*C. kaiseni*" - so every
+animal has its own), and a **frill longer than the skull, broader at the back**, sweeping low over the shoulders: a
+light frame round two great triangular fenestrae, its back edge a shallow V, its sides rimmed with flat triangular
+epoccipitals. Too flimsy to be a shield - a display frill. The skin of NMC 2245: rows of big polygonal feature scales
+among small ones. On the shared **quadruped rig** (+ `ChasmosaurusPoser`) and **herbivore brain** (below), plus:
+
+| | |
+|---|---|
+| Body | About 2.0 blocks to the top of the hips, 2.6 to the frill's back edge, ~6.6 blocks from beak to tail (a Styracosaurus is 6.8), **80 health, armor 5** (toughness 2: the frill is no armour), 0.31 speed. Horn thrust / headbutt 7. |
+| Grazing | It never hunts. A low browser: grass, ferns, flowers, berry bushes, crops and leaves up to **2 blocks** up. Big herds (the bonebeds: up to 14) behind the oldest adult. |
+| The frill display | When it displays - warning you off, facing a hunter, the bluff charge, a frill contest, courting - the frill **flushes with colour** (blood into its skin: the `_flush` overlay, brightest round the openings and along the edges, pulsing) and is **tilted broadside** and slowly **waved** at whoever it is meant for: the head nodded down and canted from side to side, the side bars fanned out flat; a **FRILL_DISPLAY** flashes it in one sweep. Config `frillFlush`. |
+| Bluffing hunters | The flushed frill makes it look far bigger than it is: a hunter that isn't starving (and isn't a lab hybrid) is **bluffed off** - the more of the herd displaying, the bigger the hunter (bigger than a Styracosaurus' spikes face down). Config `intimidation`. |
+| The bluff charge | Its horns are short, so it would rather not fight: the first time it has to drive something off (you ignored its warning, a predator came close) it **squares up, rushes head-down - and pulls up short** a few blocks away, skidding, the frill flashed in your face and a bellow; a hunter that isn't starving backs off. **Come again within a minute, or hurt it**, and the next charge is real. Never against a lab hybrid, or one that hurt it or its calves. Config `bluffCharge`. |
+| Weak horns, a sharp beak | The charge's gore does only **1.1x** its thrust (a Styracosaurus' 2x). Up close it often **bites with its shearing beak** instead (1.3x, a cut that **bleeds**) - Paul's "the beak was its main weapon". Config `beakBite`. |
+| Frill contests | Rival males square up and **duel with their frills** - side-on in turn, flushed and waved; **most contests end there**, the smaller show backing down. Only an **even match locks horns**, shoving and twisting until one gives way. Config `displayContests`. |
+| Courtship | A male in love **flushes his frill** and waves it at the female, head up and bobbing, crooning (the mate call). Config `courtship`. |
+| Territory | Come within **10 blocks** (15 with calves about, less if you sneak) and it turns to face you, the frill flushed and tilted at you, snorting and pawing; back off and it calms down. Config `territorial`, `warnRadius`. |
+| The herd | With **calves** about, the adults **ring them against predators**, facing outward (the shared calf ring); a lone adult **joins a Triceratops, Styracosaurus or Sinoceratops herd** and defends their calves. At a loud sound it **stands its ground** and turns to face it (STAND_GROUND). Config `calfRing`, `mixedHerds`. |
+| Calves | A calf **imprints** on the player who hatches it or first feeds it, follows them about and loves being petted; grown up it never warns them off and defends them. Hatchlings have stubby horns and a short frill. Never tameable: too big. |
+| Sexes | Male and female. A well-fed pair lays round, chalky warm-cream eggs blotched rust-brown. Lab formula: **Triceratops + Sheep + Parrot** (stage 2: needs a hatched Triceratops' DNA; the parrot for the display colours and the beak). |
+| Colours | **Evolution** (*Jurassic World Evolution*: reddish brown, a cream belly, the frill faded blue with red streaks across it), **Belli** (olive-brown with dark saddles, two big pale eye-spots on the frill), **Russelli** (dusty grey-tan with rust bands, the frill banded rust and sand) and **Red Deer** (dark slate brown, the frill dark with pale veins). Each flushes its own colour in the display. A calf takes a parent's colours. |
+
+**Sounds:** the ten Chasmosaurus recordings (`tools/sound_library/dinosaurs/chasmosaurus/`: death, hurt x3, living
+x5, threat): its grunts (the five living calls), the warning snort (the threat, and lower with a slow tremolo), the
+far-carrying bellow (the threat and living 4 lower and softened), the courting croon (living 3 and 1 lower with a slow
+vibrato), the strike (the onsets of hurt 2 and the threat, higher), a calf's bleat (living 2 and 5 much higher), its
+hurt and death cries; heavy footsteps from the shared stomp recordings.
+
+**Pictures:** [`docs/images/chasmosaurus/`](docs/images/chasmosaurus) (three-quarter, side, front and head views, every skin in `variants/`); the display poses: `python tools/docs_images/render.py chasmosaurus --poses` (into `build/docs_images/`).
+
+**Config `[chasmosaurus]`:** `territorial`, `warnRadius`, `naturalBreeding`, `calfRing`, `frillFlush`, `intimidation`, `bluffCharge`, `displayContests`, `courtship`, `beakBite`, `mixedHerds`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "squares up to BLUFF-CHARGE …", "BLUFF-CHARGES …", "pulls up SHORT of … - the frill flashed", "is BLUFFED off by the bluff charge of …", "is BLUFFED off by the flushed frills of N Chasmosaurus", "BITES … with its beak", "… and … square up - a FRILL CONTEST", "… are an even match - they LOCK HORNS", "wins the contest (…) - … backs down", "COURTS … - frill flushed", "RINGS UP round N calves against …", "defends the … calf … from …", "WARNS … off", "GORES …", "IMPRINTS on …".
+
+### Elasmotherium
+
+The "**Siberian unicorn**" (*Elasmotherium sibiricum*, Fischer 1808) - not a dinosaur but a **mammal**, a giant
+rhinoceros of the Pleistocene Eurasian steppe (the Pontic-Caspian steppe to western Siberia), which lived until at least
+**39,000 years ago** - alongside the first modern humans ([NHM, 2018](https://www.nhm.ac.uk/discover/news/2018/november/the-siberian-unicorn-lived-at-the-same-time-as-modern-humans.html)).
+About **4.5 m long and over 2 m at the shoulder, ~3.5 t** ([Wikipedia](https://en.wikipedia.org/wiki/Elasmotherium)): a
+long, low head carried near the ground (a grazer of tough, gritty steppe grasses, with high-crowned, ever-growing
+teeth), a great **frontal dome** carrying **one huge horn** (no horn has ever been found - the long horn of most
+reconstructions here; a cow's is much shorter), a **hump** of neck muscle over the shoulders, **long legs for a rhino**
+(built for speed) and a **shaggy woolly coat** like the woolly rhino's and the mammoth's. In *Prehistoric Park* (brought
+back from the Ice Age; it charges through the park when startled); the charge that hits harder the faster it runs is
+*ARK*'s woolly rhino's (a mount there too). On the shared **quadruped rig** (+ `ElasmotheriumPoser`) and **herbivore
+brain** (below), plus the **ground-mount framework** (`entity/mount`, as the [Woolly Mammoth](#woolly-mammoth)):
+
+| | |
+|---|---|
+| Body | About **2.8 blocks** to the top of the hump, ~6.2 blocks from the lips to the rump, **120 health, armor 6** (toughness 2), 0.31 speed (it gallops: fast for its size), horn thrust 12, knockback resistance 0.9. |
+| Grazing | It never hunts. A **grazer**: grass, flowers, crops and low plants at the ground (it can hardly lift its head to browse). Small herds (up to 7 - the Irgiz site: seven that died together) behind the oldest adult. |
+| **The horn charge** | Its signature (`ElasmotheriumCharge`). It **squares up** - head down and swung from side to side, **pawing the ground twice**, a **snort** - then thunders off in a **long, straight gallop**. It builds **momentum** over the first second: the faster it is going, the harder the horn hits (**x0.35 to x1 of 2.6x** its thrust) and the **less it can turn** (4 degrees a tick setting off, about 1 at full tilt) - **sidestep at the last moment** and it overshoots, runs on and **skids**. The first big thing in front of the horn is **gored and thrown** (slowed; a player dazed) - small creatures are tossed aside and it ploughs on. Into a **wall** at speed it **staggers**, hurting itself; **leaves, glass, panes, snow and ice** in its path are smashed. Config `chargeMultiplier`, `chargeSmashes`. |
+| Territory | A **bull** warns off a player who comes within **12 blocks** (18 with calves about): the snort, the pawing; keep coming and he charges. Config `territorial`, `warnRadius`. |
+| Mothers | A **cow with a calf at foot** gives **no warning**: a player or a hunter that comes close is charged at once. Config `motherCharges`. |
+| Horn duels | Rival bulls hold ritual **horn duels** (the dome may have been a resonator for their calls; the fights probably mostly ritual): squaring up with snorts and pawing, then **horns crossed and fenced**, knocked side to side, shoving - one gives ground, then the other - until one **backs off**. Nobody is killed. A bull's horn is far longer than a cow's (and wins duels). Config `hornDuels`. |
+| Snow | In the snow it **sweeps the snow aside with its head** (a paw at it first, snow flying) and crops the grass beneath (up to 3 layers of snow; mobGriefing). Config `snowDigging`. |
+| Cold and heat | **Cold-adapted**: it never freezes (powder snow). In a **hot** biome (deserts, savannas, badlands) its coat makes it **overheat**: running and charging tire it twice as fast. Config `coldAdapted`, `overheats`. |
+| Sounds and herds | At a loud sound it **stands its ground** and turns to face it, snorting (STAND_GROUND); the herd keeps watch, defends its calves and charges hunters. |
+| **Taming** | A calf **imprints** on the player who hatches it or first feeds it. Only that player can win its **trust**: hand-feed it (wheat, hay, apples, carrots...) **5-8 times** and it is **tamed** (hearts): it **follows** you (galloping to catch up), **stays** when you sneak-click it with an empty hand (again: follow), never warns or charges you or your other rhinos and **defends** you. Config `taming`. |
+| **A MOUNT** | A tamed adult takes a **saddle** (right-click with it; shears take it off) and its owner **rides** it (right-click) - **one seat**, on a short saddle behind the hump. A brisk walk that turns quickly for its size (7 degrees a tick); **sprint to GALLOP** (its running speed) - mobs under a third of its size in the way are **bowled aside** and hurt - until its **stamina** (on the action bar; ~20 s) runs out, twice as fast in the heat. The **jump key** (tap or hold) is its own **HORN CHARGE**, aimed where you look: a short snort, then the rush - it gathers **momentum** and can hardly turn once it is going (as the wild charge, above); the first big thing in front is **gored and thrown**, small ones tossed aside - **never you, your animals or a mount with a rider**; a wall at full tilt stops it. A charge costs a fifth of the stamina. It steps up 1.5 blocks, pushes through leaves and snow (mobGriefing only) and **swims** with you. No fights while it is steered. Config `riding`, `chargeKnockAside`. |
+| Sexes | Bull and cow; a well-fed pair leaves an **embryo pod** (a mammal: the lab grows the calf in an egg-shaped artificial womb, like the Smilodon's). Lab formula: **Goat + Horse + Polar Bear** (stage 1: the goat's horn and butting, the horse's gallop, the polar bear's cold-proof coat). |
+| Coats | **Woolly** (dark chocolate brown, the long hair darker at the tips), **Grey Steppe** (grizzled grey-brown), **Ginger** (rich rufous, dark legs) and **Frosted** (dark brown, the long hair frosted pale at the tips); a calf takes a parent's, a pod in the cold is often Frosted. |
+
+**Sounds:** the Elasmotherium recordings (`tools/sound_library/dinosaurs/elasmotherium/`: death, hurt x2, living x7,
+threat): its grunts (the living calls; living 3 is the same recording as the threat, so it is kept for the warning), the
+warning snort (the threat, and lower with a rough tremolo), the deep bellow (living 7 and the threat lower, softened and
+bass-heavy), the charge's bellow (the threat's first second, lower), the horn's blow (onsets of the threat and living 4,
+higher), a calf's bleat (living 2 and 5 much higher), the death cry; its two hurt cries are the same files as the
+Arsinoitherium's in the library, so they are always played lower, duller and bass-heavier. Deep hoofbeats from the
+shared stomp recordings.
+
+**Pictures:** [`docs/images/elasmotherium/`](docs/images/elasmotherium) (three-quarter, side, front and head views, every coat in `variants/`); the poses: `python tools/docs_images/render.py elasmotherium --poses` (into `build/docs_images/`).
+
+**Config `[elasmotherium]`:** `territorial`, `warnRadius`, `naturalBreeding`, `chargeMultiplier`, `chargeSmashes`, `motherCharges`, `hornDuels`, `snowDigging`, `coldAdapted`, `overheats`, `taming`, `riding`, `chargeKnockAside`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "squares up to CHARGE …", "CHARGES …", "GORES … (momentum …)", "charge MISSES … - thunders past", "charges into a WALL - staggers", "… and … square up - a HORN DUEL", "wins the horn duel - … backs off", "guards her calf - CHARGES … without warning", "sweeps the snow aside to graze", "TAMED by …", "IMPRINTS on …", "its rider calls for the HORN CHARGE", "(ridden) ploughs … aside".
+
+### Arsinoitherium
+
+*Arsinoitherium zitteli* (Beadnell 1902; Andrews 1906), the great two-horned **embrithopod** of the Late Eocene - Early
+Oligocene of the Fayum, Egypt (and Arabia; the bigger *A. giganteum* in Ethiopia), 36-27 million years ago - **not a
+dinosaur but a mammal**, a distant cousin of the elephants, hyraxes and sea cows. About **1.75 m at the shoulder and
+3 m long** (0.5-1.5 t), built like a heavy rhinoceros on **graviportal, pillar-like legs** with five-toed, padded
+feet. A **huge pair of horns** joined at their roots over the nose sweeps up and forward; they were **hollow** (the
+sinuses run up into them) and probably sheathed in keratin (the striations on the bony cores), and a **small pair of
+knobs** sits behind them over the eyes; the specimens with smaller, more upright horns may be females. A long, low
+skull with 44 high-crowned browsing teeth and maybe a mobile, tapir-like upper lip; the cochlea was tuned to **low
+sounds**, like an elephant's. It lived in wet, heavily vegetated lowland forests, the coastal swamps and **at the edges
+of the mangroves** - the Eocene shores of *Walking with Beasts*' "Whale Killer" - and is in the BBC's *Sea Monsters*
+(2003) and its fact file: "a gentle giant of Eocene mangrove swamps", thick hairless skin like elephant hide, small
+groups, much of its time in the water, very selective about the leaves and fruit it ate; also in King Kong concept art
+(1933, 2005) and Harryhausen's plans for *Sinbad and the Eye of the Tiger*. On the shared **quadruped rig** (+
+`ArsinoitheriumPoser`) and **herbivore brain** (below), plus:
+
+| | |
+|---|---|
+| Body | True scale: about **2.5 blocks to the top of the withers, 4.3 blocks from the nose to the rump**, a short tufted tail; **90 health, armor 6** (toughness 2, a thick hide), knockback resistance 0.9, 0.27 speed (slow: its legs weren't built to run). Horn butt 8. |
+| Browsing | It never hunts. A **choosy browser**: leaves, shoots and fruit up to about **2 blocks** up - **mangrove leaves and propagules** above everything, then **lily pads** and the water plants; it grazes little. Hand-feed it mangrove propagules, leaves, lily pads, glow berries or the usual plant food. **Small herds** (up to 6) behind the oldest adult. |
+| The horn butt and the shove | Its legs were made for pushing through swamp, not for a fast charge: it fights **up close** - short rushes and the **horn butt** (1.25x), which **shoves** the target back several blocks (harder the heavier it is next to them); a **smaller creature is bowled over** (slowed hard for a moment). Config `shove`. |
+| Territory | Come within **9 blocks** (more with calves about, less if you sneak) and it turns its horns on you - head lowered, swung slowly from side to side to show them, the ears laid back - snorting and pawing; keep coming and it rushes you. |
+| Horn contests | Rival males square up and **show their horns** side-on in turn, **tossing** them, and bellow; **most contests end there**, the smaller show backing down. An even match **clashes horns** - head to head, shoving and twisting until one gives way. Config `hornContests`. |
+| The territorial bellow | Now and then a bull gives a **deep, resonant bellow** (the threat and its calls played low with a hollow echo) that carries **64 blocks**: other herds **answer**, a rival bull comes to **contest** it, and a hunter that isn't starving and isn't bigger than it is **warned off**. That the hollow horns, opening into the sinuses, worked as **resonating chambers** is a **speculation** - nobody knows what they were for. Config `territorialBellow`, `bellowRadius`. |
+| The foot-drum alarm | The one that spots a predator **drums the ground** with its fore feet (a low-frequency alarm, as elephants signal through the ground - speculative too) and herd mates up to 40 blocks away, far out of sight, turn to watch it. Config `footDrumAlarm`. |
+| Water | On a warm day (a warm biome by day, or rain) it goes **wading** in shallow water, browsing the water plants, or **wallows** lying in mud - and comes out **wet and muddy**: its hide darkens and shines (the `_wet` overlay), drying over about a minute and a half; it shakes itself off. It **swims well** (80 % of its land speed, no detour round a river, it lingers in the water) and **takes to deep water to escape** land predators (never from a swimmer). Config `wading`, `waterRefuge`. |
+| Calves | A calf **imprints** on the player who hatches it or first feeds it, follows them about and loves being petted; grown up it never warns them off. Calves have stubby horn buds. Never tameable: too big. |
+| Sexes | Male and female; a **female's horns are smaller and more upright**, and every bull's are its own size (Jade: a big male's, a male's, a female's). A **mammal**: a well-fed pair leaves an **embryo pod** (as the Smilodon's), standing in for a birth. Lab formula: **Elasmotherium + Goat + Turtle** (stage 2: needs a hatched Elasmotherium's DNA; the goat for the horns and the clashes, the turtle for the mangrove shores and the water). |
+| Colours | Its colour is unknown - four natural colourings of the living big-hided mammals: **Fayum** (a warm dusty grey-brown like an Indian rhino's, paler below), **Mangrove** (dark slate, the face, the ear rims and the lips flushed pink like a hippo's), **Saddle** (a tapir's disruptive coat for the forest shade: dark brown-black, a broad pale grey saddle) and **Red Clay** (the hide caked with the red-brown mud of its wallows). Every one has mud up its legs and keratin-sheathed horns, grooved and worn pale at the tips. A calf takes a parent's colours. |
+
+**Sounds:** the eleven Arsinoitherium recordings (`tools/sound_library/dinosaurs/arsinoitherium/`: death, hurt x2,
+living x7, threat - the threat is the same recording as living 6, and hurt 1-2 are byte-identical to the
+Elasmotherium's, so here they are played lower and darker): its grunts (living 1-5 and 7), the warning snort (the
+threat, lower with a slow tremolo, and living 4 lower), the resonant bellow (living 1, the threat and living 3 played
+much lower with a hollow double echo), the butt (the onsets of living 4 and the threat, higher), the courting call
+(living 3 and 7 lower with a slow vibrato), a calf's bleat (living 2 and 5 much higher), its hurt and death cries;
+heavy footsteps (and the foot drum) from the shared stomp recordings.
+
+**Pictures:** [`docs/images/arsinoitherium/`](docs/images/arsinoitherium) (three-quarter, side, front and head views, every skin in `variants/`); the poses: `python tools/docs_images/render.py arsinoitherium --poses` (into `build/docs_images/`).
+
+**Config `[arsinoitherium]`:** `territorial`, `warnRadius`, `naturalBreeding`, `hornContests`, `territorialBellow`, `bellowRadius`, `footDrumAlarm`, `shove`, `wading`, `waterRefuge`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "SHOVES … back", "… - bowled over", "DRUMS the ground at … - N herd mates alerted", "BELLOWS over its territory", "ANSWERS with a bellow", "is WARNED off by the bellow of …", "… and … square up - a HORN CONTEST", "… are an even match - they CLASH HORNS", "wins the contest (…) - … backs down", "goes WADING at …", "goes to WALLOW in the mud at …", "WARNS … off", "IMPRINTS on …".
+
+### Megatherium
+
+The giant ground sloth (*Megatherium americanum*, Cuvier 1796) of the Pleistocene pampas of South America - **not a
+dinosaur but a mammal**, a xenarthran (kin of the living sloths, anteaters and armadillos): about 6 m from nose to tail
+and ~4 tonnes, as big as an elephant. In *Walking with Beasts* ("Sabre Tooth": one kills a Smilodon with a blow, and
+they take carrion from predators), as Sid's giant relatives in *Ice Age*, and in *ARK* (passive, but death to insects).
+An enormous, very wide pelvis, the back sloping down to the shoulders, a deep chest, a short thick neck, a long narrow
+head with a **prehensile upper lip** and a very deep lower jaw (the jugal's descending process under the eye), a
+**thick tail**, a **shaggy coat** over a hide studded with bony ossicles - and **three great claws on each hand**
+that could not be put down flat: it walked on its **knuckles** and the outer side of the hand, and on the outer edges
+of its inturned hind feet. On the shared **quadruped rig** (+ `MegatheriumPoser`) and **herbivore brain** (below), plus:
+
+| | |
+|---|---|
+| Body | ~2.6 blocks to the top of the rump, ~6 blocks from nose to tail, over 4 blocks tall reared up; **180 health, armor 10** (toughness 4), 0.22 speed (a slow plod, the heavy gait: no leaps). Claw swipe 15. |
+| The knuckle walk | The fore claws stay folded in, tucked under the raised inner side of the fist; it walks on the knuckles and the outer pad of the hand, the hind feet on their outer edges and the big heel (the model). |
+| Rearing up on the tripod | Up on its hind legs and its thick tail, the claws unfolded (`MegatheriumPoser`: the rear is baked into the model's rest pose before it animates - the hind feet stay exactly where they stood, the tail comes down onto the ground behind; checked every frame by `MegatheriumHarness`). It rears to **threaten** (warning you off, facing a hunter), to **fight** (every claw blow is struck from up there), to **claim a carcass** and to **browse**: the feeding layer reaches leaves ~3.5 blocks up from the reared stance (the measured envelope), hooking the branch down with a claw (GRAB; a stick or an apple may drop - config `branchPulling`). Config `rearingDisplay`. |
+| Stands its ground | It never runs from a hunter (STAND_GROUND at sounds). A predator that comes close - a Smilodon, a raptor pack, an Allosaurus - meets the rearing display and **backs off**, unless it is starving, a lab hybrid or more than ~2x its size. A healthy adult is no one's prey (only a calf, or a badly wounded lone adult). |
+| The claws | The **swipe**: one fore limb swung in across the front - its foe and whatever else in the arc is fighting it (or a monster) is hit, never a bystander; the wound **bleeds** (laceration, deepening with every blow), a raised shield is knocked aside. The **stab** (Fariña and Blanco's "Megatherium, the stabber"): both claws brought down together on a big enemy - x2.2, bleeding badly, staggered. Config `clawsBleed`, `clawStab`. |
+| The hide | Shaggy fur over bony ossicles: melee blows x0.8, arrows and other projectiles x0.6. Config `ossicleHide`. |
+| The kill thief | Mostly a plant-eater, but an opportunist (it may have scavenged): it smells a predator's fresh kill within ~48 blocks, lumbers over, rears up and **drives the predator off its carcass** (anything that doesn't dwarf it; a starving one is fought for it), then feeds on it - fed and healed. It eats raw meat lying about too. Config `killThief`. |
+| Insects (ARK) | Spiders, cave spiders, silverfish, endermites and angry bees are **attacked on sight** and clawed for x2.5; killing one sends it into a two-minute **rage** (Strength II, Resistance II). Config `insectHater`. |
+| Food | Leaves, fruit, berries, cactus and **melons** (Ice Age's last melon) by hand - it breeds on them. |
+| Territory | Come within **9 blocks** (more with its calf about) and it rears up at you, growling; keep coming and it comes for you with its claws. Config `territorial`, `warnRadius`. |
+| Calves | Solitary: a mother keeps only her calf. A calf **imprints** on whoever brings it out of its pod or first feeds it. Never tameable: too big; not a mount. |
+| Sexes | Male and female. A mammal: the lab grows it in an **embryo pod** (like the Smilodon's), which hatches like an egg; a well-fed pair leaves one at its den. Lab formula: **Panda + Polar Bear + Armadillo** (stage 1: the panda's bulk and browsing, the bear's rearing and claws, the armadillo - its xenarthran cousin - for the ossicle-studded hide). |
+| Coats | **Pampas** (*Walking with Beasts*: rufous brown, darker legs, grizzled back), **Sid** (*Ice Age*: dusky grey-olive, a tan face), **Bradypus** (the three-toed sloth: grey-buff with a greenish cast, a pale face and the dark stripe through the eye) and **Tawny** (the two-toed sloth: blond-buff, chocolate legs). A calf takes a parent's coat. |
+
+**Sounds:** the ten Megatherium recordings (`tools/sound_library/dinosaurs/megatherium/`: death, hurt x2, living x5,
+threat x2): its grunts (the five living calls), the bellow (threat 2 and 1 lower and softened), the huffing warning
+(threat 1, and threat 2 lower with a slow tremolo), the grunt of a claw blow (the onsets of hurt 1 and threat 1,
+higher), the snuffling sniff for carrion (living 4 and 2 higher, thinned and cut short), a calf's bleat (living 2, 4
+and 3 much higher), its hurt and death cries; heavy footsteps from the shared stomp recordings (0.86).
+
+**Pictures:** [`docs/images/megatherium/`](docs/images/megatherium) (three-quarter, side, front and head views, every skin in `variants/`); the rearing, claw and browsing poses: `python tools/docs_images/render.py megatherium --poses` (into `build/docs_images/`).
+
+**Config `[megatherium]`:** `territorial`, `warnRadius`, `naturalBreeding`, `rearingDisplay`, `clawsBleed`, `clawStab`, `ossicleHide`, `killThief`, `insectHater`, `branchPulling`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "rears up to STAB … with both claws", "STABS … with both fore claws", "backs off from the rearing …", "smells the kill of … - lumbers over to take it", "is DRIVEN OFF its kill by …", "won't give up its kill - … fights for it", "has the carcass to itself", "has fed on the carcass", "smells meat lying about - goes to eat it", "spots an insect - … - and goes for it", "flies into an INSECT RAGE", "has driven off … - lets it go", "WARNS … off", "IMPRINTS on …".
 
 ### Protoceratops
 
@@ -2497,6 +3695,56 @@ calf's bleats (the idle calls pitched up); heavy footsteps from the shared stomp
 
 **Logs:** "HUNKERS DOWN over its belly", "TAIL CLUB hits …", "… STAGGERS - its leg struck by the club", "is FLIPPED onto its back by …", "heaves itself back onto its feet", "STAMPEDES away from …", "bowls over …", "… begin a CLUB CONTEST", "GIVES WAY to …", "comes to PLAY with …", "defends … from …".
 
+### Vectipelta
+
+*Vectipelta barretti* - "Wight shield", for the Natural History Museum's **Paul Barrett** - a small armoured dinosaur
+of the Early Cretaceous **Wessex Formation** of the **Isle of Wight** (about 125 million years ago), described by
+**Pond et al. in 2023** (*Journal of Systematic Palaeontology*) from a partial skeleton found near Chilton Chine in 1993:
+the first new armoured dinosaur named from the island in 142 years. Its spikes are **"more blade-like and recurved"**
+than those of *Polacanthus*, its neighbour in the Wealden, and its neck and back vertebrae differ; the analysis placed
+it **closer to Chinese ankylosaurs** (*Dongyangopelta*, *Zhejiangosaurus*) than to the other Wealden armoured dinosaurs.
+No skull is known and no size has been published: it is drawn here on the build of its relatives - **~4 m**, half an
+Ankylosaurus - with long hind legs, the back sloping down to the shoulders, **tall blade spikes over the shoulders and
+down the flanks**, small keeled osteoderms down the back, a **sacral shield** of fused armour over the hips (as in
+*Polacanthus*, and in *Dongyangopelta*, known from its shield) and a **long tail edged with flat blade spikes - no club**.
+It appears in no film or series. On the shared **quadruped rig** and **herbivore brain** (above), plus:
+
+| | |
+|---|---|
+| Body | About 1.25 blocks to the top of the back, ~1.6 to the tips of the shoulder spikes, ~4.2 blocks from beak to tail tip; **60 health, armor 12** (toughness 4); slow (0.2). Tail swipe 7 (x1.3). |
+| Browsing | It never hunts. A **low browser** of the floodplain's ferns and shrubs: ground plants, berry bushes and low leaves (its measured feeding envelope reaches about 0.6 blocks up). Feed it ferns, berries, moss or leaves by hand. **Alone or in a small group** (up to 3 adults, config `groupSize`); it ignores you if you leave it alone. |
+| Blade spikes | Whatever **bites or claws** at it up close is **cut on the blades**: 3 damage + a fifth of the blow (x1.4 when it is crouched with the spikes turned out), and an animal **bleeds** (Laceration). |
+| Armour and the sacral shield | Blows do a quarter less (on top of its armor points); blows to the **hips from behind or above** land on the **sacral shield** and do less still; **arrows glance off** (a third of the damage, with a clang). Its **belly is bare**: a blow from underneath does 1.6x. |
+| The defensive crouch | With a predator close (8 blocks), facing one, fighting one - or a **blast** nearby - it **presses its belly to the ground** with the spikes out: much slower, blows do about half, the belly is out of reach and it **can't be flipped**. |
+| Flipped | Standing, a predator **twice its size** biting it may **roll it onto its back**: helpless for a few seconds, legs in the air, its belly taking **double damage** - until it heaves itself over. |
+| No club | The **spiked tail** swipes what is behind and beside its hindquarters (a bleeding cut that deepens with each hit); something **beside its flank** gets the **flank swing**: it coils away, then throws its whole body sideways into it, the shoulder and flank blades raking up and out through it (bleeding, thrown aside). Up close in front: a shove of the head (it has no horns). |
+| Predators | It stands its ground (**STAND_GROUND**: it faces a noise, it doesn't run) - crouched. Hunters take a **calf**, an adult **on its back**, a badly hurt one, or a lone one when a starving hunter is far bigger; never one that is crouched. |
+| Calves | A calf **imprints** on the player who hatches it or first feeds it; its spikes are still small nubs. |
+| Sexes | Male and female. A well-fed pair lays small, round ochre-buff eggs speckled rust-brown. Lab formula: **Ankylosaurus + Pufferfish + Rabbit** (stage 2: the Ankylosaurus' DNA; the pufferfish's spines that hurt whatever touches it; the rabbit's small body). Not a pet, not a mount. |
+| Colours | From its world: **Wessex** (earthy ochre-brown, dark armour, pale-tipped blades), **Chilton Chine** (the cliff it came from: a reddish-brown back countershaded to buff below - the preserved colour of the nodosaur *Borealopelta*), **Fernbrake** (mossy olive banded darker, for the humid conifer and fern forests) and **Ashbed** (smoky grey, charcoal armour, bone-white blades - the floodplain's wildfires, whose charcoal-rich plant-debris beds preserve its fossils). A calf takes a parent's. |
+
+**Animation:** `VectipeltaPoser` on top of the shared rig: **the defensive crouch** (the body sinks until the belly is
+just off the ground, legs folded and splayed, the head drawn in, the tail laid low, eyes narrowed), **the flank swing**
+(the weight shifts and the body coils away, then is thrown across - the hips and shoulders swinging in, the body rolling
+so the tall shoulder blades rake into the target - and settles back; the head turned away, watching; left or right,
+shorter when crouched), **flipped** (rolled onto its back by the renderer, legs paddling) and the hornless head shove.
+The feet stay planted through all of them (leg IK). The spiked tail swipe is the shared tail swing.
+
+**Sounds:** the library's `vectipelta` folder (attack, calling, death, hurt x3, living x4, mate_call, threat x2) holds
+**byte-for-byte the same thirteen recordings as the Ankylosaurus'**, so every Vectipelta sound is **varied from them** to
+read as a smaller, brighter animal: pitched up 1.18-1.4 (tape-style, so the formants rise) with a rubberband time-stretch
+on the longer calls, the Ankylosaurus' sub-bass high-passed away, a low-shelf cut, a presence peak at ~2.6 kHz and a treble
+lift; the herd call **doubled** with a formant-preserved copy two semitones up, the mate call **trilled** (vibrato), the
+threats **rattled** (fast tremolo / vibrato), the attack grunts cut to their onsets, a second, longer and darker death cry,
+and the hatchling's peeps pitched right up (2.0-2.1); lighter footsteps from the shared stomp recordings (1.15 against the
+Ankylosaurus' 0.94). The spectral centroid of every call is ~0.4-1.5 kHz higher than the Ankylosaurus' version.
+
+**Pictures:** [`docs/images/vectipelta/`](docs/images/vectipelta) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[vectipelta]`:** `naturalBreeding`, `crouch`, `canBeFlipped`, `spikes`, `spikeDamage`, `flankSwing`, `spikesBleed`, `groupSize`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "CROUCHES - belly to the ground, spikes out", "… is cut on the BLADE SPIKES", "SPIKED TAIL hits …", "FLANK SWING to the left / right", "FLANK SPIKES hit …", "is FLIPPED onto its back by …", "heaves itself back onto its feet".
+
 ### Pachycephalosaurus
 
 The "thick-headed lizard" of the very end of the Cretaceous (the Hell Creek and Lance formations), the dome-head of
@@ -2577,6 +3825,146 @@ squeals and, deeper, the death cry. Its footsteps are the step sound of whatever
 
 **Logs:** "TAMED by …", "sounds the alarm at … - N more bolt", "jinks - …'s blow misses", "forages on …", "scratches for roots", "digs up …", "leads … to bed/spawn/lodestone/death …", "stops leading the way (…)".
 
+### Othnielia
+
+*Othnielia rex* - today often *Othnielosaurus consors* (O. C. Marsh's "*Nanosaurus rex*" of 1877; Peter Galton named
+*Othnielia* for Marsh in 1977 and *Othnielosaurus* in 2007; the 2018 and 2025 revisions lump or doubt these names) - a
+small, swift plant-eater of the Late Jurassic **Morrison Formation** (155-148 million years ago): about **2-2.2 m long**,
+most of it a long, thin tail, **20-30 kg**, the hips about half a metre up. A **small head** with a horny beak and small,
+leaf-shaped cheek teeth, **short arms with short, broad hands**, **long runner's legs**. It shared the floodplains
+with the Diplodocus, Apatosaurus, Brachiosaurus and Camarasaurus, the Stegosaurus, and the Allosaurus, Ceratosaurus and
+Ornitholestes that hunted it. In **Walking with Dinosaurs** (*Time of the Titans*) little herds dodge round the
+Diplodocus' feet - "a warning system for the sauropods" - and in *The Ballad of Big Al* they follow a Stegosaurus and
+pick up the plants it leaves. Its own model on the shared biped rig (the Hypsilophodon's frame, built lighter: a
+0.78x head, a longer, slimmer neck and trunk, slender legs and a tail ~30% longer), at its real size. A tameable
+**small pet**, built on the shared small-pet code (`entity/pet/SmallPetDinosaur`).
+
+| | |
+|---|---|
+| Body | Hips about 0.48 blocks up, ~2.1 blocks from beak to tail tip, 8 health, a 1 kick. Very fast (0.42), steps up a full block, turns on the spot. |
+| The giants' shadow | A wild herd **keeps to the giants** - the sauropods (Diplodocus, Apatosaurus, Brachiosaurus, Camarasaurus, Mamenchisaurus, Nigersaurus, Dreadnoughtus, Patagotitan, Ankylodocus) and the Stegosaurus: with none near, it walks to the nearest within 48 blocks and stays a few blocks off its flank. It **gleans round their feet**: the seeds, saplings, fruit and fronds the giants knock loose (a sauropod's trampling and its crashing through the canopy drop them) first, then ferns, grass, moss and roots - plants within a few blocks of a giant's feet count for more. Config `giantFollower`. |
+| Never trodden on | A sauropod walking at it and it **hops aside**, out of its path; a giant's foot (or tail) that does catch it misses 90 % of the time. Config `footDodge`. |
+| The sentinel | One of the herd always **stands sentinel** - chest up, neck straight, head held high, turning about - while the others feed; the duty goes round every half minute, the sentinel sees nearly twice as far and stays awake at night. |
+| The warning system | Whoever spots a **hunting dinosaur, a monster, a wolf, a fox or a polar bear** shrieks the **alarm** (it carries 48 blocks) and the herd bolts - and the **giants hear it too**: the sauropods and armoured plant-eaters within 24 blocks wake and **turn to face the hunter**, the timid ones run. Config `sentinel`. |
+| The zig-zag dash | Running for its life it **cuts sharply left and right** - a blow in the middle of a cut **misses 40 %** of the time - and it makes for the **giants' legs**: with a giant near it runs to the giant's far side from the hunter. Config `zigzagEscape`. |
+| Shy | It runs from anyone walking up to it. **Sneak** - or **hold out ferns or wheat seeds** and it stays to peer at you. Cornered alone it kicks back. |
+| Taming and diet | **Ferns or wheat seeds** (its favourites: about **1 in 3**; a tamed pair fed them breeds), **large ferns, beetroot, melon, pumpkin and torchflower seeds, wheat, carrots** (about 1 in 7), **berries and apples** (rarely), **grass, hanging roots, moss, saplings** (treats: they heal but never tame). Config `taming`. |
+| The lookout (pet) | A **monster or hunting dinosaur** coming within **24 blocks** of you gets its **alarm**, a **glow** and a warning on your screen ("… shrieks a warning: Zombie is coming!"). From a big hunter coming close it bolts. Config `lookout`. |
+| The giants' warning system (pet) | Its alarm **rallies your giants**: every plant-eater **imprinted on you** within 32 blocks answers it - the big ones (a Triceratops, a sauropod, a Stegosaurus...) **turn on the threat**, the timid ones run. Config `rallyGiants`. |
+| The night watch (pet) | While you **sleep** within 32 blocks it **stays awake by your bed**, standing sentinel; a monster coming within 16 blocks of you and it **wakes you** ("… wakes you: Zombie is coming!") and the monster glows. Config `nightWatch`. |
+| Sexes | Male and female; a pair lays **two to four small, buff eggs** in a loose spiral, half sunk in a sandy scrape. Lab formula: **Hypsilophodon + Rabbit + Parrot** (stage 2: the Hypsilophodon's DNA - a smaller, lighter cousin; the rabbit's dash; the parrot's warning calls). |
+| Colours | **Time of the Titans** (the Walking with Dinosaurs look: khaki grey-brown, darker along the back with faint dark stripes, a pale belly), **Fern Savanna** (russet-ochre with a black band along each flank and a white belly, like a Thomson's gazelle), **Gallery Forest** (dark chocolate with rows of pale lines and spots down the flanks and throat, like a chevrotain), **Garden Park** (Marsh's type locality: dusky grey-green, a rusty face and dark rings down the tail); a hatchling takes a parent's. |
+
+**Animation:** `OthnieliaPoser` on top of the shared rig and the feeding layer: the sentinel standing tall (chest up,
+neck straight, the head level and high, arms tucked, the tail lowered a little), the dash (neck reaching forward, arms
+folded) and the long, stiff tail swung out against each cut of the zig-zag as a balancing pole.
+
+**Sounds:** only its own recordings (`tools/sound_library/dinosaurs/othnielia/`: death, hurt, living x2): the two
+calls as its chirrups; the rest made from them - the contact call (the calls a little lower), the sentinel's alarm (the
+calls higher through a high-pass, and a chattering warning trill with two quick echoes), the cornered hiss (the hurt
+cry and a call lower, with a tremolo), the kick's squeak (the sharp onsets of the hurt cry and a call), and the
+hatchling's cheeps (the calls much higher). Footsteps: the step sound of whatever it runs over.
+
+**Pictures:** [`docs/images/othnielia/`](docs/images/othnielia) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[othnielia]`:** `naturalBreeding`, `taming`, `zigzagEscape`, `giantFollower`, `footDodge`, `sentinel`, `lookout`, `rallyGiants`, `nightWatch`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "TAMED by …", "sounds the alarm at … - N more bolt, N big plant-eaters warned", "goes to keep near …", "gleans …", "hops out from under …", "jinks - …'s blow misses", "warns … of …", "'s alarm rallies N of …'s plant-eaters against …", "wakes its owner …: … is coming".
+
+### Dodo
+
+*Raphus cucullatus* - the **dodo**, a flightless **giant pigeon** (its closest living relative is the Nicobar pigeon)
+of the island of **Mauritius** in the Indian Ocean - a bird, and so a living branch of the dinosaurs. Dutch sailors met
+it in 1598; the last widely accepted sighting was in **1662**, and it was gone by about 1700 - hunted, and its nests
+raided by the pigs, rats and monkeys the ships brought. About **62-75 cm tall, 10-18 kg** (subfossil skeletons; the
+fat birds of the old paintings were overfed captives): a plump body of soft **grey or brownish plumage**, a bare grey
+face, a **huge hooked beak** (the upper bill nearly twice the length of the skull), **stubby wings** with pale quills, a
+**tuft of curly feathers** on the rump and **stout yellow legs** with black claws. It ate fallen fruit, seeds, nuts and
+roots and swallowed **gizzard stones**; with no predators on its island it was **entirely fearless of people**, which
+is how it was caught. It laid **one white egg** in a nest on the ground (Cauche, 1651). Roelant Savery's
+"Edwards's Dodo" (1626) is the standard image; in **Ice Age** (2002) a flock of comic dodos guards "the last three
+melons"; in **ARK** it is the easiest animal to tame and the tamed hens lay eggs. Its own model on the shared biped rig
+(a plump ball of plumage, the Raphus rex's dodo head at 0.72x, stubby wings, the curly tail tuft, the plumes always
+shown), at its real size, with `DodoPoser` on top. A tameable **small pet**, built on the shared small-pet code
+(`entity/pet/SmallPetDinosaur`).
+
+| | |
+|---|---|
+| Body | The crown ~0.7 blocks up, the hips ~0.34 (hitbox 0.5 x 0.7, the head, neck and tail tuft with their own); 10 health, a 1.5 peck. Speed 0.26 - it **waddles** (the ball rolls from foot to foot, the head bobs like a pigeon's) and **scurries** with its wings held out; no leaper (it steps up a block, never jumps gaps). |
+| Fearless | A wild one **never runs from a player** (config `naive`): it waddles up to look at you, **cocks its head**, and if you hold out food it flaps and honks. Hit it and it **squawks, flaps its wings and pecks back**. A loud noise and it **comes to look**. |
+| Clumsy | It does run from real hunters - the **hunting dinosaurs, monsters, wolves, foxes, cats, ocelots and polar bears** - with an **alarm squawk** the whole flock follows; but running for its life it now and then **trips over its own feet** (it pitches forward onto its breast, wings flailing, and gets up again). Config `clumsy`. |
+| Mad about melons | (*Ice Age*.) A **melon slice** lying about within 20 blocks and it **rushes** it - the whole wild flock comes too, flapping and honking - and gobbles it; the others **squabble** over it with wing-flap displays. A wild one **pecks a melon block to pieces** (four pecks; needs `mobGriefing`) and the flock fights for the slices. A tamed one never touches your melon blocks. Config `melonCraze`. |
+| The wing-flap display | Its stubby wings beat fast and clumsily, the plumage puffs up, the hood's tuft rises and the beak honks - greeting its owner, squabbling over food, bluffing at whatever pesters it. Config `wingDisplay`. |
+| Pecking about | Always foraging: **fruit, berries and seeds** lying on the ground, the berries on a **sweet berry bush** (the bush stays), the **seeds in the grass** (the grass goes, with `mobGriefing`). A flock keeps together; it roosts at night. |
+| Taming and diet | **Easily tamed** (ARK): **melon slices** (its favourite: about **1 in 2**; a tamed pair fed them breeds), **apples, sweet and glow berries** (1 in 4), **seeds** (1 in 6), **carrots, beetroot, potatoes, wheat** (rarely), **grass** (a treat that never wins it over). Config `taming`. |
+| The dodo-tree gardener (pet) | Near you (following you, or wandering at home) it **picks up the seeds, saplings, carrots and potatoes lying about** within 10 blocks and **plants them** - crops in **empty farmland**, saplings on **open ground** (grass, dirt, podzol, moss) with room to grow - within 12 blocks of you, pressing each one in with its beak; and what it plants **sprouts at once** (a bone-meal boost, "gizzard-sown": Stanley Temple's 1973 story that the tambalacoque, the "dodo tree", could only grow from seeds that had passed through a dodo). With nowhere to plant it, it brings the seed to you. Jade counts what it has planted. Needs `mobGriefing`. Config `gardener`, `gizzardSown`. |
+| Eggs (pet) | (ARK.) A **tamed hen you have hand-fed** stays "well fed" for five minutes, and while she is she **lays an egg** (a Minecraft egg) every three to six minutes. Config `laysEggs`. |
+| Pet | It **defends you**, never runs from you, greets you with a wing-flapping honk, sits, follows or wanders at your word. |
+| Sexes | Male and female; a pair lays **one big white egg** in a ground nest of grass and palm-leaf strips (one chick; a tamed pair's chick is yours). Lab formula: **Chicken + Parrot + Pig** (stage 1: a flightless bird's body and eggs, the parrot's hooked beak, the pig's plump, fearless, food-loving bulk). |
+| Colours | **Savery** (Roelant Savery's "Edwards's Dodo", 1626: ash blue-grey, a darker mantle, a white tail tuft, pale wing quills, a greenish-black bill base and a yellow hook), **Mauritius** (the brown-grey of the sailors' accounts and modern reconstructions), **Reunion** (the legendary "white dodo" of Reunion - in truth a mistake or an albino: ivory plumage, yellow quills, a pinkish face) and **Ice Age** (lavender-grey with a cream belly, a tan bill with an orange hook, orange legs); a chick takes a parent's. |
+
+**Animation:** `DodoPoser` on top of the shared rig and the feeding layer: the **waddle** (the hips and body rolling from
+foot to foot, the pigeon's head-bob, the tuft wagging) and the **scurry** (wings held out, the head thrust forward); the
+**wing-flap display** (the template's arm fan spreads the wings; they beat out of step, the coat puffs up, the tuft and
+hood rise, the beak honks); the **clumsy stumble** (the STAGGER action: pitched forward onto the breast, wings flailing);
+the long beak lifted clear while feeding and **tucked into the breast** asleep; the bird's head-cock when alert. The legs
+are never touched (the feet stay planted: `DodoHarness`, `DodoSlipTest`).
+
+**Sounds:** only the dodo recordings (`tools/sound_library/dinosaurs/dodo/`: death x2, hurt x2, living x3 - none shared
+with another animal; the Raphus rex keeps its own): its coos (the living calls), and made from them the **happy honk**
+(living 1 and 3 higher, brightened), the **alarm squawk** (the hurt cries higher and high-passed, a doubled onset of
+living 2), the **bluffing honk-hiss** (lower, with a tremolo), the **peck** (clipped onsets) and the **chick's peeps**
+(much higher); its hurt and death cries (the second death cry lower, with an echo). Its footsteps are the step sound of
+whatever it walks on.
+
+**Pictures:** [`docs/images/dodo/`](docs/images/dodo) (three-quarter, side, front and head views, every skin in `variants/`); its poses: `python tools/docs_images/render.py dodo --poses`.
+
+**Config `[dodo]`:** `naturalBreeding`, `taming`, `naive`, `clumsy`, `melonCraze`, `wingDisplay`, `laysEggs`, `gardener`, `gizzardSown`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "TAMED by …", "squawks the alarm at …", "trips over its own feet", "gets the melon - N more squabble over it", "pecks a melon to pieces at …", "picks up … to plant", "plants … at … - it sprouts at once", "lays an egg".
+
+### Leaellynasaura
+
+*Leaellynasaura amicagraphica* ("Leaellyn's lizard", named in 1989 by Tom Rich and Patricia Vickers-Rich for their
+daughter) of the Early Cretaceous Eumeralla Formation at **Dinosaur Cove**, Victoria (about 118-110 million years ago),
+when southern Australia lay **inside the Antarctic circle** - months of winter darkness, frost and snow. A small
+plant-eater about 1.8-2 m long, **three quarters of it tail** (more tail vertebrae than almost any other ornithischian,
+and no ossified tendons stiffening it), a small light body on long slender legs, and a small round head with
+**enormous eyes** (its braincase shows big optic lobes: seeing in the polar twilight). *Walking with Dinosaurs*
+("Spirits of the Ice Forest") showed a clan of them wintering in the dark forest, a sentry on watch, huddling against
+the cold. Its own model on the shared biped rig (the Hypsilophodon's frame, smaller, the head bigger for the eyes and
+the tail very much longer), at its real size, with `LeaellynasauraPoser` on top (the tail-wrap, the big eyelids). A
+tameable **small pet**, built on the shared small-pet code (`entity/pet/SmallPetDinosaur`).
+
+| | |
+|---|---|
+| Body | Hips about 0.4 blocks up, ~2 blocks from beak to tail tip, 8 health, a 1 kick. Fast (0.38), steps up a full block, turns on the spot. |
+| The polar dinosaur | It **never freezes** (powder snow does nothing to it) and **walks over powder snow** like a fox (the vanilla `powder_snow_walkable_mobs` tag). It **grazes in the snow**: thin snow (1-2 layers) over turf is pawed aside and the grass under it cropped (`mobGriefing`: the snow goes, the grass turns to dirt). Ferns are its favourite; grass, moss, flowers and ripe sweet berries too. Config `coldResistant`, `snowGrazing`. |
+| Night eyes | It sees as well by night as by day: it is **active all night** and rests in the middle of the day (and through a **snowstorm**, huddled). Its night eyes spot a **monster or a small hunter creeping up in the dark at full range** (other prey see those only half as far). A bright **eye-shine** in the dark. Config `nightEyes`, `stormRest`. |
+| The clan and its matriarch | A wild herd **follows its matriarch** - the eldest adult, drawn a little bigger and with a deeper voice; a straggler more than 10 blocks from her goes back. One of the others keeps watch in turn (every half minute) as the **sentry**: head up, turning about, clicking a soft **"all clear"** now and then. The sentry sees threats 28 blocks off, the others 16 (10 with their heads down feeding). Jade shows the matriarch and the sentry. Config `clanAlarm`. |
+| The alarm | Whoever spots a **hunting dinosaur, a monster, a wolf, a fox, a polar bear** or a player **running at them** calls the **alarm** - and the whole clan runs. |
+| The tail-wrap and the huddle | Lying down to rest or sleep it **wraps its long tail right round its body** - out to one side, along the flank, round in front of its chest and back along the other side. At rest the clan **huddles round its matriarch**; asleep in the cold beside a clan-mate it **heals** (1 health every 10 s). |
+| The dodge | An alert, fleeing or fighting one **springs aside** from a blow aimed at it - **35 %** of blows miss (2.5 s between dodges). Config `dodge`. |
+| Shy | It runs from anyone walking up to it. **Sneak** up slowly - or **hold out a fern or berries** and it stays to peer at you. Cornered alone it kicks back. |
+| Prey | Every hunter takes it when hungry; its hatchlings are spared. |
+| Taming and diet | **Ferns, sweet berries or glow berries** (its favourites: about **1 in 3**; a tamed pair fed them breeds), **apples, carrots, beetroots, melon** (about 1 in 8), **wheat, kelp** (rarely), **grass, moss, seeds, hanging roots** (treats that never win it over). |
+| The Winter Warden: warmth (pet) | Within 8 blocks of it **you never freeze**: powder snow's frost wears off as fast as it creeps in. Config `warmth`. |
+| The Winter Warden: the night watch (pet) | In the **dark** (night, a cave - light 7 or less where you or it stand) its night eyes find the **monsters within 24 blocks of you**: it calls the alarm, they **glow** for 10 s (you see them through the dark and through walls), and you are told what it saw and how far off. Config `nightWatch`. |
+| The sentinel (pet) | A **big predator** coming near you gets an **alarm call** and a message. |
+| Sexes | Male and female; a pair lays **two to four small, pale, speckled eggs** standing upright in a ring in a frosty scrape. Lab formula: **Hypsilophodon + Fox + Polar Bear** (stage 2). |
+| Colours | **Ice Forest** (after *Walking with Dinosaurs*: warm grey-brown, darker and speckled above, pale below, dark tail rings), **Dinosaur Cove** (the summer coat: fern-green dappled over olive), and two **winter coats** of fuzz over the neck, back, thighs and the whole tail: **Polar Night** (dark slate with frosted tips, pale-green eye-shine) and **Hibernal** (snow-white and pale grey, the tail ringed grey with a dark tip, like an Arctic fox). In a snowy place it comes out in a winter coat. A hatchling takes a parent's colours. |
+
+**Sounds:** only the Leaellynasaura recordings (`tools/sound_library/dinosaurs/leaellynasaura/`: death x2, hurt x2,
+living x4): its trills (ambient), and made from them the contact call (lower, with an echo), the alarm (higher,
+high-passed, doubled), the sentry's soft clicks (the onsets of two calls, higher), the cornered hiss (high-passed, with a
+tremolo) and the snaps (clipped onsets). Its footsteps are the step sound of whatever it runs over - the crunch of snow.
+
+**Pictures:** [`docs/images/leaellynasaura/`](docs/images/leaellynasaura) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[leaellynasaura]`:** `naturalBreeding`, `taming`, `coldResistant`, `nightEyes`, `clanAlarm`, `dodge`, `snowGrazing`, `stormRest`, `warmth`, `nightWatch`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "TAMED by …", "calls the alarm at … - N more run", "springs aside - …'s blow misses", "forages on …", "spots … in the dark".
+
 ### Therizinosaurus
 
 The "scythe lizard" of the Late Cretaceous Nemegt Formation (Mongolia) - a huge, pot-bellied, feathered plant-eater
@@ -2612,6 +4000,94 @@ pitches), its hurt and death cries; heavy footsteps from the shared stomp record
 **Config `[therizinosaurus]`:** `territorial`, `warnRadius`, `movementVision`, `clawsBleed`, `impale`, `naturalBreeding`, `maxHealth`, `attackDamage`, `armor`.
 
 **Logs:** "WARNS … off", "CHARGES the intruder …", "rears up to IMPALE …", "IMPALES …", "charges home - SLASHES …", "LOSES … (it keeps still)", "finds … again", "gives up on … - it never saw it move again", "IMPRINTS on …".
+
+### Chilesaurus
+
+*Chilesaurus diegosuarezi* - the **"platypus dinosaur"** of the latest Jurassic **Toqui Formation** (Aysen, southern
+Chile, ~147 million years ago), named for Chile and for **Diego Suarez**, who found its first bones at seven years old
+(described by Novas and colleagues in 2015): about **3.2 m long**, its hips 0.9 m up - most finds turkey-sized
+youngsters. More than a dozen skeletons, four nearly complete, come from one area: it was the **commonest dinosaur**
+there. A meat-eater's body put together from a plant-eater's parts: a **small, short-faced head** with a **short beaked
+tip** and **leaf-shaped, forward-leaning teeth** (like an early sauropodomorph's); **stout arms like an Allosaurus'**
+with **two blunt-clawed fingers** (the first claw big) and the nub of a third; a **pubis turned backward** like a
+bird-hipped dinosaur's (room for a long gut); sturdy legs, not a runner's, and a broad **four-toed foot**. Whether it
+was an odd theropod or an early ornithischian is still argued. It has appeared in no film or game. Built on the shared
+**herbivore brain** and the shared biped rig (its own model), plus:
+
+| | |
+|---|---|
+| Body | Hips ~0.86 blocks up, the head ~1.5 blocks up, ~3.3 blocks from beak to tail tip (just smaller than the Herrerasaurus). 26 health, armor 1, a 4-damage claw swipe, movement speed 0.30 (quick in a dash, no long-distance runner: short 2-block leaps, a 4-block drop). |
+| The bluff | The herbivore that looks like a predator: a **small hunter** (no more than ~1.25x its size: a Compsognathus, a Coelurus, a Proceratosaurus, a Velociraptor, a monster or a wolf going for the herd) is met with a **display** - it **rears up tall, spreads its stout arms wide with the claws out** and **hisses**, and every adult of the herd within 12 blocks joins in. After ~2.5 seconds the hunter decides: with **60 %** (config `bluffChance`; +8 % for each other adult displaying, -20 % if the hunter is hungry) it **takes them for meat-eaters** - it startles, backs off and **leaves every Chilesaurus there alone for 30 seconds**; otherwise the bluff is **called**: a swipe if the hunter is close, and the herd runs. A big hunter is never fooled. Config `bluff`, `bluffChance`. |
+| Cornered | Hit up close - backed against something, under half health, or just unlucky for the attacker - it **swipes with the big blunt claw** of its first finger: a **bruising shove** (knocked back, slowed for 2 seconds) rather than a cut, then it runs. Config `swipe`. |
+| Big herds | Up to **20** adults keep together (config `herdSize`). The one that spots a big hunter **barks the alarm** and the herd **bolts**; it runs from frightening sounds (`PREY_FLEE`). Prey for every big hunter. |
+| A ground and low browser | It crops **ferns**, grass, flowers and the **leaves of bushes and low branches** (the measured feeding envelope: ground to ~1.3 blocks up) with its beak and **chews** with its leaf-shaped teeth. Hand-feed it ferns, leaves, berries, greens, seeds or moss. |
+| Chicks | A chick **imprints** on whoever hatches it or first feeds it. Never tameable, not a mount. |
+| Sexes | Male and female. A well-fed pair lays medium, elongate eggs, pale buff speckled with brown. Lab formula (stage 2): **Gallimimus + Fox + Goat** (a plant-eater on a hunter's frame: the fox's looks, the goat's diet and herds). |
+| Colours | **Toqui** (scaly: warm olive-brown with dark bands across the back and tail, a cream belly), **Aysen** (a fuzz of grey-brown filaments, a dark mask through the eye, a white throat - like a seriema), **Ashfall** (sooty slate filaments speckled pale like volcanic ash, a rust-orange face and throat) and **Bluff** (scaly: a hunter's bold black-on-sand stripes, a red-brown face and blood-red forearms and hands - the colours it flashes in the bluff). Its covering is unknown, so two skins wear filaments and two scales. A chick takes a parent's colours. |
+
+**Animation:** `ChilesaurusPoser` on top of the shared rig and the feeding layer: the bluff - the chest lifted on the
+hips, the neck straight up, the head tipped down at the hunter with the jaws apart (a quivering hiss), the tail swung
+down as a prop, the arms flung wide by the shared arm fan; the feet stay planted.
+
+**Sounds:** only its own five recordings from the sound library (`tools/sound_library/dinosaurs/chilesaurus/`: death,
+hurt, living x3): the three calls as its grunts, the hurt and death cries; everything else made from them - the herd's
+contact call (two calls lower, low-passed), the alarm bark (the onsets of a call and the hurt cry, higher,
+high-passed), the bluff's hiss-rattle (a call lower with a tremolo, and the death cry's first second lower and
+rattled), the swipe grunts (the sharp onsets of the hurt cry and a call) and the chick's cheeps (two calls much higher);
+footsteps made from the shared stomp recordings.
+
+**Pictures:** [`docs/images/chilesaurus/`](docs/images/chilesaurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[chilesaurus]`:** `bluff`, `bluffChance`, `swipe`, `herdSize`, `naturalBreeding`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "BLUFFS … - rears up, arms spread", "… is FOOLED by …'s bluff - backs off", "… CALLS …'s bluff", "SWIPES … with its blunt claws", "spots … - ALARM", "RUNS from …", "IMPRINTS on …".
+
+### Mussaurus
+
+*Mussaurus patagonicus* - the **"mouse lizard"** (Bonaparte & Vince 1979, named from **hatchlings only ~20 cm long**)
+of the **Laguna Colorada Formation** (Santa Cruz, Patagonia), about **193 million years ago** in the earliest Jurassic:
+an **early sauropodomorph**, a cousin of the giant sauropods' ancestors, built like a smaller *Plateosaurus*. An adult was
+about **6 m long and 1-1.5 t**, its hips ~1.6 m up: a **small, deep head** with **leaf-shaped teeth**, a **long neck**, a
+**deep barrel of a body**, strong arms with a **huge thumb claw**, pillar-like legs and a long, deep tail. Two discoveries
+made it famous: a growth series from hatchling to adult (**Otero et al. 2019**, *Scientific Reports*) showed its young
+**walked on all fours and rose onto two legs as they grew** - the oldest known case of such a shift - and a single site
+with **80+ skeletons and 100+ eggs** (**Pol et al. 2021**, *Scientific Reports*) is the **oldest evidence of dinosaurs
+living in herds** - a herd **divided by age**. It appears only as a striped Mattel *Jurassic World* figure and in the
+*Jurassic World Play* app (no film or main game). Built on the shared **herbivore brain** and the shared biped rig (its
+own model), plus:
+
+| | |
+|---|---|
+| Body | Hips ~1.6 blocks up, the head ~2.5 blocks up (~3.6 reared up), ~6.3 blocks from snout to tail tip (between the Chilesaurus and the duck-bills). 60 health, armor 2, a 7-damage thumb-claw swipe, movement speed 0.22 (a heavy browser), knockback resistance 0.45; it strides 1-block gaps (the duck-bills' gait), no leaps. |
+| From four legs onto two | A hatchling is **~1 block long** and **grows continuously** (its size and hitbox with it) to a juvenile, then to adult size. The newly hatched walk on **all fours** - the trunk tipped forward onto proportionally longer arms, the **hands stepping with the opposite feet** - at half an adult's speed (config `hatchlingSpeed`); as it grows (about 40-50 % of the way to adulthood) it **rises onto its hind legs** and walks on two from then on. CT scans showed a hatchling's centre of mass lay so far forward (the big head, the long neck) that it could only walk on four legs; it moved back over the hips as it grew. |
+| Herds by age | **Hatchlings** stay together in a **creche** at the nesting ground they hatched at (within 10 blocks, config `crecheRadius`), huddling close to each other. **Juveniles** leave it and roam as their **own cohort**, following the oldest of them (with none about, a juvenile keeps near an adult). **Adults** keep to themselves: alone, in pairs or small herds (up to 6, config `herdSize`) - just as the eggs, the juveniles and the adults lay apart at the fossil site. |
+| Communal nesting grounds | A female lays her eggs **among the other Mussaurus nests** near by (a couple of blocks from each), or back at the **nesting ground she hatched at** if it is within 64 blocks (config `colonyNesting`). A hatchling hurt cries out and **every adult near** comes for whoever did it; adults near the creche face hunters that come for the young. |
+| A browser that rears up | Leaves on bushes and trees first, then ferns and grass; for **leaves high up it rises on its hind legs**, the tail lowered as a prop, the hands up toward the branch (the measured feeding envelope: from the ground to **~4 blocks** up). It crops and **chews** with its leaf-shaped teeth. Hand-feed it leaves, ferns, berries, apples or greens. |
+| The thumb claw | A grown one **stands its ground** (`STAND_GROUND`). Against an enemy it first **rears up** - on its hind legs, arms raised and spread, the **thumb claws out**, bellowing (config `rearingDisplay`) - and swipes at anything that comes close; then it closes in: the **thumb-claw swipe** at whatever is in front (a **bleeding gash**: Laceration, config `thumbClawBleeds`) and the **tail swipe** at whatever is behind or beside it (it turns side-on to swing it). Like the other plant-eaters it drives an enemy off rather than hunting it. |
+| The young run | Hatchlings and juveniles **run** from hunters and frightening sounds (`PREY_FLEE`); every hunter takes them. |
+| Chicks | A chick **imprints** on whoever hatches it or first feeds it. Never tameable, not a mount. |
+| Sexes | Male and female. A well-fed pair lays small, oval, chalky off-white eggs (hen-sized). Lab formula (stage 2): **Brachiosaurus + Rabbit + Turtle** (the sauropods' early cousin; the rabbit for the "mouse lizard's" tiny young; the turtle for hatchlings crawling from a communal nesting beach). |
+| Colours | **Laguna Colorada** (the red beds of its type locality: terracotta-brown with darker saddles down the back and rings down the tail, a cream belly), **Striped** (after the striped deco of the Mattel *Jurassic World* figure: olive with bold dark bands and an orange throat), **Ashbed** (the volcanic ash that dated the herd: slate grey speckled pale, a dark face) and **Steppe** (a guanaco's colours: tawny above, white below, a grey face). A chick wears a parent's. |
+
+**Animation:** `MussaurusPoser` around the shared rig's feeding layer: the **hatchling on all fours** (the trunk tipped
+forward onto longer arms, the neck lifted to hold the big head up; each hand put on the ground by a two-bone reach and
+stepping with the diagonally opposite foot - its travel and lift copied from that foot, so the hands stay planted exactly
+as the feet do; the anim harness checks both), **growing onto two legs** (the four-legged pose fades out as it grows),
+**rearing up to browse** and the **rearing display** (up tall, arms raised and spread, the hands turned out to show the
+thumb claws, the tail down as a prop). The feet stay planted throughout.
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/mussaurus/`: attack x2,
+death, hurt x2, living x3, mate_call): the living calls as its grunts, the mate call as its contact call, the attack,
+hurt and death recordings; the rest made from them - a softer, lower contact call (the mate call and a living call,
+lower, low-passed), the alarm bark (a living call and a hurt cry, higher, high-passed), the rearing display's bellow (the
+mate call lower with a slow tremolo, and the death cry's first second lower) and the hatchlings' peeps (two living calls
+much higher, thinned); heavy footsteps from the shared stomp recordings.
+
+**Pictures:** [`docs/images/mussaurus/`](docs/images/mussaurus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[mussaurus]`:** `naturalBreeding`, `herdSize`, `crecheRadius`, `colonyNesting`, `rearingDisplay`, `thumbClawBleeds`, `hatchlingSpeed`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "has grown onto its HIND LEGS … - it leaves the creche", "lays at the NESTING GROUND …", "REARS UP - thumb claws out at …", "rakes … with its THUMB CLAW", "has driven off …", "spots … - ALARM", "RUNS from …".
 
 ### Parasaurolophus
 
@@ -2761,6 +4237,46 @@ standing-sentinel pose can be drawn with `python tools/docs_images/render.py lam
 
 **Logs:** "stands SENTINEL for its herd", "hands the watch over to …", "honks the THREAT call: the herd mobs …",
 "takes to the WATER to escape …"; a sentinel spotting a hunter is logged at debug level.
+
+### Maiasaura
+
+The "good mother lizard" (*Maiasaura peeblesorum*, Horner & Makela 1979) of the Two Medicine Formation of Montana,
+~76.7 million years ago - Montana's state fossil, and the first dinosaur shown to have cared for its young: the nesting
+colony at **Egg Mountain**, with nests about an adult's length apart, clutches of 30-40 eggs, and hatchlings whose legs
+could not yet carry them and whose teeth were already worn - they were fed in the nest. A ~9 m, heavily built
+saurolophine duck-bill with a deep head, a broad, rounded bill and a **short, solid crest between the eyes**. In
+*Jurassic World Evolution* 1-3 (unlocked on Isla Tacaño, its fossils dug at the Egg Mountain site), *Jurassic World
+Alive*, *The Isle*, *Dinosaur King*, *Dinosaur Planet*, *The Land Before Time* and *Dinosaur Train*. Its own model on
+the shared **hadrosaur rig** and **hadrosaur brain** (the alarm call, the stampede, mixed herds, fighting back), plus:
+
+| | |
+|---|---|
+| Body | About 2.6 blocks at the hip, ~10.5 blocks from bill to tail tip; **90 health, armor 4**. Tail swing / kick / rearing strike 7.5. Walks and grazes on all fours, runs on two legs, rears up to watch over the colony. |
+| Nesting colonies | A female lays her clutch **in the colony**: 4-7 blocks from the other Maiasaura nests nearby, never closer than 3.5 (an adult's length apart, like a seabird colony). She **builds the nest** (mobGriefing permitting): the ground under the eggs turned to a mound of earth (coarse dirt) and **plants heaped round them** (moss carpet) - their rotting warmth incubates the eggs: **eggs with moss or leaves beside them hatch faster**. **2-3 hatchlings** come out of each clutch. |
+| Nestlings | The hatchlings **stay in the nest** for the first ~6 minutes (they can't walk far yet): they keep within a couple of blocks of it, don't run from danger (the adults defend them), and **beg** - a wavering cheep - when an adult comes near. An orphan that gets really hungry forages for itself. |
+| Fed by the adults | A grown one with nests to tend **carries mouthfuls back** from grazing (up to three), walks to a hungry nestling of the colony, lowers its head right down to it and **drops the food in front of it** (MaiasauraPoser's feeding pose, a soft low grunt): the nestling eats, heals and **grows a little** (+15 s of growth a meal - they grew from ~41 cm to ~1.5 m in their first year). |
+| Standing guard | Adults with eggs or nestlings in the colony **stay within ~14 blocks of the nests**, don't migrate, **rear up on their hind legs** to watch when something comes near, and **stand their ground** (they face a sound instead of running: STAND_GROUND): a hunter coming close to the nests is **fought**, one further off faced in a threat display. Badly hurt (under 40 %), it runs. |
+| Mobbing egg thieves | An **Oviraptor**, a **Troodon**, a **fox** or a **small hunter** among the nests (tamed pets excepted), a **player who breaks an egg** or anything that **hurts a nestling**: the colony **honks its threat call** and **every grown Maiasaura near goes for it**. |
+| Herds | **Huge herds** (bonebeds of thousands): up to 24 together, joining other duck-bills' herds when alone. With no nests to tend, a herd of three or more **migrates** every ~4 days, ~140 blocks, and back the other way the next time. Males settle rivalries in **shoving contests** (the crest; *Jurassic World Evolution*'s head-butting). Prey of the big hunters. |
+| Sexes | Male and female. Lab formula (stage 2): **Parasaurolophus + Chicken + Turtle** (the broody hen and the turtle's buried clutch). Oval, ostrich-egg-sized eggs, pale grey-buff and finely pitted. |
+| Colours | **Evolution** (*Jurassic World Evolution*: brown with white stripes along the back, a white belly and a white head), **Egg Mountain** (olive-khaki blotched dark brown, a rusty crest), **Two Medicine** (rust-red banded dark brown, a slate crest) and **Teton** (slate blue-grey barred pale, an ochre crest). A calf takes a parent's colours and has only a bump of a crest. |
+
+**Sounds:** the eleven Maiasaura recordings (`tools/sound_library/dinosaurs/maiasaura/`) - calling, death x3, hurt x2,
+living x4, threat - used whole for its grunts, alarm, mobbing honk, hurt and death cries; the rest **derived from them**:
+the contact call (the calling and a living call taken down and low-passed), the honk on the run (the calling pitched
+up), the strikes (the onsets of a hurt cry and the threat), the calf's squeak (living calls pitched well up), the
+nestling's **begging cheep** (pitched up further, with a quick tremolo) and the parent's **low feeding grunt** (living
+calls pitched down and muffled). Every animal has its own voice; a calf's deepens as it grows.
+
+**Pictures:** [`docs/images/maiasaura/`](docs/images/maiasaura) (three-quarter, side, front and head views, every skin in
+`variants/`); the feeding and guarding poses: `python tools/docs_images/render.py maiasaura --poses` (into `build/docs_images/`).
+
+**Config `[maiasaura]`:** `naturalBreeding`, `maxHealth`, `attackDamage`, `armor`, `colonyNesting`, `buildNests`,
+`nestlingMinutes`, `parentFeeding`, `nestDefence`, `colonyMobbing`, `migration`, `migrationDays`, `migrationDistance`
+(and the shared `[hadrosaurs]`).
+
+**Logs:** "nests in the COLONY …", "builds its NEST at …", "FEEDS the nestling …", "honks the THREAT call: the colony
+MOBS …", "leads its herd … on a MIGRATION"; taking up the watch over the colony is logged at debug level.
 
 ### Brachiosaurus
 
@@ -2982,7 +4498,7 @@ pitched for a light sauropod.
 *Dreadnoughtus schrani* - "**fears nothing**" - a giant **titanosaur** of Late Cretaceous Patagonia (the Cerro Fortaleza
 Formation), the **heaviest land animal whose weight can be worked out from a fairly complete skeleton** (and the one
 found was still growing) - and the titanosaur of *Jurassic World Dominion* and *Jurassic World Evolution 2*. The
-**heaviest animal in the mod**, at the **true scale**: about **26 blocks** from nose to tail tip, the hips nearly 5
+**second-biggest animal in the mod** (after the Patagotitan), at the **true scale**: about **26 blocks** from nose to tail tip, the hips nearly 5
 blocks up, a massive body over 4 blocks wide on thick pillar legs, the **thick neck held out nearly level** (the head
 ~8 blocks up at rest), a deep, heavy tail, and bony **osteoderms** set in the hide down its flanks. The fourth sauropod
 on the shared **sauropod body** and animation layer.
@@ -3014,9 +4530,106 @@ cries; the shared stomp recordings for its footsteps, pitched lowest of all.
 
 **Logs:** "a projectile GLANCES OFF its osteoderms", "SHRUGS OFF …", "TAIL SWIPE sends … flying", "… STAGGERS - swept by the tail", "PUSHES OVER a tree (… logs)", "starts a feeding bout", "strips … plants bare round its mouthful", "DISPLAYS - the throat sac blown up, booming", "puffs up its THROAT SAC at …", "digs a nest pit at … - in WARM ground".
 
+### Patagotitan
+
+*Patagotitan mayorum* - "**giant of Patagonia**" - a **titanosaur** of the Early Cretaceous of Chubut, Argentina (the
+Cerro Barcino Formation, ~101.6 million years ago), one of the **largest land animals that ever lived**: about 31 m
+(Paul) to 37 m (Carballido et al. 2017) long and 50-57 tonnes. Six young adults were dug up together at La Flecha
+ranch, in what was a floodplain forest of tall conifers (David Attenborough's *Attenborough and the Giant Dinosaur*;
+the cast "Maximo" stands in Chicago's Field Museum and New York's AMNH). *Jurassic World Evolution 3* knows it as
+long-lived, slow to breed and protective of its young. **The biggest animal in the mod**, at the **true scale**: about
+**34 blocks** from nose to tail tip, the back 8 blocks up, a long, deep body on **wide-set pillar legs** (titanosaurs
+walked wide-gauge), the **long neck carried out low ahead** (the head ~9.5 blocks up at rest, 13 stretched up), a long,
+low head with the nostrils drawn back high on the face, and a long, muscular tail. No osteoderms are known from it: a
+thick, wrinkled hide. The fifth titanosaur-sized giant on the shared **sauropod body** and animation layer - built quite
+unlike the barrel-bodied, armoured Dreadnoughtus.
+
+| | |
+|---|---|
+| Body | ~34 blocks long; **520 health, armor 10** (toughness 6), can't be knocked back. Hitbox 4.6 wide, 7 tall; the head, neck and tail have their own hitboxes (the shared sauropod parts). A hatchling is tiny (a tenth of the adult). |
+| The infrasound call | (Speculative: the biggest sauropods may have called below the range of hearing, like elephants.) Now and then - most at dawn and dusk, when it sets off on a trek, when a predator comes near the calves - it lowers its neck, shuts its mouth and gives a **deep rumble you feel through the ground** (the chest heaving, a ring of dust shaken off the ground; the camera of anyone close by trembles), **heard ~190 blocks off**. Its **herd answers** one by one and **walks to it from far away**; **every other sauropod** within 160 blocks (Brachiosaurus, Dreadnoughtus, Apatosaurus...) **looks up toward the sound and calls back**. Config `infrasound`, `infrasoundRange`. |
+| Herds on the move | Herds of up to six (the La Flecha bonebed). Every day or two the leader rumbles and leads the herd off on a long trek (128-256 blocks) - **side by side in a broad front**, the calves two by two in the middle behind the adults (the Camarasaurus marches in a column); the leader waits for stragglers and rumbles to gather them, turns aside when the way is blocked, and the herd settles at the end with another rumble. Config `migration`. |
+| The titanic stomp | Far too heavy to rear up high (it rears only a little: its fore quarters heave up), it **slams its fore feet down**: **every creature on the ground within ~10 blocks is knocked off its feet** - thrown outward and up, slowed, hurt the more the closer it stood (x0.25 to x1.4 the attack damage); a big predator **staggers**. A shock ring of dust runs out through the ground. It stomps at what is in front of it - and **whichever side they come from when two or more attackers crowd round it**. Config `titanicStomp`. |
+| The tail swipe | Whatever attacks it from behind or the side is swept by the long, muscular tail (up to ~13 blocks behind it) and **sent flying**; a big predator **staggers**. Config `tailSwipe`. |
+| Earth-shaking footsteps | Every footfall of an adult: dust kicked up round its feet and **the camera of anyone close by trembles**; **small animals** (chickens, rabbits, sheep, pigs, foxes; small dinosaurs and other species' hatchlings - not pets) **scatter out of its way**. The deepest footfalls in the mod. Config `groundShake`. |
+| Walks through forests | **Leaves are torn out of its way** and **trees of up to ten logs pushed over** (the logs drop); 2x2 trunks and giant trees it walks round. Needs `mobGriefing`. Config `forestTrampling`. |
+| Guardians of the young | (*Jurassic World Evolution 3*: protective and nurturing toward its juveniles.) **A calf's cry brings every grown Patagotitan within 64 blocks** to fight what hurt it - the first with an **alarm rumble**; a trek is broken off for it. Config `guardianParents`. |
+| Calves keep to the forest | A calf wanders in under the trees now and then; in danger it **runs for the thickest cover** (undergrowth best, the canopy's shade next) and **freezes** - a hunter sees it only from very close (12 % in the undergrowth, 30 % in the shade); a hidden calf isn't hunted from more than 4 blocks off. Config `hatchlingsHide`. |
+| A long-lived giant | (*Evolution 3*: a long life.) A grown one **slowly heals** (1 health every 5 s) when it has not been hurt for 20 s and is not fighting. Config `longLived`. |
+| Stands its ground | Peaceful, fights back: it never warns you off, but hurt it, its calf or its herd and it fights; loud noises don't make it run (`SoundResponse` STAND_GROUND). Nothing but the biggest hunters tries a grown one, and only when it is alone or badly hurt. Hand-feed it leaves (it brings its head down to you - and may snort on you). |
+| Calves | A calf imprints on whoever hatches it or first feeds it, follows them about and loves being petted. Never tameable, never a mount: it is far too big. |
+| Sexes | Male and female; a well-fed pair lays a big, round, chalky cream-grey egg stained with forest litter - **slow to hatch** (about twice the usual time). Lab formula (Stage 2): **Dreadnoughtus + Sniffer + Panda** (its titanosaur cousin; the sniffer, an ancient giant hatched from an old egg; the panda, a forest giant whose cubs keep to the trees). |
+| Colours | No film or game colouring is published for it - four natural schemes: **Maximo** (after the cast: elephant grey-brown, faint neck bands), **Barcino** ("brindled", the Cerro Barcino Formation: warm tan streaked with rust brindle), **Araucaria** (the conifer forests: deep olive-brown dappled with light) and **Flecha** (La Flecha ranch on the dry Chubut steppe: dusty ochre-sand, ash-grey legs). The heavy hide's folds and dried mud on the legs in each. A calf takes a parent's. |
+
+**Sounds:** the thirteen Patagotitan recordings (`tools/sound_library/dinosaurs/patagotitan/`: calling, death, hurt x3,
+living x6, mate call, threat): its hums, the herd call and mating call, the warning bellow, the hurt and death cries -
+and, derived from those same recordings only, the **infrasound rumble** (calling, living 2 and living 6 an octave down,
+low-passed, the bass lifted; heard from 256 blocks), a closer contented rumble, the grunt of the tail swipe and the stomp,
+a calf's calls and its distress cry, and the snort; the shared stomp recordings for its footsteps, pitched lowest of all.
+
+**Pictures:** [`docs/images/patagotitan/`](docs/images/patagotitan) (three-quarter, side, front and head views, every
+skin in `variants/`); the rumble and the stomp: `python tools/docs_images/render.py patagotitan --poses` (into `build/docs_images/`).
+
+**Config `[patagotitan]`:** `naturalBreeding`, `maxHealth`, `attackDamage`, `armor`, `infrasound`, `infrasoundRange`,
+`migration`, `titanicStomp`, `groundShake`, `forestTrampling`, `hatchlingsHide`, `guardianParents`, `tailSwipe`,
+`longLived` (and `[sauropods]`).
+
+**Logs:** "gives the INFRASOUND CALL - … of its kind and … other sauropods hear it", "sees … near the calves - the ALARM
+RUMBLE", "rumbles and leads the herd off on a MIGRATION toward … - … abreast, … calves", "reaches the end of the trek",
+"TITANIC STOMP - … creatures knocked off their feet", "is crowded by … attackers - heaves up to STOMP", "TAIL SWIPE sends
+… flying", "… STAGGERS - swept by the tail", "PUSHES OVER a tree (… logs)", "CRIES OUT - … adults come to guard it from
+…", "runs for the trees to hide".
+
+### Deinotherium
+
+*Deinotherium giganteum* (Kaup, 1829 - the "terrible beast"; and *D. proavum* / *D. bozasi*), the **hoe-tusker** - not
+a dinosaur but a **mammal**, a proboscidean of the Miocene to the Early Pleistocene of Europe, Asia and Africa (13 to
+1 million years ago) and one of the largest land mammals that ever lived: bulls stood **3.6-4.0 m at the shoulder and
+weighed 9-12 t**. Not an elephant and not a mammoth: **long, slender legs** (proportionally longer than any other
+proboscidean's: built to walk far across open woodland), a short body high at the withers, a short neck, a **low, flat
+skull**, a **short, thick trunk** (Markov et al. 2001: shorter and more muscular than an elephant's, a tapir's more
+than an elephant's - long enough to reach the ground), moderate ears, little hair - and **no upper tusks**: two great
+**tusks on the downturned lower jaw, curving down and back** like a pair of hooks, used to pull down and strip
+branches and bark, not to dig. A browser of the canopy (its tapir-like teeth and their microwear: dicot leaves). In
+*Walking with Beasts* ("Next of Kin": the bully of the African waterhole, a bull in musth attacking at random) and *ARK:
+Survival Ascended* (its charge, its rallying call). On the shared **quadruped rig** (+ `DeinotheriumPoser`) and
+**herbivore brain**, plus:
+
+| | |
+|---|---|
+| Body | About **4.6 blocks at the shoulder** (taller than a Triceratops), ~7.5 blocks from the trunk to the tail, **220 health, armor 6** (toughness 3), 0.27 speed, knockback-proof. Tusk strike 14. A calf is a fraction of that, its tusks only stubs. |
+| Feeding with its trunk | It never hunts. A browser: it eats **with its trunk** - the trunk held out and its tip put on the plant (the model's feeding point is the trunk tip, not the jaw) - from the ground up into the leaves about 4.5 blocks up, and curls each mouthful back to its mouth. Leaves first, shrubs, bamboo, cane, berry bushes, crops; leaves, apples, melons, cane or bamboo by hand. |
+| Stripping bark | Its tusks rake down a tree trunk 1-3 blocks up again and again - bark flies - and the **log is left stripped** (any log an axe can strip). It eats the bark (Markov et al. 2001). Config `barkStripping`; the block changes only with **mobGriefing** on. |
+| Pulling down branches | Leaves **4-7 blocks up**, beyond its trunk: it stretches up, hooks the branch with trunk and tusks and **hauls it down** - the leaves are torn down and **drop what leaves drop** (saplings, sticks, apples). Config `branchPulling`; mobGriefing for the blocks. |
+| The tusk strike | Up close it rakes its hooked tusks **down and back** through its enemy: something smaller is **HOOKED** - pulled in and down, slowed, and a raised **shield wrenched aside** (1.35x); something its own size is **SHOVED** off its feet and staggered (1.1x). Config `tuskHook`. |
+| The charge | Its charge is devastating: the tusk blow at the end (**2.2x**) throws the target, dazes and weakens it. It **stands its ground** against predators and charges them; at a loud sound it turns to face it (STAND_GROUND). |
+| The warning | Come within **12 blocks** (18 with calves about, less if you sneak) and it turns on you: **ears spread wide, head raised and shaken**, the trunk curled up, a trumpet, a stamp - keep coming and it charges. Config `territorial`, `warnRadius`. |
+| The rallying trumpet | When it takes on an enemy its trumpet **rallies the herd**: the adults close by get **Strength and Resistance** for 10 seconds and come to the fight (ARK's morale call). Config `rallyCall`. |
+| Herds and bulls | **Matriarchal herds**: cows and calves keep together behind the **oldest cow**; grown **bulls wander alone** - and spar with each other, tusk to tusk. With calves about the herd **rings them** against predators. Config `solitaryBulls`, `calfRing`. |
+| Musth | Now and then (every 6 days or so) a grown bull comes into **musth** for about a day (*Walking with Beasts*): **dark streaks run down from the temporal glands** (the `_musth` overlay), it carries its head high with its ears half out and the trunk draped over a tusk, rumbles, **warns from 1.6x as far, charges sooner**, bullies whatever is near and spars with other bulls. Config `musth`, `musthIntervalDays`. |
+| The waterhole bully | While it drinks it **drives smaller animals from the water** (shoves the ones that crowd it) and warns off - then **charges** - a player who comes within ~4 blocks (*Walking with Beasts*' waterhole). Config `waterholeDominance`. |
+| Mud and dust baths | In the heat (a warm biome, or a sunny day now and then) it goes to **mud or the shallow edge of water** and wallows, throwing mud over its back with its trunk - or, with no mud about, gives itself a **dust bath** on sand or dirt. The coat **halves fire and heat damage** (mud puts a fire out) for a few minutes; flakes of it fall as it dries. Config `bathing`. |
+| Calves | A calf **imprints** on the player who hatches it or first feeds it, follows them about and loves being petted; grown up it never warns them off and defends them. Never tameable or rideable. |
+| Sexes | Bull and cow. A well-fed pair leaves an **embryo pod** (a mammal: the lab's artificial womb - frosted glass, murky fluid, the curled calf and its tusk stubs inside), incubated like an egg. Lab formula: **Mammoth + Panda + Mooshroom** (stage 2: needs a hatched Mammoth's DNA; the panda for a browser that strips plants, the mooshroom for its bulk). |
+| Hides | **Savanna** (the plain grey of the African woodland, a little dust on the legs), **Red Dust** (dusted with red laterite - likelier in the heat), **Mud-caked** (dark wet grey, crusted with drying mud up to the shoulders) and **Pale** (a sun-bleached ash-grey - likelier in the cold): every hide wrinkled and cracked like an elephant's, thinly bristled, with a tufted tail and pinkish-grey inner ears. A calf takes a parent's hide. |
+
+**Sounds:** the 26 Deinotherium recordings (`tools/sound_library/dinosaurs/deinotherium/`: alarm call, death, hurt x3,
+living x14, mate call x3, threat x4). Twelve of them are byte-for-byte the same as the Mammoth's, so **every file is
+varied**: pitched down (tape-style: lower formants, a bigger animal), stretched slower, darkened (a low-shelf boost, the
+presence band cut, a low-pass) and - the shared ones - layered over a copy an octave down: its spectral centroid is
+41-71% lower than the Mammoth's recording of the same call. The rumbles (ambient), a hoarse low trumpet (the alarm call
+and threat 1), the throbbing threat rumbles, the tusk strike, its hurt and death cries, the deep mate / musth rumble, a
+calf's squeal (two unique calls pitched up); ground-shaking footsteps (the shared stomp recordings at 0.8).
+
+**Pictures:** [`docs/images/deinotherium/`](docs/images/deinotherium) (three-quarter, side, front and head views, every hide in `variants/`); the poses: `python tools/docs_images/render.py deinotherium --poses` (into `build/docs_images/`).
+
+**Config `[deinotherium]`:** `territorial`, `warnRadius`, `naturalBreeding`, `calfRing`, `barkStripping`, `branchPulling`, `bathing`, `musth`, `musthIntervalDays`, `waterholeDominance`, `rallyCall`, `tuskHook`, `solitaryBulls`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "STRIPS BARK from the log at …", "PULLS DOWN a branch at …", "HOOKS … with its tusks - raked down and pulled in", "SHOVES … with its head and tusks", "TRUMPETS - rallies N of the herd against …", "comes into MUSTH", "is out of musth", "won't share the water with … - CHARGES", "takes a MUD BATH at …" / "DUST BATH", "is coated in mud", "RINGS UP round N calves against …", "WARNS … off", "GORES …", "IMPRINTS on …".
+
 ## Prehistoric creatures (not dinosaurs)
 
-Prehistoric animals that aren't dinosaurs: three flying reptiles (the Pteranodon, the one flying mount; the giant Quetzalcoatlus; the little Dimorphodon), two swimmers (the Mosasaurus, a marine reptile, and the Dunkleosteus, an armoured fish) and the Dimetrodon, a sail-backed synapsid.
+Prehistoric animals that aren't dinosaurs: eight flying reptiles (the Pteranodon, the one flying mount; the giant Quetzalcoatlus; the little Dimorphodon; the needle-toothed lake fisher Zhenyuanopterus; the fishing Moganopterus; the keel-jawed ocean soarer Tropeognathus; the crested Ludodactylus; the fish-grabbing Cearadactylus), three swimmers (the Mosasaurus, a marine reptile; the Dunkleosteus, an armoured fish; the Livyatan, a toothed whale), the Dimetrodon (a sail-backed synapsid), the Deinosuchus (a giant crocodilian), the Beelzebufo (the devil frog), three mammals (the Woolly Mammoth and the Paraceratherium, both ground mounts, and the little Leptictidium, a pet) and the Kairuku, a giant penguin.
 
 ### Pteranodon
 
@@ -3038,7 +4651,7 @@ folded wings**, the wing finger folded back up along the arm.
 | Colonies | Wild ones never fight each other: one that is attacked **screeches and the colony mobs the attacker**. A nest's hatchlings make it the colony's roost. Natural predators take Pteranodons on the ground when they are hungry. |
 | Taming | A **hatchling bonds with the player who hatches it** (the lab's Hatched Egg, or the nearest player within 8 blocks of an egg). A grown one is won over with **fish fed by hand** (cod, salmon, tropical fish, cooked or raw) - 3 to 6 of them, while it trusts you: it **leaves anyone holding a fish alone**, and hurting it ends the trust. Hearts when it is yours. Config `taming`. |
 | Companion | It follows you on foot - and **flies after you** when you get far ahead, climb high or glide off with an elytra; right-click to make it sit or follow; it **defends you** (whatever hurts you, whatever you attack); your blows do nothing to it. Near water it now and then goes **fishing for you** and drops the catch at your feet (config `fishesForOwner`). Fish heals it; a tamed pair fed fish breeds, and their young are yours. |
-| The flying mount | The one rideable animal of the mod. **Right-click a tamed adult with a saddle**, then right-click to climb on (sneak-right-click: sit / follow; shears take the saddle off). **Jump** to leap into the air (hold it to charge the leap); in the air, jump is a hard wingbeat. **Look** where you want to go: up to climb, down to dive - climbing bleeds speed, diving gathers it. **Forward**: wingbeats; let go and it **glides**, slowly sinking. **Back**: the wings flare (an air brake). **Sprint** in a dive: the wings fold back - a fast stoop. **Sneak**: it comes down and lands before you get off (no falling off by accident: config `safeDismount`). Fly into the ground gently and it lands and walks. **Stamina** (shown on your screen while you fly) runs down in the air - about two minutes of gliding, less when climbing; out of breath it can only glide down, and it recovers on the ground. It **won't carry you into the water**: it holds itself above the surface while it has the strength and shakes you off if it touches the water. Config `riding`, `flightStamina`. |
+| The flying mount | The one flying mount of the mod. **Right-click a tamed adult with a saddle**, then right-click to climb on (sneak-right-click: sit / follow; shears take the saddle off). **Jump** to leap into the air (hold it to charge the leap); in the air, jump is a hard wingbeat. **Look** where you want to go: up to climb, down to dive - climbing bleeds speed, diving gathers it. **Forward**: wingbeats; let go and it **glides**, slowly sinking. **Back**: the wings flare (an air brake). **Sprint** in a dive: the wings fold back - a fast stoop. **Sneak**: it comes down and lands before you get off (no falling off by accident: config `safeDismount`). Fly into the ground gently and it lands and walks. **Stamina** (shown on your screen while you fly) runs down in the air - about two minutes of gliding, less when climbing; out of breath it can only glide down, and it recovers on the ground. It **won't carry you into the water**: it holds itself above the surface while it has the strength and shakes you off if it touches the water. Config `riding`, `flightStamina`. |
 | Sexes | Male and female. A well-fed pair lays chalky, speckled eggs. Lab formula: **Parrot + Phantom + Salmon**. |
 | Colours | **Aviary** (the films' look: grey-brown, dark leathery wings, a rust-red crest), **Niobrara** (a gull of the Western Interior Seaway: white, grey wings with black tips, a yellow crest), **Tern** (pale grey, black cap and crest, an orange-red beak) and **Ember** (ochre, rust wings barred dark, a gold-to-crimson crest). A hatchling takes a parent's colours. |
 
@@ -3108,7 +4721,7 @@ vane**. On the ground it **scrambles on all fours on its folded wings**.
 | A climber | Real life (the big hooked claws): it **climbs tree trunks, cliffs and walls** it runs into, and **clings to them** - on the side of a trunk, the face of a rock, 2-10 blocks up, watching the ground below with its head sweeping from side to side. It **roosts hanging on** like that, asleep, through its resting hours. Out of breath, or now and then just to watch, it scrambles off to the nearest trunk or rock face and climbs it. Config `climbing`. |
 | Short, frantic flights | Its wings are made for bursts (Jurassic World's lore: too weak for long flights): it flies **perch to perch**, launching best from height (from a trunk it just lets go and opens its wings; from the ground it needs a leap and a flurry of wingbeats). **Flight stamina**: about 20 seconds of flapping from full breath, gliding much less; out of breath it makes for something to cling to or glides down, and gets its breath back on the ground or on its perch. Falling, it spreads its wings and catches the air. Config `flight`, `staminaCost`. |
 | Riding the wake | A Pteranodon flying close by and it takes off after it and **rides in its wake**, gliding behind and below the big wings - which costs it almost nothing. |
-| A snap-feeder | Real life (a fast-closing jaw for insects and small animals): hungry, it goes for **bees, silverfish, endermites, frogs, tadpoles, rabbits, chickens** and the young of other animals (and the mod's smallest hatchlings), with a short wing-assisted hop and snap on the ground or a dive from the air; small prey is **snapped up whole**. Over water it flutters out from the bank or a perch and **dips to snatch fish at the surface** (Jurassic World's lore: short dives for fish). Config `fishing`. |
+| A snap-feeder | Real life (a fast-closing jaw for insects and small animals): hungry, it goes for **bees, silverfish, endermites, frogs, tadpoles, rabbits, chickens** and the young of other animals (and the mod's smallest hatchlings), with a short wing-assisted hop and snap on the ground or a dive from the air; small prey is **snapped up whole**. Over water it flutters out from the bank or a perch and **dips to snatch fish at the surface** (Jurassic World's lore: short dives for fish). Config `fishing`. Raw fish lying about, or held out to it, it eats too - so do its hatchlings. |
 | The swarm | Jurassic World's Main Street. Gregarious and loud: attack one and its **shrill warning cry brings every Dimorphodon within 32 blocks**, and the flock **mobs** you - each swoops in low, circles tight and **dives**, jaws and claws first, pulls up and comes round again, again and again while its breath lasts. The dive is a **feet-first tackle**: it knocks you off balance (slowed for a moment), and now and then **lifts a player clean off their feet** before dropping them. When a Pteranodon colony nearby is mobbing something, Dimorphodons **join the frenzy**. Config `flockMobbing`, `tackle`, `attackPlayers`. |
 | Nesting colonies | Camp Cretaceous. Come near **its eggs or chicks** and it rears up and screeches at you - one warning; still there a few seconds later and **the whole flock is on you**. A parent **backs off when a big animal steps in between** (Bumpy shielding the campers). |
 | The snatch, in miniature | [The snatch](#the-snatch-flying-hunters) at its size: hungry, it swoops on a **chick, a rabbit, a frog, a cat or a fox** out in the open (never anyone's pet, never players), carries it off - the small ones in its **jaws**, a cat or a fox in its **feet**, flapping in a frantic flurry with its long tail swinging to keep level - drops it from a height, then lands on the kill and worries at it. Config `snatch`. |
@@ -3128,6 +4741,226 @@ are the Mutadon's, footsteps the step sound of what it scrambles over.
 **Config `[dimorphodon]`:** `attackPlayers`, `flockMobbing`, `tackle`, `flight`, `climbing`, `fishing`, `snatch`, `staminaCost`, `naturalBreeding`, `maxHealth`, `attackDamage`, `armor`.
 
 **Logs:** "takes to the air: …", "clings to … at …", "scrambles off to climb at …", "lets go of its perch", "STRIKES … from the air", "lifts … off its feet", "snaps up a fish", "SHRIEKS - the flock mobs … (N join)", "warns … off its nest", "backs off from …: … stepped in", "joins …'s attack on …", "is knocked out of the sky", "is out of breath".
+
+### Zhenyuanopterus
+
+*Zhenyuanopterus longirostris* ("long-snouted") - a **boreopterid** pterosaur of the Early Cretaceous lakes of Liaoning,
+China (the Yixian Formation, ~125 million years ago; named by **Lü Junchang in 2010** from a complete skeleton, a second
+bigger one described by Teng et al. 2014). No film or game has shown it yet. Not a dinosaur but a flying reptile; it
+shares the mod's animal base (eggs, lab, genes, Jade). Its own model on the Pteranodon's pterosaur rig (the same trunk,
+shoulders and legs, so the ground and flight poses carry over): a **54 cm skull with a long, very low, narrow snout**
+lined with **long, close-set needle teeth** - longest at the front, ten times the length of the smallest - that
+**splay out past the edges of the jaws and interlock when it shuts them: a fish trap**; a **low rectangular crest
+rising abruptly halfway along the snout** and a small one at the back of the skull; small eyes in triangular sockets;
+a stout neck of medium length, a ruff of pycnofibres, a tail long for a short-tailed pterosaur; **robust wings and weak
+legs with tiny feet**. On the ground it walks on all fours on its folded wings. Quite unlike its big ctenochasmatid
+neighbour Moganopterus: half its size, with a crest on the snout instead of the back of the head, and a wader and
+water-sitter rather than a long-legged stalker.
+
+| | |
+|---|---|
+| Body | True scale: ~4 blocks of wingspan, ~1.2 blocks to the top of its head on all fours, the skull ~0.55 blocks (hitbox 0.8 x 1.0; head, neck and tail have their own hitboxes). 22 health, bite 3, no armor. Never takes fall damage. |
+| The lake fisher | Lü 2010; the river-dolphin comparison (boreopterids probably trapped prey in their needle teeth while they swam, as *Platanista* does). Hungry, it walks to **the shallows** of the nearest lake or river - or flies off to find one, up to 64 blocks away - wades in (or settles on the water), faces out over the water, lowers its head until its open jaws are just under the surface and **waits, still as a heron**. Then **the sweep**: the jaws gape, the head swings out to one side and the whole neck **sweeps the open fish trap sideways through the water**, the snout planing on its side, and **the needle teeth snap shut**. A real fish or tadpole in the arc is caught first; otherwise there is a fair chance (config `sweepChance`, 45 %) of one it saw under the surface. It swallows its catch with a toss of the head and tries again - **each sweep the other way**, shifting along the shore after a few empty ones - until it has eaten its fill. Config `fishing`, `sweepChance`. Raw fish lying about, or held out to it, it eats too - so do its hatchlings. |
+| On the water | It **sits on the water like a duck** (`SwimProfile.ZHENYUANOPTERUS`: the belly awash, the body levelled, the head up, the folded wings drawn in, the little feet paddling), drifts about the lake for minutes at a time, and **fishes from there** with the same sweep. |
+| The quad launch | From the ground **or straight off the water**: a crouch on its folded wings, a spring off the arms and one big downstroke - from the water in a burst of spray. From a cliff top or a treetop it simply drops off and glides. Falling, it spreads its wings and catches the air. |
+| Strong wings, weak legs | Teng et al. 2014 (its strong forelimbs and weak hind limbs: more time in the air and on cliffs than on the ground). Clumsy on the ground (slow), it **flies from lake to lake** every few minutes, glides much of the time (flight stamina: ~40 s of flapping, gliding a sixth of that), and toward evening flies up to a **perch** - a cliff top or a treetop standing well above the ground round it, near water if it can - to roost and to watch the water. Config `flight`, `staminaCost`. |
+| The snatch, for what it eats | [The snatch](#the-snatch-flying-hunters), only for its own food: a **fish flapping on the bank, a frog, a tadpole out of the water** - in its needle-toothed jaws. Nothing bigger, never anyone's pet, never players. Config `snatch`. |
+| With you | It **never hunts players**. Hit it and it takes to the air (a small attacker sometimes gets a nip of the needle teeth first); a big predator, a blast, a lit fuse or a roar close by **flushes it into the air**. Near its eggs or chicks it **gapes its fish trap of a mouth at you and hisses** - no more than that. Config `fightsBack`. |
+| Not tameable, not a mount | A Zhenyuanopterus from your lab is as wild as any other. The big predators take it when they are hungry. |
+| Sexes | Male and female: the male's snout crest is taller, the female's a low ridge (and she is a little smaller). A well-fed pair lays two **soft, leathery eggs** in a scrape of lake-shore sand. Lab formula (stage 2): **Pteranodon + Salmon + Frog**. |
+| Colours | Four natural schemes for a fisher of the Jehol lakes and forests: **Jehol** (dusky olive-brown, a cream belly, dark wings with a tawny trailing edge, an orange-red crest), **Kingfisher** (a teal-blue back, rufous-orange underparts, blue-grey wings darkening to the tips, an orange crest, a black snout tip), **Heron** (blue-grey, a white neck and belly, a black stripe back from the eye, slate wing tips, a yellow crest and a horn-yellow snout) and **Ashfall** (the pale volcanic ash of the Yixian beds: ash grey with charcoal speckles and bars, charcoal wings barred darker, a scarlet crest). A hatchling takes a parent's colours. |
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/zhenyuanopterus/`: death,
+hurt x2, living x4, roar, threat): its chatter, the roar (its screech on the ground) and a darker version of it, the
+hiss at the nest and a rattling version of it; the call in flight (the roar pitched up, and living 3 pitched down and
+fuller), the snap of the needle teeth (the sharp onsets of its threat, hurt and living calls, pitched up), a third hurt
+cry and a second, darker death cry, and the hatchling's cheeps (its calls pitched up) are all made from them. Wingbeats
+and the rush of the dive are the Mutadon's, the splash of the sweep and the water launch vanilla's, footsteps the step
+sound of what it walks on.
+
+**Animation:** `ZhenyuanopterusPoser` on top of the shared rig: **the fishing stance** (the neck lowered and stretched
+out over the water, the snout just under the surface, a slow heron-like sway), **the sweep** (the gape, the swing out,
+the sweep across with the neck rolling into it and the snout planing on its side, the snap and the toss of the head;
+26 ticks, alternating sides), **floating** and the snatch (`SnatchAnimator`: a fish held in the needle teeth).
+`ZhenyuanopterusHarness` / `ZhenyuanopterusSlipTest` in the anim harness (every gait, state and action, the stance and
+both sweeps, floating, fishing from the water, the water launch, flight and the snatch; no pops, feet planted), and the
+swim harness.
+
+**Pictures:** [`docs/images/zhenyuanopterus/`](docs/images/zhenyuanopterus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[zhenyuanopterus]`:** `naturalBreeding`, `fishing`, `sweepChance`, `flight`, `snatch`, `fightsBack`, `staminaCost`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "takes to the air: …" (flies off to fish at … / flies up to a perch at … / flies off over the country / escapes …), "wades out to fish at …", "fishes from the water where it is", "sweeps up …", "traps a fish in its teeth and swallows it", "sweeps - and misses", "stops fishing (N caught in N sweeps)", "settles on its perch at …", "takes to the air to escape …", "is flushed into the air by a …", "gapes and hisses at … by its nest".
+
+### Moganopterus
+
+*Moganopterus zhuiana* - named by **Lü Junchang and colleagues in 2012** after the legendary swords Mo Ye and Gan Jiang
+- a big fishing pterosaur of the Early Cretaceous lakes of the **Yixian Formation** (Liaoning, China, ~125 million years
+ago). Its skull is **~95 cm long - the largest of any toothed pterosaur** - with **extremely long, thin, straight jaws**
+(about 11.5 times longer than tall) lined from the tip back to the end of the long rectangular nasoantorbital opening
+with **~62 long, slender, slightly recurved teeth** set vertically, which interlock when it shuts them: **a fish trap**.
+A tiny low triangular crest sits on the front of the snout, a **long, low, narrow parietal crest** sweeps back from the
+skull at ~15 degrees, and its neck vertebrae are long and slender (Lü et al. 2012; first placed in the Boreopteridae,
+now usually a ctenochasmatid). The original wingspan estimate is ~7 m (used here); Gao et al. 2022 put it nearer 3.5 m.
+No film, series or game has shown it. Not a dinosaur but a flying reptile; it shares the mod's animal base (eggs, lab,
+genes, Jade). Its own model on the Pteranodon's pterosaur rig (the same trunk, shoulders, legs and wings, so the ground
+and flight poses carry over) with the **needle head**, a comb of 54 needle teeth, the low crests and a long neck.
+
+| | |
+|---|---|
+| Body | True scale (0.37): **~7 blocks of wingspan**, ~2.3 blocks to the top of the head standing on all fours, the head ~1 block long; a female ~90 %. 44 health, bite 6, no armor. Never takes fall damage. On the ground it **walks on all fours on its folded wings**. |
+| A fish specialist | It lives on **fish**, and besides them snaps up only the smallest animals - frogs, tadpoles, chickens, rabbits, the young of others - when it is hungry. It **never hunts players** or villagers. Raw fish lying about, or held out to it, it eats too - so do its hatchlings. |
+| Wading (the heron's way) | Hungry, or now and then just peckish, with a fish in a river or lake near by ([River fishing](#river-fishing), its own style): it walks into the shallows, **draws its long neck down into an S over the water, the head pointing straight down**, holds still (two seconds), then **strikes** - the fish flicked out crosswise in the needle teeth, held up a moment and swallowed. A pufferfish makes it sick. From the air it spots fish in the shallows and **lands on the bank** by them. Config `wadeFishing`. |
+| Skim-fishing | Over open water it comes down low, lines up a run and **skims the surface with its long lower jaw dropped into the water** (a trail of splashes), the needle teeth sweeping up the fish they meet - a real fish in reach of the jaw tip, or now and then one it saw from above - then climbs away for another run (up to three), and home. Config `skimFishing`. |
+| Soaring | It **vaults into the air off all four limbs** (the quad launch - from the water too) and by day **rides the thermals** over its lakes, circling up with its wings held still, then glides off across country within its range of the colony (config `soaringRange`), over water when it can find it. Falling, it spreads its wings and catches the air; a hatchling glides down. |
+| The colony | It **roosts and nests with others of its kind** on high places by the water - a cliff top, a treetop - comes back to its colony from its flights (at nightfall too), takes on the colony of the first adult of its kind it meets, and **the colony answers one another's calls**. Config `colony`. |
+| Defending its nest | A stranger coming within ~7 blocks of **its eggs or its young** - a player, a fox, a predator - first gets **the gape**: the needle-toothed jaws thrown wide, a hiss, the head jabbing; stay (or come within 3 blocks) and **it goes for you with the teeth**. Hurt it and it bites back; something big that goes for it, it **flees into the air**. Config `nestDefence`. |
+| The snatch, small prey only | [The snatch](#the-snatch-flying-hunters): hungry, it may stoop on a chicken, a rabbit or a frog out in the open and carry it off **in the tips of its jaws** - only far smaller than itself, never anyone's pet, never a player. Config `snatchSmallPrey`. |
+| Not tameable | A Moganopterus from your lab is as wild as any other, and it is no mount. |
+| Sexes | Male and female: the male's parietal crest is long, the female's a short low ridge. A well-fed pair lays a **pliable, leathery egg** (buff, speckled grey-brown) in the colony; the nest is the hatchling's colony. Lab formula: **Pteranodon + Salmon + Axolotl** (stage 2: the Pteranodon's DNA). |
+| Colours | Four natural schemes for a fishing pterosaur: **Yixian** (a lake-shore bird's colours: warm brown back and wings, a cream throat and belly, the long jaws pale horn darkening to the tip, a rust-red crest), **Heron** (a grey heron's: blue-grey with black wing edges, a white neck and face, a black stripe from the eye into a black crest, yellow-orange jaws), **Gannet** (white, the head and neck washed butter-yellow, black wing tips, black bare skin round the eye, pale blue-grey jaws) and **Ashfall** (the volcanic-ash lakes of the Jehol: dark slate speckled pale, charcoal wings with a pale trailing edge, a yellow crest tipped orange). Every scheme wears a fine pycnofibre coat. A hatchling takes a parent's colours. |
+
+**Animation:** `MoganopterusPoser` on top of the shared rig: the head comes up in line with the neck in flight;
+**skim-fishing** (the neck reaching down and ahead, the head tipped down, the long lower jaw dropped open, ploughing
+through the water); **the fishing stance** (the neck down in an S over the water, the head pointing down, tracking the
+fish) with the strike (the shared bite) and the fish held crosswise in the teeth; **the gape** (the jaws thrown wide,
+the head jabbing); and the snatch (`SnatchAnimator`: small prey hanging from the jaw tips, the slender neck swinging
+under it).
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/moganopterus/`: calling,
+death, hurt, living x3, threat): the living calls as its croaks, the long living call as the chatter of the roost,
+the call to its colony, the gape's hiss, the hurt and death cries; the rest made from them - a second, deeper call (from
+the air), a sped-up stretch of the roost chatter, the gape's rattle (the threat lower with a tremolo), the needle-tooth
+snaps (the sharp onsets of the threat and the hurt cry, higher), a darker hurt and death cry and the hatchling's cheeps
+(two calls much higher); wingbeats and the dive are the Mutadon's, footsteps the step sound of what it walks on.
+
+**Pictures:** [`docs/images/moganopterus/`](docs/images/moganopterus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[moganopterus]`:** `naturalBreeding`, `wadeFishing`, `skimFishing`, `snatchSmallPrey`, `colony`, `nestDefence`, `soaringRange`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "takes to the air: …" (goes skim-fishing over the water at … / flies to the shallows to fish at … / launches to ride the thermals over its lakes / heads back to its colony / escapes …), "goes FISHING for …", "SNAPS … out of the water in its needle teeth", "snaps up … - skim-fishing", "sweeps up a fish from the surface - skim-fishing", "sees … at its nest - the gape", "goes for … to defend its nest", "settles on its roost at …", "takes to the air to escape …".
+
+### Tropeognathus
+
+*Tropeognathus mesembrinus* - "keel jaw" - named by **Peter Wellnhofer in 1987**, a great **ornithocheirid** pterosaur of
+the Early Cretaceous **Romualdo Formation** (Araripe Basin, Brazil, ~110 million years ago). The best specimen gives a
+wingspan of **~8.2 m** (up to 8.7 m) - the largest pterosaur known from the Southern Hemisphere outside the azhdarchids -
+with a long, low skull, a slender snout widening into a spoon at the tip, big curved teeth splayed out at the front (the
+fish-grab), and two rounded, blade-thin **keel crests**: a tall one on top of the snout tip and a smaller one under the
+chin, bigger in males. Its narrow, high-aspect wings are an ocean soarer's. ***Walking with Dinosaurs*' "Giant of the
+Skies"** (2000) was this animal, called *Ornithocheirus* there: the long migration to the lek at Cantabria, the crests
+that change colour when it is ready to mate, the storm it shelters from, the fleas it grooms. A flying reptile on the
+shared rig (the Pteranodon's pterosaur recipe, so every animation carries over), plus:
+
+| | |
+|---|---|
+| Body | **~8.3 blocks of wingspan** (between the Pteranodon's ~7 and the Quetzalcoatlus' ~10.5), ~1 block at the hips on all fours, ~2.3 blocks to the top of the keel; a female ~88 %. 54 health, bite 7, armor 1. |
+| The ocean soarer | Over the sea it flies the albatross way (**dynamic soaring**): a swoop down to the waves across the wind, a wheel up into it, again and again - **hardly a wingbeat, and it gets its breath back on the wing**. Over land it has to flap and tires. Worn out at sea with no land in reach it **settles on the water**, floats, rests, and **launches off it** again (the water launch). Config `dynamicSoaring`. |
+| Skim-fishing | Hungry, it flies out over open water, drops to the surface and **skims** along it, jaws open, **the chin keel cutting the water** (the keels as stabilisers), and snaps up the fish it meets - fish and squid near the surface, or a catch of its own; it pulls up, wheels round and makes another pass until it has eaten. Config `skimFishing`. Raw fish lying about, or held out to it, it eats too - so do its hatchlings. |
+| The quad launch | A crouch on its folded wings, a vault off the arms, one big downstroke - off the ground or the water. |
+| The long voyage | Now and then a healthy adult sets out over the sea to a far fishing ground (**~150-256 blocks** from its colony), fishes there and **flies home** (*Walking with Dinosaurs*' migration). Config `voyages`, `voyageRange`. |
+| The lek | Grown males at their colony (the nest they hatched from) with others of their kind about **come into colour**: the keels **flush red** over a few seconds (a translucent flush layer) for a few minutes. A male in colour **displays** - drawn up on his folded wings, head tossing, jaws clapping, wings mantled, a chattering call - and a female near by turns to watch. Config `lek`. |
+| The crest duel | Two males in colour square up face to face and take turns **swinging their heads to slap their keel crests together** - a crack of bone, a shove back, no wound - until one gives way and walks off. The winner takes the **centre of the lek**, and a female that watched comes to him (both fall in love: the egg follows). Config `crestDuels`. |
+| The snatch | Hungry, it stoops on **small animals** out in the open (chickens, rabbits, frogs, hatchlings) and carries them off in its teeth - nothing near its own size, **never a player**. Config `snatch`. |
+| With you | A fish-eater: it **never hunts people**; it bites back at one who attacks it (config `defendsItself`). It **sits out thunderstorms** on the ground (config `stormShelter`), preens its fuzz, and takes to the air to escape a big predator. |
+| Its own kind | Colonies, no fights but the lek's. Male and female. Lab formula: **Pteranodon + Dolphin + Phantom** (stage 2). Not tameable, not a mount. |
+| Colours | **Giant of the Skies** (the series' look: a cream head and neck, a grey-brown back, dark umber wings, scarlet-orange keels), **Gannet** (white with a buttery-yellow head, black wing tips, blue-grey keels), **Sooty** (the sooty albatross: smoky chocolate-grey, a white crescent round the eye, black keels with a gold stripe) and **Santana** (sandy ochre, rust back, barred wings, a dark stripe through the eye, crimson keels). Every scheme's keels flush red in the breeding colour. |
+
+**Animation:** `TropeognathusPoser` on top of the shared rig: **skim-fishing** (the neck reaching down, the head level,
+the jaws open with the lower jaw trailing in the water and trembling with the drag), **the lek display** (drawn up, the
+head tossed, the jaws clapping, the wings mantled, a sway) and **the crest slap** (a hard sideways swing of neck and head,
+keels first, the jaws shut), and the snatch (`SnatchAnimator`).
+
+**Sounds:** only its own recordings from the sound library (`tools/sound_library/dinosaurs/tropeognathus/`: death, hurt
+x2, living x3, roar, threat): the living calls as its croaks, the roar as the far-carrying cry over the sea, the threat,
+hurt and death cries; the rest made from them - a second cry (the roar lower, low-passed, with a faint sea-cliff echo),
+the lek display (a living call and the roar with a tremolo: a pulsed chatter), the snaps (sharp onsets, higher), the
+**crest clack** (tiny slices played very high with a thump, cut short; a wood knock layered in game) and the hatchlings'
+cheeps (its calls much higher). Wingbeats are the Mutadon's, footsteps the step sound of the ground.
+
+**Pictures:** [`docs/images/tropeognathus/`](docs/images/tropeognathus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[tropeognathus]`:** `naturalBreeding`, `skimFishing`, `dynamicSoaring`, `voyages`, `voyageRange`, `lek`, `crestDuels`, `stormShelter`, `snatch`, `defendsItself`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "takes to the air: …", "QUAD LAUNCH (off the water)", "goes skim-fishing at …", "snaps up … skimming", "catches a fish skimming", "sets out on a long voyage over the sea", "voyages out to …", "settles on the sea to rest", "comes into colour at the lek", "challenges … to a crest duel", "gives way to … at the lek", "comes to … at the lek", "sits out the storm".
+
+### Ludodactylus
+
+*Ludodactylus sibbicki* - the "toy finger" - an anhanguerian pterosaur of the Early Cretaceous Crato Formation of
+Brazil (~115 million years ago), named by Frey, Martill & Buchy (2003; and for the palaeo-artist John Sibbick) because
+its skull looked just like the old toy Pteranodons that were given teeth. Not a dinosaur but a flying reptile; it shares
+the mod's animal base (eggs, lab, genes, Jade). No film, series or game has it, so it is built from the fossil: its
+own model on the Pteranodon's pterosaur rig (the same trunk, shoulders and legs, so the ground and flight poses carry
+over) with a **long, low snout full of sharp conical teeth** - longer and closer together toward the slightly spooned
+tip, shorter and spaced out toward the jaw joint, the upper ones closing outside the lower jaw -, **a Pteranodon-like
+crest swept back from the back of the skull** (shorter and deeper; small on a female), a **low keel under the chin**,
+and long, narrow membrane wings. On the ground it **walks on all fours on its folded wings**.
+
+| | |
+|---|---|
+| Body | True scale: ~0.6 blocks at the hips, **~4 blocks of wingspan** (a little over half a Pteranodon). 24 health, bite 4, no armor. Never takes fall damage. Males a little bigger with the big crest. |
+| A fisher | Real life (an ornithocheiroid's fish-trap of interlocking teeth; a piscivore): hungry, it flies out over water, **plunges at the surface and seizes a fish** in its jaws (a real fish entity if there is one, else most of the time one it saw from above), and **dives on fish it spots near the surface** from the air. Config `fishing`. Raw fish lying about, or held out to it, it eats too - so do its hatchlings. |
+| The quad launch | It gets airborne the way real pterosaurs did: a crouch on all fours, a **spring off its folded wings**, a hard downstroke (also off the water). Long, narrow ocean-soarer's wings: it **glides whenever it can** and flaps to climb; flapping costs flight stamina, soaring hardly any; it rests on the ground to get its breath back. Falling, it spreads its wings and catches the air. Config `flight`. |
+| Cliffs and coasts | Between flights it **perches high up on open places - a cliff top or a crag by the water first of all** (then treetops and roofs), and its colony comes back to the same **roost**. |
+| The crest display | The "toy" show: a male **shows off his crest** at the colony - drawn up tall on his folded wings, the head tipped back, **toothy jaws agape** and the chin keel turned out, the folded wings mantled, and a **jerky, clockwork head-bob** like a wind-up toy, chattering - to a grown female, or at a **rival male who answers in kind**. It never comes to blows: the lesser one gives way and walks off. Config `crestDisplay`. |
+| The leaf | The only skull ever found has **a leaf stuck in its lower jaw** (it may have choked on it). Now and then one **snaps up a leaf by mistake** - more often foraging near trees and bushes - and has a fit: three hacking coughs, the jaws wide, then a **hard head-shake that throws the leaf out** (you see the leaf in its jaws, then the shower of leaf bits). Cosmetic. Config `leafCough`. |
+| The colony | Wild ones never fight each other. **Attack one and it screeches: the colony (32 blocks) mobs you from the air** - climbing over you, circling, diving and raking with the teeth, again and again. Config `colonyMobbing`. |
+| Nesting colonies | Come near **its eggs or chicks** and it puts on the **crest display at you and hisses** - one warning; still there a few seconds later and it (and the colony) goes for you. Otherwise it **leaves players alone** (a mid-sized fisher, not a hunter of people). Config `nestDefence`. |
+| The snatch | [The snatch](#the-snatch-flying-hunters) at its size: hungry, it swoops on a **chicken, a rabbit, a frog, a cat, a fox, a hatchling or one of the smallest dinosaurs** out in the open - only what is smaller than itself, never anyone's pet, never players - carries it off **in its toothed jaws**, drops it from a height and lands to feed. Config `snatch`. |
+| Prey itself | The big hunters on the ground take it when they catch it. |
+| Not tameable | Not a pet and not a mount (the Pteranodon is the one flying mount): a Ludodactylus from your lab is as wild as any other. |
+| Sexes | Male and female. A well-fed pair lays two **soft, leathery eggs** in a sandy scrape. Lab formula: **Pteranodon + Axolotl + Cod** (stage 2: the crest; the axolotl's toothy toy grin; the fish it catches). |
+| Colours | **Crato** (the Crato lagoon's seabird: a white head, neck and belly, a warm grey-brown back, brown wings, a scarlet crest and chin keel, ivory jaws), **Sibbick** (the classic palaeo-art ornithocheirid, after its namesake: gull white and slate grey, black wing tips, a golden crest rimmed black, a pink-flushed bill), **Toy** (the plastic "pterodactyl" with teeth it is named after: glossy olive green, a mustard belly, a bright red crest) and **Araripe** (charcoal brown, tawny bars on the wings, a teal-blue crest). A hatchling takes a parent's colours. |
+
+**Sounds:** only the nine Ludodactylus recordings from the sound library (`tools/sound_library/dinosaurs/ludodactylus/`:
+calling, death, hurt x2, living x3, threat x2): its croaks and chatter, the colony screech (and a lower, fuller one),
+the hiss, hurt and death cries; made from them: the **snap** (the sharp onsets of the threat and hurt calls, pitched
+up), the **display chatter** (living and calling with a ratchety tremolo), the **leaf cough** (short hacking bursts cut
+from a hurt and a threat call, pitched up and thinned) and the **chicks' cheeps** (its calls pitched up); wingbeats and
+the rush of the dive are the shared pterosaur ones, footsteps the step sound of what it walks on.
+
+**Pictures:** [`docs/images/ludodactylus/`](docs/images/ludodactylus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[ludodactylus]`:** `nestDefence`, `colonyMobbing`, `flight`, `fishing`, `snatch`, `crestDisplay`, `leafCough`, `naturalBreeding`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "takes to the air: …", "QUAD LAUNCH", "goes fishing at …", "seizes a fish", "STRIKES … from the air", "settles at its roost / a perch …", "shows off his crest at the rival male …", "displays his crest to …", "gives way to …", "gobbles a leaf by mistake - and starts coughing", "coughs the leaf back up", "warns … off its nest", "SCREECHES - the colony mobs … (N join)".
+
+### Cearadactylus
+
+*Cearadactylus atrox*, "the cruel finger from Ceara": a toothed pterosaur of the Early Cretaceous lagoons of north-eastern
+Brazil (the Santana / Romualdo Formation, ~110 million years ago), ~4.5 m of wingspan and ~15 kg - and the aviary
+pterosaur of Michael Crichton's *Jurassic Park* novel ("extremely aggressive": it climbed to the top of the dome and dived
+on Grant and the children), later an aviary flier and fish-eater in *Jurassic World Evolution*. Not a dinosaur but a
+flying reptile; it shares the mod's animal base (eggs, lab, genes, Jade). Its own model on the Pteranodon's pterosaur rig:
+a **long, low skull with no crest**, the jaws narrowing behind the eye and **widening again at the tip into a "rosette"
+of huge curved fangs** that point forward and out and **interlock** when the mouth shuts (a fish trap), small widely
+spaced teeth behind, a **low keel under the lower jaw's tip** (the low mandibular crest of the latest description), big
+eyes, a short coat of pycnofibres. On the ground it **walks on all fours on its folded wings**.
+
+| | |
+|---|---|
+| Body | True scale: ~0.7 blocks at the hips, ~4.6 blocks of wingspan, the jaws ~0.55 blocks long (head and neck have their own hitboxes). 22 health, bite 5, no armor. Never takes fall damage. |
+| The skim | Real life (the rosette is a fish-grabbing tool) and *Jurassic World Evolution* (it dips into the water for fish): hungry, it flies out over **open water**, lines up a **straight run** of at least ~13 blocks of surface, drops to the water and **skims it** - wings held out stiff, neck reaching forward, **jaws open, the toothed lower jaw tip slicing the surface** in a wake of splashes - and **snaps shut on any fish it meets** (a real fish near the surface, or now and then one it saw from above at the end of the pass). A catch and it tosses its head, climbs away and makes for a perch; nothing, and it comes round for another pass (up to three). Config `fishing`. Raw fish lying about, or held out to it, it eats too - so do its hatchlings. |
+| Perches high | *Jurassic World Evolution*: it nests in tall trees and on cliffs. Between flights it settles on a **cliff top or a treetop** (bare rock high above its surroundings first) and watches; its first perch becomes its **roost**, and it comes back to it. It soars more than it flaps: **flight stamina** lasts ~35 seconds of flapping and much longer gliding; it gets its breath back on a perch. Config `flight`, `staminaCost`. |
+| The quad launch | It takes off **off all four limbs**: a crouch and a vault off its arms into one deep downstroke (from a perch it just drops off and opens its wings). Falling, it spreads its wings and catches the air. A blast nearby or a lit fuse and it launches at once. |
+| The snatch, strictly small | [The snatch](#the-snatch-flying-hunters) at its size: hungry, it swoops on a **chick, a rabbit, a frog, a tadpole** out in the open (never anyone's pet, never players, never a cat or a fox) and carries it off **in the rosette of its jaws** - never in its small, weak feet - the neck hanging and straining at each wingbeat. Config `snatch`. |
+| Nest and colony | It **does not hunt people**. But come near **its eggs or chicks** and it **screeches a warning**; still there ~5 seconds later and it goes for you - **from the air**: it climbs, circles and **dives jaws first again and again** (Crichton's aviary), and its **colony call** brings every adult within 32 blocks to join in. Hit one and the colony mobs you too. A diving stab slows a person for a moment. Config `attackPlayers`, `colonyMobbing`. |
+| Wary | Big eyes (*JWE*: alert to predators): it sees far, further from on high. A big meat-eater coming close - or biting it - and it **launches into the air and flies off** rather than fight. Diurnal: it rests at night. |
+| Not tameable | Only the small pets and the Pteranodon can be tamed; a Cearadactylus from your lab is as wild as any other. Natural predators take it when they are hungry. |
+| Sexes | Male and female. A well-fed pair lays two **pale, leathery eggs** on a platform of twigs and reeds. Lab formula (stage 2): **Dimorphodon + Salmon + Parrot** (a toothed pterosaur's DNA, the fish-catcher, bigger wings). |
+| Colours | **Aviary** (the park look: dusky grey-brown, dark umber wings, an orange-red rosette), **Santana** (the lagoon shore: sandy tan, cream belly, ochre wings barred dark brown, yellow jaws), **Heron** (blue-grey, white throat, a black crown and eye stripe, yellow jaws) and **Tropicbird** (white with a black mask and black wingtips, coral-red jaws). A hatchling takes a parent's colours. |
+
+**Sounds:** the twelve Cearadactylus recordings from the sound library (`tools/sound_library/dinosaurs/cearadactylus/`):
+five croaks and chatters, the colony call, the warning screech, three hurt and two death cries. Derived from those same
+recordings (the library has none): the **snap of the jaws** (its threat and a short call pitched up, high-passed and cut
+short) and the **chicks' begging** (two calls pitched up). Wingbeats and the dive are the Mutadon's, pitched for a
+mid-size flier; the skim splashes the water; footsteps are the step sound of what it walks on.
+
+**Pictures:** [`docs/images/cearadactylus/`](docs/images/cearadactylus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[cearadactylus]`:** `attackPlayers`, `colonyMobbing`, `flight`, `fishing`, `snatch`, `staminaCost`, `naturalBreeding`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "takes to the air: …" (flies out to skim for fish / soars over its range / attacks … from the air), "drops to the water for a skimming pass", "snaps up …", "settles at a perch …", "folds its wings and DIVES at …", "STRIKES … from the air", "CALLS - the colony mobs … (N join)", "warns … off its nest", "launches away from …", "QUAD LAUNCH".
 
 ### Mosasaurus
 
@@ -3217,6 +5050,54 @@ is an idle call slowed and muffled. Out of the water it slaps the ground (vanill
 
 **Logs:** "LUNGES at … (N blocks)", "sucks in … and swallows it", "swallows … whole", "smashes the shield of … aside", "grinds the armour of …" (debug), "struck on the ARMOUR / soft rear (Nx)" (debug), "bites at the boat of …", "BITES THROUGH a boat (N into the water)", "coughs up a bolus of bones (N meals)", "(a fry) snaps up …", "is drying out on land".
 
+### Livyatan
+
+*Livyatan melvillei* - "Melville's Leviathan" (Lambert et al., *Nature* 2010), named for the sea monster of the Bible
+and for Herman Melville, who wrote *Moby-Dick* - the **raptorial sperm whale** of the Miocene seas off Peru (the Pisco
+Formation, ~9-10 million years ago; teeth from Chile, Australia, South Africa and California show it roamed far). A
+13.5-17.5 m whale with a 3 m skull and **the largest biting teeth of any animal ever found** (up to 36 cm) - in **both
+jaws**, unlike today's sperm whale. It has almost no screen career (a card in *Jurassic Park: Builder*, as "Leviathan";
+documentaries such as PBS Eons; fan mods for ARK and Jurassic World Evolution 2), so it is built from the science and
+from what sperm whales do. The mod's third **swimmer** and its first **whale**: its own model on the swimmer rig
+(`MarineModel.java.tpl`) with a whale's touches layered on (`LivyatanPoser`), on the swimmer framework
+(`entity/marine/`). A deep, rounded trunk, a great head (about a fifth of its length) with a high, rounded forehead over
+the supracranial basin (the spermaceti organ) and a short, broad, robust snout, the small eye low behind the corner of
+the mouth, **one blowhole** on top at the front, offset to the left; huge conical teeth along both jaws (the uppers
+outside the lower jaw, the lowers rising inside the upper - they interlock), white lips and a white mouth; small paddle
+flippers; a low dorsal hump and a row of knuckles down the tail stock, a keel beneath it, and wide horizontal flukes.
+
+| | |
+|---|---|
+| Body | ~16 blocks from snout to the fluke notch (the holotype's 13.5-17.5 m - at the same scale as every animal in the mod; the Mosasaurus is longer, film-sized, but far slimmer), a trunk 3.2 blocks wide and deep (the head and the tail have their own hitboxes). 300 health, bite 24, armour 6 (+3 toughness: blubber), can't be knocked back. All configurable. |
+| A whale | It **swims like a whale**: the tail beats **up and down** to the horizontal flukes (the rig's sideways wave is turned into the vertical stroke). It **breathes air**: it holds its breath for about **five minutes** (config `breathSeconds`), then comes up and **blows** - a bushy spout thrown **forward and to the left** from its one blowhole, as the sperm whale's is - and fills its lungs in a few breaths. It never leaves the water; stranded, it can only flop back toward it, and it dries out (config `strandingDamage`). |
+| Echolocation | The spermaceti organ focused sound like the sperm whale's. While it hunts or is hungry it sends out **click trains** (you hear them): everything swimming within **48 blocks** is **located** - through murky water, darkness and round corners - and counts as **seen** for a few seconds; its prey (and you) **glow** for a moment. It finds and goes for the nearest thing it would hunt. You can't hide from it in deep, dark water. Config `echolocation`, `echoRange`, `echoReveal`. Jade shows when it is clicking and when its clicks have located you. |
+| The stunning click | *Speculative* (the "big bang" idea for sperm whales, also suggested for Livyatan's organ): close to its quarry it fires **one huge click** into the water in front of it - small fish and squid are **stunned** (tiny ones killed), swimmers are **dazed** (nausea, slowness). Config `stunClick`. |
+| The battering ram | The spermaceti organ as a ram (one hypothesis for it; sperm whales have rammed and sunk ships - the whaleship *Essex*, 1820, the story behind *Moby-Dick*): at a **boat**, a rival or anything big a few lengths ahead it **charges** with its jaws clamped and drives its **forehead** into it - a crushing blow (x1.4) that hurls the victim aside and leaves it reeling; a boat is **smashed** (config `breakBoats`) and **everyone in it is knocked into the water**. Config `headRam`, `ramDamageMultiplier`. |
+| Grip and tear | Its teeth interlocked and sheared past each other: it clamps on and tears. Every bite **bleeds** (laceration); anything big loses a **chunk** of its health with it (6 % of its max). Anything up to a horse's (or your) size is **seized and dragged under** like a killer whale drowning its prey (a player for 3 s - hit it hard to break free); small prey is **swallowed whole**. Config `tearingBite`, `dragUnder`, `dragUnderSecondsPlayers`; one blow never takes more than 60 % of a player's health (`playerHitCap`). |
+| Prey | It hunted whales of 7-10 m, seals, sharks and dolphins. In the mod: **dolphins, squid, turtles, fish, drowned, guardians**, animals in the water, the **Dunkleosteus**, dinosaurs in the water much smaller than itself - when hungry or hurt - and **players and villagers in the water or in boats, on sight** (config). It comes at prey at the surface **from below**, smells **blood** in the water from 48 blocks, and never chases anything onto land (nor leaps at it). |
+| The Mosasaurus | The two giants of the sea: it **goes for a grown Mosasaurus on sight** (config `fightsMosasaurus`) - and the Mosasaurus fights back. A lab-made killer that comes into the water is fought too. |
+| Pods | *Speculative* (today's sperm whales live in pods of related females; nothing is known of Livyatan's social life): Livyatans **tolerate each other**; when one goes for something, the others within 48 blocks **join the hunt**, and the adults **defend any calf**. Config `pods` (off: strangers are rivals that fight). |
+| Lobtailing, breaching | Come up **behind** it and it slaps you away with its **flukes** (knocked up and back; boats overturned). Now and then at the surface, unbothered, it **breaches** - the whole whale out of the water - and the crash sends out a **wave that swamps boats** and tumbles swimmers. Config `breaching`. |
+| Young | A **mammal**: a well-fed pair gives **birth** to a calf in the water (~4 blocks long, a sperm whale's newborn size), which follows its mother and whistles for her. The lab grows the calf in an **embryo pod** (an artificial womb, like the Smilodon's - sea-green glass with the calf curled inside) that can lie under water; the calf swims out. Lab formula: **Mosasaurus + Dolphin + Squid** (stage 2: needs a hatched Mosasaurus's DNA). |
+| Colours | **Pisco** (the sperm whale's dark brownish slate, a little paler beneath), **Melville** (the white whale: albino-pale, pinkish eyes, battle-scarred all over), **Beaumaris** (charcoal-black like a pilot whale, a pale saddle behind the hump and a pale throat patch) and **Bahia** (mottled slate blue-grey, freckled, densely scratched like an old Risso's dolphin). Every skin is smooth whale hide (no scales), wrinkled into furrows down the flanks like a sperm whale's, with white lips and mouth, and healed scars - parallel tooth rakes and the round sucker rings of big squid. A calf takes a parent's colours. Jade shows the colours. |
+| Keeping one | Give it the sea: it needs deep water (3 blocks at the least) and room to turn - it turns in wide arcs. |
+
+**Sounds:** the Livyatan recordings from the sound library (`tools/sound_library/dinosaurs/livyatan/`: calling, death,
+injured, living x2 - five deep moans). The idle moans, the call, the hurt and death cries are used whole (with a lower,
+echoing take of the call). Everything else is derived from those five only: the **echolocation clicks** are the
+brightest stretches of the idle moans, high-passed to their top and chopped into click trains by a square-wave gate
+(a slow train and a fast "creak"); the threat is the call pitched down with a tremolo (and an idle moan pitched down
+with a vibrato); the attack is the onset of the injured cry and of the death moan, cut short; the calf whistles are the
+idle moans pitched right up; the **blow** is an idle moan and the death moan pitched far down and muffled, played with
+the vanilla fire-extinguish hiss for the spray. Out of the water it slaps the ground (vanilla flop); the breach and the
+ram use vanilla splashes and wood cracks, like the other swimmers.
+
+**Pictures:** [`docs/images/livyatan/`](docs/images/livyatan) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[livyatan]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `echolocation`, `echoRange`, `echoReveal`, `stunClick`, `headRam`, `ramDamageMultiplier`, `breakBoats`, `dragUnder`, `dragUnderSecondsPlayers`, `tearingBite`, `pods`, `fightsMosasaurus`, `breaching`, `breathSeconds`, `strandingDamage`, `playerHitCap`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "echolocates: N contacts in N blocks" (debug), "LOCATES … by echolocation (N blocks)", "fires a STUNNING CLICK at … (N creatures caught in it)", "CHARGES to ram (the boat of) … (N blocks)", "RAMS … with its head", "RAMS a boat and smashes it", "throws N out of a boat", "SEIZES … and drags it under", "swallows … whole", "tears a chunk out of …" (debug), "joins its pod-mate … against …", "defends a calf against …", "breaches", "BREACHES at …", "GAVE BIRTH to … (with …)", "is drying out on land".
+
 ### Dimetrodon
 
 **Not a dinosaur**: a sail-backed **synapsid** of the Early Permian red beds of Texas and Oklahoma, 295-272 million
@@ -3255,6 +5136,274 @@ with a cave echo; light padding footsteps from the shared stomp recordings.
 **Config `[dimetrodon]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `sunWarmth`, `sailDisplay`, `territoryRadius`, `ambush`, `fishing`, `twoKindsOfTeeth`, `cannibalism`, `huddle`, `maxHealth`, `attackDamage`, `armor`.
 
 **Logs:** "BASKS in the sun", "SAIL DISPLAY at … in its territory", "attacks … - it ignored the sail display", "hold a SAIL CONTEST - … gives way", "lies in wait by the water / in the dark", "LUNGES from …", "AMBUSH BITE on …", "goes FISHING for …".
+
+### Deinosuchus
+
+**Not a dinosaur**: *Deinosuchus*, the "terror crocodile" - a giant **alligatoroid** (a relative of the alligators) of
+the Late Cretaceous (Campanian, 82-73 million years ago) coasts and brackish bays on both sides of the **Western
+Interior Seaway**, from twelve US states and perhaps northern Mexico. The biggest (*D. riograndensis*) reached about
+**10.5 m** and some 5 tonnes - bigger than any living crocodilian. Its broad, alligator-like snout ends in a **bulbous,
+swollen tip** round the nostrils, unlike any other crocodilian; its teeth are thick and robust - the front ones long
+(the "banana-sized" teeth of the 2020 study), the **rear ones short, rounded and blunt for crushing**; its back is
+armoured with **large, heavy, deeply pitted, often hemispherical osteoderms** (even a fragment identifies it). Its
+**bite marks** are on hadrosaur tail bones (Big Bend), a tyrannosauroid's leg bone (New Jersey) and *Bothremys* turtle
+shells; it probably **ambushed prey at the water's edge and drowned it**, and a 2014 study suggests it could **death-roll**
+as crocodiles do. In *Jurassic World Evolution 3* ("Crocodilia Coast") it "lurks beneath the water before striking
+unsuspecting prey with a vicious death roll"; in *The Isle* it lunges from the water, latches on, drags prey into deep
+water and holds it until it drowns - the slowest animal on land, one of the fastest submerged. Its own model on the
+shared **quadruped rig** laid out as a crocodile, with its own layer on top (`DeinosuchusPoser`: the semi-erect high walk
+with its swing calibrated by the foot-slide test, the trunk swinging from side to side, the **belly crawl** with the feet
+kept on the ground, lying flat, the gape, lying in wait with only the eyes out, the bellow, the hiss, the jaw hold, the
+legs tucked for the **death roll** - the renderer spins the body about its long axis - and carrying a hatchling):
+
+| | |
+|---|---|
+| Body | Long and low: the back ~1.7 blocks up, **~12.5 blocks from snout to tail tip** (hitbox 2.2 x 1.7, head, neck and tail with their own); **130 health, armor 10, toughness 3** (its osteoderms); bite 15; knockback resistance 0.85. Slow on land (speed 0.2 - you can outwalk it), **1.8x as fast in the water** (`SwimProfile`: the crocodile style, legs folded back, the deep tail sweeping), and it holds its breath for minutes. A big carnivore: **it attacks you on sight** (`[aggression] carnivoresAttackPlayers`; off: only when it is hungry, near its nest or attacked). |
+| The ambush from the water | Hungry, it **belly-crawls down a bank** into the water and **lies in wait** two or more blocks deep just off it, the body sunk, **only the eyes and nostrils above the surface** - nearly invisible: a player makes it out only within ~9 blocks looking almost straight at it, an animal at the bank within ~6 (`isSeenBy`: the stealth rules with the head as the only visible point). Whatever comes down to the **water's edge** to drink, or swims, within ~7 blocks gets the **LUNGE**: out of the water in a burst of spray, jaws first - a seize if it can hold it, a bite x1.5 if not. Silent while it waits. Config `ambush`. |
+| The jaw hold and the death roll | In a chase or from the water it **seizes** what it can hold in its jaws - players, villagers, animals up to a horse, small and young dinosaurs - and hangs on like a vice (it lets go only when its prey has hurt it by 16, or after a 25-point blow). On land it **backs off toward the water**, dragging the prey; in deep water it **takes it under** (a held player **loses breath fast**: they drown) and every couple of seconds goes into a **DEATH ROLL** - the whole body spins about its long axis in a spray of water, tearing at the prey (and leaving it **dizzy**: nausea). After ~10-15 s it flings what is left aside. Config `deathRoll`, `drownPrey`. |
+| The shell crusher | Its short, blunt rear teeth crack shells: a bite goes **partly through armour** (60 % of what the armour stopped), **wears the armour down**, cracks a **raised shield** aside (down for 5 s) and now and then leaves a bleeding gash; a **turtle** or an **armoured dinosaur** (armor 8+) takes a crushing extra bite - a crushed turtle leaves its scute half the time. Config `shellCrusher`. |
+| Basking | Fed, on a sunny day before the evening, it hauls out on a **bank by the water** and lies flat with its **jaws agape** (crocodiles gape to cool off), eyes half shut, healing a little in the sun. Config `basking`. |
+| The bellow and the water dance | In the **morning** (and whenever another adult of its kind is about) it stops in the water, **arches its back** - head and tail lifted, the middle sunk - and **BELLOWS**: the infrasound makes the water **dance on its back** in a spray of droplets; then it **slaps its jaws** on the water. Others of its kind within 64 blocks answer - a chorus. Config `bellow`. |
+| The nest mound | A pair lays near the water; the female **heaps a mound** of rotting plants round the eggs (moss carpet and ferns on the free ground beside them - nothing is replaced) and **guards the nest**: she stays within ~14 blocks and **hisses** at anything that comes within 7 blocks of it - you, villagers, monsters, other dinosaurs, animals bigger than a chicken - then attacks. Config `nestGuard`, `nestMound`. |
+| Hatchlings | Tiny: a hatchling is only **~0.75 blocks** from snout to tail (real ones ~25-30 cm; its own baby scale, 0.06 of the adult, not the shared 0.3) - small enough to ride in the front of its mother's jaws. They **chirp** now and then (the mother answers with a grunt); a hurt hatchling's **cries bring the adults of its family** within 32 blocks onto its attacker; the **mother carries a hatchling down to the water in her jaws** (gently) and lets it go there. Config `nestGuard`. |
+| Food | Fish (it **snaps them out of the water**: the shared river fishing), turtles, whatever comes to drink up to horse size, dolphins and squid in the water, small and young dinosaurs. Hand-feed it raw fish or meat. Config `fishing`. |
+| Sounds and noise | An ambush hunter: a splash or a call by the water may be a meal - it comes to look (`INVESTIGATE`). |
+| Sexes | Male and female. A pair lays big, oblong, chalky white eggs stained by the nest mound. Lab formula: **Turtle + Hoglin + Cod** (stage 1). Never tamed, never a mount. |
+| Hides | No film or game has given it a documented colouring: four real-life alligatoroid and crocodile schemes - **Olive** (the American alligator's olive-grey, faint crossbands, a cream belly), **Dark Swamp** (near-black, the pale bands of a young alligator still faintly showing), **Muddy Brown** (silt-brown, dark crossbands and mottling) and **Estuarine** (the saltwater crocodile's golden tan with black speckling and broken black bands). Every hide has the pitted osteoderms, the pale belly in rectangular scale rows and freckled jaws. A hatchling takes a parent's hide. |
+
+**Sounds:** the seven Deinosuchus recordings from the sound library (`tools/sound_library/dinosaurs/deinosuchus/`:
+attack, call, death, death_roll, injured, living x2 - none shared with another animal), used whole for its grumbles,
+the roar (the call), the bite, the death roll, hurt and death; made from them only: the **bellow** (the call and a
+grumble pitched low and doubled an octave down: the infrasound), the open-mouthed **hiss** (the attack and a grumble
+high-passed to their breath noise), a low **growl** (tremolo), the hatchlings' **chirps** (pitched up an octave and
+more, cut short) and the **jaw slap** on the water (sharp onsets pitched low, low-passed); heavy, shuffling footsteps
+from the shared stomp recordings. None is missing.
+
+**Pictures:** [`docs/images/deinosuchus/`](docs/images/deinosuchus) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[deinosuchus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `ambush`, `deathRoll`, `drownPrey`, `shellCrusher`, `basking`, `bellow`, `nestGuard`, `nestMound`, `fishing`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "slips into the water to lie in wait at …", "LIES IN WAIT in the water - only its eyes and nostrils above the surface", "LUNGES out of the water at …", "SEIZES … in its jaws", "DEATH ROLL with … in its jaws", "is forced to let go of …", "CRUNCHES through the shell / armour of …", "CRACKS the shield of … aside with its jaws", "BASKS on the bank, jaws agape", "BELLOWS - the water dances on its back", "heaps a NEST MOUND round its eggs at …", "GUARDS its nest: hisses at …", "picks up … gently in its jaws", "answers the distress call of …".
+
+### Woolly Mammoth
+
+**Not a dinosaur**: *Mammuthus primigenius*, the woolly mammoth of the Pleistocene **mammoth steppe** (Siberia,
+Beringia, Europe) - a **mammal**, grown in the lab's **embryo pod** like the Smilodon. Built after the frozen carcasses
+(Lyuba, Yuka, the Adams mammoth) and the cave paintings: a **high domed head**, small hairy rounded ears (38 cm - far
+smaller than an elephant's), a **trunk** ending in the two "fingers" of the frozen specimens (a long pointed upper one,
+a short broad lower one), **long curved tusks that spiral** out, up and back in (a bull's ~2.5 m along the curve, a
+cow's short and slender), the **fat hump** over the shoulders and the back sloping down to low hips, pillar legs on
+round padded feet with small nails, a short tail with a long tuft, and the **shaggy coat**: long guard hairs hanging
+in a skirt along the flanks, a shawl over the shoulders, a beard down the throat, "trousers" round the upper legs.
+Ice Age's Manny, *Walking with Beasts*' "Mammoth Journey", *ARK* and *Far Cry Primal*. On the shared **quadruped
+rig** (+ `MammothPoser`: the trunk, the tusk swing, the ears, each animal's tusks) and **herbivore brain**, plus the
+**ground-mount framework** (`entity/mount`: `GroundMount`, `RiddenWalk`, `WalkMountProfile`):
+
+| | |
+|---|---|
+| Body | True scale: a **bull ~3.3 blocks** to the top of the hump (model scale 1.15), a **cow ~2.7** (0.95); ~5 blocks from the tusk tips to the tail. **170 health, armor 6** (toughness 3), knockback resistance 0.95, speed 0.27. Tusk swing 11. |
+| Taming | A calf **imprints** on whoever is there when it climbs out of its pod (its friend). Its friend **hand-feeds it apples** (its favourite) until it **bonds** - 4 to 7 apples, the count shows - and then it is **tamed** (its owner). Nobody else can win it; wild adults that never imprinted can't be tamed. A tamed one follows its owner; **sneak + right-click** to make it stay (it lies down) or follow again. Config `taming`. |
+| A MOUNT | A tamed adult takes a **saddle** (shears take it off) and its owner **rides** it (right-click); a **second player** can climb on behind (two seats on the long saddle). A steady walk, a slow turn (5 degrees a tick); **sprint to CHARGE** - much faster, and mobs up to a third of its size in its way are **thrown aside** and hurt - until its **stamina** (shown on the action bar) runs out (twice as fast in the heat). The **jump key**: a tap **TRUMPETS** (small monsters around are cowed: weakness and slowness), held it **rears and STOMPS**. It steps up 1.6 blocks, **pushes through leaves and tramples snow layers aside** (only with mobGriefing on - otherwise it breaks nothing) and **swims** with its riders, keeping their heads above water. No fights while it is steered. Config `riding`, `chargeKnockAside`. |
+| The tusks | The **tusk swing**: a sideways sweep of the head that hits everything in the arc in front and throws it aside (*ARK*'s swing); the **stomp** tramples what is under its feet (calves of other species, small mobs: 1.5x). It charges head-down, tusks levelled. Bulls hold tusk-shoving contests. Hungry in the snow it **sweeps snow layers off the grass with its tusks** to graze (the polished wear on real tusks; mobGriefing only). Config `snowSweep`. |
+| The trunk | Raised in an S to **trumpet**; held up and forward to **sniff** the air; reached down to **touch**. A tamed one **picks up items lying near its owner** and brings them over (never ones its owner dropped). Near water or snow it **sprays** water (or snow) over itself, its rider and its owner to **put out fire**, and over itself to cool off in the heat. It feeds with the trunk's tip (the feeding layer puts the tip, not the mouth, on the plant). Config `trunkFetch`, `trunkSpray`. |
+| The coat | It **never freezes** and **walks on powder snow** (`#minecraft:powder_snow_walkable_mobs`, `#freeze_immune_entity_types`). In a **hot biome** by day (deserts, badlands, savannas) or the Nether it is **25 % slower** and its stamina drains twice as fast - until it cools off in water. Config `heatStress`. |
+| The herd | **Matriarchal**: the herd follows its **oldest cow** (Jade shows the matriarch); adult **bulls roam alone** and come to the herd to breed. Hunters coming: the adults form a **ring round the calves**, facing outward. Herd members keep in touch with low **contact rumbles** and answer each other; a **lost calf squeals** until an adult comes for it. A wild herd with calves warns off players who come within 12 blocks (ears out, trunk up) and charges if they keep coming - never its friend or owner. At a loud sound it stands its ground (STAND_GROUND). Config `calfRing`, `contactRumbles`, `territorial`, `warnRadius`. |
+| Mourning | When one of the herd dies, the others **gather at the spot**, touching it with their trunks and rumbling low, before they move on (elephants do; *Walking with Beasts*' herd comforting their fallen sister). Config `mourning`. |
+| Food | Grass, hay bales, wheat, crops, berry bushes and low plants, cropped with the trunk's tip; hand-fed apples, wheat, hay, carrots, berries, kelp. |
+| Sexes | Bull and cow; a well-fed pair leaves an **embryo pod** (standing in for a birth). Lab formula: **Sniffer + Polar Bear + Llama** (stage 1). |
+| Coats | **Woolly** (the classic chestnut coat of the reconstructions), **Manny** (*Ice Age*: dark umber, the fringes paler), **Ginger** (the red-orange of the frozen Siberian carcasses' preserved fur) and **Steppe** (a pale straw-cream winter coat with frost on the back - likelier born in the cold); a calf takes a parent's. |
+
+**Sounds:** the 26 mammoth recordings (`tools/sound_library/dinosaurs/mammoth/`), the true mammoth voice; twelve of them
+are byte-identical to the Deinotherium's, so the mammoth's copies are played a shade lower with a warm mid-range lift
+(no mammoth file matches a Deinotherium one). The trumpet, the contact and mourning rumbles, the alarm, the tusk-swing
+grunt, a calf's squeal and the trunk's spray are its own recordings, whole or pitched / filtered / trimmed; the shared
+stomp recordings, the deepest but the sauropods', for its steps.
+
+**Pictures:** [`docs/images/mammoth/`](docs/images/mammoth) (three-quarter, side, front and head views, every coat in `variants/`).
+
+**Config `[mammoth]`:** `territorial`, `warnRadius`, `naturalBreeding`, `calfRing`, `riding`, `taming`, `trunkFetch`, `snowSweep`, `trunkSpray`, `mourning`, `contactRumbles`, `heatStress`, `chargeKnockAside`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "BONDS with … - tamed", "TUSK SWING hits …", "STOMPS - … trampled", "TRUMPETS for its rider", "(ridden) ploughs … aside", "SWEEPS the snow off the grass", "SPRAYS water / snow from its trunk", "picks up … with its trunk", "gives … to its owner", "goes to MOURN", "squeals - … comes for the lost calf".
+
+### Paraceratherium
+
+*Paraceratherium transouralicum* (also "*Indricotherium*" and "*Baluchitherium*") - **not a dinosaur but a mammal, and
+the largest land mammal that ever lived**: a giant hornless rhinoceros of the Oligocene of Asia (Mongolia, China,
+Kazakhstan, Pakistan), about **4.8 m at the shoulder** (the revised figure), 7.4 m long and 11-20 t. The mother and
+calf of *Walking with Beasts*' "Land of Giants"; *ARK*'s Paracer. Long pillar legs built for walking, three-toed feet,
+a **long neck** (2-2.5 m) carrying the head about 7 m up, a long, low skull with **no horn**, a **prehensile upper lip**
+(or a short trunk, like a tapir's) for browsing tree tops, a pair of **conical tusk-like incisors** in each jaw, big
+mobile ears, and - since no skin is known - the thick, folded grey rhinoceros hide every restoration gives it. Its own
+model on the shared **quadruped rig**, with the shared sauropod neck layer for its long reach and its own poses on top
+(`ParaceratheriumPoser`: the browsing lip, the ears, necking, the rearing stomp, the kick, the dust bath, a mother over
+her calf), on the **herbivore brain** (below), plus the **ground-mount framework** (`entity/mount`, as the
+[Woolly Mammoth](#woolly-mammoth)):
+
+| | |
+|---|---|
+| Body | About **4.8 blocks to the withers**, the head carried **~6.5-7 blocks up**, ~8 blocks from lip to rump (the biggest mammal in the mod, smaller only than the sauropods), **300 health, armor 8**, knockback-proof, speed 0.24 - a slow, long stride (it steps up 1.5 blocks and strides 1-block gaps). The neck, head and tail have their own hitboxes. |
+| Born in the lab | A mammal: the lab grows the calf in an **embryo pod** (as the Smilodon's), which develops and "hatches" like an egg (item `paraceratherium_egg`, "Paraceratherium Embryo Pod"); a breeding pair leaves one the same way. |
+| The treetop browser | It never hunts. It feeds **high**: leaves up to **~8 blocks up** - the tree tops nothing but the sauropods reach (its feeding envelope, measured on the model) - the **prehensile lip curling round the twigs** as it plucks them; it bends its long neck right down for grass and water too, a giraffe's reach. |
+| Heat and drought | Built for the dry basins of Oligocene Asia: it **drinks half as often** as other animals, browses **cactus and dead bushes** when it must, **fans its big ears** in hot biomes and takes **dust baths** on sand, red sand, coarse dirt or the badlands' terracotta - lying down and rolling in a cloud of dust, then shaking it off (harmful effects go with it; it heals a little). Config `droughtHardy`, `dustBaths`. |
+| Mother and calf | (*Walking with Beasts*.) A calf keeps **close to its mother**, and when danger comes it **runs in under her**, between her long legs (they don't shove each other apart). The mother **stands over her calf** facing the hunter, head high and ears back, and **warns off** players who come within 12 blocks; whatever hurts or hunts her calf she goes for in a **fury** - 1.35x harder, chased much further. Calves grow slowly (2.5 days). Config `protectiveMothers`, `warnRadius`, `calfShelter`, `calfGrowthDays`. |
+| A docile giant, deadly when attacked | It fights back with the **rearing stomp** - up on its hind legs, the fore feet brought down on what is in front of it (1.6x; **2x and a long slow on anything small**: ARK's stomp) - the **hind-leg kick** at whatever gets behind it (1.4x, thrown far) and the **swing of its long neck** and heavy head into anything big (1x, knocked sideways). Few hunters take on a healthy adult. Config `stompAndKick`. |
+| Necking | Rival males fight for dominance **like giraffes**: side by side, swinging their necks and heads into each other in turn and shoving, until one gives way (nobody is killed). Config `neckFights`. |
+| Taming | A calf **imprints** on whoever hatches it or first feeds it. When that player has **hand-fed it 8 times** (at least 5 seconds apart: leaves, apples, wheat, hay, cactus...) it is **theirs**: it follows them, never warns them off, defends them; **sneak + empty hand** cycles **follow / stay / wander**. Config `taming`, `tameFeedings`. |
+| **The biggest MOUNT** | (*ARK*'s Paracer.) A grown, tamed one takes a **saddle** (right-click with it; shears take it off) and its owner **rides** it, **~5 blocks up** on the long double saddle behind the withers - a **second player** can climb on behind. A slow, powerful walk and a ponderous turn (3.5 degrees a tick), but it **steps straight up 2 blocks**; **sprint** for a heavy **TROT** that **shoulders aside** mobs under a quarter of its size (hurt) until its **stamina** (~25 s, on the action bar) runs out. The **jump key**: a **tap** rears it up for the **STOMP** on whatever is in front; **hold** it (the bar over half) and it **KICKS** at whatever is behind it - or, with nothing there, **swings its NECK** at what is in front. Its blows never touch its riders or its owner. It pushes through leaves and snow (mobGriefing only), wades and **swims** with its riders. No fights while it is steered; not while it is dust-bathing or necking. Config `riding`, `chargeKnockAside`. |
+| Sexes | Male and female; small herds of females and calves. Each animal's tusks are their own size. Lab formula: **Horse + Camel + Llama** (stage 1: a perissodactyl like the horse; the camel for the desert and the drought; the llama for the long neck). |
+| Coats | **Land of Giants** (*Walking with Beasts*: elephant grey with a browner back, dusty legs), **Gobi** (the arid Hsanda Gol basin: sandy ochre-grey powdered with pale dust), **Bugti** (the Dera Bugti beds of Pakistan: warm reddish brown caked in red dust) and **Charcoal** (a dark, slate-black bull). A calf takes a parent's coat. Every coat has the pinkish-grey lip and inner ears, the dark-rimmed ears and the hair tuft on the tail. |
+
+**Sounds:** the eight Paraceratherium recordings (`tools/sound_library/dinosaurs/paraceratherium/`: death, hurt x2,
+living x3, threat x2): its grumbling browse-talk (the living calls), the warning snort-roar (the threats, and threat 2
+lower with a slow tremolo), and derived from them: the far-carrying **contact bellow** (living 2 and 3 much lower,
+stretched and softened), the short **alarm blast** (the first blast of threat 2 and the onset of living 1, higher, cut
+short), the **strike grunt** (the onsets of threat 1 and hurt 1, lower) and a **calf's bleat** (living 1 and 3 much
+higher, hurt 1 higher still for its distress squeal); its hurt and death cries; deep, ground-shaking footsteps from
+the shared stomp recordings.
+
+**Pictures:** [`docs/images/paraceratherium/`](docs/images/paraceratherium) (three-quarter, side, front and head views, every skin in `variants/`); its poses: `python tools/docs_images/render.py paraceratherium --poses`.
+
+**Config `[paraceratherium]`:** `naturalBreeding`, `protectiveMothers`, `warnRadius`, `calfShelter`, `neckFights`, `stompAndKick`, `dustBaths`, `droughtHardy`, `taming`, `tameFeedings`, `riding`, `chargeKnockAside`, `calfGrowthDays`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "takes … as its MOTHER", "runs in UNDER its mother", "stands over her calf against …", "her calf attacked - goes for … in FURY", "KICKS …", "swings its neck into …", "square up - NECKING", "wins the necking", "hand-fed by … - bond n/8", "is TAMED by …", "REARS and STOMPS for its rider", "KICKS behind for its rider", "swings its NECK for its rider".
+
+### Beelzebufo
+
+**Not a dinosaur**: an **amphibian** - *Beelzebufo ampinga*, the "devil frog" (or "frog from hell") of the Late
+Cretaceous of **Madagascar** (the Maevarano Formation, ~70 million years ago, beside *Majungasaurus*, *Rapetosaurus* and
+*Masiakasaurus*), the **biggest frog known**: up to ~40 cm from the snout to the vent and ~4.5 kg (Evans, Jones & Krause
+2008), "a slightly squashed beach-ball" with short legs and an **enormous head and mouth**, the skull roof covered in
+rough, sculptured bone - **an armoured head** (Evans et al. 2014). It looks like the South American **horned frogs**
+(*Ceratophrys*, the pet trade's "Pac-Man frogs") and probably hunted as they do: a **sit-and-wait ambush predator**
+that swallows whatever fits in its mouth; its bite was estimated at **500-2200 N** (Lappin et al. 2017) - enough for
+lizards, small crocodiles and **baby dinosaurs**. In **Prehistoric Planet** ("Freshwater") a Beelzebufo leaps out of a
+puddle and swallows a straying *Masiakasaurus* hatchling whole, and ("Swamps") the males call to attract mates at a
+waterhole; in **ARK** it is a swamp hopper that snatches insects with its tongue and turns them into **cementing paste**.
+Its own model on the shared **quadruped rig** (a round body as broad as it is long, the huge head with its bony shield
+and horned eyelids, the Pac-Man mouth hinged far back, folded frog's legs, the tadpole's finned tail), with its own
+body plan laid on top (`BeelzebufoPoser`: the hop, the frog kick, buried in the mud with the toe lure, puffed up, the
+tongue, the gulp, the call, the tadpole); it runs on the same senses and AI as the others (a natural predator, a small
+one), plus:
+
+| | |
+|---|---|
+| Body | ~0.8 blocks across, ~1.1 blocks from the snout to the rump, ~0.5 blocks tall sitting (true-to-type proportions at about twice life size, so it reads as the giant it was next to a vanilla frog): 22 health, bite 6, armor 4. It **crawls** slowly on all fours and **HOPS** when it hurries (both hind legs together, the feet planted at every touch-down); the agile build: it **leaps** gaps and up ledges and lands unhurt from 8 blocks. |
+| The ambush | Hungry (or to rest out a dry day), it hops to **mud, soft earth, sand or the shallows of a pond** - the best spots beside water - digs itself in **backwards** until only the top of its armoured head and its **eyes** show, and waits (1.5-2 minutes). Buried it is all but invisible: nothing sees it from more than 3 blocks; it casts no shadow; at night only its eye-shine gives it away. Whatever comes **within reach** (~3 blocks) it **strikes at from the mud** - a lunging gulp, or a **leap**; anything further it lets come to it. Whatever **steps on it** gets bitten as it erupts. Config `ambush`. |
+| The toe lure | Buried and hungry, it **raises a hind foot to the surface and wriggles its long toes like a worm** (the pedal luring of the horned frogs) - small animals within 10 blocks **come over to look**. Config `lure`. |
+| The gulp | Its mouth **swallows small animals WHOLE** - chickens, rabbits, frogs, insects, small slimes and the **hatchlings of other animals** (the Prehistoric Planet scene; its own kind's froglets too, if they are not family): gone in one gulp, no carcass, hunger sated. Anything bigger it **bites and HANGS ON** (horned frogs do not let go): slowed for 1.5 s while it worries it and bites again. Config `swallowWhole`. |
+| The tongue | It flicks its broad **sticky tongue** at **insects** (silverfish, endermites, bees, cave spiders), small slimes and magma cubes and small animals **up to 4 blocks** away and reels them in; something too big is yanked toward its jaws. An insect leaves **cementing paste** - a slime ball (ARK); a small slime a slime ball, a magma cube magma cream. It does it from the mud too. Config `tongue`, `cementingPaste`. |
+| The armoured head | A blow from **in front** lands on its **bony head shield**: a quarter of the damage is turned. Config `headShield`. |
+| The threat | Something **too big to eat** comes close (a player it is not hunting, a bigger predator, a wolf or a fox): it **PUFFS ITSELF UP**, rises tall on its legs, **gapes and screams** - and takes a quarter less damage puffed up; come within a block or two and it **bites**. Hurt, it bites back or puffs up at the attacker. Config `inflate`. |
+| Handled | Right-click it with an **empty hand** and it **bites your hand** - and hangs on (a froglet too, weakly). Config `biteWhenHandled`. |
+| Players | A small hunter: **two or more together** (adults within 16 blocks) go for a healthy player; a lone one only a **hurt** (the `[aggression] smallCarnivoreHurtFraction`) or sleeping player. Config `groupSizeForPlayers` (default 2), `attackPlayers`. |
+| The chorus | At **night and in the rain**, near water, the **males call** - a long, deep call heard **48 blocks** off - and the others **answer** one after another; a **female** comes to the caller. Its croaks from the water echo. A **loud noise silences** the chorus for a while (`STAND_GROUND`: it holds still rather than run or look). Config `chorus`. |
+| Spawn and tadpoles | A pair lays a clutch of **SPAWN in the water** (a low mass of big jelly-coated eggs: `beelzebufo_egg`, "Beelzebufo Spawn", waterlogged - the lab's can be placed in a pond). **2-4 TADPOLES** hatch: legless, with a deep finned tail, they **live in the water** (they never leave it; stranded they make for the nearest water and **dry out** after 15 s). Through the first half of their growth they grow **legs** and **lose their tails** (the model shows it) and climb out as **FROGLETS**, which grow up. Spawn left on **dry land hatches straight into froglets** (as in the frogs that skip the tadpole). **Feed a tadpole or a froglet slime balls** and it grows faster. Frogs do not tend their spawn or young (no nest guarding). Config `tadpoles`. |
+| Water | A frog: **faster in the water than on land** (ARK's), the **frog kick** (both hind legs together, the arms laid back), floating with only its eyes out; it dives freely and likes to stay in a pond. |
+| Sexes | Male and female (only males call). Lab formula: **Frog + Slime + Turtle** (stage 1: the frog; the slime for its sticky tongue and paste; the turtle for the armoured head and the pond). Never tamed, never a mount. |
+| Skins | Its colours are unknown; these follow its look-alikes: **Ceratophrys** (the horned frog: bright leaf-green with big dark olive-brown blotches outlined in black and haloed paler, banded legs, a cream belly - likelier in the jungle), **Dark Olive** (a muted, mottled floodplain frog with a pale line down its back), **Pac-Man** (the orange-red pet morph with deep red-brown blotches - likelier in savanna and badlands) and **Muddy** (mud-brown, speckled dark and pale, for lying buried at a pond's edge - likelier in swamps). Every skin has the warty, moist skin, the rough **bony head shield**, the pale-tipped **eyelid horns**, the barred upper lip, the gold eyes with a **horizontal pupil** and a faint eye-shine at night. The young take a parent's skin. |
+
+**Sounds:** the Beelzebufo recordings from the sound library (`tools/sound_library/dinosaurs/beelzebufo/`: croak x4,
+hurt, hurt_threat x2, long_distance_croak x4, threat x3), used whole for its croaks, the chorus call, the hurt cries and
+shrieks, and its long threat screams cut into 3-second screams; made from them: a deeper answering call (pitched down,
+low-passed), the **calls from the water** (a croak and a call low-passed with a slap-back echo), the death cries (the
+shrieks pitched down, low-passed, a slow gurgling tremolo), the **snap** of the gulp bite and the leap (the sharp
+onsets of three calls, pitched down and low-passed), the **tongue's smack** (the first instant of two croaks pitched
+up, high-passed), the **gulp** (two croaks pitched far down under a low-pass), the **froglets' chirps** (pitched up) and
+the squelch of **digging into the mud** (a breathy stretch of the threats, pitched down, low-passed, with a tremolo);
+soft, wet footsteps and the slap of a hop made from the shared stomp recordings. None is missing.
+
+**Pictures:** [`docs/images/beelzebufo/`](docs/images/beelzebufo) (three-quarter, side, front and head views, every skin in `variants/`); its poses: `python tools/docs_images/render.py beelzebufo --poses`.
+
+**Config `[beelzebufo]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `groupSizeForPlayers`, `ambush`, `lure`, `tongue`, `cementingPaste`, `swallowWhole`, `inflate`, `headShield`, `chorus`, `biteWhenHandled`, `tadpoles`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "goes to bury itself at … (to lie in wait)", "BURIES itself - only its eyes show", "LURES … with its wriggling toes", "STRIKES from the mud at …", "is stepped on by … - it ERUPTS from the mud", "LEAPS at …", "flicks its tongue at …", "SWALLOWS … WHOLE", "HANGS ON to …", "PUFFS ITSELF UP at …", "is handled by … - it BITES", "CALLS - the chorus answers".
+
+### Leptictidium
+
+**Not a dinosaur**: a little insect-eating **mammal** of the Middle Eocene rainforest, about 47 million years ago, known
+from the oil shales of the **Messel pit** near Darmstadt, Germany - whole skeletons with the outline of their fur and
+their last meals in their stomachs (insects, lizards, small mammals, and leaves and sand). Three species there: *L.
+auderiense* (~60 cm), *L. nasutum* (~75 cm, "the nosed one") and *L. tobieni* (~90 cm) - more than half of it a **very
+long, thin tail** (42-43 vertebrae, more than almost any mammal). A long, narrow skull ending in a **long, mobile snout**
+like an elephant shrew's, big ears, **short arms with small, almost human five-fingered hands**, and **long, powerful
+hind legs**: it went about on two legs - hopping like a little kangaroo or bounding like a sengi; the bones leave it open
+(Rose 2006). No living relatives. *Walking with Beasts* ("New Dawn") followed a mother and her young: always nervous,
+always hungry, quick as a whip, prey for the Gastornis - one of the few that lived through the volcanic gas. Its own
+model on the shared biped rig (a mammal's body on it: big haunches, a long foot, the snout, the ears, the five-fingered
+hands, the fur painted by `build.py lepti_skin`), at its real size, with `LeptictidiumPoser` on top. A tameable **small
+pet**, built on the shared small-pet code (`entity/pet/SmallPetDinosaur`); like the Smilodon, the lab grows its pups in
+**embryo pods**.
+
+| | |
+|---|---|
+| Body | ~0.8 blocks from the nose to the tail tip, the hips ~0.14 blocks up (hitbox 0.3 x 0.3, the head, neck and tail with their own); 5 health, a 1 nip. Speed 0.22 (a walk ~1.3 blocks a second, flat out ~3); turns on the spot. Every hunter bigger than it takes it - and the fox, the wolf, the cat and the ocelot go for it too. |
+| The hop | Its own gait (`entity/anim/LeptictidiumHop`): **running, it bounds on its two long hind legs, both feet together** - a brief touch-down sweeping the feet back under it (planted: the foot-slide test), then the body **flies** (the hips rise ~4 cm), the legs tucked up and reaching forward, the tail swinging up and down as a counterweight, the little arms tucked in - longer bounds the faster it goes, about 4-5 a second. **Pottering slowly it goes on all fours**, nose down, the little hands reaching the ground in turn. |
+| Skittish prey | Anything bigger that comes near - a hunting dinosaur, a monster, a fox, a cat, an ocelot, a wild wolf, a polar bear, a player walking up - and it **freezes**: it **rears up on its hind legs**, ears pricked, snout twitching, the tail propped on the ground, and **watches** (the nervous alert posture). Closer (6 blocks), coming for it, or still there after a few seconds and within 9, and it **bolts**: an **alarm squeal**, a **drum of its hind feet** (as sengis drum), then zig-zag hops away - and **the others near it bolt too** (16 blocks). A blow aimed at an alert, upright or fleeing one may **miss** as it hops aside (35 %, 2.5 s between). Config `skittish`, `dodge`. |
+| Shy | It bolts from anyone **walking** up to it (5.5 blocks; 9 if you sprint). **Sneak** up (2 blocks) - or **hold out a spider eye** and it stays to peer at you. Cornered and hurt by something small it nips back. |
+| Always hungry | A high metabolism: a minute after a meal it is **snuffling through the leaf litter** again - grass, dirt, podzol, moss, leaves, mud - its long snout working from side to side, the hands scratching, and usually turns up a **grub or a beetle** (a meal). It hunts **silverfish, endermites and tadpoles** with a little hop (its nip x4 against them) and snaps up **spider eyes and seeds** lying about. Config `foraging`. |
+| With players | It **never hunts players** (whatever `[aggression]` says). |
+| Taming and diet | **Spider eyes** (its favourite: about **1 in 3**; a tamed pair fed them breeds), **raw rabbit, chicken, cod or salmon** (about 1 in 7), **berries, apples, melon** (rarely), **seeds and fermented spider eyes** (treats that never win it over). |
+| The Snuffler (pet) | Its twitching nose finds **hidden dangers near you** (within 10 blocks of you, 5 up and down; config `snuffleRange`): **silverfish hiding in infested stone**, a **tripwire** or a **block of TNT** (temple traps), a **sculk sensor or shrieker** (the deep dark), a **monster spawner** behind a wall. It squeaks, **stands up and points its snout** at it, the spot **sparkles** for a few seconds (seen through the gaps), and you are told **what it smelled, which way and how far** ("… sniffs out a tripwire to the north-east, 7 blocks away"). Each spot once every five minutes (a whole tripwire or a row of TNT counts as one). No other pet here points out blocks - the others watch for monsters, dig, fetch or forage. Config `snuffler`. |
+| Pest control (pet) | It **hunts the silverfish and endermites** within 16 blocks of you, hungry or not. Config `pestControl`. |
+| Sexes | Male and female; a tamed pair leaves a litter of **one to three embryo pods** (small glass pods in leaf litter, the curled pup inside); the pups are yours. Lab formula: **Rabbit + Fox + Armadillo** (stage 1). |
+| Colours | **New Dawn** (after *Walking with Beasts*: warm brown upper parts, a cream underside, pale lines along the flanks), **Messel** (a russet sengi's grizzled coat, a greyer face, a pale eye-ring), **Checkered** (after the checkered sengi: rows of dark chequers down a rufous back, a near-black rump, a dark tail tip) and **Agouti** (grizzled grey-brown, a white eye-ring, a dark tail tip). Every skin: a darker back, a pale belly, the backs of the big ears dark and their insides, the nose pad, the fingers and toes pink-brown, a faint eye-shine in the dark. A pup takes a parent's coat. |
+
+**Sounds:** only the Leptictidium recordings (`tools/sound_library/dinosaurs/leptictidium/`: death x2, hurt x2, living
+x4 - none shared with another animal): its squeaks (ambient), and made from them the **happy chirp** for its owner
+(higher, brightened), the **alarm squeal** (the first call and a hurt cry's onset, much higher, high-passed), the
+**cornered hiss** (lower, high-passed, a fast tremolo), the **nip** (clipped onsets), the **snuffling** (the calls
+high-passed to their breath, sped up and fluttered) and the **pup's squeaks** (much higher). Its footsteps are the
+barely audible step sound of whatever it hops over.
+
+**Pictures:** [`docs/images/leptictidium/`](docs/images/leptictidium) (three-quarter, side, front and head views, every skin in `variants/`).
+
+**Config `[leptictidium]`:** `naturalBreeding`, `taming`, `skittish`, `foraging`, `dodge`, `snuffler`, `snuffleRange`, `pestControl`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "TAMED by …", "freezes and rears up at …", "squeaks the alarm at … and bolts - N more run", "hops aside - …'s blow misses", "snuffles up a grub", "sniffs out … at … for …".
+
+### Kairuku
+
+**Not a dinosaur**: a giant **penguin** - a bird - of the Late Oligocene seas of New Zealand, about 27-25 million years
+ago, when much of the country was a scatter of low islands. *K. grebneffi* and *K. waitaki* come from the Kokoamu
+Greensand of North Otago and South Canterbury (the skeleton reconstructed by Ksepka, Fordyce and colleagues in 2012, with
+the king penguin as their guide); *K. waewaeroa* ("long legs") from Kawhia Harbour, found by schoolchildren on a field
+trip and named in 2021. About **1.3 m tall standing** (waewaeroa up to 1.38 m) and ~60 kg - half as heavy again as an
+emperor penguin - with the **longest flippers of any penguin**, living or fossil (probably more flexible than living
+penguins'), and a **long, slender, straight bill**: a spear for fish and squid. The name is Maori: *kai* "food" + *ruku*
+"to dive". It probably dived deeper and swam farther than living penguins, bred on rocky outcrops, and was hunted by sharks
+and squalodont dolphins. In *ARK* it is a docile colony bird that waddles clumsily, swims superbly, pecks when cornered and
+keeps survivors warm. Its own model on the shared biped rig (an upright penguin's body on it: the spindle-shaped trunk
+standing over the feet, the thighs and knees hidden inside it as in every penguin, the long bill, the long flat flippers,
+the webbed feet; the plumage painted by `build.py kairuku_skin`), at its real size, with `KairukuPoser` on top. Built on
+the shared herbivore brain (`entity/herbivore/HerbivoreDinosaur`: the colony, the alarm, the flight, the chicks'
+imprinting); not tameable, not a mount.
+
+| | |
+|---|---|
+| Body | ~1.3 blocks tall standing, the bill ~0.33 blocks long (hitbox 0.7 x 1.3, the head and tail with their own); 20 health, 2 armour (dense feathers over blubber), a 3 peck. Speed 0.12 on land - a slow waddle (~0.7 blocks a second, ~1.1 flat out). It never freezes (powder snow included) and holds its breath for **two minutes**. |
+| Flying under water | A real swimmer (`SwimProfile`: three times its walking pace in the water, floating low with the back awash, diving freely). In deep water with somewhere to go - a fish, a predator to escape, a destination further off - it **tips forward and beats its long flippers like wings**, the feet trailing as a rudder, and **steers straight there in three dimensions** (`Kairuku#travel`): ~3 blocks a second cruising, ~6 after a fish or fleeing, diving to its prey's depth and climbing back up for air. |
+| Porpoising | Fleeing a sea predator - the **Mosasaurus, the Livyatan, the Dunkleosteus** or any hunter in the water with it - it races away **just under the surface** and **leaps clear of the water in arcs** now and then (to breathe without slowing), making for the shore; it hauls out and **shakes itself dry**. Config `porpoising`. |
+| The waddle and the slide | On land it waddles, rocking from foot to foot with its flippers held out a little (feet planted: the foot-slide test). On **snow and ice** - and **down slopes when it flees** - it drops onto its **belly and toboggans**, pushing with its feet and rowing with its flippers, **2.2 times as fast**, snow spraying up. Config `sliding`. |
+| Fishing | Hungry (or now and then just peckish while it swims) it goes after the nearest **cod, salmon, tropical fish or squid** within 20 blocks - into the water and down to it - stabs it with its bill and swallows it; never a pufferfish. It also picks up raw fish lying about. Config `fishing`. |
+| A colony on the coast | Up to 24 together. It keeps near the water: idle far inland, it **heads back to the shore** (a dry spot by the water). Now and then an adult gives the **ecstatic display** - head and bill thrown straight up to the sky, the chest swelled, the flippers spread and quivering, the long **braying call** - facing its mate if it is close (both display), and it is catching: others nearby answer and a **braying chorus** rolls through the colony. Pairs **preen each other** (allopreening: face to face, nibbling at each other's neck), and it **preens itself**. Config `colony`. |
+| The egg on its feet | A pair lays a **single egg** in a ring of pebbles (the block has no collision). The parents **take turns** standing right over it - **the egg on their feet**, the belly fold let down over it, the head bowed to look at it - for a long spell (longer at night); brooded, it **hatches sooner**. The brooding bird honks at anything that comes within 4 blocks but stays on the egg. An adult that has just eaten **feeds a begging chick**. Config `brooding`. |
+| The huddle and the creche | At night, in a cold biome, in snow or a storm the colony **huddles**: the birds walk in to the middle and stand pressed together, flippers tight, heads drawn in, shuffling now and then. **A player standing among a huddle of three or more doesn't freeze** (ARK's Kairuku keeps you warm). The **chicks keep together in a creche**. Config `warmth`. |
+| Predators and players | Prey for every big hunter; the fox and the wolf go for a chick. It **never hunts anything but fish** and is **no threat to players** (whatever `[aggression]` says): hit it up close and it **pecks back** with its bill, then runs; a parent pecks at whatever goes for its chick - but from a big predator it simply flees. |
+| Breeding | Male and female; a pair hand-fed **raw cod, salmon or tropical fish** breeds. A chick imprints on whoever hatches or feeds it. Lab formula: **Chicken + Dolphin + Salmon** (stage 1). |
+| Plumages | **Otago** (the museum reconstruction of *K. grebneffi*: grey-black back, flippers and head, a clean white front, a pale stripe on the lower bill), **Sooty** (smoky brown-black, the front washed grey), **Fledgling** (a brownish juvenile moulting out of its down - tufts of brown down on the head, neck, back and rump) and **Waewaeroa** (the long-legged Kawhia bird: silver flecks over the back, dark speckles on the white front, a dark breast band, an orange bill stripe, pink feet). A chick takes a parent's and wears its down. |
+
+**Sounds:** only the Kairuku recordings (`tools/sound_library/dinosaurs/kairuku/`: calling, death, injured, living x2 -
+none shared with another animal): its grunts (ambient), and made from them the **ecstatic display's bray** (the calling
+recording whole, and stretched in time, a little lower, with an echo - two birds braying together), the **contact call**
+(the call's opening and the injured cry's onset), the **chick's peep** (much higher), the **threat honk** (lower, with a
+slow tremolo or low-passed), the **peck** (clipped onsets) and its **call under water** (low-passed hard and fluttered: a
+bubbling burble). Its footsteps are the quiet slap of webbed feet on whatever it waddles over.
+
+**Pictures:** [`docs/images/kairuku/`](docs/images/kairuku) (three-quarter, side, front and head views, every plumage in `variants/`).
+
+**Config `[kairuku]`:** `naturalBreeding`, `swimming`, `porpoising`, `sliding`, `fishing`, `colony`, `brooding`, `warmth`, `maxHealth`, `attackDamage`, `armor`.
+
+**Logs:** "goes fishing for …", "catches …", "porpoises", "drops onto its belly and toboggans", "and its mate … display to each other", "feeds the chick …", "goes to brood its egg at …", "heads back to the shore at …", "PECKS …".
 
 ## Releases and changelog (maintainers)
 
@@ -3323,36 +5472,59 @@ off); `camo.py` paints the chromatophore camouflage skin (`camouflage.png`) of t
 | Indoraptor | `geometry_indoraptor.py` | biped (the shared rig) | 1 |
 | Mutadon | `geometry_Mutadon.py` | biped (the shared rig) | 1 |
 | Spinoraptor | `geometry_spinoraptor.py` | biped (the shared rig) + SpinoraptorPoser | 4 (+ sail flush, Lux glow) |
+| Achillobator | `geometry_achillobator.py` | biped (the shared rig) + AchillobatorPoser | 4 |
 | Tyrannosaurus rex | `geometry_trex.py` | biped (the shared rig) | 6 |
 | Giganotosaurus | `geometry_giga.py` | biped (the shared rig) | 4 |
+| Carcharodontosaurus | `geometry_carcharodontosaurus.py` | biped (the shared rig) + CarcharodontosaurusPoser | 4 |
 | Spinosaurus | `geometry_spinosaurus.py` | biped (the shared rig) | 4 |
 | Baryonyx | `geometry_baryonyx.py` | biped (the shared rig) | 4 |
 | Suchomimus | `geometry_suchomimus.py` | biped (the shared rig) | 4 |
 | Allosaurus | `geometry_allosaurus.py` | biped (the shared rig) | 4 |
+| Metriacanthosaurus | `geometry_metriacanthosaurus.py` | biped (the shared rig) + MetriacanthosaurusPoser | 4 (+ ridge flush) |
 | Carnotaurus | `geometry_carnotaurus.py` | biped (the shared rig) | 4 + camouflage |
 | Ceratosaurus | `geometry_ceratosaurus.py` | biped (the shared rig) | 4 |
 | Herrerasaurus | `geometry_herrerasaurus.py` | biped (the shared rig) | 4 |
+| Proceratosaurus | `geometry_proceratosaurus.py` | biped (the shared rig) + ProceratosaurusPoser | 4 (+ crest flush) |
+| Guanlong | `geometry_guanlong.py` | biped (the shared rig) + GuanlongPoser (the crest display) | 4 (+ `_flush` overlays) |
+| Majungasaurus | `geometry_majungasaurus.py` | biped (the shared rig) + `MajungasaurusPoser` | 4 |
 | Dilophosaurus | `geometry_dilophosaurus.py` | biped (the shared rig) | 1 |
 | Velociraptor | `geometry_velociraptor.py` | biped (the shared rig) | 4 |
 | Compsognathus | `geometry_compsognathus.py` | biped (the shared rig) | 4 |
 | Microraptor | `geometry_microraptor.py` | biped (the shared rig) + `MicroraptorPoser` | 4 |
+| Troodon | `geometry_troodon.py` | biped (the shared rig) + `TroodonPoser` | 4 (+ eye-shine) |
 | Smilodon | `geometry_smilodon.py` | quadruped + `SmilodonPoser` | 4 |
+| Hyaenodon | `geometry_hyaenodon.py` | quadruped + `HyaenodonPoser` | 4 |
+| Titanis | `geometry_titanis.py` | biped (the shared rig, built as a bird) + `TitanisPoser` | 4 |
+| Deinosuchus | `geometry_deinosuchus.py` | quadruped + `DeinosuchusPoser` | 4 |
+| Postosuchus | `geometry_postosuchus.py` | quadruped (pillar-erect) + `PostosuchusPoser` | 4 |
 | Oviraptor | `geometry_oviraptor.py` | biped (the shared rig) | 2 |
 | Gallimimus | `geometry_gallimimus.py` | biped (the shared rig) | 4 |
 | Triceratops | `geometry_triceratops.py` | quadruped | 4 |
 | Styracosaurus | `geometry_styracosaurus.py` | quadruped | 4 |
 | Sinoceratops | `geometry_sinoceratops.py` | quadruped | 4 |
+| Chasmosaurus | `geometry_chasmosaurus.py` | quadruped + `ChasmosaurusPoser` | 4 (+ frill flush) |
+| Deinotherium | `geometry_deinotherium.py` | quadruped + `DeinotheriumPoser` (the trunk is its feeding point: `RIG["MOUTH"]`) | 4 (+ musth streak) |
+| Elasmotherium | `geometry_elasmotherium.py` | quadruped + `ElasmotheriumPoser` | 4 |
+| Arsinoitherium | `geometry_arsinoitherium.py` | quadruped + `ArsinoitheriumPoser` | 4 (+ wet hide) |
+| Megatherium | `geometry_megatherium.py` | quadruped + `MegatheriumPoser` (the rear baked into the rest pose) | 4 |
 | Protoceratops | `geometry_protoceratops.py` | quadruped | 4 |
 | Microceratus | `geometry_microceratus.py` | biped (the shared rig) | 4 |
 | Stegosaurus | `geometry_stegosaurus.py` | quadruped | 4 + plate flush |
 | Ankylosaurus | `geometry_ankylosaurus.py` | quadruped | 4 |
 | Pachycephalosaurus | `geometry_pachycephalosaurus.py` | biped (the shared rig) | 4 |
 | Hypsilophodon | `geometry_hypsilophodon.py` | biped (the shared rig) | 4 |
+| Leaellynasaura | `geometry_leaellynasaura.py` | biped (the shared rig) + `LeaellynasauraPoser` | 4 |
+| Dodo | `geometry_dodo.py` | biped (the shared rig: a bird's plumage ball on it; the Raphus rex's head) + `DodoPoser` (the waddle, the wing-flap display, the stumble) | 4 |
+| Leptictidium | `geometry_leptictidium.py` | biped (the shared rig: a mammal's body on it) + `LeptictidiumPoser` (its own hop and walk on all fours) | 4 |
+| Kairuku | `geometry_kairuku.py` | biped (the shared rig: an upright penguin's body on it) + `KairukuPoser` (the waddle, flying under water, porpoising, the belly-slide) | 4 |
 | Therizinosaurus | `geometry_therizinosaurus.py` | biped (the shared rig) | 4 |
+| Chilesaurus | `geometry_chilesaurus.py` | biped (the shared rig) | 4 |
+| Mussaurus | `geometry_mussaurus.py` | biped (the shared rig) + MussaurusPoser (the hatchling on all fours) | 4 |
 | Parasaurolophus | `geometry_parasaurolophus.py` | hadrosaur | 4 |
 | Corythosaurus | `geometry_corythosaurus.py` | hadrosaur | 4 + crest display |
 | Edmontosaurus | `geometry_edmontosaurus.py` | hadrosaur | 4 + comb flush, tail scars |
 | Lambeosaurus | `geometry_lambeosaurus.py` | hadrosaur | 4 |
+| Maiasaura | `geometry_maiasaura.py` | hadrosaur + MaiasauraPoser | 4 |
 | Brachiosaurus | `geometry_brachiosaurus.py` | quadruped + sauropod layer | 4 |
 | Diplodocus | `geometry_diplodocus.py` | quadruped + sauropod layer | 4 |
 | Ankylodocus | `geometry_ankylodocus.py` | quadruped + sauropod layer + `AnkylodocusPoser` | 4 |
@@ -3361,11 +5533,15 @@ off); `camo.py` paints the chromatophore camouflage skin (`camouflage.png`) of t
 | Camarasaurus | `geometry_camarasaurus.py` | quadruped + sauropod layer | 4 |
 | Nigersaurus | `geometry_nigersaurus.py` | quadruped + sauropod layer | 4 |
 | Dreadnoughtus | `geometry_dreadnoughtus.py` | quadruped + sauropod layer | 4 |
+| Patagotitan | `geometry_patagotitan.py` | quadruped + sauropod layer + `PatagotitanPoser` | 4 |
 | Pteranodon | `geometry_pteranodon.py` | biped (the shared rig) | 4 |
 | Quetzalcoatlus | `geometry_quetzalcoatlus.py` | biped (the shared rig) + `QuetzalcoatlusPoser` | 4 |
 | Dimorphodon | `geometry_dimorphodon.py` | biped (the shared rig) | 4 |
+| Tropeognathus | `geometry_tropeognathus.py` | biped (the shared rig) + `TropeognathusPoser` | 4 |
+| Cearadactylus | `geometry_cearadactylus.py` | biped (the shared rig: the Pteranodon's pterosaur layout) + CearadactylusPoser | 4 |
 | Mosasaurus | `geometry_mosasaurus.py` | swimmer | 4 |
 | Dunkleosteus | `geometry_dunkleosteus.py` | swimmer + `DunkleosteusPoser` | 4 |
+| Livyatan | `geometry_livyatan.py` | swimmer + `LivyatanPoser` (a whale's up-and-down stroke) | 4 |
 | Dimetrodon | `geometry_dimetrodon.py` | quadruped + `DimetrodonPoser` | 4 + sail flush |
 
 To edit a model:
@@ -3407,12 +5583,18 @@ python emit_java.py out_raptor/parts.pkl ../../src/main/java/com/prehistoricrebo
 # Spinoraptor (writes evolution, arid, lux and marsh + _glow.png and _flush.png: copy them to textures/entity/spinoraptor/ first)
 PR_GEOM=geometry_spinoraptor python build.py out_spinor
 python emit_java.py out_spinor/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/SpinoraptorModel.java IndominusRexModel.java.tpl SpinoraptorModel spinoraptor
+# Achillobator (writes rebirth, gobi, eagle and goshawk: copy them and their _glow.png to textures/entity/achillobator/ first)
+PR_GEOM=geometry_achillobator python build.py out_achillo
+python emit_java.py out_achillo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/AchillobatorModel.java IndominusRexModel.java.tpl AchillobatorModel achillobator
 # Baryonyx (writes fallen_kingdom, riverine, sandbar and umber: copy them and their _glow.png to textures/entity/baryonyx/ first)
 PR_GEOM=geometry_baryonyx python build.py out_bary
 python emit_java.py out_bary/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/BaryonyxModel.java IndominusRexModel.java.tpl BaryonyxModel baryonyx
 # Giganotosaurus (copy out_giga/<variant>.png and <variant>_glow.png to textures/entity/giganotosaurus/ first)
 PR_GEOM=geometry_giga python build.py out_giga
 python emit_java.py out_giga/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/GiganotosaurusModel.java IndominusRexModel.java.tpl GiganotosaurusModel giganotosaurus
+# Carcharodontosaurus (writes kem_kem, sirocco, tethys and bloodrage: copy them and their _glow.png to textures/entity/carcharodontosaurus/ first)
+PR_GEOM=geometry_carcharodontosaurus python build.py out_carcha
+python emit_java.py out_carcha/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/CarcharodontosaurusModel.java IndominusRexModel.java.tpl CarcharodontosaurusModel carcharodontosaurus
 # Spinosaurus (copy out_spino/<variant>.png and <variant>_glow.png to textures/entity/spinosaurus/ first)
 PR_GEOM=geometry_spinosaurus python build.py out_spino
 python emit_java.py out_spino/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/SpinosaurusModel.java IndominusRexModel.java.tpl SpinosaurusModel spinosaurus
@@ -3423,15 +5605,42 @@ PR_GEOM=geometry_carnotaurus PR_CAMO_BASE=out_carno/toro.png python camo.py out_
 # Allosaurus (writes fallen_kingdom, big_rock, morrison, fern)
 PR_GEOM=geometry_allosaurus python build.py out_allo
 python emit_java.py out_allo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/AllosaurusModel.java IndominusRexModel.java.tpl AllosaurusModel allosaurus
+# Metriacanthosaurus (writes woodland, vivid, coastal, taiga, each with _glow.png and the ridge's _flush.png)
+PR_GEOM=geometry_metriacanthosaurus python build.py out_metria
+python emit_java.py out_metria/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/MetriacanthosaurusModel.java IndominusRexModel.java.tpl MetriacanthosaurusModel metriacanthosaurus
 # Ceratosaurus (writes fallen_kingdom, camp_cretaceous, riverbank, lourinha: copy them and their _glow.png to textures/entity/ceratosaurus/ first)
 PR_GEOM=geometry_ceratosaurus python build.py out_cerato
 python emit_java.py out_cerato/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/CeratosaurusModel.java IndominusRexModel.java.tpl CeratosaurusModel ceratosaurus
 # Herrerasaurus (writes telltale, ischigualasto, woodland, nightstalker: copy them and their _glow.png to textures/entity/herrerasaurus/ first)
 PR_GEOM=geometry_herrerasaurus python build.py out_herrera
 python emit_java.py out_herrera/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/HerrerasaurusModel.java IndominusRexModel.java.tpl HerrerasaurusModel herrerasaurus
+# Proceratosaurus (writes cotswold, oolite, fernbrake, firecrest: copy them, their _glow.png and _flush.png to textures/entity/proceratosaurus/ first)
+PR_GEOM=geometry_proceratosaurus python build.py out_procera
+python emit_java.py out_procera/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/ProceratosaurusModel.java IndominusRexModel.java.tpl ProceratosaurusModel proceratosaurus
+# Guanlong (writes wucaiwan, shishugou, crowned_dragon, steppe + their _glow and _flush: copy them to textures/entity/guanlong/ first)
+PR_GEOM=geometry_guanlong python build.py out_guanlong
+python emit_java.py out_guanlong/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/GuanlongModel.java IndominusRexModel.java.tpl GuanlongModel guanlong
+# Majungasaurus (writes evolution, maevarano, tsingy, mahajanga: copy them and their _glow.png to textures/entity/majungasaurus/ first;
+# the horn display, the bite-and-hold worry and the waggling arms are posed by client/model/MajungasaurusPoser.java)
+PR_GEOM=geometry_majungasaurus python build.py out_majunga
+python emit_java.py out_majunga/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/MajungasaurusModel.java IndominusRexModel.java.tpl MajungasaurusModel majungasaurus
 # Smilodon (the quadruped rig; writes diego, la_brea, pampas, glacier: copy them and their _glow.png to textures/entity/smilodon/ first)
 PR_GEOM=geometry_smilodon python build.py out_smilo
 python emit_java.py out_smilo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/SmilodonModel.java QuadrupedModel.java.tpl SmilodonModel smilodon
+# Hyaenodon (the quadruped rig; writes land_of_giants, white_river, brindle, tundra: copy them and their _glow.png to textures/entity/hyaenodon/ first)
+PR_GEOM=geometry_hyaenodon python build.py out_hyaeno
+python emit_java.py out_hyaeno/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/HyaenodonModel.java QuadrupedModel.java.tpl HyaenodonModel hyaenodon
+# Titanis (the biped rig built as a bird; writes seriema, flecked, sabre_tooth, display: copy them and their _glow.png to textures/entity/titanis/ first;
+# the folded wings, the hatchet strike, the sprint, low in the grass and the display are posed by client/model/TitanisPoser.java)
+PR_GEOM=geometry_titanis python build.py out_titanis
+python emit_java.py out_titanis/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/TitanisModel.java IndominusRexModel.java.tpl TitanisModel titanis
+# Deinosuchus (the quadruped rig, a crocodile; writes olive, dark_swamp, muddy_brown, estuarine: copy them and their _glow.png to textures/entity/deinosuchus/ first)
+PR_GEOM=geometry_deinosuchus python build.py out_dsuch
+python emit_java.py out_dsuch/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/DeinosuchusModel.java QuadrupedModel.java.tpl DeinosuchusModel deinosuchus
+# Postosuchus (the quadruped rig, pillar-erect; writes new_blood, chinle, shadow, savage_strike: copy them and their _glow.png to textures/entity/postosuchus/ first;
+# rearing up, the grab and shake, scent marking... are posed by client/model/PostosuchusPoser.java)
+PR_GEOM=geometry_postosuchus python build.py out_posto
+python emit_java.py out_posto/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/PostosuchusModel.java QuadrupedModel.java.tpl PostosuchusModel postosuchus
 # Suchomimus (writes chaos_theory, tenere, delta, slate: copy them and their _glow.png to textures/entity/suchomimus/ first)
 PR_GEOM=geometry_suchomimus python build.py out_sucho
 python emit_java.py out_sucho/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/SuchomimusModel.java IndominusRexModel.java.tpl SuchomimusModel suchomimus
@@ -3445,6 +5654,18 @@ python emit_java.py out_quetz/parts.pkl ../../src/main/java/com/prehistoricrebor
 # textures/entity/dimorphodon/ first)
 PR_GEOM=geometry_dimorphodon python build.py out_dimorph
 python emit_java.py out_dimorph/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/DimorphodonModel.java IndominusRexModel.java.tpl DimorphodonModel dimorphodon
+# Tropeognathus - the Pteranodon's pterosaur rig (writes giant_of_the_skies, gannet, sooty, santana + their _glow.png and
+# _flush.png (the keels' breeding colour): copy them to textures/entity/tropeognathus/ first)
+PR_GEOM=geometry_tropeognathus python build.py out_tropeo
+python emit_java.py out_tropeo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/TropeognathusModel.java IndominusRexModel.java.tpl TropeognathusModel tropeognathus
+# Ludodactylus - the Pteranodon's pterosaur rig (writes crato, sibbick, toy, araripe: copy them and their _glow.png to
+# textures/entity/ludodactylus/ first; the crest display, the leaf cough and the snatch: client/model/LudodactylusPoser.java)
+PR_GEOM=geometry_ludodactylus python build.py out_ludo
+python emit_java.py out_ludo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/LudodactylusModel.java IndominusRexModel.java.tpl LudodactylusModel ludodactylus
+# Cearadactylus - the Pteranodon's pterosaur rig (PTERO) + ceara_skin: the jaws, the rosette, the fibre coat (writes aviary,
+# santana, heron, tropicbird: copy them and their _glow.png to textures/entity/cearadactylus/ first)
+PR_GEOM=geometry_cearadactylus python build.py out_ceara
+python emit_java.py out_ceara/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/CearadactylusModel.java IndominusRexModel.java.tpl CearadactylusModel cearadactylus
 # Triceratops - the quadruped template (writes nublar, hell_creek, prairie, slate: copy them and their _glow.png to
 # textures/entity/triceratops/ first; the rig's leg heights and cadence travel in parts.pkl)
 PR_GEOM=geometry_triceratops python build.py out_trike
@@ -3457,6 +5678,28 @@ python emit_java.py out_styraco/parts.pkl ../../src/main/java/com/prehistoricreb
 # textures/entity/sinoceratops/ first)
 PR_GEOM=geometry_sinoceratops python build.py out_sino
 python emit_java.py out_sino/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/SinoceratopsModel.java QuadrupedModel.java.tpl SinoceratopsModel sinoceratops
+# Chasmosaurus - same template (writes evolution, belli, russelli, red_deer with their _glow.png and _flush.png: copy them
+# to textures/entity/chasmosaurus/ first); the frill tilt and courting are laid on by ChasmosaurusPoser (ChasmosaurusRenderer.Posed)
+PR_GEOM=geometry_chasmosaurus python build.py out_chasmo
+python emit_java.py out_chasmo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/ChasmosaurusModel.java QuadrupedModel.java.tpl ChasmosaurusModel chasmosaurus
+# Deinotherium - same template (writes savanna, red_dust, mud_caked, pale with their _glow.png and _musth.png: copy them to
+# textures/entity/deinotherium/ first); its MOUTH is the tip of the trunk held out to feed (geometry TRUNK_REACH = DeinotheriumPoser.REACH)
+PR_GEOM=geometry_deinotherium python build.py out_deino
+python emit_java.py out_deino/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/DeinotheriumModel.java QuadrupedModel.java.tpl DeinotheriumModel deinotherium
+# Elasmotherium - same template (writes woolly, grey_steppe, ginger, frosted with their _glow.png: copy them to
+# textures/entity/elasmotherium/ first); the horn by sex, the gallop, the charge, snow sweeping and the horn duel are laid on
+# by ElasmotheriumPoser (ElasmotheriumRenderer.Posed)
+PR_GEOM=geometry_elasmotherium python build.py out_elasmo
+python emit_java.py out_elasmo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/ElasmotheriumModel.java QuadrupedModel.java.tpl ElasmotheriumModel elasmotherium
+# Arsinoitherium - same template, a mammal (writes fayum, mangrove, saddle, red_clay with their _glow.png and _wet.png: copy
+# them to textures/entity/arsinoitherium/ first); the horn display, the clash and the bellow are laid on by
+# ArsinoitheriumPoser (ArsinoitheriumRenderer.Posed)
+PR_GEOM=geometry_arsinoitherium python build.py out_arsino
+python emit_java.py out_arsino/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/ArsinoitheriumModel.java QuadrupedModel.java.tpl ArsinoitheriumModel arsinoitherium
+# Megatherium - same template (writes pampas, sid, bradypus, tawny with their _glow.png: copy them to
+# textures/entity/megatherium/ first); rearing up, the claws and the blows are laid on by MegatheriumPoser (MegatheriumRenderer.Posed)
+PR_GEOM=geometry_megatherium python build.py out_mega
+python emit_java.py out_mega/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/MegatheriumModel.java QuadrupedModel.java.tpl MegatheriumModel megatherium
 # Protoceratops - same template, small (writes flaming_cliffs, gobi, tugrik, saxaul: copy them and their _glow.png to
 # textures/entity/protoceratops/ first)
 PR_GEOM=geometry_protoceratops python build.py out_proto
@@ -3470,6 +5713,13 @@ python emit_java.py out_pachy/parts.pkl ../../src/main/java/com/prehistoricrebor
 # Therizinosaurus (writes dominion, nemegt, russet, pied: copy them and their _glow.png to textures/entity/therizinosaurus/ first)
 PR_GEOM=geometry_therizinosaurus python build.py out_theri
 python emit_java.py out_theri/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/TherizinosaurusModel.java IndominusRexModel.java.tpl TherizinosaurusModel therizinosaurus
+# Chilesaurus (writes toqui, aysen, ashfall, bluff: copy them and their _glow.png to textures/entity/chilesaurus/ first)
+PR_GEOM=geometry_chilesaurus python build.py out_chile
+python emit_java.py out_chile/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/ChilesaurusModel.java IndominusRexModel.java.tpl ChilesaurusModel chilesaurus
+# Mussaurus (writes laguna_colorada, striped, ashbed, steppe: copy them and their _glow.png to textures/entity/mussaurus/ first;
+# the hatchling's four-legged gait, rearing up and the rearing display are posed by client/model/MussaurusPoser.java on top)
+PR_GEOM=geometry_mussaurus python build.py out_muss
+python emit_java.py out_muss/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/MussaurusModel.java IndominusRexModel.java.tpl MussaurusModel mussaurus
 # Compsognathus (writes lost_world, solnhofen, canjuers, russet: copy them and their _glow.png to textures/entity/compsognathus/ first)
 PR_GEOM=geometry_compsognathus python build.py out_compy
 python emit_java.py out_compy/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/CompsognathusModel.java IndominusRexModel.java.tpl CompsognathusModel compsognathus
@@ -3477,9 +5727,35 @@ python emit_java.py out_compy/parts.pkl ../../src/main/java/com/prehistoricrebor
 # its flight feathers are posed by client/model/MicroraptorPoser.java on top of the generated model)
 PR_GEOM=geometry_microraptor python build.py out_micro
 python emit_java.py out_micro/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/MicroraptorModel.java IndominusRexModel.java.tpl MicroraptorModel microraptor
+# Troodon (writes evolution, dinosaur_park, prince_creek, dusk: copy them and their _glow.png - the eye-shine - to
+# textures/entity/troodon/ first; TroodonPoser poses it on top of the generated model)
+PR_GEOM=geometry_troodon python build.py out_troodon
+python emit_java.py out_troodon/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/TroodonModel.java IndominusRexModel.java.tpl TroodonModel troodon
 # Hypsilophodon (writes jurassic_world, wessex, dappled, slate: copy them and their _glow.png to textures/entity/hypsilophodon/ first)
 PR_GEOM=geometry_hypsilophodon python build.py out_hypsi
 python emit_java.py out_hypsi/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/HypsilophodonModel.java IndominusRexModel.java.tpl HypsilophodonModel hypsilophodon
+# Othnielia (writes time_of_the_titans, fern_savanna, gallery_forest, garden_park: copy them and their _glow.png to textures/entity/othnielia/ first;
+# its sentinel stance, the dash and the tail's balancing swing are posed by client/model/OthnieliaPoser.java on top of the generated model)
+PR_GEOM=geometry_othnielia python build.py out_othn
+python emit_java.py out_othn/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/OthnieliaModel.java IndominusRexModel.java.tpl OthnieliaModel othnielia
+# Leaellynasaura (writes ice_forest, dinosaur_cove, polar_night, hibernal: copy them and their _glow.png to textures/entity/leaellynasaura/ first)
+PR_GEOM=geometry_leaellynasaura python build.py out_leael
+python emit_java.py out_leael/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/LeaellynasauraModel.java IndominusRexModel.java.tpl LeaellynasauraModel leaellynasaura
+# Dodo (writes savery, mauritius, reunion, ice_age: copy them and their _glow.png to textures/entity/dodo/ first; the plumage,
+# face, beak and legs are painted by build.py dodo_skin; the waddle, the wing-flap display and the stumble are posed by
+# client/model/DodoPoser.java on top of the generated model)
+PR_GEOM=geometry_dodo python build.py out_dodo
+python emit_java.py out_dodo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/DodoModel.java IndominusRexModel.java.tpl DodoModel dodo
+# Leptictidium (writes new_dawn, messel, checkered, agouti: copy them and their _glow.png to textures/entity/leptictidium/ first;
+# the fur is painted by build.py lepti_skin; the hop, the walk on all fours, the alert posture, snuffling and the foot drum are
+# posed by client/model/LeptictidiumPoser.java on top of the generated model)
+PR_GEOM=geometry_leptictidium python build.py out_lepti
+python emit_java.py out_lepti/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/LeptictidiumModel.java IndominusRexModel.java.tpl LeptictidiumModel leptictidium
+# Kairuku (writes otago, sooty, fledgling, waewaeroa: copy them and their _glow.png to textures/entity/kairuku/ first; the
+# plumage is painted by build.py kairuku_skin; the waddle, flying under water, the leap, the slide, the bray, preening, the
+# huddle and brooding are posed by client/model/KairukuPoser.java on top of the generated model)
+PR_GEOM=geometry_kairuku python build.py out_kairuku
+python emit_java.py out_kairuku/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/KairukuModel.java IndominusRexModel.java.tpl KairukuModel kairuku
 # Microceratus (writes jurassic_world, gobi, fern, ember: copy them and their _glow.png to textures/entity/microceratus/ first)
 PR_GEOM=geometry_microceratus python build.py out_microcera
 python emit_java.py out_microcera/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/MicroceratusModel.java IndominusRexModel.java.tpl MicroceratusModel microceratus
@@ -3511,6 +5787,10 @@ python emit_java.py out_edmonto/parts.pkl ../../src/main/java/com/prehistoricreb
 # textures/entity/lambeosaurus/ first)
 PR_GEOM=geometry_lambeosaurus python build.py out_lambeo
 python emit_java.py out_lambeo/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/LambeosaurusModel.java HadrosaurModel.java.tpl LambeosaurusModel lambeosaurus
+# Maiasaura - the same rig (writes evolution, egg_mountain, two_medicine, teton with their _glow.png: copy them to
+# textures/entity/maiasaura/ first); feeding the young is laid on by MaiasauraPoser (MaiasauraRenderer.Posed)
+PR_GEOM=geometry_maiasaura python build.py out_maia
+python emit_java.py out_maia/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/MaiasauraModel.java HadrosaurModel.java.tpl MaiasauraModel maiasaura
 # Brachiosaurus - the quadruped template; the sauropod layer is client/model/SauropodAnimator (writes nublar,
 # morrison, tendaguru, highland: copy them and their _glow.png to textures/entity/brachiosaurus/ first)
 PR_GEOM=geometry_brachiosaurus python build.py out_brachio
@@ -3544,12 +5824,20 @@ python emit_java.py out_niger/parts.pkl ../../src/main/java/com/prehistoricrebor
 # _glow.png to textures/entity/dreadnoughtus/ first); its throat-sac display is laid on in DreadnoughtusRenderer.Posed
 PR_GEOM=geometry_dreadnoughtus python build.py out_dread
 python emit_java.py out_dread/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/DreadnoughtusModel.java QuadrupedModel.java.tpl DreadnoughtusModel dreadnoughtus
+# Patagotitan - same template + the sauropod layer (writes maximo, barcino, araucaria, flecha: copy them and their
+# _glow.png to textures/entity/patagotitan/ first); its infrasound rumble is laid on by PatagotitanPoser (PatagotitanRenderer.Posed)
+PR_GEOM=geometry_patagotitan python build.py out_patago
+python emit_java.py out_patago/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/PatagotitanModel.java QuadrupedModel.java.tpl PatagotitanModel patagotitan
 # Mosasaurus - the SWIMMER rig: its own template (copy out_mosa/<variant>.png and <variant>_glow.png to textures/entity/mosasaurus/ first)
 PR_GEOM=geometry_mosasaurus python build.py out_mosa
 python emit_java.py out_mosa/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/MosasaurusModel.java MarineModel.java.tpl MosasaurusModel mosasaurus
 # Dunkleosteus - the same swimmer template (copy out_dunk/<variant>.png and <variant>_glow.png to textures/entity/dunkleosteus/ first)
 PR_GEOM=geometry_dunkleosteus python build.py out_dunk
 python emit_java.py out_dunk/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/DunkleosteusModel.java MarineModel.java.tpl DunkleosteusModel dunkleosteus
+# Livyatan - the same swimmer template (copy out_livy/<variant>.png and <variant>_glow.png to textures/entity/livyatan/ first);
+# its whale stroke (up and down, horizontal flukes) is laid on by LivyatanPoser (LivyatanRenderer.Posed)
+PR_GEOM=geometry_livyatan python build.py out_livy
+python emit_java.py out_livy/parts.pkl ../../src/main/java/com/prehistoricreborn/client/model/LivyatanModel.java MarineModel.java.tpl LivyatanModel livyatan
 ```
 An animation change in a template must be emitted again for every model made from it (the table above says which). Animals with a poser (`SmilodonPoser`, `MicroraptorPoser`, ...) or a `Renderer.Posed` layer get those extra poses on top of the generated model.
 Changing the geometry changes the UV layout, so always regenerate the textures and the Java file together.

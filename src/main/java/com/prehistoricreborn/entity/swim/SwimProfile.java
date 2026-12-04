@@ -75,6 +75,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     public static final SwimProfile CORYTHOSAURUS = PARASAUROLOPHUS.withWaterline(54.0F);
     public static final SwimProfile EDMONTOSAURUS = PARASAUROLOPHUS.withWaterline(51.0F);
     public static final SwimProfile LAMBEOSAURUS = PARASAUROLOPHUS.withWaterline(54.0F);
+    public static final SwimProfile MAIASAURA = PARASAUROLOPHUS.withWaterline(52.0F);
     // the sauropods: buoyant (air-filled bones), floating; fore-limb "punting" swim tracks.
     // (they float high: the back well out of the water)
     public static final SwimProfile BRACHIOSAURUS = new SwimProfile(SwimStyle.SAUROPOD, 0.5F, 0.55F, 51.0F, Dive.NONE, 2.0F, 80, Group.SAUROPODS);
@@ -86,10 +87,35 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     public static final SwimProfile CAMARASAURUS = BRACHIOSAURUS.withWaterline(44.0F);
     public static final SwimProfile NIGERSAURUS = BRACHIOSAURUS.withWaterline(31.0F);
     public static final SwimProfile DREADNOUGHTUS = BRACHIOSAURUS.withWaterline(48.0F);
+    // (the biggest of them, its back ~8 blocks up: it wades deep before it has to swim)
+    public static final SwimProfile PATAGOTITAN = BRACHIOSAURUS.withWaterline(52.0F);
     // Dimetrodon: a sprawling synapsid of the swamps and deltas that ate fish and amphibians: swims like a crocodile.
     public static final SwimProfile DIMETRODON = new SwimProfile(SwimStyle.CROCODILIAN, 0.75F, 0.6F, 15.0F, Dive.NONE, 1.0F, 120, Group.OTHERS);
+    // the Beelzebufo: a frog - faster in the water than on land (ARK's), the frog kick (BeelzebufoPoser), floating with
+    // only its eyes and nostrils out; it dives freely and likes to stay in a pond
+    public static final SwimProfile BEELZEBUFO = new SwimProfile(SwimStyle.CROCODILIAN, 1.3F, 0.8F, 13.0F, Dive.FREE, 0.0F, 400, Group.OTHERS);
     // big cats swim well (tigers, jaguars): a strong dog-paddle.
     public static final SwimProfile SMILODON = new SwimProfile(SwimStyle.CAT, 0.55F, 0.5F, 42.0F, Dive.NONE, 4.0F, 40, Group.OTHERS);
+    // the Hyaenodon: a dog-paddle too (most big land mammals swim; a scavenger follows a carcass into the shallows)
+    public static final SwimProfile HYAENODON = new SwimProfile(SwimStyle.CAT, 0.5F, 0.5F, 37.0F, Dive.NONE, 4.0F, 40, Group.OTHERS);
+    // the Postosuchus: a croc-line archosaur of the Triassic river plains (it drinks and wades at the rivers in Walking with
+    // Dinosaurs): it swims like its crocodile cousins, the tail sweeping, the back and the head out of the water.
+    public static final SwimProfile POSTOSUCHUS = new SwimProfile(SwimStyle.CROCODILIAN, 0.6F, 0.6F, 30.0F, Dive.NONE, 3.0F, 60, Group.OTHERS);
+    // elephants are strong swimmers (they cross rivers and swim out to islands, the trunk held up as a snorkel): the
+    // woolly mammoth paddles with its body awash, the back and the head above the water.
+    public static final SwimProfile MAMMOTH = new SwimProfile(SwimStyle.QUADRUPED, 0.55F, 0.6F, 36.0F, Dive.NONE, 1.0F, 60, Group.OTHERS);
+    // Arsinoitherium: a heavy browser of the Eocene mangroves and swamps (semi-aquatic habits suggested from its fore
+    // limbs; the BBC's "spent most of its time in the water"): a strong paddler like a hippo or a tapir - no detour round
+    // a river, it lingers in the water - the back awash, the head and the horns out.
+    public static final SwimProfile ARSINOITHERIUM = new SwimProfile(SwimStyle.QUADRUPED, 0.8F, 0.8F, 46.0F, Dive.NONE, 0.0F, 400, Group.OTHERS);
+    // Deinosuchus: a giant alligatoroid of the coasts and estuaries - much faster in the water than on land (The Isle:
+    // "the slowest on land, one of the fastest submerged"), legs folded back and the deep tail sweeping; it floats with
+    // the back awash and only the eyes and nostrils out, cruises under the water now and then, and stays in for long.
+    public static final SwimProfile DEINOSUCHUS = new SwimProfile(SwimStyle.CROCODILIAN, 1.8F, 0.9F, 17.5F, Dive.FREE, 0.0F, 1600, Group.OTHERS);
+
+    // Zhenyuanopterus: a boreopterid that fished while it swam (Lü 2010; the river-dolphin comparison) - it sits on the
+    // water like a duck, paddling with its little feet, the belly awash, and fishes from there.
+    public static final SwimProfile ZHENYUANOPTERUS = new SwimProfile(SwimStyle.FLIER, 0.8F, 0.8F, 46.0F, Dive.NONE, 0.0F, 1200, Group.FISH_EATERS);
 
     /** The same swimmer floating at another waterline (a species of the same body plan, built differently). */
     public SwimProfile withWaterline(float px) {
@@ -100,6 +126,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     @Nullable
     public static SwimProfile of(IndominusRex rex) {
         if (rex instanceof Spinosaurus) return SPINOSAURUS;
+        if (rex instanceof com.prehistoricreborn.entity.Zhenyuanopterus) return ZHENYUANOPTERUS;
         if (rex instanceof Baryonyx) return BARYONYX;
         if (rex instanceof Spinoraptor) return SPINORAPTOR;
         if (rex instanceof Suchomimus) return SUCHOMIMUS;
@@ -110,6 +137,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
         if (rex instanceof Corythosaurus) return CORYTHOSAURUS;
         if (rex instanceof Edmontosaurus) return EDMONTOSAURUS;
         if (rex instanceof Lambeosaurus) return LAMBEOSAURUS;
+        if (rex instanceof com.prehistoricreborn.entity.Maiasaura) return MAIASAURA;
         if (rex instanceof Brachiosaurus) return BRACHIOSAURUS;
         if (rex instanceof Diplodocus) return DIPLODOCUS;
         if (rex instanceof Ankylodocus) return ANKYLODOCUS;
@@ -118,8 +146,16 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
         if (rex instanceof Camarasaurus) return CAMARASAURUS;
         if (rex instanceof Nigersaurus) return NIGERSAURUS;
         if (rex instanceof Dreadnoughtus) return DREADNOUGHTUS;
+        if (rex instanceof com.prehistoricreborn.entity.Patagotitan) return PATAGOTITAN;
         if (rex instanceof Dimetrodon) return DIMETRODON;
+        if (rex instanceof com.prehistoricreborn.entity.Beelzebufo) return BEELZEBUFO;
         if (rex instanceof Smilodon) return SMILODON;
+        if (rex instanceof com.prehistoricreborn.entity.Hyaenodon) return HYAENODON;
+        if (rex instanceof com.prehistoricreborn.entity.Postosuchus) return POSTOSUCHUS;
+        if (rex instanceof com.prehistoricreborn.entity.Mammoth) return MAMMOTH;
+        if (rex instanceof com.prehistoricreborn.entity.Arsinoitherium) return ARSINOITHERIUM;
+        if (rex instanceof com.prehistoricreborn.entity.Deinosuchus) return DEINOSUCHUS;
+        if (rex instanceof com.prehistoricreborn.entity.Kairuku) return com.prehistoricreborn.entity.Kairuku.SWIM;   // the giant penguin: flies under water
         return null;
     }
 
@@ -130,6 +166,10 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
         if (rex instanceof Pteranodon || rex instanceof Quetzalcoatlus || rex instanceof Dimorphodon || rex instanceof Mutadon) {
             return SwimStyle.FLIER;
         }
+        if (rex instanceof com.prehistoricreborn.entity.Moganopterus) return SwimStyle.FLIER;   // floats like the other pterosaurs
+        if (rex instanceof com.prehistoricreborn.entity.Tropeognathus) return SwimStyle.FLIER;   // (it floats high on the sea, wings folded)
+        if (rex instanceof com.prehistoricreborn.entity.Ludodactylus) return SwimStyle.FLIER;
+        if (rex instanceof com.prehistoricreborn.entity.Cearadactylus) return SwimStyle.FLIER;
         if (rex instanceof HadrosaurDinosaur) return SwimStyle.HADROSAUR;
         if (rex instanceof SauropodDinosaur) return SwimStyle.SAUROPOD;
         if (rex instanceof HerbivoreDinosaur || rex instanceof SmallPetDinosaur) return SwimStyle.QUADRUPED;   // (a biped's model maps it back)

@@ -81,7 +81,6 @@ public class IndominusHuntGoal extends Goal {
     private int repath;
     private int unseenTicks;
     private int stuckTicks;
-    private int totalTicks;
     private boolean pathOk;
     private boolean unreachable;
     /** Ticks it has had the quarry in sight and close, but no attack could land (holed up behind a door / wall). */
@@ -171,7 +170,6 @@ public class IndominusHuntGoal extends Goal {
         LivingEntity t = this.rex.getTarget();
         this.quarry = t;
         this.phaseTicks = 0;
-        this.totalTicks = 0;
         this.repath = 0;
         this.unseenTicks = 0;
         this.stuckTicks = 0;
@@ -320,7 +318,6 @@ public class IndominusHuntGoal extends Goal {
         LivingEntity target = this.rex.getTarget();
         if (target == null) return;
         this.phaseTicks++;
-        this.totalTicks++;
         if (this.attackCooldown > 0) this.attackCooldown--;
         if (this.chargeCooldown > 0) this.chargeCooldown--;
         if (this.roarCooldown > 0) this.roarCooldown--;

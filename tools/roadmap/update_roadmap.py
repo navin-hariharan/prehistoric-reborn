@@ -68,6 +68,7 @@ HIGHLIGHTS = {
     'indoraptor': 'Opens doors · pretends not to look at you · plays dead · answers the laser',
     'mutadon': 'Flies · perches up high · dives claws-first · hunts in packs',
     'spinoraptor': 'Spinosaurus x Velociraptor · pack pounce and pin · sail display · swims and fishes · glows (Lux)',
+    'achillobator': 'The giant raptor · heavy pounce knocks prey down · talon kick · leads the Velociraptors · dominance fights',
     'ankylodocus': 'Tail club on a whip tail · breaks bones · chainmail armour · spiked',
     'dilophosaurus': 'Spits blinding venom · fans its frill · calls the pack to hunt',
     'velociraptor': 'Pack hunter · flanks and pounces · opens doors · imprints · the Raptor Clicker',
@@ -79,6 +80,7 @@ HIGHLIGHTS = {
     'allosaurus': 'Hatchet bite · bleeds its prey · loose hunting groups · drawn to campfires',
     'ceratosaurus': 'Horned river hunter · water ambush · blade teeth · rival of the Allosaurus',
     'herrerasaurus': 'Early dinosaur · ambush from cover · pounce · jaw grip · night hunter',
+    'guanlong': 'Crested early tyrannosaur · crest display duels and courtship · fragile crest · family hunts · leaps',
     'compsognathus': 'Pet · packs that swarm the weak · scavenger · fetches items · warns of mobs',
     'microraptor': 'Pet · four wings · climbs and glides · rides your shoulder · slow falling',
     'gallimimus': 'Fastest runner · flock that turns as one · stampedes · races your horse',
@@ -112,7 +114,48 @@ HIGHLIGHTS = {
     'dimetrodon': 'Sail-backed synapsid · basks to warm up · slow when cold · bank ambush',
     'smilodon': 'Sabre-toothed cat · pounce, pin and stab · prides · born from a lab pod',
     'raphus_rex': 'Dodo beak that crushes shields · hooks and flings · feather display · lured by fruit',
+    'metriacanthosaurus': 'Back ridge raised in display · territorial, alone or in pairs · head-shoving contests · leaps from forest cover',
+    'rugops': 'Scavenger that smells blood · steals kills · flushing face crest · picks on the wounded',
 }
+HIGHLIGHTS['proceratosaurus'] = 'Early tyrannosaur · scissor bite · leaps · small hunting groups · crest display · wary of big predators'
+HIGHLIGHTS['carcharodontosaurus'] = 'Shark-toothed bite that bleeds · Bloodrage and killing frenzy · war cry · follows the blood trail'
+
+HIGHLIGHTS['othnielia'] = 'Pet · lives in the sauropods\' shadow · dodges their feet · sentinel alarm warns the giants · wakes you at night'
+
+HIGHLIGHTS['coelurus'] = 'Long-legged sprinter · zig-zag escape · running snatch · waits at the big hunters\' kills'
+HIGHLIGHTS['majungasaurus'] = 'Cannibal · bites and holds on · ambush from cover · horn display · hunts young sauropods'
+HIGHLIGHTS['segisaurus'] = 'Pet · Dune Scout: excavates suspicious sand, digs up finds, hears unseen mobs · shelters from the midday heat · sand baths'
+HIGHLIGHTS['chilesaurus'] = 'The "platypus dinosaur": a plant-eater on a hunter\'s frame · bluffs small hunters (rears up, arms spread) · big herds · blunt-claw swipe when cornered'
+HIGHLIGHTS['mussaurus'] = 'The "mouse lizard": hatchlings walk on all fours, rise onto two legs as they grow · herds by age (creche, juvenile cohort, solitary adults) · communal nesting grounds · rears up to browse · thumb-claw and tail swipes'
+HIGHLIGHTS['maiasaura'] = 'Good mother · nesting colonies · feeds its nestlings · mobs egg thieves · huge migrating herds'
+HIGHLIGHTS['mammoth'] = 'The woolly mammoth · a MOUNT with two seats: the charge throws small mobs aside, trumpet and stomp · bond a calf with apples · spiralling tusks: tusk swing, stomp, sweeps snow to graze · the trunk trumpets, fetches items, sprays out fires · never freezes · matriarchal herds, calf ring, mourns its dead · 4 coats'
+HIGHLIGHTS['deinotherium'] = 'The hoe-tusker (a mammal) · tusks on the lower jaw, curving down: hooks, rakes and shoves · feeds with its trunk, strips bark, pulls down branches · ear-spread warning and a devastating charge · musth bulls · mud baths · 4 hides'
+HIGHLIGHTS['elasmotherium'] = 'The "Siberian unicorn": a giant woolly rhino (a mammal, born from a lab pod) · the horn CHARGE: paws, snorts, then a long straight gallop - the faster, the harder the gore · bulls\' horn duels · mothers charge without warning · sweeps snow aside to graze · tameable by its imprinted friend · 4 woolly coats'
+HIGHLIGHTS['chasmosaurus'] = 'The long-frilled ceratopsian · the frill flushes with colour and is tilted and waved in its display · bluffs first: the mock charge that pulls up short · frill contests between rivals · courting display · a sharp beak · rings its calves · 4 colour schemes'
+HIGHLIGHTS['arsinoitherium'] = 'Two-horned giant mammal of the Eocene mangroves · the horn butt that shoves you back · horn contests and clashes · the territorial bellow · foot-drum alarm · wades, wallows and swims · 4 colourings'
+HIGHLIGHTS['megatherium'] = 'The giant ground sloth (a mammal) · walks on its knuckles · rears up on a tripod of hind legs and tail to browse the tree tops and to threaten · huge claws: bleeding swipes, the two-handed stab · stands its ground against any hunter · steals kills · hates insects · 4 coats'
+HIGHLIGHTS['troodon'] = 'Nocturnal pack hunter · glowing eyes · paralysing venom, bite and back off · brooding male · pet: night watcher'
+HIGHLIGHTS['ornithomimus'] = 'Feathered bird mimic · wing display · swerving escape · cornered kick · pecks up chickens, eggs and berries'
+
+HIGHLIGHTS['ludodactylus'] = 'Toothed "toy" pterosaur · fishing dives · the quad launch · cliff colonies · clockwork crest display · coughs up leaves'
+HIGHLIGHTS['vectipelta'] = 'Small spiky ankylosaur · blade spikes cut attackers · sacral shield · belly-down crouch · spiked tail and flank swing, no club'
+HIGHLIGHTS['alvarezsaurus'] = 'One-claw insect digger · claws silverfish out of infested stone · night forager with owl-like ears · flock alarm'
+HIGHLIGHTS['leptictidium'] = 'Pet (a mammal) · hops on its long hind legs · freezes, rears up, then bolts with an alarm squeak and a foot drum · always snuffling for grubs · pet: the Snuffler sniffs out infested stone, tripwires, TNT, sculk and spawners'
+HIGHLIGHTS['dodo'] = 'Pet (a bird) · fearless of people · waddles and trips over its own feet · mad about melons, the flock squabbles · wing-flap display · pet: the gardener - plants your seeds and saplings, they sprout at once · hens lay eggs'
+HIGHLIGHTS['kairuku'] = 'Giant penguin (a bird) · flies under water after fish and squid · porpoises away from sea predators · toboggans on its belly over snow and ice · braying ecstatic display · mutual preening · the egg on its feet · huddles keep you warm'
+HIGHLIGHTS['leaellynasaura'] = 'Pet · polar: never freezes, grazes under snow · night eyes · tail-wrap huddle · clan with a matriarch · keeps you warm'
+HIGHLIGHTS['zhenyuanopterus'] = 'Lake fisher · needle-tooth fish trap · sideways sweep of the jaws · floats on the water · quad launch from water · perches'
+HIGHLIGHTS['moganopterus'] = 'The needle head: a comb of fish-trap teeth · wades and strikes like a heron · skim-fishing · thermals · colonies · defends its nest'
+HIGHLIGHTS['tropeognathus'] = 'Ocean soarer · skim-fishes with its keel jaws · long voyages · crest-slapping duels at the lek · keels flush red'
+HIGHLIGHTS['patagotitan'] = 'Biggest of all · infrasound call heard far away · herds trek side by side · titanic stomp · guards its calves · calves hide in the forest'
+HIGHLIGHTS['livyatan'] = 'Raptorial sperm whale · the biggest teeth of any animal, in both jaws · surfaces to blow · echolocates you through murky water · stunning click · rams boats with its forehead · grip and tear, drags you under · pods · fights the Mosasaurus'
+HIGHLIGHTS['paraceratherium'] = 'Largest land mammal ever · treetop browser with a prehensile lip · calf shelters under its mother, who guards it fiercely · necking duels · rearing stomp and hind kick · dust baths, drought-hardy · tamed by hand-feeding: the biggest mount · 4 coats'
+HIGHLIGHTS['cearadactylus'] = 'Toothed fish-grabber · skims the water, jaws open · rosette of interlocking fangs · quad launch · colony dives on nest intruders'
+HIGHLIGHTS['beelzebufo'] = 'The devil frog (an amphibian) · buries itself in the mud and lures with its toes · swallows small animals whole · sticky tongue: insects give cementing paste · leaps · armoured head · puffs up and screams · night chorus · spawn, tadpoles, froglets'
+HIGHLIGHTS['hyaenodon'] = 'Giant hyaenodont (a mammal) · pack hunter that flanks and whoops · bone-crushing bite through armour, cracks shields · mobs other hunters off their kills · pecking order at the carcass'
+HIGHLIGHTS['titanis'] = 'Terror bird · hatchet strikes with a hooked beak · grabs and slams small prey · one of the fastest runners · pairs hunt: one flushes, one ambushes · crest-and-wing display · steals kills'
+HIGHLIGHTS['deinosuchus'] = 'The terror crocodile (a giant alligatoroid) · lies in wait with only its eyes out · lunge from the water · seize, drag under, DEATH ROLL · shell-crushing bite · basks agape · bellows, the water dancing · guards its nest mound · 4 hides'
+HIGHLIGHTS['postosuchus'] = 'Triassic croc-line apex predator · ambush from cover · bite, grab and shake · rears up on its hind legs to threaten and fight · scent-marks its territory, dominance fights · scatters small hunter packs · dies of thirst in a drought'
 
 # ------------------------------------------------------------------ helpers
 
@@ -296,6 +339,56 @@ Animations, skins and close-ups for each animal are in [`images/`](images/).
 
 # left-to-right order of the lineup banner (smallest first): the same list as `order` in tools/docs_images/render.py
 SCALE_ORDER = {sp: i for i, sp in enumerate(['microraptor', 'microceratus', 'dimorphodon', 'compsognathus', 'oviraptor', 'protoceratops', 'hypsilophodon', 'smilodon', 'dimetrodon', 'velociraptor', 'pteranodon', 'dilophosaurus', 'mutadon', 'spinoraptor', 'indoraptor', 'scorpios_rex', 'herrerasaurus', 'pachycephalosaurus', 'gallimimus', 'styracosaurus', 'sinoceratops', 'carnotaurus', 'baryonyx', 'suchomimus', 'ceratosaurus', 'allosaurus', 'ankylosaurus', 'triceratops', 'stegosaurus', 'nigersaurus', 'corythosaurus', 'parasaurolophus', 'edmontosaurus', 'lambeosaurus', 'therizinosaurus', 'quetzalcoatlus', 'indominus_rex', 'tyrannosaurus_rex', 'raphus_rex', 'spinosaurus', 'vastatosaurus_rex', 'distortus_rex', 'giganotosaurus', 'mosasaurus', 'dunkleosteus', 'camarasaurus', 'diplodocus', 'ankylodocus', 'apatosaurus', 'mamenchisaurus', 'brachiosaurus', 'dreadnoughtus'])}
+_so = sorted(SCALE_ORDER, key=SCALE_ORDER.get); _so.insert(_so.index('herrerasaurus') + 1, 'rugops')
+SCALE_ORDER = {sp: i for i, sp in enumerate(_so)}
+
+SCALE_ORDER = {sp: i for i, sp in enumerate(sorted(SCALE_ORDER, key=SCALE_ORDER.get)[:SCALE_ORDER['allosaurus']] + ['metriacanthosaurus']
+                                             + sorted(SCALE_ORDER, key=SCALE_ORDER.get)[SCALE_ORDER['allosaurus']:])}
+
+SCALE_ORDER = {sp: i for i, sp in enumerate(sorted(SCALE_ORDER, key=SCALE_ORDER.get)[:SCALE_ORDER['smilodon']] + ['proceratosaurus']
+                                             + sorted(SCALE_ORDER, key=SCALE_ORDER.get)[SCALE_ORDER['smilodon']:])}
+SCALE_ORDER['carcharodontosaurus'] = SCALE_ORDER['giganotosaurus'] - 0.5     # just smaller than its cousin
+_o = list(SCALE_ORDER); _o.insert(_o.index('mutadon'), 'achillobator')   # the Achillobator: between the Dilophosaurus and the Mutadon
+SCALE_ORDER = {sp: i for i, sp in enumerate(_o)}
+
+SCALE_ORDER['coelurus'] = SCALE_ORDER['hypsilophodon'] + 0.5
+SCALE_ORDER = {sp: i for i, sp in enumerate(sorted(SCALE_ORDER, key=SCALE_ORDER.get)[:SCALE_ORDER['hypsilophodon'] + 1] + ['guanlong']
+                                               + sorted(SCALE_ORDER, key=SCALE_ORDER.get)[SCALE_ORDER['hypsilophodon'] + 1:])}
+
+SCALE_ORDER['majungasaurus'] = SCALE_ORDER['carnotaurus'] - 0.5      # (just before the Carnotaurus, as in render.py's order)
+SCALE_ORDER['segisaurus'] = SCALE_ORDER['compsognathus'] + 0.5   # a little bigger than the compy
+SCALE_ORDER['chilesaurus'] = SCALE_ORDER['herrerasaurus'] - 0.5      # ~3.2 m, hips 0.9 m: just smaller than the Herrerasaurus
+SCALE_ORDER['mussaurus'] = SCALE_ORDER['ankylosaurus'] - 0.5      # ~6 m, hips 1.6 m: just before the Ankylosaurus (as in render.py's order)
+SCALE_ORDER['maiasaura'] = SCALE_ORDER['corythosaurus'] - 0.5     # a little smaller than the Corythosaurus
+SCALE_ORDER['mammoth'] = SCALE_ORDER['stegosaurus'] + 0.5   # a bull ~3.3 m at the hump, ~6 t: just bigger than the Stegosaurus
+SCALE_ORDER['chasmosaurus'] = SCALE_ORDER['styracosaurus'] - 0.5   # 4.5-5 m: a little smaller than the Styracosaurus
+SCALE_ORDER['deinotherium'] = SCALE_ORDER['quetzalcoatlus'] - 0.5   # ~4 m at the shoulder, 10-12 t: just before the Quetzalcoatlus (as in render.py's lineup)
+SCALE_ORDER['elasmotherium'] = SCALE_ORDER['styracosaurus'] + 0.5   # 4.5 m, 2 m+ at the shoulder, ~3.5 t: just past the Styracosaurus
+SCALE_ORDER['arsinoitherium'] = SCALE_ORDER['pachycephalosaurus'] + 0.5   # 3 m long but 1.75 m at the shoulder, 1-2 t: a heavy rhino
+SCALE_ORDER['megatherium'] = SCALE_ORDER['ankylosaurus'] - 0.25   # ~6 m, 4 t, the rump ~2.6 m up: after the Mussaurus, before the Ankylosaurus
+SCALE_ORDER['troodon'] = SCALE_ORDER['coelurus'] + 0.25
+SCALE_ORDER['othnielia'] = SCALE_ORDER['hypsilophodon'] - 0.5
+SCALE_ORDER['ornithomimus'] = SCALE_ORDER['gallimimus'] - 0.5
+SCALE_ORDER['ludodactylus'] = SCALE_ORDER['pteranodon'] - 0.5
+SCALE_ORDER['alvarezsaurus'] = SCALE_ORDER['compsognathus'] + 0.5
+SCALE_ORDER['leaellynasaura'] = SCALE_ORDER['hypsilophodon'] - 0.5
+SCALE_ORDER['zhenyuanopterus'] = SCALE_ORDER['pteranodon'] - 0.5     # ~4 blocks of wing (the Pteranodon has ~6.5)
+SCALE_ORDER['moganopterus'] = SCALE_ORDER['pteranodon'] + 0.5
+SCALE_ORDER['tropeognathus'] = SCALE_ORDER['quetzalcoatlus'] - 0.5   # (8.3 blocks of wing: between the Pteranodon and the Quetzalcoatlus; stands ~2.3 blocks)
+SCALE_ORDER['patagotitan'] = SCALE_ORDER['dreadnoughtus'] + 0.5     # the biggest animal in the mod: last in the lineup
+SCALE_ORDER['cearadactylus'] = SCALE_ORDER['pteranodon'] - 0.5     # ~4.5 m of wing, 15 kg: smaller than the Pteranodon
+SCALE_ORDER['vectipelta'] = SCALE_ORDER['pachycephalosaurus'] - 0.5
+SCALE_ORDER['hyaenodon'] = SCALE_ORDER['smilodon'] + 0.5     # ~1.05 m at the shoulder, longer and lower than the Smilodon
+SCALE_ORDER['titanis'] = SCALE_ORDER['velociraptor'] + 0.5     # ~2 m tall, ~2 blocks long: a bird a head taller than a Velociraptor
+SCALE_ORDER['deinosuchus'] = SCALE_ORDER['suchomimus'] - 0.5   # ~12.5 blocks long but low: between the Baryonyx and the Suchomimus (as in render.py's lineup)
+SCALE_ORDER['postosuchus'] = SCALE_ORDER['herrerasaurus'] + 0.5   # ~4.6 m, hips ~1.15 m up (as in render.py's order)
+SCALE_ORDER['livyatan'] = SCALE_ORDER['dunkleosteus'] + 0.5      # ~16 blocks, a 3.2-block-deep trunk: after the swimmers' fish, before the sauropods
+SCALE_ORDER['paraceratherium'] = SCALE_ORDER['therizinosaurus'] + 0.5   # ~4.8 m at the withers, the head 7 m up: past the duck-bills, before the giant theropods
+SCALE_ORDER['kairuku'] = SCALE_ORDER['smilodon'] - 0.25   # ~1.3 blocks tall, narrow (as in render.py's order)
+SCALE_ORDER['leptictidium'] = SCALE_ORDER['microceratus'] - 0.5   # ~0.8 m, most of it tail, hips at ~14 cm (as in render.py's order)
+SCALE_ORDER['dodo'] = SCALE_ORDER['oviraptor'] - 0.5   # ~0.7 m tall, ~0.7 blocks from beak to tail tuft (as in render.py's order)
+
+SCALE_ORDER['beelzebufo'] = SCALE_ORDER['compsognathus'] - 0.5   # ~1.1 blocks long, ~0.5 tall: just before the Compsognathus (as in render.py's lineup)
 
 if __name__ == '__main__':
     main()

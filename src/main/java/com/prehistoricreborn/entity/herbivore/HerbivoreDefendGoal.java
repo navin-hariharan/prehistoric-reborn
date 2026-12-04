@@ -22,7 +22,6 @@ public class HerbivoreDefendGoal extends Goal {
     private int unseen;
     private int attackCooldown;
     private int repath;
-    private int ticks;
 
     public HerbivoreDefendGoal(HerbivoreDinosaur rex) {
         this.rex = rex;
@@ -45,7 +44,6 @@ public class HerbivoreDefendGoal extends Goal {
     public void start() {
         this.home = this.rex.position();
         this.unseen = 0;
-        this.ticks = 0;
         this.repath = 0;
         IndominusState s = this.rex.getBehaviourState();
         if (s != IndominusState.IDLE) this.rex.setBehaviourState(IndominusState.IDLE);
@@ -65,7 +63,6 @@ public class HerbivoreDefendGoal extends Goal {
     public void tick() {
         LivingEntity t = this.rex.getTarget();
         if (t == null) return;
-        this.ticks++;
         if (this.attackCooldown > 0) this.attackCooldown--;
         boolean sees = this.rex.hasLineOfSight(t);
         this.unseen = sees ? 0 : this.unseen + 1;

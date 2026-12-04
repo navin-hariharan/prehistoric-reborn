@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
  *       {@code shouldRiderSit} false while carrying (it hangs, it doesn't sit); {@code canRiderInteract} true while
  *       carrying (so a player in its grip can hit it).</li>
  *   <li>{@code hurt}: {@link FlightSnatch#onHurt}; {@code die}: {@link FlightSnatch#onDeath}; client {@code tick}:
- *       {@link FlightSnatch#clientTick}; its steering: slow down and climb less by {@link #getFlightLoad()}.</li>
+ *       {@link FlightSnatch#clientTick}; its steering: slow down and climb less by its load ({@link #setFlightLoad}).</li>
  *   <li>The model: the species' Poser runs {@code SnatchAnimator} with {@link FlightSnatch#pose()}.</li>
  * </ol>
  * Players who are dropped (or break free, or are let go when it is killed) never die of the fall: {@link SnatchEvents}.
@@ -70,8 +70,6 @@ public interface SnatchingFlier {
     float getFlightStamina();
 
     /** How heavy its load is now, 0..1 (its steering flies slower and climbs less, and it flaps harder). */
-    float getFlightLoad();
-
     void setFlightLoad(float load);
 
     // ---- what it holds, and the synced phase

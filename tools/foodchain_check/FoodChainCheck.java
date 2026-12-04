@@ -60,6 +60,33 @@ public final class FoodChainCheck {
         d("suchomimus", 1.9F, 3.5F); d("spinosaurus", 2.4F, 4.6F); d("tyrannosaurus_rex", 2.6F, 4.5F);
         d("giganotosaurus", 2.7F, 5.0F); d("triceratops", 2.6F, 3.4F);
         d("spinoraptor", 1.1F, 2.2F); d("raphus_rex", 2.6F, 4.5F);
+        d("metriacanthosaurus", 1.7F, 3.2F);
+        d("proceratosaurus", 0.6F, 1.05F);
+        d("rugops", 1.2F, 2.2F);
+        d("carcharodontosaurus", 2.5F, 4.6F);
+        d("achillobator", 1.0F, 1.8F);
+        d("coelurus", 0.5F, 1.05F);
+        d("guanlong", 0.7F, 1.25F);
+        d("majungasaurus", 1.5F, 2.6F);
+        d("cearadactylus", 0.85F, 1.05F);
+        d("segisaurus", 0.4F, 0.6F);
+        d("troodon", 0.55F, 1.15F);
+        d("othnielia", 0.5F, 0.75F);
+        d("alvarezsaurus", 0.35F, 0.65F);
+        d("leaellynasaura", 0.45F, 0.65F);
+        d("leptictidium", 0.3F, 0.3F);
+        d("dodo", 0.5F, 0.7F);
+        d("kairuku", 0.7F, 1.3F);
+        d("zhenyuanopterus", 0.8F, 1.0F);
+        d("moganopterus", 1.1F, 1.6F);
+        d("tropeognathus", 1.35F, 1.75F);
+        d("ludodactylus", 0.75F, 0.9F);
+        d("hyaenodon", 0.95F, 1.25F);
+        d("titanis", 0.85F, 1.9F);
+        d("deinosuchus", 2.2F, 1.7F);
+        d("postosuchus", 1.35F, 1.55F);
+        d("beelzebufo", 0.8F, 0.55F);
+        d("paraceratherium", 2.8F, 5.0F);
     }
     static final float BABY = 0.3F;
 
@@ -131,7 +158,7 @@ public final class FoodChainCheck {
         }
 
         // ---- the fliers' carry rule (adult, at their reference scale: capacity x1)
-        Object[][] fliers = {{"dimorphodon", 0.27F}, {"pteranodon", 1.1F}, {"mutadon", 1.2F}, {"quetzalcoatlus", 1.6F}};
+        Object[][] fliers = {{"dimorphodon", 0.27F}, {"pteranodon", 1.1F}, {"mutadon", 1.2F}, {"quetzalcoatlus", 1.6F}, {"moganopterus", 0.3F}, {"ludodactylus", 0.27F}};
         System.out.println("== what each flier can carry (strictly smaller than itself, within its lift) ==");
         for (Object[] f : fliers) {
             String flier = (String) f[0];
@@ -180,9 +207,31 @@ public final class FoodChainCheck {
         float[] quetz = DINOS.get("quetzalcoatlus");
         expectCarry(quetz, 1.6F, true, "cow", "mooshroom", "llama", "player", "sheep");
         expectCarry(quetz, 1.6F, false, "horse", "camel", "spider", "panda", "polar_bear", "iron_golem");
+        // the Moganopterus: a fish specialist - small prey only, in the tips of its jaws (smallOnly, lift 0.3; never players:
+        // Moganopterus#snatchesPlayers)
+        float[] moga = DINOS.get("moganopterus");
+        expectCarry(moga, 0.3F, true, "chicken", "rabbit", "frog", "tadpole", "axolotl");
+        expectCarry(moga, 0.3F, false, "sheep", "pig", "goat", "cow", "wolf", "turtle");
+        // the Ludodactylus (lift 0.27 at its scale): chickens, rabbits, cats, foxes - nothing bigger, no player
+        float[] ludo = DINOS.get("ludodactylus");
+        expectCarry(ludo, 0.27F, true, "chicken", "rabbit", "cat", "fox", "frog");
+        expectCarry(ludo, 0.27F, false, "player", "sheep", "pig", "goat", "cow", "wolf");
         float[] muta = DINOS.get("mutadon");
         expectCarry(muta, 1.2F, true, "player", "sheep", "pig", "goat", "cow");
         expectCarry(muta, 1.2F, false, "horse", "llama", "camel");
+        // the Zhenyuanopterus (lift 0.25 at its own scale): a fish, a frog, a tadpole fit (Zhenyuanopterus#prefersToSnatch takes
+        // nothing else), a cat, a fox, a player or a sheep never
+        float[] zhen = DINOS.get("zhenyuanopterus");
+        expectCarry(zhen, 0.25F, true, "cod", "salmon", "tropical_fish", "frog", "tadpole");
+        expectCarry(zhen, 0.25F, false, "player", "sheep", "pig", "cat", "fox", "goat");
+        // the Cearadactylus: a 15 kg fish-grabber - only small prey, in its jaws (lift 0.13: a chicken, a rabbit, a frog)
+        float[] ceara = DINOS.get("cearadactylus");
+        expectCarry(ceara, 0.13F, true, "chicken", "rabbit", "frog", "tadpole", "cod");
+        expectCarry(ceara, 0.13F, false, "cat", "fox", "ocelot", "player", "pig", "sheep", "villager", "wolf");
+        check(FoodChainRules.flierCanCarry(ceara[0], ceara[1], 0.13F, DINOS.get("compsognathus")[0], DINOS.get("compsognathus")[1]),
+                "Cearadactylus can carry a (wild) Compsognathus");
+        check(!FoodChainRules.flierCanCarry(ceara[0], ceara[1], 0.13F, DINOS.get("oviraptor")[0], DINOS.get("oviraptor")[1]),
+                "Cearadactylus must not carry an Oviraptor");
 
         // ---- predators and prey (adults; prey by its tag's size class)
         System.out.println("== vanilla prey each predator's size allows (when hungry; hybrids also attack everything else) ==");
@@ -200,9 +249,38 @@ public final class FoodChainCheck {
         expectPrey(tags, "velociraptor", false, "cow", "horse", "camel");
         expectPrey(tags, "dilophosaurus", false, "cow", "horse");
         expectPrey(tags, "carnotaurus", true, "cow", "horse", "llama", "camel", "panda");
+        expectPrey(tags, "majungasaurus", true, "sheep", "pig", "cow", "horse", "llama");   // stocky: the big game too
+        expectPrey(tags, "postosuchus", true, "pig", "sheep", "goat", "cow");   // the Placerias-sized plant-eaters (dicynodonts) are its game
+        expectPrey(tags, "majungasaurus", false, "camel");
         expectPrey(tags, "tyrannosaurus_rex", true, "cow", "horse", "camel", "sniffer", "polar_bear", "hoglin");
+        // the Deinosuchus (~12.5 blocks long, but its hitbox is low): the big game that comes to drink, and turtles
+        expectPrey(tags, "deinosuchus", true, "turtle", "sheep", "pig", "cow", "horse", "llama", "hoglin");
+        expectPrey(tags, "deinosuchus", false, "camel");     // (too tall for its low frame)
         expectPrey(tags, "compsognathus", true, "silverfish", "endermite", "tadpole");
         expectPrey(tags, "compsognathus", false, "pig", "sheep", "cow");
+        expectPrey(tags, "coelurus", true, "chicken", "rabbit", "frog", "silverfish", "endermite");
+        expectPrey(tags, "coelurus", false, "pig", "sheep", "goat", "cow");
+        expectPrey(tags, "guanlong", true, "chicken", "rabbit", "frog");          // a small hunter: small game
+        expectPrey(tags, "guanlong", false, "cow", "horse", "camel");
+        expectPrey(tags, "segisaurus", true, "rabbit", "silverfish", "endermite", "tadpole");
+        expectPrey(tags, "segisaurus", false, "pig", "sheep", "goat", "cow");
+        expectPrey(tags, "troodon", true, "chicken", "rabbit", "frog", "silverfish", "endermite");
+        expectPrey(tags, "troodon", false, "pig", "sheep", "goat", "cow");
+        expectPrey(tags, "titanis", true, "chicken", "rabbit", "fox", "sheep", "pig", "goat");   // the terror bird: small and mid-sized game
+        expectPrey(tags, "titanis", false, "cow", "horse", "camel");
+        expectPrey(tags, "alvarezsaurus", true, "silverfish", "endermite", "tadpole");
+        expectPrey(tags, "alvarezsaurus", false, "pig", "sheep", "cow");
+        // (the Leptictidium is smaller than a silverfish by the size rule: its own Leptictidium#isPrey / isMorsel decides -
+        //  silverfish, endermites and tadpoles, nothing else; it takes on a silverfish that comes close, below)
+        expectPrey(tags, "leptictidium", false, "pig", "sheep", "cow", "goat");
+        expectPrey(tags, "moganopterus", true, "chicken", "rabbit", "frog", "tadpole");
+        expectPrey(tags, "moganopterus", false, "horse", "camel");   // (Moganopterus#isPrey narrows it further: nothing bigger than a chicken)   // (Alvarezsaurus#isPrey narrows it further: nothing as big as a chicken or a rabbit)
+        // the Tropeognathus: lift 0.4 at its reference scale, small prey only (SnatchProfile smallOnly; FlightSnatch narrows the kind)
+        float[] tropeo = DINOS.get("tropeognathus");
+        expectCarry(tropeo, 0.4F, true, "chicken", "rabbit", "frog", "silverfish");
+        expectCarry(tropeo, 0.4F, false, "player", "sheep", "pig", "goat", "cow", "villager");   // (a wolf passes the size rule: smallOnly keeps it out)
+        expectPrey(tags, "tropeognathus", true, "chicken", "rabbit");
+        expectPrey(tags, "tropeognathus", false, "horse", "camel");   // (Tropeognathus#isPrey narrows it further: small prey and fish only)
 
         // ---- foes
         System.out.println("== monsters each predator takes on when they come close (C) / only when they go for it (A) ==");
@@ -219,9 +297,30 @@ public final class FoodChainCheck {
         expectFoe("velociraptor", "zombie", false, true);
         expectFoe("compsognathus", "zombie", false, false);
         expectFoe("compsognathus", "silverfish", false, true);
+        expectFoe("coelurus", "zombie", false, false);
+        expectFoe("coelurus", "silverfish", false, true);
+        expectFoe("segisaurus", "zombie", false, false);
+        expectFoe("segisaurus", "silverfish", false, true);
+        expectFoe("troodon", "zombie", false, false);
+        expectFoe("troodon", "silverfish", false, true);
+        expectFoe("titanis", "zombie", false, true);
+        expectFoe("titanis", "silverfish", false, true);
+        // the Ornithomimus' beak (OrnithomimusForageGoal.isMorsel: small_prey no bigger than a chicken, 0.3 block^2 of hitbox)
+        Set<String> morsels = new TreeSet<>();
+        for (String m : tags.get("small_prey")) {
+            float[] s = VANILLA.get(m);
+            if (s != null && s[0] * s[1] <= 0.3F + 1.0E-3F) morsels.add(m);
+        }
+        check(morsels.equals(new TreeSet<>(List.of("chicken", "endermite", "frog", "rabbit", "silverfish", "tadpole"))),
+                "ornithomimus pecks up exactly chickens, rabbits, frogs, tadpoles, silverfish and endermites, not " + morsels);
+        System.out.println("ornithomimus pecks up: " + morsels);
+        expectFoe("alvarezsaurus", "zombie", false, false);
+        expectFoe("leptictidium", "zombie", false, false);
+        expectFoe("leptictidium", "silverfish", false, true);
         expectFoe("velociraptor", "iron_golem", true, false);
         expectFoe("tyrannosaurus_rex", "iron_golem", true, true);
         expectFoe("tyrannosaurus_rex", "ravager", true, true);
+        expectFoe("deinosuchus", "zombie", false, true);
 
         // ---- vanilla hunters of small dinosaurs
         System.out.println("== dinosaurs each vanilla hunter goes for (wild, adult; any hatchling too) ==");
@@ -237,8 +336,42 @@ public final class FoodChainCheck {
         check(FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.35F, 0.5F), "a wolf goes for a Compsognathus");
         check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.7F, 1.4F), "a wolf leaves a Velociraptor alone");
         check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.55F, 0.85F), "a wolf leaves a Hypsilophodon alone");
+        check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.8F, 1.4F), "a wolf leaves an adult Chilesaurus alone");
+        check(FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.8F * BABY, 1.4F * BABY), "a wolf goes for a Chilesaurus chick");
+        check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 1.4F, 2.1F), "a wolf leaves an adult Mussaurus alone");
+        check(FoodChainRules.hunterTakes(wolf[0], wolf[1], 1.4F * 0.16F, 2.1F * 0.16F), "a wolf goes for a Mussaurus hatchling (0.16 of an adult)");
+        check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 1.4F, 1.3F), "a wolf leaves an adult Vectipelta alone");
+        check(FoodChainRules.hunterTakes(wolf[0], wolf[1], 1.4F * BABY, 1.3F * BABY), "a wolf goes for a Vectipelta hatchling");
+        check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.95F, 1.25F), "a wolf leaves an adult Hyaenodon alone");
+        check(FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.95F * BABY, 1.25F * BABY), "a wolf goes for a Hyaenodon pup");
+        check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 2.2F, 1.7F), "a wolf leaves an adult Deinosuchus alone");
+        check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 1.35F, 1.55F), "a wolf leaves an adult Postosuchus alone");
+        check(FoodChainRules.hunterTakes(wolf[0], wolf[1], 1.35F * BABY, 1.55F * BABY), "a wolf goes for a Postosuchus hatchling");
+        check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.8F, 0.55F), "a wolf leaves an adult Beelzebufo alone (it puffs up and bites)");
+        check(FoodChainRules.hunterTakes(wolf[0], wolf[1], 0.8F * BABY, 0.55F * BABY), "a wolf goes for a Beelzebufo froglet");
+        check(FoodChainRules.hunterTakes(VANILLA.get("fox")[0], VANILLA.get("fox")[1], 0.8F * BABY, 0.55F * BABY), "a fox goes for a Beelzebufo froglet");
+        check(FoodChainRules.hunterTakes(VANILLA.get("polar_bear")[0], VANILLA.get("polar_bear")[1], 0.5F, 0.75F), "a polar bear goes for an Othnielia");
+        float[] lepti = DINOS.get("leptictidium");   // the little Messel mammal: prey for the fox, the wolf and the cat
+        for (String h : new String[]{"fox", "wolf", "cat", "ocelot"}) {
+            float[] hs = VANILLA.get(h);
+            check(FoodChainRules.hunterTakes(hs[0], hs[1], lepti[0], lepti[1]), "a " + h + " goes for a Leptictidium");
+        }
+        // the dodo (a plant-eating pet: it hunts nothing - Dodo#isPrey - whatever the size rule would let it take): a
+        // plump bird the size of a goose; a polar bear goes for it, a wolf leaves an adult alone but takes a chick
+        float[] dodo = DINOS.get("dodo");
+        check(FoodChainRules.hunterTakes(VANILLA.get("polar_bear")[0], VANILLA.get("polar_bear")[1], dodo[0], dodo[1]), "a polar bear goes for a Dodo");
+        check(!FoodChainRules.hunterTakes(wolf[0], wolf[1], dodo[0], dodo[1]), "a wolf leaves an adult Dodo alone");
+        check(FoodChainRules.hunterTakes(wolf[0], wolf[1], dodo[0] * BABY, dodo[1] * BABY), "a wolf goes for a Dodo chick");
+        float[] kairu = DINOS.get("kairuku");   // the giant penguin: its chicks are prey for the fox and the wolf, an adult is not
+        for (String h : new String[]{"fox", "wolf"}) {
+            float[] hs = VANILLA.get(h);
+            check(FoodChainRules.hunterTakes(hs[0], hs[1], kairu[0] * BABY, kairu[1] * BABY), "a " + h + " goes for a Kairuku chick");
+            check(!FoodChainRules.hunterTakes(hs[0], hs[1], kairu[0], kairu[1]), "a " + h + " leaves an adult Kairuku alone");
+        }
         float[] bear = VANILLA.get("polar_bear");
         check(!FoodChainRules.hunterTakes(bear[0], bear[1], 0.7F, 1.4F), "a polar bear leaves a Velociraptor alone");
+
+        if (args.length > 1) FoodSources.check(Path.of(args[1]), tags);
 
         System.out.println(failures == 0 ? "food chain check: 0 problems" : failures + " problem(s)");
         System.exit(failures == 0 ? 0 : 1);

@@ -328,7 +328,7 @@ public class SwimmerHarness {
     void snap(String name) {
         this.model.setupAnim(this.rex, 0, 0, this.rex.tickCount + 0.5F, (this.headYawO + this.headYawShown) * 0.5F, 0);
         float th = (float) Math.toRadians(this.rex.pitch * (this.rex.deathTime > 0 ? Math.max(0F, 1F - this.rex.deathTime / 20F) : 1F));
-        float sx = 0, sy = 0, sz = 0, sr = 0;
+        float sx = 0, sy = 0, sr = 0;
         if (this.rootPart != null) {
             sx = this.rootPart.y; sy = this.rootPart.z; sr = this.rootPart.xRot;
             float midY = this.rootPart.y - this.pivot;

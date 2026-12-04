@@ -1,6 +1,7 @@
 package com.prehistoricreborn.entity.ai;
 
 import com.prehistoricreborn.IndominusConfig;
+import com.prehistoricreborn.entity.Achillobator;
 import com.prehistoricreborn.entity.Allosaurus;
 import com.prehistoricreborn.entity.Baryonyx;
 import com.prehistoricreborn.entity.Carnotaurus;
@@ -197,7 +198,13 @@ public final class HuntSupport {
     /** How this species runs its prey down. */
     public static PursuitPlanner.Style styleOf(IndominusRex rex) {
         if (rex instanceof Spinoraptor) return PursuitPlanner.Style.PURSUIT;     // the raptor's speed and stamina
+        if (rex instanceof com.prehistoricreborn.entity.Carcharodontosaurus) return PursuitPlanner.Style.AMBUSHER;   // crocodile-like eyes: waits, then rushes
+        if (rex instanceof Achillobator) return PursuitPlanner.Style.AMBUSHER;   // built for power, not sustained speed: stalk and pounce
+        if (rex instanceof com.prehistoricreborn.entity.Titanis) return PursuitPlanner.Style.PURSUIT;   // a terror bird: one of the fastest runners, it runs prey down
+        if (rex instanceof com.prehistoricreborn.entity.Majungasaurus) return PursuitPlanner.Style.AMBUSHER;   // stocky: a short rush from cover
+        if (rex instanceof com.prehistoricreborn.entity.Deinosuchus) return PursuitPlanner.Style.AMBUSHER;   // lies in wait, then the short lunge
         if (rex instanceof Carnotaurus) return PursuitPlanner.Style.SPRINTER;
+        if (rex instanceof com.prehistoricreborn.entity.Metriacanthosaurus) return PursuitPlanner.Style.AMBUSHER;   // the forest ambush
         if (rex instanceof Smilodon || rex instanceof Herrerasaurus || rex instanceof Spinosaurus || rex instanceof Baryonyx
                 || rex instanceof Suchomimus || rex instanceof Ceratosaurus) {
             return PursuitPlanner.Style.AMBUSHER;
@@ -212,6 +219,8 @@ public final class HuntSupport {
     /** Raptors feint at a player who is watching them (the others just come). */
     public static boolean feints(IndominusRex rex) {
         if (rex instanceof Spinoraptor) return true;                           // the Velociraptor's cunning
+        if (rex instanceof com.prehistoricreborn.entity.Proceratosaurus) return true;   // a small group hunter: it dances in and out
+        if (rex instanceof Achillobator) return true;                          // a raptor: it feints too
         return rex instanceof Velociraptor || rex instanceof Dilophosaurus || rex instanceof Compsognathus;
     }
 

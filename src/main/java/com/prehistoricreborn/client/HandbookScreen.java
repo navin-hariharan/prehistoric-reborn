@@ -79,7 +79,7 @@ public class HandbookScreen extends Screen {
         chapter("making", ModItems.machine(com.prehistoricreborn.lab.MachineKind.DNA_COMBINATOR_HYBRIDIZER), ModItems.machine(com.prehistoricreborn.lab.MachineKind.DNA_SYNTHESIZER),
                 ModItems.machine(com.prehistoricreborn.lab.MachineKind.EMBRYONIC_MACHINE), ModItems.machine(com.prehistoricreborn.lab.MachineKind.EMBRYO_CALCIFICATION_MACHINE), ModItems.machine(com.prehistoricreborn.lab.MachineKind.INCUBATOR));
         chapter("formulas", ModItems.STORAGE_DISC.get(), net.minecraft.world.item.Items.CHICKEN, net.minecraft.world.item.Items.FEATHER);
-        chapter("taming", ModItems.OVIRAPTOR_SPAWN_EGG.get(), ModItems.COMPSOGNATHUS_SPAWN_EGG.get(), ModItems.MICRORAPTOR_SPAWN_EGG.get(), ModItems.PROTOCERATOPS_SPAWN_EGG.get(), ModItems.HYPSILOPHODON_SPAWN_EGG.get(), ModItems.MICROCERATUS_SPAWN_EGG.get(), net.minecraft.world.item.Items.EGG, ModItems.RAPTOR_CLICKER.get());
+        chapter("taming", ModItems.OVIRAPTOR_SPAWN_EGG.get(), ModItems.COMPSOGNATHUS_SPAWN_EGG.get(), ModItems.MICRORAPTOR_SPAWN_EGG.get(), ModItems.PROTOCERATOPS_SPAWN_EGG.get(), ModItems.HYPSILOPHODON_SPAWN_EGG.get(), ModItems.MICROCERATUS_SPAWN_EGG.get(), ModItems.TROODON_SPAWN_EGG.get(), net.minecraft.world.item.Items.EGG, ModItems.RAPTOR_CLICKER.get());
         chapter("breeding", ModItems.TYRANNOSAURUS_REX_EGG.get(), ModItems.OVIRAPTOR_EGG.get());
         chapter("survival", net.minecraft.world.item.Items.MILK_BUCKET, net.minecraft.world.item.Items.SHIELD, net.minecraft.world.item.Items.TORCH);
         chapter("foodchain", net.minecraft.world.item.Items.BEEF, net.minecraft.world.item.Items.ROTTEN_FLESH, net.minecraft.world.item.Items.BONE);
@@ -92,22 +92,50 @@ public class HandbookScreen extends Screen {
                 net.minecraft.world.item.Items.SAND);
         chapter("hypsilophodon", ModItems.HYPSILOPHODON_SPAWN_EGG.get(), ModItems.HYPSILOPHODON_EGG.get(), net.minecraft.world.item.Items.SWEET_BERRIES,
                 net.minecraft.world.item.Items.COMPASS);
+        chapter("othnielia", ModItems.OTHNIELIA_SPAWN_EGG.get(), ModItems.OTHNIELIA_EGG.get(), net.minecraft.world.item.Items.FERN,
+                net.minecraft.world.item.Items.WHEAT_SEEDS);
+        chapter("leaellynasaura", ModItems.LEAELLYNASAURA_SPAWN_EGG.get(), ModItems.LEAELLYNASAURA_EGG.get(), net.minecraft.world.item.Items.FERN,
+                net.minecraft.world.item.Items.POWDER_SNOW_BUCKET);
+        chapter("leptictidium", ModItems.LEPTICTIDIUM_SPAWN_EGG.get(), ModItems.LEPTICTIDIUM_EGG.get(), net.minecraft.world.item.Items.SPIDER_EYE,
+                net.minecraft.world.item.Items.TRIPWIRE_HOOK);
+        chapter("dodo", ModItems.DODO_SPAWN_EGG.get(), ModItems.DODO_EGG.get(), net.minecraft.world.item.Items.MELON_SLICE,
+                net.minecraft.world.item.Items.WHEAT_SEEDS);
         chapter("microceratus", ModItems.MICROCERATUS_SPAWN_EGG.get(), ModItems.MICROCERATUS_EGG.get(), net.minecraft.world.item.Items.SWEET_BERRIES,
                 net.minecraft.world.item.Items.FERN);
+        chapter("troodon", ModItems.TROODON_SPAWN_EGG.get(), ModItems.TROODON_EGG.get(), net.minecraft.world.item.Items.RABBIT,
+                net.minecraft.world.item.Items.TORCH);
         section("hunters");
         chapter("tyrannosaurus_rex", ModItems.TYRANNOSAURUS_REX_SPAWN_EGG.get(), ModItems.TYRANNOSAURUS_REX_EGG.get());
         chapter("giganotosaurus", ModItems.GIGANOTOSAURUS_SPAWN_EGG.get(), ModItems.GIGANOTOSAURUS_EGG.get(), net.minecraft.world.item.Items.MILK_BUCKET);
+        chapter("carcharodontosaurus", ModItems.CARCHARODONTOSAURUS_SPAWN_EGG.get(), ModItems.CARCHARODONTOSAURUS_EGG.get(), net.minecraft.world.item.Items.MILK_BUCKET);
         chapter("spinosaurus", ModItems.SPINOSAURUS_SPAWN_EGG.get(), ModItems.SPINOSAURUS_EGG.get(), net.minecraft.world.item.Items.COD);
         chapter("allosaurus", ModItems.ALLOSAURUS_SPAWN_EGG.get(), ModItems.ALLOSAURUS_EGG.get());
+        chapter("metriacanthosaurus", ModItems.METRIACANTHOSAURUS_SPAWN_EGG.get(), ModItems.METRIACANTHOSAURUS_EGG.get(),
+                net.minecraft.world.item.Items.OAK_LEAVES);
         chapter("carnotaurus", ModItems.CARNOTAURUS_SPAWN_EGG.get(), ModItems.CARNOTAURUS_EGG.get());
+        chapter("rugops", ModItems.RUGOPS_SPAWN_EGG.get(), ModItems.RUGOPS_EGG.get(), net.minecraft.world.item.Items.ROTTEN_FLESH);
         chapter("ceratosaurus", ModItems.CERATOSAURUS_SPAWN_EGG.get(), ModItems.CERATOSAURUS_EGG.get());
         chapter("baryonyx", ModItems.BARYONYX_SPAWN_EGG.get(), ModItems.BARYONYX_EGG.get(), net.minecraft.world.item.Items.SALMON);
         chapter("suchomimus", ModItems.SUCHOMIMUS_SPAWN_EGG.get(), ModItems.SUCHOMIMUS_EGG.get(), net.minecraft.world.item.Items.COD);
         chapter("herrerasaurus", ModItems.HERRERASAURUS_SPAWN_EGG.get(), ModItems.HERRERASAURUS_EGG.get());
+        chapter("proceratosaurus", ModItems.PROCERATOSAURUS_SPAWN_EGG.get(), ModItems.PROCERATOSAURUS_EGG.get());
+        chapter("coelurus", ModItems.COELURUS_SPAWN_EGG.get(), ModItems.COELURUS_EGG.get(), net.minecraft.world.item.Items.RABBIT);
+        chapter("guanlong", ModItems.GUANLONG_SPAWN_EGG.get(), ModItems.GUANLONG_EGG.get());
+        chapter("majungasaurus", ModItems.MAJUNGASAURUS_SPAWN_EGG.get(), ModItems.MAJUNGASAURUS_EGG.get());
+        chapter("segisaurus", ModItems.SEGISAURUS_SPAWN_EGG.get(), ModItems.SEGISAURUS_EGG.get(), net.minecraft.world.item.Items.BRUSH);
+        chapter("alvarezsaurus", ModItems.ALVAREZSAURUS_SPAWN_EGG.get(), ModItems.ALVAREZSAURUS_EGG.get(), net.minecraft.world.item.Items.INFESTED_STONE);
         chapter("dilophosaurus", ModItems.DILOPHOSAURUS_SPAWN_EGG.get(), ModItems.DILOPHOSAURUS_EGG.get());
         chapter("velociraptor", ModItems.VELOCIRAPTOR_SPAWN_EGG.get(), ModItems.VELOCIRAPTOR_EGG.get(), ModItems.RAPTOR_CLICKER.get());
+        chapter("achillobator", ModItems.ACHILLOBATOR_SPAWN_EGG.get(), ModItems.ACHILLOBATOR_EGG.get());
+        chapter("titanis", ModItems.TITANIS_SPAWN_EGG.get(), ModItems.TITANIS_EGG.get(), net.minecraft.world.item.Items.SHORT_GRASS);
         chapter("smilodon", ModItems.SMILODON_SPAWN_EGG.get(), ModItems.SMILODON_EGG.get(), net.minecraft.world.item.Items.NAME_TAG);
+        chapter("hyaenodon", ModItems.HYAENODON_SPAWN_EGG.get(), ModItems.HYAENODON_EGG.get(), net.minecraft.world.item.Items.BONE);
+        chapter("mammoth", ModItems.MAMMOTH_SPAWN_EGG.get(), ModItems.MAMMOTH_EGG.get(), net.minecraft.world.item.Items.APPLE);
+        chapter("elasmotherium", ModItems.ELASMOTHERIUM_SPAWN_EGG.get(), ModItems.ELASMOTHERIUM_EGG.get(), net.minecraft.world.item.Items.WHEAT);
         chapter("dimetrodon", ModItems.DIMETRODON_SPAWN_EGG.get(), ModItems.DIMETRODON_EGG.get(), net.minecraft.world.item.Items.COD);
+        chapter("deinosuchus", ModItems.DEINOSUCHUS_SPAWN_EGG.get(), ModItems.DEINOSUCHUS_EGG.get(), net.minecraft.world.item.Items.TURTLE_SCUTE);
+        chapter("postosuchus", ModItems.POSTOSUCHUS_SPAWN_EGG.get(), ModItems.POSTOSUCHUS_EGG.get(), net.minecraft.world.item.Items.PORKCHOP);
+        chapter("beelzebufo", ModItems.BEELZEBUFO_SPAWN_EGG.get(), ModItems.BEELZEBUFO_EGG.get(), net.minecraft.world.item.Items.SLIME_BALL);
         section("hybrids");
         chapter("vastatosaurus_rex", ModItems.VASTATOSAURUS_REX_SPAWN_EGG.get(), ModItems.VASTATOSAURUS_REX_EGG.get());
         chapter("indominus_rex", ModItems.INDOMINUS_REX_SPAWN_EGG.get(), ModItems.INDOMINUS_REX_EGG.get());
@@ -124,20 +152,38 @@ public class HandbookScreen extends Screen {
         chapter("quetzalcoatlus", ModItems.QUETZALCOATLUS_SPAWN_EGG.get(), ModItems.QUETZALCOATLUS_EGG.get(), net.minecraft.world.item.Items.ELYTRA,
                 net.minecraft.world.item.Items.RABBIT);
         chapter("dimorphodon", ModItems.DIMORPHODON_SPAWN_EGG.get(), ModItems.DIMORPHODON_EGG.get(), net.minecraft.world.item.Items.COD);
+        chapter("zhenyuanopterus", ModItems.ZHENYUANOPTERUS_SPAWN_EGG.get(), ModItems.ZHENYUANOPTERUS_EGG.get(), net.minecraft.world.item.Items.SALMON,
+                net.minecraft.world.item.Items.TADPOLE_BUCKET);
+        chapter("moganopterus", ModItems.MOGANOPTERUS_SPAWN_EGG.get(), ModItems.MOGANOPTERUS_EGG.get(), net.minecraft.world.item.Items.SALMON);
+        chapter("tropeognathus", ModItems.TROPEOGNATHUS_SPAWN_EGG.get(), ModItems.TROPEOGNATHUS_EGG.get(), net.minecraft.world.item.Items.SALMON);
+        chapter("ludodactylus", ModItems.LUDODACTYLUS_SPAWN_EGG.get(), ModItems.LUDODACTYLUS_EGG.get(), net.minecraft.world.item.Items.SALMON,
+                net.minecraft.world.item.Items.OAK_LEAVES);
+        chapter("cearadactylus", ModItems.CEARADACTYLUS_SPAWN_EGG.get(), ModItems.CEARADACTYLUS_EGG.get(), net.minecraft.world.item.Items.SALMON);
         section("horned");
         chapter("triceratops", ModItems.TRICERATOPS_SPAWN_EGG.get(), ModItems.TRICERATOPS_EGG.get(), net.minecraft.world.item.Items.WHEAT);
         chapter("styracosaurus", ModItems.STYRACOSAURUS_SPAWN_EGG.get(), ModItems.STYRACOSAURUS_EGG.get(), net.minecraft.world.item.Items.FERN);
         chapter("sinoceratops", ModItems.SINOCERATOPS_SPAWN_EGG.get(), ModItems.SINOCERATOPS_EGG.get(), net.minecraft.world.item.Items.SWEET_BERRIES);
+        chapter("chasmosaurus", ModItems.CHASMOSAURUS_SPAWN_EGG.get(), ModItems.CHASMOSAURUS_EGG.get(), net.minecraft.world.item.Items.FERN);
+        chapter("deinotherium", ModItems.DEINOTHERIUM_SPAWN_EGG.get(), ModItems.DEINOTHERIUM_EGG.get(), net.minecraft.world.item.Items.OAK_LEAVES);
+        chapter("arsinoitherium", ModItems.ARSINOITHERIUM_SPAWN_EGG.get(), ModItems.ARSINOITHERIUM_EGG.get(), net.minecraft.world.item.Items.MANGROVE_PROPAGULE);
+        chapter("megatherium", ModItems.MEGATHERIUM_SPAWN_EGG.get(), ModItems.MEGATHERIUM_EGG.get(), net.minecraft.world.item.Items.MELON_SLICE);
         chapter("pachycephalosaurus", ModItems.PACHYCEPHALOSAURUS_SPAWN_EGG.get(), ModItems.PACHYCEPHALOSAURUS_EGG.get(), net.minecraft.world.item.Items.SWEET_BERRIES);
         chapter("stegosaurus", ModItems.STEGOSAURUS_SPAWN_EGG.get(), ModItems.STEGOSAURUS_EGG.get(), net.minecraft.world.item.Items.FERN);
         chapter("ankylosaurus", ModItems.ANKYLOSAURUS_SPAWN_EGG.get(), ModItems.ANKYLOSAURUS_EGG.get(), net.minecraft.world.item.Items.SWEET_BERRIES);
+        chapter("vectipelta", ModItems.VECTIPELTA_SPAWN_EGG.get(), ModItems.VECTIPELTA_EGG.get(), net.minecraft.world.item.Items.FERN);
+        chapter("paraceratherium", ModItems.PARACERATHERIUM_SPAWN_EGG.get(), ModItems.PARACERATHERIUM_EGG.get(), net.minecraft.world.item.Items.OAK_LEAVES);
         chapter("gallimimus", ModItems.GALLIMIMUS_SPAWN_EGG.get(), ModItems.GALLIMIMUS_EGG.get(), net.minecraft.world.item.Items.WHEAT_SEEDS);
+        chapter("ornithomimus", ModItems.ORNITHOMIMUS_SPAWN_EGG.get(), ModItems.ORNITHOMIMUS_EGG.get(), net.minecraft.world.item.Items.SWEET_BERRIES,
+                net.minecraft.world.item.Items.FEATHER);
         chapter("therizinosaurus", ModItems.THERIZINOSAURUS_SPAWN_EGG.get(), ModItems.THERIZINOSAURUS_EGG.get(), net.minecraft.world.item.Items.OAK_LEAVES);
+        chapter("chilesaurus", ModItems.CHILESAURUS_SPAWN_EGG.get(), ModItems.CHILESAURUS_EGG.get(), net.minecraft.world.item.Items.FERN);
+        chapter("mussaurus", ModItems.MUSSAURUS_SPAWN_EGG.get(), ModItems.MUSSAURUS_EGG.get(), net.minecraft.world.item.Items.OAK_LEAVES);
         section("duckbills");
         chapter("parasaurolophus", ModItems.PARASAUROLOPHUS_SPAWN_EGG.get(), ModItems.PARASAUROLOPHUS_EGG.get(), net.minecraft.world.item.Items.FERN);
         chapter("corythosaurus", ModItems.CORYTHOSAURUS_SPAWN_EGG.get(), ModItems.CORYTHOSAURUS_EGG.get(), net.minecraft.world.item.Items.SPRUCE_SAPLING);
         chapter("edmontosaurus", ModItems.EDMONTOSAURUS_SPAWN_EGG.get(), ModItems.EDMONTOSAURUS_EGG.get(), net.minecraft.world.item.Items.SPRUCE_LEAVES);
         chapter("lambeosaurus", ModItems.LAMBEOSAURUS_SPAWN_EGG.get(), ModItems.LAMBEOSAURUS_EGG.get(), net.minecraft.world.item.Items.SWEET_BERRIES);
+        chapter("maiasaura", ModItems.MAIASAURA_SPAWN_EGG.get(), ModItems.MAIASAURA_EGG.get(), net.minecraft.world.item.Items.MOSS_CARPET);
         section("sauropods");
         chapter("brachiosaurus", ModItems.BRACHIOSAURUS_SPAWN_EGG.get(), ModItems.BRACHIOSAURUS_EGG.get(), net.minecraft.world.item.Items.OAK_LEAVES);
         chapter("diplodocus", ModItems.DIPLODOCUS_SPAWN_EGG.get(), ModItems.DIPLODOCUS_EGG.get(), net.minecraft.world.item.Items.FERN);
@@ -146,9 +192,13 @@ public class HandbookScreen extends Screen {
         chapter("camarasaurus", ModItems.CAMARASAURUS_SPAWN_EGG.get(), ModItems.CAMARASAURUS_EGG.get(), net.minecraft.world.item.Items.STICK);
         chapter("nigersaurus", ModItems.NIGERSAURUS_SPAWN_EGG.get(), ModItems.NIGERSAURUS_EGG.get(), net.minecraft.world.item.Items.SHORT_GRASS);
         chapter("dreadnoughtus", ModItems.DREADNOUGHTUS_SPAWN_EGG.get(), ModItems.DREADNOUGHTUS_EGG.get(), net.minecraft.world.item.Items.OAK_LEAVES);
+        chapter("patagotitan", ModItems.PATAGOTITAN_SPAWN_EGG.get(), ModItems.PATAGOTITAN_EGG.get(), net.minecraft.world.item.Items.SPRUCE_LEAVES);
         section("sea");
         chapter("mosasaurus", ModItems.MOSASAURUS_SPAWN_EGG.get(), ModItems.MOSASAURUS_EGG.get(), net.minecraft.world.item.Items.COD);
         chapter("dunkleosteus", ModItems.DUNKLEOSTEUS_SPAWN_EGG.get(), ModItems.DUNKLEOSTEUS_EGG.get(), net.minecraft.world.item.Items.PUFFERFISH);
+        chapter("livyatan", ModItems.LIVYATAN_SPAWN_EGG.get(), ModItems.LIVYATAN_EGG.get(), net.minecraft.world.item.Items.INK_SAC);
+        chapter("kairuku", ModItems.KAIRUKU_SPAWN_EGG.get(), ModItems.KAIRUKU_EGG.get(), net.minecraft.world.item.Items.COD,
+                net.minecraft.world.item.Items.POWDER_SNOW_BUCKET);
         section("operators");
         chapter("commands", net.minecraft.world.item.Items.COMMAND_BLOCK);
     }

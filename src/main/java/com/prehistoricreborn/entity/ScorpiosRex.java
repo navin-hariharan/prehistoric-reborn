@@ -258,11 +258,6 @@ public class ScorpiosRex extends IndominusRex {
     // =========================================================================== attacks: spine strike, pounce
 
     @Override
-    public boolean canClaw(LivingEntity target) {
-        return super.canClaw(target);                      // long arms and big hooked claws
-    }
-
-    @Override
     public boolean specialAttack(LivingEntity target, boolean sees, double dist) {
         if (!sees || this.isBaby() || this.isInWater() || this.isWallClimbing()) return false;
         float s = this.sizeScale() / MODEL_SCALE;

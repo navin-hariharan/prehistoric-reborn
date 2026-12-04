@@ -752,11 +752,6 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     }
 
     @Override
-    public float getFlightLoad() {
-        return this.flightLoad;
-    }
-
-    @Override
     public void setFlightLoad(float load) {
         this.flightLoad = Mth.clamp(load, 0.0F, 1.0F);
     }

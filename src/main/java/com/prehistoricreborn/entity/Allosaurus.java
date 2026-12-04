@@ -106,7 +106,7 @@ public class Allosaurus extends IndominusRex {
      */
     public static final Set<String> BIG_GAME = Set.of(
             "brachiosaurus", "apatosaurus", "brontosaurus", "diplodocus", "camarasaurus", "mamenchisaurus", "dreadnoughtus",
-            "nigersaurus", "argentinosaurus", "stegosaurus", "kentrosaurus", "ankylosaurus", "parasaurolophus",
+            "nigersaurus", "argentinosaurus", "patagotitan", "stegosaurus", "kentrosaurus", "ankylosaurus", "parasaurolophus",
             "edmontosaurus", "corythosaurus", "lambeosaurus", "iguanodon", "camptosaurus", "triceratops", "styracosaurus",
             "sinoceratops", "nasutoceratops", "therizinosaurus", "pachycephalosaurus");
     /** Rival predators: the Ceratosaurus and Torvosaurus of the Morrison Formation (the Carnotaurus by class). */
