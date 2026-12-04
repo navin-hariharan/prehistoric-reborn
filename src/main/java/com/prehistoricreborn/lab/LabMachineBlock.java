@@ -41,7 +41,6 @@ public class LabMachineBlock extends BaseEntityBlock {
             MachineKind.CODEC.fieldOf("kind").forGetter(b -> b.kind),
             propertiesCodec()
     ).apply(i, LabMachineBlock::new));
-    private static final VoxelShape SHAPE = Block.box(0.5D, 0.0D, 0.5D, 15.5D, 15.0D, 15.5D);
 
     public final MachineKind kind;
 
@@ -78,7 +77,7 @@ public class LabMachineBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return LabMachineShapes.of(this.kind);      // the machine model's envelope (generated)
     }
 
     @Override

@@ -204,7 +204,7 @@ public final class SwimHarness {
             float[] v = {p.x, p.y, p.z, p.xRot, p.yRot, p.zRot, p.xScale, p.yScale, p.zScale};
             for (int i = 0; i < v.length; i++) {
                 boolean bad = !Float.isFinite(v[i]) || (i < 3 && Math.abs(v[i]) > 200) || (i >= 3 && i < 6 && Math.abs(v[i]) > 6.3F)
-                        || (i >= 6 && (v[i] < 0.05F || v[i] > 2.5F));
+                        || (i >= 6 && (v[i] < 0.05F || v[i] > (p.name.startsWith("eyelid") ? 3.0F : 2.5F)));
                 if (bad && problems++ < 10) System.out.println("BAD value " + v[i] + " idx " + i + " part " + p.name + " phase " + phase);
             }
             float[] prev = last.get(p);

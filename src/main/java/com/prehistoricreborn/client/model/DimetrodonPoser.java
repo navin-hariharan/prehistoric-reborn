@@ -166,8 +166,7 @@ public final class DimetrodonPoser {
     private void bask(float b, float age) {
         this.m.neck1.xRot -= 0.16F * b;
         this.m.head.xRot -= 0.12F * b + Mth.sin(age * 0.02F) * 0.02F * b;
-        this.m.eyelidL.y += 1.1F * b;
-        this.m.eyelidR.y += 1.1F * b;
+        this.m.shutEyes(0.5F * b);
         this.m.tail1.xRot -= 0.1F * b;
     }
 

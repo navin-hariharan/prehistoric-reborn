@@ -30,6 +30,8 @@ import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
+import snownee.jade.api.ui.BoxStyle;
+import snownee.jade.api.ui.IElementHelper;
 
 /**
  * Jade support (optional: this class is only loaded by Jade). What the player sees when looking at:
@@ -115,8 +117,9 @@ import snownee.jade.api.config.IPluginConfig;
  *       (MarineAnimal) what it holds in its jaws, whether it is stranded and how much breath it has left;</li>
  *   <li><b>a dinosaur egg</b> - how far it has cracked and about how long until it hatches, and what the hatchling
  *       will be (male or female, or no sex);</li>
- *   <li><b>a lab machine</b> - what it is doing (or what it needs) and the time left; the incubator lists each egg,
- *       whether its temperature hatches a male or a female, and its time left.</li>
+ *   <li><b>a lab machine</b> - what it is doing (or what it needs) and the time left; each lane with its items and a
+ *       progress bar (the sequencer's three; the incubator's eggs, each with the sex its temperature gives); then the
+ *       icons of everything else in it and of what came out.</li>
  * </ul>
  * Every number that only the server knows (an animal's age and genes, a machine's progress) is sent by the data
  * providers; the rest is read on the client.
@@ -126,6 +129,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
     public static final ResourceLocation DINOSAUR = id("dinosaur");
     public static final ResourceLocation EGG = id("egg");
     public static final ResourceLocation MACHINE = id("machine");
+    public static final ResourceLocation MACHINE_ITEMS = id("machine_items");
 
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, path);
@@ -135,6 +139,8 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
     public void register(IWailaCommonRegistration registration) {
         registration.registerEntityDataProvider(DinosaurProvider.INSTANCE, IndominusRex.class);
         registration.registerBlockDataProvider(MachineProvider.INSTANCE, LabMachineBlockEntity.class);
+        // the machine tooltip lists the slots itself (labelled, by lane): no second, generic item list
+        registration.registerItemStorage(NoItemStorage.INSTANCE, LabMachineBlockEntity.class);
     }
 
     @Override
@@ -1512,9 +1518,28 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
 
     // =============================================================================================== machines
 
+    /** Hides Jade's generic item list for the lab machines (their own tooltip shows the slots, labelled). */
+    public enum NoItemStorage implements snownee.jade.api.view.IServerExtensionProvider<ItemStack> {
+        INSTANCE;
+
+        @Override
+        public java.util.List<snownee.jade.api.view.ViewGroup<ItemStack>> getGroups(snownee.jade.api.Accessor<?> accessor) {
+            return java.util.List.of();
+        }
+
+        @Override
+        public ResourceLocation getUid() {
+            return MACHINE_ITEMS;
+        }
+    }
+
     public enum MachineProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
         INSTANCE;
 
+        /**
+         * Server: the status, the job length, per lane its progress and temperature, and every slot's item (with its
+         * components: the DNA tooltips need them).
+         */
         @Override
         public void appendServerData(CompoundTag data, BlockAccessor accessor) {
             if (!(accessor.getBlockEntity() instanceof LabMachineBlockEntity be)) return;
@@ -1528,8 +1553,22 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 lanes.add(l);
             }
             data.put("Lanes", lanes);
+            ListTag items = new ListTag();
+            net.minecraft.core.HolderLookup.Provider registries = accessor.getLevel().registryAccess();
+            for (int i = 0; i < be.items().getSlots(); i++) {
+                ItemStack s = be.items().getStackInSlot(i);
+                if (s.isEmpty()) continue;
+                CompoundTag e = (CompoundTag) s.save(registries, new CompoundTag());
+                e.putByte("Slot", (byte) i);
+                items.add(e);
+            }
+            data.put("Items", items);
         }
 
+        /**
+         * Client: what the machine is doing (or what it needs), each lane with its items and a progress bar (time
+         * left), then what is in it and what came out - with the items' icons.
+         */
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             if (!(accessor.getBlockEntity() instanceof LabMachineBlockEntity be)) return;
@@ -1537,39 +1576,90 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (!data.contains("Status")) return;
             int status = data.getInt("Status"), max = data.getInt("Max");
             ListTag lanes = data.getList("Lanes", Tag.TAG_COMPOUND);
-            if (be.kind == MachineKind.INCUBATOR) {
-                for (int lane = 0; lane < Math.min(5, lanes.size()); lane++) {
-                    ItemStack egg = be.shownEgg(lane);
-                    if (egg.isEmpty()) continue;
-                    CompoundTag l = lanes.getCompound(lane);
-                    int progress = l.getInt("Progress"), temp = l.getInt("Temp");
-                    MutableComponent line = Component.literal((lane + 1) + ". ").append(egg.getHoverName());
-                    DinoDNA dna = DinoDNA.of(egg);
-                    ResourceLocation species = dna != null ? dna.species() : speciesOfEgg(egg);
-                    if (egg.is(com.prehistoricreborn.registry.ModItems.HATCHED_EGG.get())) {
-                        line.append(key("incubator.ready").withStyle(ChatFormatting.GREEN));
-                    } else {
-                        Reproduction r = species != null ? Reproduction.of(species) : Reproduction.SEXUAL;
-                        line.append(" - ").append(r.hasSexes() ? (temp > 50 ? key("sex.male").withStyle(ChatFormatting.AQUA)
-                                : key("sex.female").withStyle(ChatFormatting.LIGHT_PURPLE)) : key("sex.none").withStyle(ChatFormatting.GRAY));
-                        if (progress > 0 && max > 0) line.append(key("time_left", time(max - progress)).withStyle(ChatFormatting.GRAY));
-                    }
-                    tooltip.add(line);
-                }
-            } else if (status == LabMachineBlockEntity.WORKING && max > 0) {
+            MachineKind kind = be.kind;
+            ItemStack[] items = new ItemStack[kind.slotCount()];
+            java.util.Arrays.fill(items, ItemStack.EMPTY);
+            ListTag list = data.getList("Items", Tag.TAG_COMPOUND);
+            net.minecraft.core.HolderLookup.Provider registries = accessor.getLevel().registryAccess();
+            for (int k = 0; k < list.size(); k++) {
+                CompoundTag e = list.getCompound(k);
+                int slot = e.getByte("Slot") & 255;
+                if (slot < items.length) items[slot] = ItemStack.parseOptional(registries, e);
+            }
+            IElementHelper h = IElementHelper.get();
+            // the state
+            if (status == LabMachineBlockEntity.WORKING && max > 0) {
                 int longest = 0;
                 for (int lane = 0; lane < lanes.size(); lane++) {
                     int p = lanes.getCompound(lane).getInt("Progress");
                     if (p > 0) longest = Math.max(longest, max - p);
                 }
                 tooltip.add(Component.translatable("gui.prehistoricreborn.lab.screen.working", time(longest)).withStyle(ChatFormatting.GREEN));
-                return;
-            }
-            if (status != LabMachineBlockEntity.WORKING && status >= 0 && status < LabMachineBlockEntity.STATUS_KEYS.length) {
+            } else if (status >= 0 && status < LabMachineBlockEntity.STATUS_KEYS.length) {
                 ChatFormatting colour = status == LabMachineBlockEntity.IDLE ? ChatFormatting.GRAY
                         : status == LabMachineBlockEntity.PAUSED ? ChatFormatting.GOLD : ChatFormatting.RED;
                 tooltip.add(Component.translatable("gui.prehistoricreborn.lab.status." + LabMachineBlockEntity.STATUS_KEYS[status]).withStyle(colour));
             }
+            boolean[] listed = new boolean[items.length];
+            if (kind == MachineKind.INCUBATOR) {
+                // each egg: its icon, name, the sex its temperature gives, its progress
+                for (int lane = 0; lane < Math.min(5, lanes.size()); lane++) {
+                    ItemStack egg = items[lane];
+                    listed[lane] = true;
+                    if (egg.isEmpty()) continue;
+                    CompoundTag l = lanes.getCompound(lane);
+                    int progress = l.getInt("Progress"), temp = l.getInt("Temp");
+                    tooltip.add(h.item(egg, 0.75F));
+                    MutableComponent line = Component.literal((lane + 1) + ". ").append(egg.getHoverName());
+                    DinoDNA dna = DinoDNA.of(egg);
+                    ResourceLocation species = dna != null ? dna.species() : speciesOfEgg(egg);
+                    boolean hatched = egg.is(com.prehistoricreborn.registry.ModItems.HATCHED_EGG.get());
+                    if (hatched) {
+                        line.append(key("incubator.ready").withStyle(ChatFormatting.GREEN));
+                    } else {
+                        Reproduction r = species != null ? Reproduction.of(species) : Reproduction.SEXUAL;
+                        line.append(" - ").append(r.hasSexes() ? (temp > 50 ? key("sex.male").withStyle(ChatFormatting.AQUA)
+                                : key("sex.female").withStyle(ChatFormatting.LIGHT_PURPLE)) : key("sex.none").withStyle(ChatFormatting.GRAY));
+                    }
+                    tooltip.append(h.text(line));
+                    if (!hatched && max > 0) tooltip.add(bar(h, progress, max));
+                }
+            } else if (kind.lanes > 1) {
+                // the sequencer's lanes: sample and disc, the progress of each
+                for (int lane = 0; lane < Math.min(kind.lanes, lanes.size()); lane++) {
+                    ItemStack sample = items[lane * 2], disc = items[lane * 2 + 1];
+                    listed[lane * 2] = listed[lane * 2 + 1] = true;
+                    if (sample.isEmpty() && disc.isEmpty()) continue;
+                    tooltip.add(h.text(key("machine.lane", lane + 1)));
+                    if (!sample.isEmpty()) tooltip.append(h.item(sample, 0.75F));
+                    if (!disc.isEmpty()) tooltip.append(h.item(disc, 0.75F));
+                    int progress = lanes.getCompound(lane).getInt("Progress");
+                    if (progress > 0 && max > 0) tooltip.append(bar(h, progress, max));
+                }
+            } else if (status == LabMachineBlockEntity.WORKING && max > 0 && !lanes.isEmpty()) {
+                tooltip.add(bar(h, lanes.getCompound(0).getInt("Progress"), max));
+            }
+            // what else is in it, and what came out
+            row(tooltip, h, items, listed, kind, false, "machine.inputs");
+            row(tooltip, h, items, listed, kind, true, "machine.outputs");
+        }
+
+        /** One line of item icons (inputs or outputs) not listed yet; nothing if there are none. */
+        private static void row(ITooltip tooltip, IElementHelper h, ItemStack[] items, boolean[] listed, MachineKind kind, boolean outputs, String label) {
+            boolean first = true;
+            for (int i = 0; i < items.length; i++) {
+                if (listed[i] || items[i].isEmpty() || kind.isOutput(i) != outputs) continue;
+                if (first) tooltip.add(h.text(key(label).withStyle(ChatFormatting.GRAY)));
+                first = false;
+                tooltip.append(h.item(items[i], 0.75F));
+            }
+        }
+
+        /** A progress bar with the share done and the time left. */
+        private static snownee.jade.api.ui.IElement bar(IElementHelper h, int progress, int max) {
+            float f = Math.max(0.0F, Math.min(1.0F, progress / (float) max));
+            Component text = key("machine.progress", Math.round(f * 100), time(max - progress));
+            return h.progress(f, text, h.progressStyle().color(0xFF3DFFE0, 0xFF0B8F86), BoxStyle.getNestedBox(), true);
         }
 
         /** A nest egg (a dinosaur egg block item): its species from its id ("..._egg"). */

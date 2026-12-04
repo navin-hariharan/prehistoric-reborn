@@ -41,7 +41,6 @@ public final class PachycephalosaurusPoser {
 
     private final PachycephalosaurusModel<?> m;
     private final ModelPart[] tail;
-    private final float lidRestL, lidRestR;
     // scratch: the feet before posing (model space), the hips' pitch before posing
     private final double[] footL = new double[3], footR = new double[3];
     private final double[] hipsBefore = new double[16];
@@ -55,8 +54,6 @@ public final class PachycephalosaurusPoser {
     public PachycephalosaurusPoser(PachycephalosaurusModel<?> m) {
         this.m = m;
         this.tail = new ModelPart[]{m.tail1, m.tail2, m.tail3, m.tail4, m.tail5, m.tail6, m.tail7, m.tail8, m.tail9, m.tail10};
-        this.lidRestL = m.eyelidL.y;
-        this.lidRestR = m.eyelidR.y;
     }
 
     /**
@@ -162,8 +159,7 @@ public final class PachycephalosaurusPoser {
         m.leftUpperArm.xRot -= 0.12F * w;
         m.rightUpperArm.xRot -= 0.12F * w;
         m.jaw.xRot -= 0.04F * w;
-        m.eyelidL.y -= 0.55F * w;                               // eyes wide
-        m.eyelidR.y -= 0.55F * w;
+        m.widenEyes(w);                                         // eyes wide
     }
 
     /** Squaring up: a snort - the head jerks down and up - and a stamp of impatience. */
@@ -444,11 +440,9 @@ public final class PachycephalosaurusPoser {
 
     // =========================================================================== small helpers
 
-    /** Closes the eyelids by {@code amount} (2.25 = shut), never past shut. */
+    /** Closes the eyelids at least {@code amount} of the way (2.25 = shut: the shared rig's old slide), never past shut. */
     private void squint(float amount) {
-        if (amount <= 0.0F) return;
-        this.m.eyelidL.y = Math.min(this.m.eyelidL.y + amount, this.lidRestL + 2.25F);
-        this.m.eyelidR.y = Math.min(this.m.eyelidR.y + amount, this.lidRestR + 2.25F);
+        if (amount > 0.0F) this.m.shutEyes(amount / 2.25F);
     }
 
     /** Periodic Catmull-Rom through keys (u ascending from 0 to 1, last key = first key). */

@@ -97,14 +97,14 @@ print(f'OK: {len(machines)} machines, {len(lab_items)} lab items, {len(formulas)
 for ch in re.findall(r'chapter\("([a-z_]+)"', open(os.path.join(J, 'client/HandbookScreen.java')).read()):
     for part in ('title', 'body'):
         if f'handbook.{NS}.{ch}.{part}' not in lang: print(f'missing handbook text {ch}.{part}'); sys.exit(1)
-# every model the renderer names exists in the generated models, with its texture
+# every model the renderer names exists in the generated models, with its texture and glow texture
 rend = open(os.path.join(J, 'client/lab/LabMachineRenderer.java')).read()
 gen = open(os.path.join(J, 'client/lab/LabMachineModels.java')).read()
-for name in re.findall(r'spec\("([a-z_]+)"', rend):
-    if not os.path.exists(os.path.join(A, f'textures/block/lab/{name}.png')): print('missing texture', name); sys.exit(1)
-parts = set(k.split(':')[1] for k in re.findall(r'Map\.entry\("([a-z_]+:[a-z_0-9]+)"', gen))
-for part in re.findall(r'm\.(?:spin|move)\("([a-z_0-9]+)"(?!\s*\+)', rend):
-    if part not in parts: print('animated part not in any model:', part); sys.exit(1)
-for stem in re.findall(r'm\.(?:spin|move)\("([a-z_0-9]+)"\s*\+', rend):
-    if not any(p.startswith(stem) for p in parts): print('animated parts not in any model:', stem); sys.exit(1)
-print('renderer parts OK')
+for name, method in re.findall(r'spec\("([a-z_]+)", LabMachineModels::(\w+)\)', rend):
+    for tex in (name, name + '_glow'):
+        if not os.path.exists(os.path.join(A, f'textures/block/lab/{tex}.png')): print('missing texture', tex); sys.exit(1)
+    if f'public static LabModel {method}()' not in gen: print('model not generated:', method); sys.exit(1)
+    if f'java.util.Map.entry("{name}"' not in gen: print('no inventory size for', name); sys.exit(1)
+if len(re.findall(r'spec\("', rend)) != 8: print('expected the 8 machine models'); sys.exit(1)
+if not os.path.exists(os.path.join(A, 'textures/block/lab/display.png')): print('missing the status display texture'); sys.exit(1)
+print('renderer models OK')

@@ -60,14 +60,17 @@ import com.prehistoricreborn.entity.IndominusRex;
 import com.prehistoricreborn.registry.ModEntities;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** Client-only entry point (never loaded on dedicated servers). */
 @Mod(value = PrehistoricReborn.MODID, dist = Dist.CLIENT)
 public class PrehistoricRebornClient {
 
-    public PrehistoricRebornClient(IEventBus modEventBus) {
+    public PrehistoricRebornClient(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.CLIENT, PrehistoricClientConfig.SPEC);   // visual-only settings (the venom splat)
         // client-side hooks of the (common) entity class: camouflage colour sampling and the heartbeat sound
         IndominusRex.camoSampler = CamoSampler::sample;
         IndominusRex.heartbeatStarter = IndominusHeartbeatSound::start;

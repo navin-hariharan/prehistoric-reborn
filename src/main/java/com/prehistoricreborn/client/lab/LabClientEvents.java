@@ -20,7 +20,6 @@ public final class LabClientEvents {
         com.prehistoricreborn.item.lab.LabItem.shiftDown = net.minecraft.client.gui.screens.Screen::hasShiftDown;
         modBus.addListener(LabClientEvents::registerScreens);
         modBus.addListener(LabClientEvents::registerRenderers);
-        modBus.addListener(LabClientEvents::registerLayers);
         modBus.addListener(LabClientEvents::registerItemRenderers);
         NeoForge.EVENT_BUS.addListener(LabClientEvents::onTooltip);
     }
@@ -31,11 +30,6 @@ public final class LabClientEvents {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.LAB_MACHINE.get(), LabMachineRenderer::new);
-    }
-
-    /** The lab machine models (client.lab.LabMachineModels). */
-    private static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        LabMachineRenderer.SPECS.values().forEach(spec -> event.registerLayerDefinition(spec.layer(), spec.definition()));
     }
 
     /** The machines' items are drawn with the same models. */

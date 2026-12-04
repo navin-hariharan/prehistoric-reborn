@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Shrink the mod's PNG textures (and, with --docs, the documentation pictures) without changing how they look.
 
-The HD entity skins are 2048 px wide true-colour RGBA PNGs: about 2 MB each, over 400 MB in all - nearly the whole
-size of the mod jar. A skin only uses a few thousand distinct colours, so it is stored here as an indexed PNG
-(a 256-colour palette + transparency), which Minecraft loads exactly like an RGBA one (NativeImage turns it back into
-RGBA on load). That cuts a skin to about a fifth of its size. The resolution is NOT reduced.
+The entity skins are painted at 4 texels per model unit (2048 px wide for the 512-wide texture space) and shipped at
+2 (1024 px): Minecraft samples a face by its normalised UV, so the models are unchanged and only the PNG shrinks (to a
+quarter). An entity texture still at a multiple of 2 texels per unit (a skin copied straight from an older
+tools/model_generator/build.py run) is averaged down here by tools/model_generator/texscale.py, the same code
+build.py now uses when it saves: no holes or bleed at the UV island borders, hard alpha kept, the 1-texel detail's
+contrast given back by a light unsharp mask. (--keep-res: leave the resolution alone; the Distortus' 3 per unit is
+never touched.)
+
+A skin also only uses a few thousand distinct colours, so it is stored as an indexed PNG (a 256-colour palette +
+transparency), which Minecraft loads exactly like an RGBA one (NativeImage turns it back into RGBA on load). That cuts
+a skin to about a fifth of its size again. Saving through Pillow also drops every ancillary chunk (text, time, gamma...).
 
 Safety rules, per file:
   * only images whose alpha is all-or-nothing (0 or 255) are palettised: overlays with soft alpha (the Stegosaurus'
@@ -17,6 +24,7 @@ Safety rules, per file:
     python tools/release/optimize_textures.py            # src/main/resources/**/textures
     python tools/release/optimize_textures.py --docs     # also docs/images (the README pictures)
     python tools/release/optimize_textures.py --dry-run  # report only
+    python tools/release/optimize_textures.py src/main/resources/assets/prehistoricreborn/textures/entity   # one folder
 
 Run it after rebuilding skins with tools/model_generator/build.py (which writes full RGBA PNGs) and before a release.
 """
@@ -29,6 +37,24 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'model_generator'))
+import texscale  # noqa: E402
+
+ENTITY = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity')
+TEX_W = 512          # the declared texture width of every entity model (tools/model_generator/build.py TEX_W)
+
+
+def shrink_factor(path, im):
+    """> 1 when `path` is an entity skin / overlay at more texels per unit than texscale.SHIP_RES."""
+    if not os.path.abspath(path).startswith(ENTITY + os.sep):
+        return 1
+    W, H = im.size
+    if W % TEX_W:
+        return 1
+    k = W // TEX_W
+    if k > texscale.SHIP_RES and k % texscale.SHIP_RES == 0 and H % (k // texscale.SHIP_RES) == 0:
+        return k // texscale.SHIP_RES
+    return 1
 
 
 def encode(im):
@@ -37,11 +63,15 @@ def encode(im):
     return b.getvalue()
 
 
-def optimise(path, max_error, dry):
+def optimise(path, max_error, dry, keep_res=False):
     raw = open(path, 'rb').read()
     im = Image.open(io.BytesIO(raw))
     im.load()
     best = raw
+    f = 1 if keep_res else shrink_factor(path, im)
+    if f > 1:                                             # downscaled: the old bytes are no candidate any more
+        im = texscale.downscale(im, f, texscale.is_overlay(path))
+        best = None
     if im.mode == 'P':                                    # already indexed (an earlier run): leave it
         return len(raw), len(raw)
     else:
@@ -49,7 +79,7 @@ def optimise(path, max_error, dry):
         a = np.asarray(rgba)
         alpha = a[..., 3]
         lossless = encode(rgba if im.mode == 'RGBA' else im)
-        if len(lossless) < len(best):
+        if best is None or len(lossless) < len(best):
             best = lossless
         binary_alpha = bool(np.isin(alpha, (0, 255)).all())
         if binary_alpha and a.shape[0] * a.shape[1] >= 64 * 64:
@@ -65,7 +95,7 @@ def optimise(path, max_error, dry):
                 cand = encode(q)
                 if len(cand) < len(best):
                     best = cand
-    if len(best) < len(raw) and not dry:
+    if (f > 1 or len(best) < len(raw)) and not dry:
         with open(path, 'wb') as fh:
             fh.write(best)
     return len(raw), len(best)
@@ -76,9 +106,11 @@ def main():
     ap.add_argument('--docs', action='store_true', help='also docs/images')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--max-error', type=float, default=5.0)
+    ap.add_argument('--keep-res', action='store_true', help='do not downscale entity textures to texscale.SHIP_RES')
     ap.add_argument('--budget', type=float, default=0, help='stop after this many seconds (run again to go on)')
+    ap.add_argument('dirs', nargs='*', help='only these folders (default: src/main/resources)')
     args = ap.parse_args()
-    dirs = [os.path.join(ROOT, 'src', 'main', 'resources')]
+    dirs = [os.path.abspath(d) for d in args.dirs] or [os.path.join(ROOT, 'src', 'main', 'resources')]
     if args.docs:
         dirs.append(os.path.join(ROOT, 'docs', 'images'))
     import time
@@ -92,7 +124,7 @@ def main():
                 if args.budget and time.time() - t0 > args.budget:
                     print(f'budget reached after {n} PNGs: run again to go on')
                     return 2
-                b, a = optimise(os.path.join(dp, f), args.max_error, args.dry_run)
+                b, a = optimise(os.path.join(dp, f), args.max_error, args.dry_run, args.keep_res)
                 before += b
                 after += a
                 n += 1

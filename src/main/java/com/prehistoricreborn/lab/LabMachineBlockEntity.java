@@ -110,6 +110,8 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
         this.kind = ((LabMachineBlock) state.getBlock()).kind;
         this.items = new MachineItems(this.kind.slotCount());
         this.automation = new AutomationHandler();
+        this.shown = new ItemStack[this.kind.slotCount()];
+        java.util.Arrays.fill(this.shown, ItemStack.EMPTY);
     }
 
     public IItemHandler itemHandler(@Nullable Direction side) {
@@ -199,6 +201,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
             }
         }
         this.status = working ? WORKING : firstProblem;
+        this.syncProgress(level);
         if (working) this.playWorkSound(level);
         if (this.status != this.lastStatus) {
             if (this.status == OUTPUT_FULL || this.status == NO_FORMULA || this.status == DIFFERENT_SPECIES) {
@@ -413,13 +416,29 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
 
     // ================================================================================================ what the renderer shows
 
-    /**
-     * What the client needs to draw the machine: bit 0 Hybridizer mode, bit 1.. which machine slots hold something
-     * (the embryonic machine's test tube and Petri dish, the calcification machine's egg, the incubator's eggs).
+    /*
+     * What the clients see of the machine (the renderer draws the slots' real items, the status display shows the
+     * state and each lane's progress, Jade lists it all): sent with the block-entity update packet (getUpdateTag /
+     * handleUpdateTag) whenever the items or the status change, and when a lane's progress passes a sixteenth of its
+     * job (at most every PROGRESS_SYNC ticks) - the client runs the bars on between two updates.
      */
+    /** Progress is resent when a lane passes one of this many steps of its job... */
+    public static final int PROGRESS_STEPS = 16;
+    /** ...but not more often than every this many ticks (status and item changes go at once). */
+    public static final int PROGRESS_SYNC = 10;
+
+    /** bit 0: Hybridizer mode; bit 1 + slot: the slot holds something. */
     private int display;
-    /** Client copy of the incubator's eggs (to draw them on its tray). */
-    private final ItemStack[] shownEggs = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
+    /** Client copy of the slots (what the renderer draws inside the machine). */
+    private final ItemStack[] shown;
+    /** Client copy of the status and the lanes' progress, and the client game time they arrived at. */
+    private int shownStatus = IDLE;
+    private final int[] shownProgress = new int[5];
+    private long shownAt;
+    /** Server: what was sent last (to send only changes). */
+    private int syncedStatus = -1;
+    private final int[] syncedStep = {-1, -1, -1, -1, -1};
+    private long lastSync = Long.MIN_VALUE / 2;
 
     private int computeDisplay() {
         int d = this.mode == MODE_HYBRIDIZER ? 1 : 0;
@@ -427,12 +446,33 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
         return d;
     }
 
+    /** Server: the items changed (a slot was filled, emptied or swapped): tell the clients. */
     private void syncDisplay() {
-        int d = this.computeDisplay();
-        if (d != this.display && this.level != null && !this.level.isClientSide) {
-            this.display = d;
-            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+        if (this.level == null || this.level.isClientSide) return;
+        this.display = this.computeDisplay();
+        this.sendUpdate();
+    }
+
+    /** Server, every tick: resend when the status changes or a lane's progress passes a step (throttled). */
+    private void syncProgress(ServerLevel level) {
+        boolean statusChanged = this.status != this.syncedStatus;
+        boolean stepped = false;
+        for (int lane = 0; lane < 5; lane++) {
+            if (this.step(lane) != this.syncedStep[lane]) stepped = true;
         }
+        if (statusChanged || stepped && level.getGameTime() - this.lastSync >= PROGRESS_SYNC) this.sendUpdate();
+    }
+
+    private int step(int lane) {
+        return this.kind.processTime <= 0 ? 0 : this.progress[lane] * PROGRESS_STEPS / this.kind.processTime;
+    }
+
+    private void sendUpdate() {
+        if (!(this.level instanceof ServerLevel level)) return;
+        this.syncedStatus = this.status;
+        for (int lane = 0; lane < 5; lane++) this.syncedStep[lane] = this.step(lane);
+        this.lastSync = level.getGameTime();
+        level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
     }
 
     public boolean hybridizerMode() {
@@ -443,28 +483,83 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider {
         return (this.display & (2 << slot)) != 0;
     }
 
+    /** Client: what a slot holds (as last sent; empty if out of range). */
+    public ItemStack shownItem(int slot) {
+        return slot >= 0 && slot < this.shown.length ? this.shown[slot] : ItemStack.EMPTY;
+    }
+
+    /** Client: the incubator's egg in a lane. */
     public ItemStack shownEgg(int lane) {
-        return this.shownEggs[lane];
+        return this.shownItem(lane);
+    }
+
+    /** Client: the machine's status (IDLE, WORKING, PAUSED, ... as last sent). */
+    public int shownStatus() {
+        return this.shownStatus;
+    }
+
+    /**
+     * Client: how far a lane is through its job (0..1): the last value sent, run on with the game clock while the
+     * machine works (the server resends every sixteenth of a job, so the bar never runs far ahead).
+     */
+    public float shownProgress(int lane, float partialTick) {
+        if (lane < 0 || lane >= 5 || this.kind.processTime <= 0) return 0.0F;
+        float p = this.shownProgress[lane];
+        if (this.shownStatus == WORKING && p > 0 && this.level != null) {
+            p += Math.min(this.kind.processTime / (float) PROGRESS_STEPS, this.level.getGameTime() - this.shownAt + partialTick);
+        }
+        return Mth.clamp(p / this.kind.processTime, 0.0F, 1.0F);
+    }
+
+    /** Client: anything finished waiting to be taken out (an output slot, or a hatched egg in the incubator). */
+    public boolean shownDone() {
+        for (int i = 0; i < this.shown.length; i++) {
+            ItemStack s = this.shown[i];
+            if (s.isEmpty()) continue;
+            if (this.kind.isOutput(i) || this.kind.slotRole(i) == LabLayouts.ROLE_LANE && s.is(ModItems.HATCHED_EGG.get())) return true;
+        }
+        return false;
+    }
+
+    /** Client: some input is in but the machine is not working (it waits for the rest, or something blocks it). */
+    public boolean shownWaiting() {
+        for (int i = 0; i < this.shown.length; i++) {
+            if (!this.shown[i].isEmpty() && !this.kind.isOutput(i) && !this.shown[i].is(ModItems.HATCHED_EGG.get())) return true;
+        }
+        return false;
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.putInt("Display", this.computeDisplay());
-        if (this.kind == MachineKind.INCUBATOR) {
-            for (int i = 0; i < 5; i++) {
-                if (!this.at(i).isEmpty()) tag.putString("Egg" + i, BuiltInRegistries.ITEM.getKey(this.at(i).getItem()).toString());
-            }
+        tag.putInt("Status", this.status);
+        tag.putIntArray("Progress", this.progress);
+        net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < this.items.getSlots(); i++) {
+            ItemStack s = this.at(i);
+            if (s.isEmpty()) continue;
+            CompoundTag e = (CompoundTag) s.save(registries, new CompoundTag());
+            e.putByte("Slot", (byte) i);
+            list.add(e);
         }
+        tag.put("Shown", list);
         return tag;
     }
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         this.display = tag.getInt("Display");
-        for (int i = 0; i < 5; i++) {
-            ResourceLocation id = tag.contains("Egg" + i) ? ResourceLocation.tryParse(tag.getString("Egg" + i)) : null;
-            this.shownEggs[i] = id == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(id));
+        this.shownStatus = tag.getInt("Status");
+        int[] p = tag.getIntArray("Progress");
+        for (int i = 0; i < 5; i++) this.shownProgress[i] = i < p.length ? p[i] : 0;
+        this.shownAt = this.level != null ? this.level.getGameTime() : 0L;
+        java.util.Arrays.fill(this.shown, ItemStack.EMPTY);
+        net.minecraft.nbt.ListTag list = tag.getList("Shown", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int k = 0; k < list.size(); k++) {
+            CompoundTag e = list.getCompound(k);
+            int slot = e.getByte("Slot") & 255;
+            if (slot < this.shown.length) this.shown[slot] = ItemStack.parseOptional(registries, e);
         }
     }
 

@@ -82,7 +82,7 @@ public class RugopsRenderer extends MobRenderer<Rugops, RugopsModel<Rugops>> {
             if (a == null || entity.deathTime > 0) return;
             float pt = Mth.clamp(ageInTicks - entity.tickCount, 0.0F, 1.0F);
             float roused = Math.max(a.alert.get(pt), a.charge.get(pt));
-            if (entity.getTarget() != null) roused = Math.max(roused, 0.6F);
+            if (entity.isAggressive()) roused = Math.max(roused, 0.6F);
             float still = 1.0F - Mth.clamp(a.move.get(pt) * 3.0F, 0.0F, 1.0F);
             float sniff = a.alert.get(pt) * still;
             this.poser.pose(a.frillFlare.get(pt), roused, sniff, a.stateWeight(IndominusState.SLEEP, pt), ageInTicks);

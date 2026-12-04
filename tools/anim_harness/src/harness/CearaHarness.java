@@ -252,7 +252,7 @@ public class CearaHarness {
             for (int i = 0; i < v.length; i++) {
                 float rotMax = 6.3F;
                 boolean bad = !Float.isFinite(v[i]) || (i < 3 && Math.abs(v[i]) > 200) || (i >= 3 && i < 6 && Math.abs(v[i]) > rotMax)
-                        || (i >= 6 && (v[i] < 0.1F || v[i] > 2.0F));   // (the wing membranes gather up to 12 %)
+                        || (i >= 6 && (v[i] < (p.name.startsWith("eyelid") ? 0.04F : 0.1F) || v[i] > (p.name.startsWith("eyelid") ? 3.0F : 2.0F)));   // (the wing membranes gather up to 12 %)
                 if (bad && problems++ < 20) System.out.println("BAD value " + v[i] + " idx " + i + " part " + p.name + " phase " + phase);
             }
             float[] prev = last.get(p);

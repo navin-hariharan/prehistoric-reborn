@@ -84,7 +84,7 @@ public class SpinoraptorRenderer extends MobRenderer<Spinoraptor, SpinoraptorMod
             if (a == null) return;
             float pt = Mth.clamp(ageInTicks - entity.tickCount, 0.0F, 1.0F);
             float roused = Math.max(a.alert.get(pt), a.charge.get(pt));
-            if (entity.getTarget() != null || entity.isAgitated()) roused = Math.max(roused, 0.6F);
+            if (entity.isAggressive() || entity.isAgitated()) roused = Math.max(roused, 0.6F);
             this.poser.pose(a.frillFlare.get(pt), roused, a.stateWeight(IndominusState.SLEEP, pt), ageInTicks);
         }
     }

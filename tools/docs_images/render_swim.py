@@ -168,7 +168,7 @@ def render(g, np, Image, ImageDraw, TX, Mp, path, yaw, pitch, yw, size=700, skip
     sc = (size - 80) / max(mx - mn); off = (size - (mx - mn) * sc) / 2 - mn * sc
     img = np.zeros((size, size, 3)); img[:] = (214, 216, 220)
     zb = np.full((size, size), np.inf)
-    RES = g['RES']
+    KX, KY = TX.shape[1] / g['TEX_W'], TX.shape[0] / g['TEX_H']   # texels per unit of the shipped PNG: sample by UV
     water = np.array([40.0, 110.0, 150.0])
     for O, S, Tv, oy, syw, tyw, u0, v0, fw, fh, lam in faces:
         o = O[:2] * sc + off; s2 = S[:2] * sc; t2 = Tv[:2] * sc
@@ -189,8 +189,8 @@ def render(g, np, Image, ImageDraw, TX, Mp, path, yaw, pitch, yw, size=700, skip
         nearer = z < zb[Y, X]
         if not nearer.any(): continue
         X, Y, z, a, b = X[nearer], Y[nearer], z[nearer], a[nearer], b[nearer]
-        tu = np.clip(((u0 + a * fw) * RES).astype(int), 0, TX.shape[1] - 1)
-        tv = np.clip(((v0 + b * fh) * RES).astype(int), 0, TX.shape[0] - 1)
+        tu = np.clip(((u0 + a * fw) * KX).astype(int), 0, TX.shape[1] - 1)
+        tv = np.clip(((v0 + b * fh) * KY).astype(int), 0, TX.shape[0] - 1)
         cc = TX[tv, tu] * lam
         wy = oy + a * syw + b * tyw
         under = (wy > yw)[:, None]

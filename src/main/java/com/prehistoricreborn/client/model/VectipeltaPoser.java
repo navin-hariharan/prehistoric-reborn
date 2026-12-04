@@ -97,8 +97,7 @@ public final class VectipeltaPoser {
         this.m.tail1.xRot += VectipeltaSwing.CROUCH_TAIL_PITCH * h;
         this.m.tail2.xRot -= 0.05F * h;                        // (the rest of the tail lies out level, off the ground)
         this.m.tail3.xRot -= 0.03F * h;
-        this.m.eyelidL.y += 0.5F * h;                          // eyes narrowed under the brow armour
-        this.m.eyelidR.y += 0.5F * h;
+        this.m.shutEyes(0.22F * h);   // eyes narrowed under the brow armour
         this.m.ribcage.yScale -= 0.04F * h;                    // the belly drawn up
     }
 
@@ -134,8 +133,7 @@ public final class VectipeltaPoser {
         // the grunt as it coils, the eyes shut on the impact
         float grunt = bell(t, 0.25F, 0.14F) * k;
         this.m.jaw.xRot += 0.25F * grunt - 0.05F * hit;
-        this.m.eyelidL.y += 1.2F * hit;
-        this.m.eyelidR.y += 1.2F * hit;
+        this.m.shutEyes(0.53F * hit);
         this.m.ribcage.yScale += 0.04F * grunt;
         return new float[] {1.0F * brace, 0.0F};
     }

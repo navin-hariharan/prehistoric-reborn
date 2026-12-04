@@ -27,6 +27,10 @@ import subprocess
 
 import numpy as np
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ogg_settings  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LIB = os.path.join(ROOT, 'tools', 'sound_library')
 ASSETS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn')
@@ -102,10 +106,9 @@ def level(x, peak_db=-1.5):
 
 
 def encode(x, out):
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    pcm = np.clip(x, -1, 1).astype(np.float32).tobytes()
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-',
-                    '-c:a', 'libvorbis', '-q:a', '6', out], input=pcm, check=True)
+    """The mod's encoding (tools/sound_tools/ogg_settings.py): mono Vorbis q3 at 22.05 kHz, or 32 kHz for a sound with
+    real content above 10 kHz; no tags; never clipping."""
+    ogg_settings.encode(np.clip(x, -1, 1), SR, out)
 
 
 def voice(src, out, pitch=1.0, filters='', peak=-1.5, fout=0.08):

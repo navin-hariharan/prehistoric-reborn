@@ -75,7 +75,7 @@ public class AchillobatorRenderer extends MobRenderer<Achillobator, Achillobator
             if (a == null) return;
             float pt = Mth.clamp(ageInTicks - entity.tickCount, 0.0F, 1.0F);
             float roused = Math.max(a.alert.get(pt), a.charge.get(pt));
-            if (entity.getTarget() != null || entity.isFighting()) roused = Math.max(roused, 0.6F);
+            if (entity.isAggressive() || entity.isFighting()) roused = Math.max(roused, 0.6F);
             this.poser.pose(a.frillFlare.get(pt), roused, a.stateWeight(IndominusState.SLEEP, pt), ageInTicks);
         }
     }

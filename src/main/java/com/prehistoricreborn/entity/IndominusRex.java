@@ -147,6 +147,8 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
     private static final EntityDataAccessor<CompoundTag> DATA_PROPERTIES = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.COMPOUND_TAG);
     /** Leap phase for the animation (Locomotion.Phase#sync: 0 none, 1 crouch, 2 airborne, 3 landing, 4 a stride). */
     private static final EntityDataAccessor<Byte> DATA_LEAP = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.BYTE);
+    /** The sex (isFemale) for the client: renderers, models and the Jade tooltip read it there (the field is server-side). */
+    private static final EntityDataAccessor<Boolean> DATA_FEMALE = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.BOOLEAN);
     public static final String PROP_BOLDNESS = "Boldness";
     public static final String PROP_CURIOSITY = "Curiosity";
     private static final int FLAG_CHARGING = 1;
@@ -592,6 +594,8 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
     public void setTarget(@Nullable LivingEntity target) {
         LivingEntity old = this.getTarget();
         super.setTarget(target);
+        // the target itself is never sent to clients: vanilla's synced "aggressive" flag tells renderers it has one
+        if (!this.level().isClientSide()) this.setAggressive(target != null);
         if (old != target && !this.level().isClientSide()) {
             if (target != null) {
                 ModLog.info("{} TARGET -> {}", ModLog.who(this), ModLog.who(target));
@@ -641,13 +645,14 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
     }
 
     public boolean isFemale() {
-        return this.female;
+        return this.level().isClientSide() ? this.entityData.get(DATA_FEMALE) : this.female;
     }
 
     /** Sets the sex (the incubator's choice, a random one at birth, or a sex change). Asexual animals have none. */
     public void setSexFromGenes(boolean male) {
         this.female = !male;
         this.sexSet = true;
+        this.entityData.set(DATA_FEMALE, this.female);
     }
 
     /** Could these two breed as a pair? Opposite sexes of the same species; never for asexual animals. */
@@ -776,6 +781,7 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
         builder.define(DATA_ALERT, 0.0F);
         builder.define(DATA_PROPERTIES, new CompoundTag());
         builder.define(DATA_LEAP, (byte) 0);
+        builder.define(DATA_FEMALE, false);
     }
 
     public IndominusVariant getVariant() {
@@ -3872,6 +3878,7 @@ public class IndominusRex extends Animal implements IAnimatedEntity, IEntityData
         if (tag.contains("Female")) {
             this.female = tag.getBoolean("Female");
             this.sexSet = true;
+            this.entityData.set(DATA_FEMALE, this.female);
         } else if (!this.ownSexSystem() && this.reproduction().hasSexes()) {
             this.setSexFromGenes(this.random.nextBoolean());          // animals from before sexes existed
         }

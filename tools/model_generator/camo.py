@@ -95,7 +95,7 @@ if __name__ == "__main__":
     img = np.zeros((B.TEX_H * B.RES, B.TEX_W * B.RES, 4), np.uint8)
     img[T["py"], T["px"], :3] = rgb.astype(np.uint8)
     img[T["py"], T["px"], 3] = alpha.astype(np.uint8)
-    Image.fromarray(img, "RGBA").save(f"{OUT}/camouflage.png")
+    B.texscale.ship(Image.fromarray(img, "RGBA"), B.RES, True).save(f"{OUT}/camouflage.png")   # (shipped size, as the skins)
     # previews: the camo skin tinted like jungle foliage, over the normal skin (teeth / eyes show through)
     # (another creature on its own UV layout: PR_CAMO_BASE=path/to/one/of/its/skins.png)
     base = Image.open(os.environ.get("PR_CAMO_BASE") or os.path.join(os.path.dirname(os.path.abspath(__file__)),

@@ -107,8 +107,7 @@ public final class AnkylodocusPoser {
         // the grunt as it winds up; the jaws clamp on the impact, the eyes squeeze shut
         float grunt = bell(t, 0.16F, 0.14F) * k;
         this.m.jaw.xRot += 0.28F * grunt - 0.06F * hit;
-        this.m.eyelidL.y += 1.4F * hit;
-        this.m.eyelidR.y += 1.4F * hit;
+        this.m.shutEyes(0.62F * hit);
         this.m.ribcage.yScale += 0.04F * grunt;
         return 1.0F * brace;
     }

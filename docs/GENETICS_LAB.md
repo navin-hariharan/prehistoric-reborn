@@ -13,8 +13,9 @@ redstone signal pauses one.
 
 <img src="images/lab/machines.png" alt="The seven lab machines" width="100%">
 
-<sub>The lab machine models with their new textures, rendered by `tools/lab_art/tabula.py --preview` (not in-game
-screenshots).</sub>
+<sub>The lab machines at work with items in their slots, rendered from the mod's own model data by
+`tools/lab_art/lab_redesign/verify.py --docs` with the design preview renderer (not in-game screenshots; the item
+icons are the mod's, the vanilla egg is a stand-in).</sub>
 
 ## The chain
 
@@ -218,21 +219,48 @@ comparators (Incubator). JEI shows every recipe, every machine step and every fo
 
 ## Art, sound and tools
 
-- **Machine models:** the original lab machine models (their Tabula files, kept in `tools/lab_art/lab_models/`), shape for shape.
-  `tools/lab_art/tabula.py` turns them into Java model code (`client/lab/LabMachineModels.java`, so their free
-  rotations survive) that `LabMachineRenderer` draws in the world and in the inventory. The incubator keeps the original's
-  height (about 2.5 blocks) but takes up one block.
-- **Machine textures:** new. Each cube is painted from scratch at its place in the original UV layout, in brass, copper,
-  iron, oak, glass, parchment readouts and ivory keys (white parts became brass, grey iron, blue oak, orange copper);
-  no pixel of the old textures is used.
-- **Animations** (`tools/lab_art/machine_anim.py`): while a machine works, the extractor's glass lid lifts over its
-  turning specimen table, the sequencer's three chambers spin up one after another, the synthesizer's rollers spin and
-  its lid opens and shuts, the embryonic machine's syringe rises off the dish and comes back down to inject (its dials
-  turning with it), the calcification machine's syringe arm leans in to the egg as its joysticks move, the
-  hybridizer's monitor arm swivels, and the incubator's egg tray turns with the eggs on it. Parts that turn were given
-  their real axles and hinges, motions ease in and out, everything settles square-on when the machine stops, and the
-  glass is drawn after the solid parts so it never hides what is inside. `python tools/lab_art/tabula.py --frames
-  out.png <model> <seconds...>` renders any machine mid-motion with the same maths.
+- **Machine models** (`tools/lab_art/lab_redesign/`, design notes and research: its `DESIGN.md`): the lab_redesign look -
+  fossil bone, mossy basalt plinths with glowing inlays, titanium, glass, amber and liquids - refined into working
+  machines, each one block (16 x 16 px) and at most 1.4 blocks tall: the extractor's drill rides a lead-screw column
+  and bores the sample turning in a clamp under a glass hood; the sequencer reads three helixes in glass columns;
+  the combinator / hybridizer turns a crystal and a gyro ring (the hybridizer a gimbal too) on a spindle in a glass
+  chamber fed by its tanks; the synthesizer is a bioreactor (motor on the head plate, impeller in the slurry, a
+  dispensing arm filling the test tube); the embryonic machine is a microscope with a long bone neck as its
+  micro-injector; the calcification machine turns the egg between three talons under a gantry with an injector arm
+  and a calcium sprayer; the incubator rocks its eggs on a turning tray under a rib-caged glass case. Every moving
+  part is carried by an axle, a bearing, a clevis joint, a hinge or a rail; `analyse.py` checks every model over its
+  whole loop for floating parts, moving parts passing into anything (glass included), z-fighting and texture
+  problems, unsupported turning parts, liquids outside their glass, anything outside the block, and room for the
+  items (0 findings; the few designed contacts - a drill bit touching the sample, a needle at the egg - are listed).
+  `source/` holds the cube DSL (`dsl.py`), the parts kit (`kit.py`), the machines (`machines.py`), where the items and
+  displays go (`items.py`), the texture painter (`paint.py`) and the renderers (`render.py`, `preview.py`); the user's
+  original package stays in `reference/`. `export.py` turns the DSL into data for the mod -
+  `client/lab/LabMachineModels.java` (parts, boxes, motions, item anchors, status screens; played by
+  `client/lab/LabModel.java`), the 128 x 128 textures and glow textures (`textures/block/lab/<model>.png`,
+  `<model>_glow.png`), the outlines (`lab/LabMachineShapes.java`) and the block / item models.
+- **What is inside:** each machine shows its slots' real items where they belong, moving with the part that holds
+  them - the sample in the extractor's clamp and the disc in its drive, the sequencer's discs and samples at their
+  lanes, the discs in the hybridizer's crate, the synthesizer's flask, disc, test tube and DNA rack, the Petri dish on
+  the microscope stage and the syringe in the neck's clamp, the egg in the talon cradle (and then the dinosaur's egg)
+  with the embryo syringe in the injector's clamp, the eggs on the incubator's tray and the peat moss in its drawer;
+  products wait in trays and racks. Looking at a machine with Jade shows its state, each lane with its items and a
+  progress bar, and the icons of everything in it and of what came out.
+- **Status display:** every machine has a small screen with one bar per lane (the sequencer's three; the incubator's
+  five egg columns), a state lamp - green working, amber waiting for the rest of its inputs (or paused by redstone,
+  or out of peat moss), red blinking when something blocks it (output full, no formula...) - and a done lamp when
+  something is ready to take out. The block entity sends the items, the status and the progress to the players
+  around (on change; the progress every sixteenth of a job), and the bars run on smoothly in between.
+- **Glow:** the glowing parts (LEDs, screens, inlays, liquids, embers, amber) are drawn fullbright on top of the
+  lit model (Minecraft's emissive "eyes" layer); working machines glow fully, idle ones dim to a slow breathing glow.
+  The glass is drawn last and writes no depth, so the items and parts behind it always show.
+- **Animations:** every motion plays as data (`LabModel.curve`: spins, sine waves, eased pulses and sweeps,
+  rising/falling particles, blinking windows) on rotations, positions, per-part scale (the liquids' levels, the
+  embryo's heartbeat) and visibility, all tiling one 4.8 s loop. The machine's work clock eases the motions up to
+  speed when it starts and down when it stops: turning parts come to rest square-on, everything else settles into the
+  rest pose and the particles go out. `verify.py` checks the Java against the DSL (every box corner and part
+  transform at 80 phases, every texture coordinate, the anchors and screens), re-runs the collision test on the Java's
+  poses and renders them (`--sheet out.png`, `--docs`); the anim harness plays every model on the work clock (no
+  NaN, no pops, the loop tiles; the display layout fits).
 
 <img src="images/lab/animations.png" alt="The machines mid-motion" width="100%">
 
@@ -251,7 +279,9 @@ Regenerate with:
 python tools/lab_art/layout.py      # menu layout -> LabLayouts.java
 python tools/lab_art/menus.py       # menu art (after icons.py: the slot outlines come from the icons)
 python tools/lab_art/icons.py       # lab item icons
-python tools/lab_art/tabula.py      # lab machine models -> Java (with machine_anim.py's motions), textures, blockstates
+python tools/lab_art/lab_redesign/analyse.py  # lab machine flaw checks (floating, collisions, textures, physics, footprint, items)
+python tools/lab_art/lab_redesign/export.py   # lab machine models -> Java, textures + glow, outlines, block/item models
+python tools/lab_art/lab_redesign/verify.py   # after tools/anim_harness/run.sh: Java vs DSL, collisions, renders (--sheet, --docs)
 python tools/lab_art/items3d.py     # the handbook's 3D model (textures: handbook_art.py; preview: render_model.py)
 python tools/lab_art/handbook_preview.py --out DIR   # render + check every handbook page
 python tools/lab_art/gui.py         # JEI panel, handbook art

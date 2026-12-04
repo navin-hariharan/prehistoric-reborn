@@ -1,9 +1,11 @@
-"""Builds UV layout + HD (4x) procedural textures and renders previews.
+"""Builds UV layout + procedural textures (painted at 4 texels per unit, saved at 2: see texscale.py) and renders previews.
 usage: python build.py OUTDIR [variant,variant]
 The creature is picked with the PR_GEOM environment variable: geometry (Indominus rex, default) or geometry_trex."""
 import sys, os, math, pickle, time, importlib
 import numpy as np
 from PIL import Image, ImageDraw
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import texscale   # the shipped skins: painted at RES texels per unit, saved at texscale.SHIP_RES (2)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 G = importlib.import_module(os.environ.get("PR_GEOM", "geometry"))
 TREX = G.__name__ == "geometry_trex"
@@ -173,7 +175,7 @@ COMPY = COMPY or KAIRU                       #   plumage (dark back, white front
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 os.makedirs(OUT, exist_ok=True)
-RES = int(os.environ.get("PR_RES", "4"))   # texture pixels per model unit (vanilla = 1)
+RES = int(os.environ.get("PR_RES", "4"))   # PAINTED texels per model unit (vanilla = 1); the PNGs are saved at texscale.SHIP_RES (2)
 TEX_W = 512                  # declared texture width in model units
 
 # ------------------------------------------------------------------ kinematics
@@ -8319,17 +8321,23 @@ def dsuch_skin(T, F, V, col):
 
 
 def to_images(T, col, glow):
+    """-> (skin, overlay) as shipped: painted at RES texels per unit, then averaged down to texscale.SHIP_RES (2) per
+    unit by texscale.ship (no holes, no bleed, hard alpha) - Minecraft samples by normalised UV, so the model's
+    declared 512-wide texture space is unchanged. (PR_SHIP_RES=4 keeps the painted resolution.)"""
     img = np.zeros((TEX_H * RES, TEX_W * RES, 4), np.uint8)
     gim = np.zeros_like(img)
     img[T["py"], T["px"], :3] = col.astype(np.uint8); img[T["py"], T["px"], 3] = 255
     gm = glow[:, 3] > 0
     gim[T["py"][gm], T["px"][gm]] = glow[gm].astype(np.uint8)
-    return Image.fromarray(img, "RGBA"), Image.fromarray(gim, "RGBA")
+    return texscale.ship(Image.fromarray(img, "RGBA"), RES, False), texscale.ship(Image.fromarray(gim, "RGBA"), RES, True)
 
 # ------------------------------------------------------------------ z-buffer preview renderer
 def render(tex, glow, path, yaw=-0.7, pitch=0.18, size=1400, pose=None, only=None, bg=(214, 216, 220), margin=40, fit=None, ground=False):
     Mp = world_mats(pose) if pose else M
     TX = np.asarray(tex.convert("RGB"), float); GL = np.asarray(glow.convert("RGBA"), float) if glow is not None else None
+    KX, KY = TX.shape[1] / TEX_W, TX.shape[0] / TEX_H   # texels per unit of the PNG given (shipped or painted): sample by UV
+    if GL is not None and GL.shape[:2] != TX.shape[:2]:
+        GL = np.asarray(glow.convert("RGBA").resize((TX.shape[1], TX.shape[0]), Image.NEAREST), float)
     cy, sy, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
     V = np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
     light = np.array([-0.35, -0.85, -0.4]); light /= np.linalg.norm(light)
@@ -8375,8 +8383,8 @@ def render(tex, glow, path, yaw=-0.7, pitch=0.18, size=1400, pose=None, only=Non
         nearer = z < zb[Y, X]
         if not nearer.any(): continue
         X, Y, z, a, b = X[nearer], Y[nearer], z[nearer], a[nearer], b[nearer]
-        tu = np.clip(((u0 + a * fw) * RES).astype(int), 0, TX.shape[1] - 1)
-        tv = np.clip(((v0 + b * fh) * RES).astype(int), 0, TX.shape[0] - 1)
+        tu = np.clip(((u0 + a * fw) * KX).astype(int), 0, TX.shape[1] - 1)
+        tv = np.clip(((v0 + b * fh) * KY).astype(int), 0, TX.shape[0] - 1)
         cc = TX[tv, tu] * lam
         if GL is not None:
             ga = GL[tv, tu, 3:4] / 255.0

@@ -8,6 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -39,6 +40,8 @@ public final class SnatchEvents {
     public static void register() {
         NeoForge.EVENT_BUS.addListener(SnatchEvents::onMount);
         NeoForge.EVENT_BUS.addListener(SnatchEvents::onDamage);
+        // the times are the server's tick count, which starts again at 0 with the next world (single player: same UUID)
+        NeoForge.EVENT_BUS.addListener(SnatchEvents::onServerStopped);
     }
 
     /** Protects a snatched player from a deadly fall for the next {@code ticks} ticks (refreshed while it holds them). */
@@ -80,6 +83,12 @@ public final class SnatchEvents {
         if (!flier.snatch().holds(player)) return;
         event.setCanceled(true);
         if (!player.level().isClientSide()) flier.snatch().onStruggle(player);
+    }
+
+    private static void onServerStopped(ServerStoppedEvent event) {
+        PROTECTED.clear();
+        DROPPED.clear();
+        lastPrune = 0L;
     }
 
     private static void onDamage(LivingDamageEvent.Pre event) {

@@ -83,7 +83,10 @@ for sx in (-1, 1):
     # the upper eyelid with its pointed "horn" (shrunk on a froglet: the "horn" group)
     lid = part(f"eyelid{LR}", "head", (sx * (EYE_X - 0.25), EYE_Y - 0.5, EYE_Z), field=True, region="head")
     cube(lid, -2.0, 0.0, -1.875, 4.0, 1.25, 3.75, "lid")
-    hn = part(f"lidHorn{LR}", f"eyelid{LR}", (sx * 0.75, 0.25, 0.25), (0.55, 0, -sx * 0.3), region="spike", group="horn")
+    # (the horn sits on the head at the lid's top edge, not on the lid: the lid folds down over the eye from that edge
+    #  to shut - eyelids.py - and a horn on it would stretch with it)
+    hn = part(f"lidHorn{LR}", "head", (sx * (EYE_X - 0.25 + 0.75), EYE_Y - 0.5 + 0.25, EYE_Z + 0.25), (0.55, 0, -sx * 0.3),
+              region="spike", group="horn")
     taper(hn, [2.0, 1.25, 0.6], [1.5, 1.5, 1.25], "horn", sign=-1)
     # the tympanum (eardrum): a flat disc behind the eye
     cube(head, xo(-12.75, 0.25), -5.25, -4.75, 0.25, 3.0, 3.0, "lid")

@@ -23,6 +23,9 @@ public final class PathBudget {
 
     /** Takes one search from this tick's budget; false if it's spent. */
     public static boolean take(Level level) {
+        // only server worlds are budgeted (and COUNTERS is the server thread's: a client-side path request, rare as it
+        // is, must not touch the same map from the render thread in single player)
+        if (level.isClientSide()) return true;
         Counter c = COUNTERS.computeIfAbsent(level, l -> new Counter());
         long now = level.getGameTime();
         if (c.time != now) {

@@ -291,7 +291,6 @@ public final class IndominusConfig {
     private static final ModConfigSpec.BooleanValue DILO_ATTACK_VILLAGERS;
     private static final ModConfigSpec.BooleanValue DILO_NATURAL_BREEDING;
     private static final ModConfigSpec.BooleanValue DILO_SPIT;
-    private static final ModConfigSpec.BooleanValue DILO_SCREEN_SPLAT;
     private static final ModConfigSpec.BooleanValue DILO_PACK_CALLS;
     private static final ModConfigSpec.DoubleValue DILO_MAX_HEALTH;
     private static final ModConfigSpec.DoubleValue DILO_ATTACK_DAMAGE;
@@ -1615,8 +1614,6 @@ public final class IndominusConfig {
         DILO_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
         DILO_NATURAL_BREEDING = b.comment("Whether two well-fed adults breed on their own and lay eggs.").define("naturalBreeding", true);
         DILO_SPIT = b.comment("Whether it spits venom at the face: blindness, nausea, slowness and weakness.").define("spit", true);
-        DILO_SCREEN_SPLAT = b.comment("Whether a player hit by the venom sees it splattered and dripping down the screen (client side).")
-                .define("screenSplat", true);
         DILO_PACK_CALLS = b.comment("Whether one that finds prey calls the other Dilophosaurus around to join the hunt.")
                 .define("packCalls", true);
         DILO_MAX_HEALTH = b.comment("Max health of an adult.").defineInRange("maxHealth", 40.0D, 5.0D, 2000.0D);
@@ -4326,10 +4323,6 @@ public final class IndominusConfig {
 
     public static boolean diloSpit() {
         return get(DILO_SPIT, true);
-    }
-
-    public static boolean diloScreenSplat() {
-        return get(DILO_SCREEN_SPLAT, true);
     }
 
     public static boolean diloPackCalls() {

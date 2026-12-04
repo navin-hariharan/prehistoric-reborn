@@ -1,7 +1,6 @@
 package com.prehistoricreborn.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.prehistoricreborn.IndominusConfig;
 import com.prehistoricreborn.PrehistoricReborn;
 import com.prehistoricreborn.effect.DilophosaurusVenomEffect;
 import com.prehistoricreborn.registry.ModEffects;
@@ -40,7 +39,7 @@ public final class DilophosaurusVenomOverlay {
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.options.hideGui || !IndominusConfig.diloScreenSplat()) return;
+        if (player == null || mc.options.hideGui || !PrehistoricClientConfig.diloScreenSplat()) return;
         MobEffectInstance venom = player.getEffect(ModEffects.DILOPHOSAURUS_VENOM);
         if (venom == null) return;
         float pt = delta.getGameTimeDeltaPartialTick(false);

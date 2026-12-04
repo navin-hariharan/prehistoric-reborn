@@ -114,8 +114,7 @@ public final class AnkylosaurusPoser {
         this.m.neck1.xRot += 0.07F * h;                      // (the body is low already: the beak just clears the ground)
         this.m.head.xRot += 0.12F * h;
         this.m.tail1.xRot += AnkylosaurusClub.HUNKER_TAIL_PITCH * h;
-        this.m.eyelidL.y += 0.6F * h;                        // eyes narrowed under the armoured lids
-        this.m.eyelidR.y += 0.6F * h;
+        this.m.shutEyes(0.27F * h);   // eyes narrowed under the armoured lids
     }
 
     // --------------------------------------------------------------------------------------------- the club
@@ -156,8 +155,7 @@ public final class AnkylosaurusPoser {
         // the grunt as it winds up; the jaws clamp on the impact, the eyes squeeze shut
         float grunt = bell(t, 0.16F, 0.14F) * k;
         this.m.jaw.xRot += 0.3F * grunt * (1.0F - 0.5F * h) - 0.08F * hit;
-        this.m.eyelidL.y += 1.6F * hit;
-        this.m.eyelidR.y += 1.6F * hit;
+        this.m.shutEyes(0.71F * hit);
         this.m.ribcage.yScale += 0.04F * grunt;
         return 1.2F * brace;
     }

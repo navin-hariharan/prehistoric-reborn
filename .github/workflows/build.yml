@@ -43,6 +43,11 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon --stacktrace
 
+      - name: Check client / server sides and the data pack
+        run: |
+          # nothing the dedicated server loads may name a client-only class; recipes / loot tables / tags valid
+          python3 tools/qa/check_sides.py
+
       - name: Check the release scripts
         run: |
           python3 tools/release/version.py get

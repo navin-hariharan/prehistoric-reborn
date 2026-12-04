@@ -49,6 +49,9 @@ public class OthnieliaModel<T extends IndominusRex> extends HierarchicalModel<T>
 
     private static final float PI = Mth.PI;
     private static final float DEG = Mth.DEG_TO_RAD;
+    private static final boolean LID_FOLD = true;   // the eyelids (eyelids.py): fold (true) or slide (false)
+    private static final float LID_SLIDE = 0.0000F, LID_OUT = 0.0500F;
+    private static final float LID_RAISE = 0.0000F, LID_OPEN = 0.5444F, LID_SHUT = 1.4444F, LID_WIDE = 0.1000F;
     /** Hip-to-ground distance of the standing leg in model units (used to keep the stance foot planted). */
     private static final float LEG_LENGTH = IndominusAnimState.LEG_PX;
 
@@ -2019,6 +2022,65 @@ public class OthnieliaModel<T extends IndominusRex> extends HierarchicalModel<T>
         }
     }
 
+    // --------------------------------------------------------------------------------------- the eyelids
+
+    /** How shut the eyes are this frame (0 open .. 1 shut) and how wide open (0..1): set by face(), raised by shutEyes. */
+    private float lidClose, lidWide;
+
+    /**
+     * The upper eyelids, fitted to this animal's eyes when the model is generated (tools/model_generator/eyelids.py: the
+     * LID_* constants). A lid modelled on the brow above the eye slides down over it to shut (LID_SLIDE: down to the
+     * eye's lower edge, stretched to LID_SHUT if shorter than the eye; LID_OUT: set out over the eye's surface if it
+     * lay inside). A lid modelled over the eye (a big eye in a small head) FOLDS instead: it hangs from its top edge
+     * under the brow, scaled to a thin fold (LID_OPEN of its height: the eye open), stretched down over the whole eye
+     * to shut (LID_SHUT); wide eyes pull it up to the brow (LID_WIDE). (Sliding, such a lid covered the eye whenever
+     * the animal was awake.)
+     */
+    private void lids(float close, float wide) {
+        this.lidClose = close;
+        this.lidWide = wide;
+        float y = lidSlide(close, wide);
+        float s = lidScale(close, wide);
+        this.eyelidL.y += y;
+        this.eyelidR.y += y;
+        this.eyelidL.yScale = s;
+        this.eyelidR.yScale = s;
+        this.eyelidL.x += LID_OUT;
+        this.eyelidR.x -= LID_OUT;
+    }
+
+    /** For a poser, after setupAnim: the eyes shut at least {@code amount} (0..1: narrowed .. shut) this frame. */
+    public void shutEyes(float amount) {
+        float close = Mth.clamp(amount, 0.0F, 1.0F);
+        if (close > this.lidClose) this.relid(close, this.lidWide * (1.0F - close));
+    }
+
+    /** For a poser, after setupAnim: the eyes opened wide at least {@code amount} (0..1) this frame (less as they shut). */
+    public void widenEyes(float amount) {
+        float wide = Mth.clamp(amount, 0.0F, 1.0F) * (1.0F - this.lidClose);
+        if (wide > this.lidWide) this.relid(this.lidClose, wide);
+    }
+
+    /** Moves the lids from this frame's pose to (close, wide). */
+    private void relid(float close, float wide) {
+        float dy = lidSlide(close, wide) - lidSlide(this.lidClose, this.lidWide);
+        float s = lidScale(close, wide);
+        this.eyelidL.y += dy;
+        this.eyelidR.y += dy;
+        this.eyelidL.yScale = s;
+        this.eyelidR.yScale = s;
+        this.lidClose = close;
+        this.lidWide = wide;
+    }
+
+    private static float lidSlide(float close, float wide) {
+        return LID_FOLD ? LID_RAISE : close * LID_SLIDE - wide * 0.55F;
+    }
+
+    private static float lidScale(float close, float wide) {
+        return LID_FOLD ? Math.max(0.05F, LID_OPEN + (LID_SHUT - LID_OPEN) * close - LID_WIDE * wide) : 1.0F + (LID_SHUT - 1.0F) * close;
+    }
+
     // --------------------------------------------------------------------------------------- 8 face
 
     private void face(IndominusAnimState a, Pose w, float pt, float age) {
@@ -2027,9 +2089,7 @@ public class OthnieliaModel<T extends IndominusRex> extends HierarchicalModel<T>
         close = Mth.clamp(close, 0.0F, 1.0F);
         float wide = Mth.clamp(w.alertLevel * 0.8F + w.startleEnv + 0.5F * w.threat + 0.3F * Math.max(0.0F, w.roarEnv), 0.0F, 1.0F)
                 * (1.0F - close);
-        float lid = close * 2.25F - wide * 0.55F;
-        this.eyelidL.y += lid;
-        this.eyelidR.y += lid;
+        this.lids(close, wide);
 
         float br = a.breath(pt);
         float flare = 1.0F + (Math.max(0.0F, br) * 0.12F + w.alertLevel * 0.12F + w.exertion * 0.2F) * w.life

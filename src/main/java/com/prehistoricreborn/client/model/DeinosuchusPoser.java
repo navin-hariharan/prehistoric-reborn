@@ -265,8 +265,7 @@ public final class DeinosuchusPoser {
         this.m.jaw.xRot += gape;                            // the lower jaw stays on the ground ...
         this.m.head.xRot -= gape;                           // ... the skull tips up: the jaws agape
         this.m.neck1.xRot += 0.04F * b;
-        this.m.eyelidL.y += 0.6F * b;
-        this.m.eyelidR.y += 0.6F * b;
+        this.m.shutEyes(0.5F * b);
     }
 
     /** The bellow: the back sinks and arches, head and tail lifted clear of the water, a shiver through it. */

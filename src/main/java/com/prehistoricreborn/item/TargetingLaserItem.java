@@ -143,7 +143,7 @@ public class TargetingLaserItem extends Item {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int timeLeft) {
-        if (user instanceof Player player) LOCKS.remove(player);
+        if (!level.isClientSide() && user instanceof Player player) LOCKS.remove(player);   // (LOCKS is the server thread's)
     }
 
     @Override

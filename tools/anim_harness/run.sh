@@ -18,6 +18,8 @@
 # swimming hard, the Spinosaurus' and the fish-eaters' dives, hauling out up a bank; no part may pop between frames).
 # The four fliers (Pteranodon, Quetzalcoatlus, Dimorphodon, Mutadon) also run the snatch through their posers (SnatchAnimator):
 # the dive, the grab, laden flight in each grip, a struggle, the drop, the landing and feeding (SnatchSeq drives SnatchPose).
+# Last, EYES OPEN on every animal (EyeTest, the eye cubes from eye_boxes.py): how much of each eye its upper lid covers, frame
+# by frame, awake (only the blinks may shut it: <= 6 % of the time; the open lid <= 25 % of the eye) and asleep (shut).
 cd "$(dirname "$0")"
 M=../../src/main/java/com/prehistoricreborn
 rm -rf out && javac -J-Xmx1g -d out $(find src -name "*.java") $M/entity/IndominusState.java $M/entity/IndominusAction.java \
@@ -63,6 +65,7 @@ rm -rf out && javac -J-Xmx1g -d out $(find src -name "*.java") $M/entity/Indomin
   $M/client/model/CearadactylusModel.java $M/client/model/CearadactylusPoser.java \
   $M/client/model/LivyatanModel.java $M/client/model/LivyatanPoser.java \
   $M/client/model/BeelzebufoModel.java $M/client/model/BeelzebufoPoser.java $M/entity/anim/BeelzebufoHop.java \
+  $M/client/lab/LabModel.java $M/client/lab/LabMachineModels.java $M/client/lab/LabDisplay.java \
   $M/lib/citadel/client/model/*.java && java -cp out harness.AnimHarness && java -cp out harness.SlipTest && java -cp out harness.AmbushTest \
   && echo '--- Stealth: the view cone, occlusion, the awareness memory (StealthRules) ---' && java -cp out harness.StealthTest \
   && echo '--- Hunting tactics: the chase simulator (PursuitPlanner, PackTactics, EscapePlanner, SearchPlanner vs the old hunt) ---' && java -cp out harness.HuntSimTest \
@@ -165,4 +168,7 @@ rm -rf out && javac -J-Xmx1g -d out $(find src -name "*.java") $M/entity/Indomin
   && echo '--- SWIMMING on every body plan (SwimAnimator: wading in, treading, cruising, turning, diving, hauling out; no pops) ---' && java -cp out harness.SwimHarness \
   && echo '--- MOVEMENT: the dinosaurs path planner on voxel worlds (GroundPlanner: squeezing, leaps, strides, drops, plants, lava, water; every leap flown in the game physics) ---' && java -cp out harness.NavTest \
   && echo '--- MOVEMENT: steering round corners, smooth speed, getting unstuck (SteerMath, StuckMonitor) ---' && java -cp out harness.SteerTest \
-  && echo '--- MOVEMENT: the leap pose on every leaping body plan (LeapAnimator: crouch, flight, landing; feet planted, no pops) ---' && java -cp out harness.LeapHarness
+  && echo '--- MOVEMENT: the leap pose on every leaping body plan (LeapAnimator: crouch, flight, landing; feet planted, no pops) ---' && java -cp out harness.LeapHarness \
+  && echo '--- the genetics-lab machines (client/lab/LabModel + LabMachineModels: every motion played on the work clock - no NaN, no pops, the loop tiles at 4.8 s; writes out/lab_poses.txt for tools/lab_art/lab_redesign/verify.py) ---' && java -cp out harness.LabMachineTest \
+  && echo '--- EYES OPEN: every animal awake (idle, walking, running, swimming, alert, a hatchling; 60 s each) - each eye shut by its lid only in its blinks (<= 6 % of the time), the open lid clear of the eye, the lids shut over the eyes asleep (eye_boxes.py: the eyes from the geometry; EyeTest) ---' \
+  && python3 eye_boxes.py out/eyes.txt && java -cp out harness.EyeTest out/eyes.txt

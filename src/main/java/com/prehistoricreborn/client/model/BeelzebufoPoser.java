@@ -437,8 +437,7 @@ public final class BeelzebufoPoser {
         this.m.head.xRot -= 0.08F * i;
         this.m.jaw.xRot += (0.5F + 0.05F * Mth.sin(age * 1.7F)) * i;          // the gape
         this.m.throat.yScale += 0.3F * i;
-        this.m.eyelidL.y -= 0.4F * i;
-        this.m.eyelidR.y -= 0.4F * i;
+        this.m.widenEyes(i);
     }
 
     // =============================================================================================== the actions
@@ -455,8 +454,7 @@ public final class BeelzebufoPoser {
         this.m.tongue.zScale += 0.75F * ext;
         this.m.tongue.xRot -= 0.12F * ext;
         this.m.tongueTip.xScale += 0.2F * ext;
-        this.m.eyelidL.y += 1.5F * gulp;
-        this.m.eyelidR.y += 1.5F * gulp;
+        this.m.shutEyes(0.7F * gulp);                                       // (the eyes pushed down: the lids over them)
         this.m.head.xRot += 0.06F * gulp;
         this.m.throat.yScale += 0.3F * gulp;
     }
@@ -529,8 +527,7 @@ public final class BeelzebufoPoser {
     /** SWALLOW: the eyes pulled down into the head to push the food down. */
     private void swallow(float t, float life) {
         float e = Mth.sin(t * Mth.PI) * life;
-        this.m.eyelidL.y += 1.5F * e;
-        this.m.eyelidR.y += 1.5F * e;
+        this.m.shutEyes(0.7F * e);
         this.m.throat.yScale += 0.2F * e;
     }
 

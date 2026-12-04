@@ -56,6 +56,9 @@ public class BeelzebufoModel<T extends IndominusRex> extends HierarchicalModel<T
 
     private static final float PI = Mth.PI;
     private static final float DEG = Mth.DEG_TO_RAD;
+    private static final boolean LID_FOLD = true;   // the eyelids (eyelids.py): fold (true) or slide (false)
+    private static final float LID_SLIDE = 0.0000F, LID_OUT = 0.0500F;
+    private static final float LID_RAISE = 0.0000F, LID_OPEN = 0.6200F, LID_SHUT = 2.6000F, LID_WIDE = 0.2200F;
     /** Hip / shoulder joint heights above the ground in the rest pose (model units), from the geometry. */
     private static final float HIND_PX = 7.7500F;
     private static final float FORE_PX = 10.8300F;
@@ -154,7 +157,7 @@ public class BeelzebufoModel<T extends IndominusRex> extends HierarchicalModel<T
         this.tail2 = root.getChild("root").getChild("hips").getChild("tail1").getChild("tail2");
         this.neck = new ModelPart[]{neck1};
         this.tail = new ModelPart[]{tail1, tail2};
-        this.horns = new ModelPart[]{root.getChild("root").getChild("hips").getChild("body").getChild("neck1").getChild("head").getChild("eyelidR").getChild("lidHornR"), root.getChild("root").getChild("hips").getChild("body").getChild("neck1").getChild("head").getChild("eyelidL").getChild("lidHornL")};
+        this.horns = new ModelPart[]{root.getChild("root").getChild("hips").getChild("body").getChild("neck1").getChild("head").getChild("lidHornR"), root.getChild("root").getChild("hips").getChild("body").getChild("neck1").getChild("head").getChild("lidHornL")};
         this.neckSpikes = new ModelPart[]{
                 };
         this.backSpikes = new ModelPart[]{
@@ -203,10 +206,10 @@ public class BeelzebufoModel<T extends IndominusRex> extends HierarchicalModel<T
         m.put("head", m.get("neck1").addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 61).addBox(-12.7500F, -5.0000F, -5.2500F, 25.5000F, 5.0000F, 5.2500F).texOffs(123, 36).addBox(-11.5000F, -6.2500F, -5.2500F, 23.0000F, 7.5000F, 5.2500F).texOffs(83, 21).addBox(-12.2500F, -5.7500F, -6.5000F, 24.5000F, 6.5000F, 7.7500F).texOffs(124, 72).addBox(-11.7500F, -5.0000F, -9.5000F, 23.5000F, 5.5000F, 3.2500F).texOffs(351, 49).addBox(-11.0000F, -6.0000F, -9.5000F, 22.0000F, 7.2500F, 3.2500F).texOffs(208, 49).addBox(-11.2500F, -5.2500F, -10.2500F, 22.5000F, 6.0000F, 4.7500F).texOffs(105, 81).addBox(-9.2500F, -4.5000F, -12.2500F, 18.5000F, 5.2500F, 2.5000F).texOffs(178, 72).addBox(-8.7500F, -5.0000F, -12.2500F, 17.5000F, 6.2500F, 2.5000F).texOffs(434, 61).addBox(-9.0000F, -4.7500F, -12.7500F, 18.0000F, 5.7500F, 3.5000F).texOffs(66, 89).addBox(-6.0000F, -4.2500F, -13.5000F, 12.0000F, 5.5000F, 1.0000F).texOffs(52, 36).addBox(-12.5000F, -0.7500F, -10.0000F, 25.0000F, 2.2500F, 10.5000F).texOffs(40, 108).addBox(-9.0000F, -0.5000F, -12.5000F, 18.0000F, 1.5000F, 2.7500F).texOffs(62, 61).addBox(-5.2500F, -7.2500F, -9.5000F, 10.5000F, 1.2500F, 9.0000F).texOffs(316, 96).addBox(-10.0000F, -7.0000F, -4.7500F, 20.0000F, 1.0000F, 4.2500F).texOffs(261, 61).addBox(-5.5000F, -7.7500F, -9.0000F, 1.5000F, 1.5000F, 8.2500F).texOffs(281, 61).addBox(4.0000F, -7.7500F, -9.0000F, 1.5000F, 1.5000F, 8.2500F).texOffs(0, 113).addBox(-9.5000F, -8.0000F, -1.2500F, 19.0000F, 1.7500F, 1.7500F).texOffs(363, 102).addBox(-3.2500F, -5.7500F, -12.5000F, 6.5000F, 1.0000F, 3.7500F).texOffs(79, 120).addBox(-5.7500F, 0.7500F, -12.5000F, 0.5000F, 0.7500F, 1.0000F).texOffs(195, 120).addBox(-8.0000F, 0.7500F, -11.5000F, 0.5000F, 0.7500F, 0.7500F).texOffs(85, 120).addBox(-10.2500F, 0.7500F, -10.2500F, 0.5000F, 1.0000F, 0.7500F).texOffs(88, 120).addBox(-11.7500F, 0.7500F, -8.5000F, 0.5000F, 1.0000F, 0.7500F).texOffs(91, 120).addBox(-12.2500F, 0.7500F, -6.5000F, 0.5000F, 1.0000F, 0.7500F).texOffs(94, 120).addBox(-12.2500F, 0.7500F, -4.5000F, 0.5000F, 1.0000F, 0.7500F).texOffs(82, 120).addBox(5.2500F, 0.7500F, -12.5000F, 0.5000F, 0.7500F, 1.0000F).texOffs(198, 120).addBox(7.5000F, 0.7500F, -11.5000F, 0.5000F, 0.7500F, 0.7500F).texOffs(97, 120).addBox(9.7500F, 0.7500F, -10.2500F, 0.5000F, 1.0000F, 0.7500F).texOffs(100, 120).addBox(11.2500F, 0.7500F, -8.5000F, 0.5000F, 1.0000F, 0.7500F).texOffs(103, 120).addBox(11.7500F, 0.7500F, -6.5000F, 0.5000F, 1.0000F, 0.7500F).texOffs(106, 120).addBox(11.7500F, 0.7500F, -4.5000F, 0.5000F, 1.0000F, 0.7500F).texOffs(284, 96).addBox(-8.7500F, -8.0000F, -8.5000F, 4.2500F, 1.7500F, 3.7500F).texOffs(110, 89).addBox(-8.2500F, -8.5000F, -8.5000F, 3.2500F, 2.7500F, 3.7500F).texOffs(429, 81).addBox(-8.5000F, -8.2500F, -9.0000F, 3.7500F, 2.2500F, 4.7500F).texOffs(393, 89).addBox(-9.0000F, -9.2500F, -8.7500F, 0.7500F, 2.7500F, 3.5000F).texOffs(131, 102).addBox(-8.2500F, -9.5000F, -8.0000F, 2.7500F, 2.5000F, 2.7500F).texOffs(116, 96).addBox(-13.0000F, -5.2500F, -4.7500F, 0.5000F, 3.0000F, 3.0000F).texOffs(300, 96).addBox(4.5000F, -8.0000F, -8.5000F, 4.2500F, 1.7500F, 3.7500F).texOffs(124, 89).addBox(5.0000F, -8.5000F, -8.5000F, 3.2500F, 2.7500F, 3.7500F).texOffs(446, 81).addBox(4.7500F, -8.2500F, -9.0000F, 3.7500F, 2.2500F, 4.7500F).texOffs(402, 89).addBox(8.2500F, -9.2500F, -8.7500F, 0.7500F, 2.7500F, 3.5000F).texOffs(142, 102).addBox(5.5000F, -9.5000F, -8.0000F, 2.7500F, 2.5000F, 2.7500F).texOffs(123, 96).addBox(12.5000F, -5.2500F, -4.7500F, 0.5000F, 3.0000F, 3.0000F), PartPose.offsetAndRotation(0.0000F, -0.5000F, -1.0000F, 0.1000F, 0.0000F, 0.0000F)));
         m.put("nostrilR", m.get("head").addOrReplaceChild("nostrilR", CubeListBuilder.create().texOffs(454, 117).addBox(-0.5000F, -0.5000F, -0.5000F, 1.0000F, 1.0000F, 1.2500F), PartPose.offsetAndRotation(-2.5000F, -5.0000F, -12.5000F, 0.0000F, 0.0000F, 0.0000F)));
         m.put("eyelidR", m.get("head").addOrReplaceChild("eyelidR", CubeListBuilder.create().texOffs(285, 102).addBox(-2.0000F, 0.0000F, -2.0000F, 4.0000F, 1.2500F, 3.7500F), PartPose.offsetAndRotation(-7.0000F, -9.7500F, -6.7500F, 0.0000F, 0.0000F, 0.0000F)));
-        m.put("lidHornR", m.get("eyelidR").addOrReplaceChild("lidHornR", CubeListBuilder.create().texOffs(151, 113).addBox(-1.0000F, -1.5000F, -1.0000F, 2.0000F, 1.5000F, 2.0000F).texOffs(171, 117).addBox(-0.5000F, -3.0000F, -0.5000F, 1.2500F, 1.5000F, 1.2500F).texOffs(109, 120).addBox(-0.2500F, -4.0000F, -0.2500F, 0.5000F, 1.2500F, 0.5000F), PartPose.offsetAndRotation(-0.7500F, 0.2500F, 0.2500F, 0.5500F, 0.0000F, 0.3000F)));
+        m.put("lidHornR", m.get("head").addOrReplaceChild("lidHornR", CubeListBuilder.create().texOffs(151, 113).addBox(-1.0000F, -1.5000F, -1.0000F, 2.0000F, 1.5000F, 2.0000F).texOffs(171, 117).addBox(-0.5000F, -3.0000F, -0.5000F, 1.2500F, 1.5000F, 1.2500F).texOffs(109, 120).addBox(-0.2500F, -4.0000F, -0.2500F, 0.5000F, 1.2500F, 0.5000F), PartPose.offsetAndRotation(-7.7500F, -9.5000F, -6.5000F, 0.5500F, 0.0000F, 0.3000F)));
         m.put("nostrilL", m.get("head").addOrReplaceChild("nostrilL", CubeListBuilder.create().texOffs(459, 117).addBox(-0.5000F, -0.5000F, -0.5000F, 1.0000F, 1.0000F, 1.2500F), PartPose.offsetAndRotation(2.5000F, -5.0000F, -12.5000F, 0.0000F, 0.0000F, 0.0000F)));
         m.put("eyelidL", m.get("head").addOrReplaceChild("eyelidL", CubeListBuilder.create().texOffs(301, 102).addBox(-2.0000F, 0.0000F, -2.0000F, 4.0000F, 1.2500F, 3.7500F), PartPose.offsetAndRotation(7.0000F, -9.7500F, -6.7500F, 0.0000F, 0.0000F, 0.0000F)));
-        m.put("lidHornL", m.get("eyelidL").addOrReplaceChild("lidHornL", CubeListBuilder.create().texOffs(159, 113).addBox(-1.0000F, -1.5000F, -1.0000F, 2.0000F, 1.5000F, 2.0000F).texOffs(176, 117).addBox(-0.5000F, -3.0000F, -0.5000F, 1.2500F, 1.5000F, 1.2500F).texOffs(111, 120).addBox(-0.2500F, -4.0000F, -0.2500F, 0.5000F, 1.2500F, 0.5000F), PartPose.offsetAndRotation(0.7500F, 0.2500F, 0.2500F, 0.5500F, 0.0000F, -0.3000F)));
+        m.put("lidHornL", m.get("head").addOrReplaceChild("lidHornL", CubeListBuilder.create().texOffs(159, 113).addBox(-1.0000F, -1.5000F, -1.0000F, 2.0000F, 1.5000F, 2.0000F).texOffs(176, 117).addBox(-0.5000F, -3.0000F, -0.5000F, 1.2500F, 1.5000F, 1.2500F).texOffs(111, 120).addBox(-0.2500F, -4.0000F, -0.2500F, 0.5000F, 1.2500F, 0.5000F), PartPose.offsetAndRotation(7.7500F, -9.5000F, -6.5000F, 0.5500F, 0.0000F, -0.3000F)));
         m.put("jaw", m.get("head").addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(147, 61).addBox(-12.2500F, 0.0000F, -9.0000F, 24.5000F, 1.2500F, 8.5000F).texOffs(153, 102).addBox(-9.5000F, -0.2500F, -12.2500F, 19.0000F, 1.5000F, 3.5000F).texOffs(228, 117).addBox(-6.0000F, 0.0000F, -13.2500F, 12.0000F, 1.2500F, 1.2500F).texOffs(436, 49).addBox(-12.0000F, 1.2500F, -8.7500F, 24.0000F, 2.2500F, 8.0000F).texOffs(28, 49).addBox(-11.5000F, 0.7500F, -8.7500F, 23.0000F, 3.2500F, 8.0000F).texOffs(383, 36).addBox(-11.7500F, 1.0000F, -9.2500F, 23.5000F, 2.7500F, 9.0000F).texOffs(242, 102).addBox(-9.2500F, 1.2500F, -12.0000F, 18.5000F, 2.0000F, 3.0000F).texOffs(182, 89).addBox(-8.7500F, 0.7500F, -12.0000F, 17.5000F, 3.2500F, 3.0000F).texOffs(22, 89).addBox(-9.0000F, 1.0000F, -12.5000F, 18.0000F, 2.5000F, 4.0000F).texOffs(82, 108).addBox(-6.2500F, 1.0000F, -13.5000F, 12.5000F, 2.7500F, 1.5000F).texOffs(395, 117).addBox(-4.2500F, -1.5000F, -12.7500F, 0.7500F, 1.7500F, 0.7500F).texOffs(398, 117).addBox(3.5000F, -1.5000F, -12.7500F, 0.7500F, 1.7500F, 0.7500F), PartPose.offsetAndRotation(0.0000F, 1.0000F, 0.5000F, 0.0200F, 0.0000F, 0.0000F)));
         m.put("throat", m.get("jaw").addOrReplaceChild("throat", CubeListBuilder.create().texOffs(191, 108).addBox(-8.0000F, -0.5000F, -1.2500F, 16.0000F, 1.5000F, 2.5000F).texOffs(201, 117).addBox(-6.0000F, 1.0000F, -0.7500F, 12.0000F, 1.0000F, 1.5000F).texOffs(268, 72).addBox(-6.2500F, -0.7500F, -3.2500F, 12.5000F, 2.0000F, 6.5000F).texOffs(0, 96).addBox(-4.2500F, 0.7500F, -2.2500F, 8.5000F, 1.5000F, 4.5000F).texOffs(101, 61).addBox(-2.2500F, -0.5000F, -4.2500F, 4.5000F, 1.5000F, 8.5000F).texOffs(66, 81).addBox(-1.5000F, 1.0000F, -3.5000F, 3.0000F, 1.0000F, 7.0000F), PartPose.offsetAndRotation(0.0000F, 3.0000F, -4.5000F, 0.0000F, 0.0000F, 0.0000F)));
         m.put("tongue", m.get("jaw").addOrReplaceChild("tongue", CubeListBuilder.create().texOffs(74, 72).addBox(-4.0000F, -0.5000F, -8.0000F, 8.0000F, 1.0000F, 8.0000F), PartPose.offsetAndRotation(0.0000F, -0.2500F, -2.5000F, 0.0000F, 0.0000F, 0.0000F)));
@@ -943,15 +946,72 @@ public class BeelzebufoModel<T extends IndominusRex> extends HierarchicalModel<T
         this.ribcage.yScale -= 0.04F * IndominusAnimState.sstep(0.75F, 1.0F, w.dead);
     }
 
+    // --------------------------------------------------------------------------------------- the eyelids
+
+    /** How shut the eyes are this frame (0 open .. 1 shut) and how wide open (0..1): set by face(), raised by shutEyes. */
+    private float lidClose, lidWide;
+
+    /**
+     * The upper eyelids, fitted to this animal's eyes when the model is generated (tools/model_generator/eyelids.py: the
+     * LID_* constants). A lid modelled on the brow above the eye slides down over it to shut (LID_SLIDE: down to the
+     * eye's lower edge, stretched to LID_SHUT if shorter than the eye; LID_OUT: set out over the eye's surface if it
+     * lay inside). A lid modelled over the eye (a big eye in a small head) FOLDS instead: it hangs from its top edge
+     * under the brow, scaled to a thin fold (LID_OPEN of its height: the eye open), stretched down over the whole eye
+     * to shut (LID_SHUT); wide eyes pull it up to the brow (LID_WIDE). (Sliding, such a lid covered the eye whenever
+     * the animal was awake.)
+     */
+    private void lids(float close, float wide) {
+        this.lidClose = close;
+        this.lidWide = wide;
+        float y = lidSlide(close, wide);
+        float s = lidScale(close, wide);
+        this.eyelidL.y += y;
+        this.eyelidR.y += y;
+        this.eyelidL.yScale = s;
+        this.eyelidR.yScale = s;
+        this.eyelidL.x += LID_OUT;
+        this.eyelidR.x -= LID_OUT;
+    }
+
+    /** For a poser, after setupAnim: the eyes shut at least {@code amount} (0..1: narrowed .. shut) this frame. */
+    public void shutEyes(float amount) {
+        float close = Mth.clamp(amount, 0.0F, 1.0F);
+        if (close > this.lidClose) this.relid(close, this.lidWide * (1.0F - close));
+    }
+
+    /** For a poser, after setupAnim: the eyes opened wide at least {@code amount} (0..1) this frame (less as they shut). */
+    public void widenEyes(float amount) {
+        float wide = Mth.clamp(amount, 0.0F, 1.0F) * (1.0F - this.lidClose);
+        if (wide > this.lidWide) this.relid(this.lidClose, wide);
+    }
+
+    /** Moves the lids from this frame's pose to (close, wide). */
+    private void relid(float close, float wide) {
+        float dy = lidSlide(close, wide) - lidSlide(this.lidClose, this.lidWide);
+        float s = lidScale(close, wide);
+        this.eyelidL.y += dy;
+        this.eyelidR.y += dy;
+        this.eyelidL.yScale = s;
+        this.eyelidR.yScale = s;
+        this.lidClose = close;
+        this.lidWide = wide;
+    }
+
+    private static float lidSlide(float close, float wide) {
+        return LID_FOLD ? LID_RAISE : close * LID_SLIDE - wide * 0.5F;
+    }
+
+    private static float lidScale(float close, float wide) {
+        return LID_FOLD ? Math.max(0.05F, LID_OPEN + (LID_SHUT - LID_OPEN) * close - LID_WIDE * wide) : 1.0F + (LID_SHUT - 1.0F) * close;
+    }
+
     // --------------------------------------------------------------------------------------- 8 face
 
     private void face(IndominusAnimState a, Pose w, float pt, float age) {
         float close = Math.max(a.blink(pt), Math.max(w.sleep, IndominusAnimState.sstep(0.45F, 0.8F, w.dead)));
         close = Mth.clamp(Math.max(close, Math.max(w.closeEyes, 0.3F * w.submit + 0.2F * w.rest)), 0.0F, 1.0F);
         float wide = Mth.clamp(w.alertLevel * 0.8F + 0.5F * w.threat, 0.0F, 1.0F) * (1.0F - close);
-        float lid = close * 2.25F - wide * 0.5F;
-        this.eyelidL.y += lid;
-        this.eyelidR.y += lid;
+        this.lids(close, wide);
         float br = a.breath(pt);
         float flare = 1.0F + (Math.max(0.0F, br) * 0.12F + w.alertLevel * 0.1F + w.exertion * 0.25F) * w.life;
         this.nostrilL.yScale = flare;

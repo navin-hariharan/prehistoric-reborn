@@ -76,7 +76,7 @@ public final class IndominusSoundBus {
 
     private static void onExplosion(ExplosionEvent.Detonate event) {
         Level level = event.getLevel();
-        if (ACTIVE.isEmpty() || !(level instanceof ServerLevel)) return;
+        if (!(level instanceof ServerLevel) || ACTIVE.isEmpty()) return;   // (server first: the client thread must never touch ACTIVE)
         Explosion explosion = event.getExplosion();
         // tiny bursts (wind charges...) don't carry like real blasts
         float range = explosion.radius() < 2.0F ? 48.0F : IndominusConfig.explosionHearingRange();
@@ -87,7 +87,9 @@ public final class IndominusSoundBus {
 
     private static void dispatchSound(Level level, Vec3 pos, @Nullable Entity entity, @Nullable Holder<SoundEvent> sound,
                                       SoundSource source, float volume) {
-        if (ACTIVE.isEmpty() || !(level instanceof ServerLevel) || sound == null || volume <= 0.0F) return;
+        // the client fires these events too (its own sounds, on the render thread): ServerLevel is checked first, because
+        // even isEmpty() of a WeakHashMap-backed set purges stale entries - a write - and ACTIVE belongs to the server thread
+        if (!(level instanceof ServerLevel) || ACTIVE.isEmpty() || sound == null || volume <= 0.0F) return;
         if (source == SoundSource.MUSIC || source == SoundSource.RECORDS || source == SoundSource.AMBIENT
                 || source == SoundSource.WEATHER) {
             return;

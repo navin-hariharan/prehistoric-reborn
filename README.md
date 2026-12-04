@@ -6,7 +6,7 @@
 
 **Ninety-two prehistoric animals - nine film- and game-inspired lab hybrids, 56 dinosaurs, three prehistoric birds, eight flying reptiles, three giants of the sea, nine mammals, a sail-backed synapsid, two croc-line reptiles and a giant frog - with real senses, smart AI and a full procedural animation system, for Minecraft 1.21.1 on NeoForge.**
 
-<a href="https://github.com/navin-hariharan/prehistoric-reborn/releases/latest"><img src="https://img.shields.io/badge/version-1.0.0-2ea44f?style=for-the-badge" alt="Version"></a>
+<a href="https://github.com/navin-hariharan/prehistoric-reborn/releases/latest"><img src="https://img.shields.io/badge/version-1.5.0-2ea44f?style=for-the-badge" alt="Version"></a>
 <img src="https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=for-the-badge" alt="Minecraft 1.21.1">
 <img src="https://img.shields.io/badge/NeoForge-21.1.1%2B-e04e14?style=for-the-badge" alt="NeoForge 21.1.1+">
 <img src="https://img.shields.io/badge/Java-21-b07219?style=for-the-badge" alt="Java 21">
@@ -792,8 +792,11 @@ sky) are registered for every species.
 
 The genetics lab: syringe Minecraft animals for their blood, then extract, sequence, combine and hybridize
 the DNA into dinosaur DNA, grow an embryo, calcify it into an egg and incubate it (the temperature decides the sex).
-Seven machines with the original lab machine models (newly textured and animated) and their own jungle-research-station menus, which
-need no power. The formulas come in three tiers:
+Seven one-block machines built like real lab equipment in bone, basalt and glowing glass - a drill on a lead-screw
+column, helix read columns, a fusion core on a spindle, a bioreactor, a microscope with a long-neck micro-injector, a
+talon cradle under a gantry, a rocking egg-turner tray - each with its own looping animation while it works, the real
+items of its slots shown inside it, a live status display (progress bars, a working / attention / done lamp) and its
+own jungle-research-station menu; they need no power. The formulas come in three tiers:
 
 - **Stage 1** (39 species): Minecraft animals only - the Oviraptor is Chicken + Parrot, the Triceratops Chicken + Cow + Goat,
   the Woolly Mammoth Sniffer + Polar Bear + Llama.
@@ -831,7 +834,8 @@ Both are optional; the mod runs the same without them.
   it is grown, and its genes - and each species' own lines: its colours, who tamed it or what a wild pet likes to eat,
   its orders, the herd's lookout, a raptor's trainer, a Baryonyx's revenge, a Pteranodon's saddle and stamina, and
   so on (listed in each animal's section). A dinosaur egg shows how far it has cracked and about how long until it
-  hatches; a lab machine what it is doing and the time left, and the Incubator each egg, male or female.
+  hatches; a lab machine what it is doing, each lane with its items and a progress bar (time left), and the icons of
+  what is in it and what came out; the Incubator each egg, male or female.
 - **JEI:** every lab step has its own category (every formula in the Hybridizer's), each machine is its catalyst,
   clicking a machine's progress arrow opens them, and every item, egg and spawn egg has an information page (its
   formula and whether it can be tamed).
@@ -888,6 +892,9 @@ one section per animal (92 of them, named after the animal's id: `[indominus_rex
 
 Health, damage and armour apply to animals already in the world the next time they load. Smashing blocks, trampling
 crops and the like also need the `mobGriefing` game rule.
+
+Purely visual, per-player settings are in `config/prehistoricreborn-client.toml` (a client config: each player's own
+file, never read by a server): `[dilophosaurus]` `screenSplat` (default true) - the venom drawn on your screen.
 
 ## Shared systems
 
@@ -1594,7 +1601,7 @@ The genetically engineered hybrid of *Jurassic World* (2015) and the animal the 
 | Size | about 6.5 blocks tall to the spike tips and about 16 blocks long. **Multipart hitboxes:** body 2.6 × 5.0, plus head, neck and three tail sections (see Collision) |
 | Stats | 150 HP, 14 bite damage, 6 armour (+2 toughness), 80 % knockback resistance. Strong but not a boss; all configurable |
 | Model | 477 parts / 1,317 cubes, every body block bevelled (see below) |
-| Textures | 2048 × 1536 HD (4× density), with a separate emissive eye map |
+| Textures | 1024 × 768 (2× density: painted at 4×, averaged down), with a separate emissive eye map |
 
 Model details:
 - **Spikes:** 260 banded dorsal spikes, plus eye-ring spikes, brow horns and a raisable head crest.
@@ -2120,7 +2127,7 @@ The T. rex shares the Indominus' brain and body plan: the same eyesight-only tar
 - **Head:** a massive, deep, box-shaped skull that is broad at the back, with forward-set eyes, lacrimal horns, cheek bosses, nasal bumps and 38 thick teeth.
 - **Body:** a short, thick S-shaped neck, a barrel chest, heavier legs and a thicker tail held straight.
 - **Arms and back:** tiny two-fingered arms, and rows of low bony scutes instead of spikes.
-- **Textures:** 2048 × 1792 HD, with a faint amber eye-shine instead of the Indominus' glowing eyes.
+- **Textures:** 1024 × 896 (2× density), with a faint amber eye-shine instead of the Indominus' glowing eyes.
 
 **Sounds:** complete T. rex recordings from the sound library (two roars, the three idle growls and two bites)
 together with the T.Rex-Sounds pack (the other roars, hurt and death sounds, snarls, rumbles, hatchling squeaks):
@@ -2735,7 +2742,7 @@ A slender, light, crested pack hunter of the Early Jurassic, with the folding ne
 
 **Pictures:** [`docs/images/dilophosaurus/`](docs/images/dilophosaurus) (three-quarter, side, front and head views, every skin in `variants/`).
 
-**Config `[dilophosaurus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `spit`, `screenSplat`, `packCalls`, `maxHealth`, `attackDamage`, `armor`.
+**Config `[dilophosaurus]`:** `attackPlayers`, `attackVillagers`, `naturalBreeding`, `spit`, `packCalls`, `maxHealth`, `attackDamage`, `armor`; the splat on your screen is a per-player setting, `screenSplat` in `prehistoricreborn-client.toml`.
 
 **Logs:** "FANS ITS FRILL at …", "rears back to SPIT at …", "… gets the venom in the eyes from …", "CALLS the pack against … (N answer)", "answers the call of … - joins the hunt on …".
 
@@ -5407,7 +5414,7 @@ bubbling burble). Its footsteps are the quiet slap of webbed feet on whatever it
 
 ## Releases and changelog (maintainers)
 
-The version is `mod_version` in `gradle.properties` (currently **1.0.0**). Releases are automatic:
+The version is `mod_version` in `gradle.properties` (currently **1.5.0**). Releases are automatic:
 
 - **Push to `main` with a new version** and [`.github/workflows/release.yml`](.github/workflows/release.yml) builds the jar, finishes [`CHANGELOG.md`](CHANGELOG.md), tags the commit `v<version>` and publishes a GitHub release with the jar attached. Pushes that keep the same version don't release anything.
 - **Or run it by hand:** Actions → Release → Run workflow, and pick `patch`, `minor` or `major`. It raises the version, commits it and releases.
@@ -5423,7 +5430,7 @@ The version is `mod_version` in `gradle.properties` (currently **1.0.0**). Relea
 > "executable" flag, so without it git keeps showing `gradlew` and `tools/anim_harness/run.sh` as changed (+0 −0).
 > Fresh clones from GitHub on Windows already have this setting.
 ```
-./gradlew build          (Windows: gradlew.bat build)      -> build/libs/prehistoricreborn-<version>.jar  (e.g. prehistoricreborn-1.0.0.jar)
+./gradlew build          (Windows: gradlew.bat build)      -> build/libs/prehistoricreborn-<version>.jar  (e.g. prehistoricreborn-1.5.0.jar)
 ./gradlew runClient      (dev client for testing)
 ```
 You need JDK 21. The versions come from the official NeoForge 1.21.1 MDK: NeoForge 21.1.x and ModDevGradle 2.0.148.
@@ -5449,7 +5456,7 @@ The tools are Python 3 scripts that need `numpy` and `pillow` (`pip install nump
 | `branding/` | `assets.py` builds every logo, icon and banner size from `docs/branding/source/`; `wordmark.py` draws the wordmark and title; `ingame.py` the creative tab's icon and title plate; `animate.py` renders the animated GIFs (see [`docs/README.md`](docs/README.md#branding)) |
 | `sound_tools/` | `library_sounds.py` cuts, levels and pitches the animals' voices and footsteps from the sound library; the other scripts make the Indoraptor, Dilophosaurus, Mutadon and Oviraptor voices, the lab machines' sounds and the Raptor Clicker's click |
 | `sound_library/` | The supplied recordings the voices are made from (not packed into the jar; see [its README](tools/sound_library/README.md)) |
-| `qa/` | `check_assets.py` checks the shipped models, textures, blockstates, item models, lang, sounds and renderers (`--unused` lists what nothing uses); `check_links.py` checks every link, picture and anchor in the .md files |
+| `qa/` | `check_assets.py` checks the shipped models, textures, blockstates, item models, lang, sounds and renderers (`--unused` lists what nothing uses); `check_links.py` checks every link, picture and anchor in the .md files; `check_sides.py` checks that nothing a dedicated server loads names a client-only class (imports, fully-qualified names, the closure from the server entry points), that Jade / JEI stay optional, the `neoforge.mods.toml` dependency sides and the data pack (recipes in the 1.21.1 format, loot tables, tags naming real ids) |
 | `release/` | `version.py` reads, sets and bumps the version (and the badges); `changelog.py` finishes `CHANGELOG.md` and writes the release notes (both used by the release workflow); `optimize_textures.py` shrinks the textures and docs pictures without visible change |
 
 ### The model generator

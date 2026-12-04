@@ -91,7 +91,7 @@ public final class BipedFeedHarness {
             float[] v = {p.x, p.y, p.z, p.xRot, p.yRot, p.zRot, p.xScale, p.yScale, p.zScale};
             for (int i = 0; i < v.length; i++) {
                 boolean bad = !Float.isFinite(v[i]) || (i < 3 && Math.abs(v[i]) > 200) || (i >= 3 && i < 6 && Math.abs(v[i]) > 6.3F)
-                        || (i >= 6 && (v[i] < 0.2F || v[i] > 2.0F));
+                        || (i >= 6 && (v[i] < (p.name.startsWith("eyelid") ? 0.04F : 0.2F) || v[i] > (p.name.startsWith("eyelid") ? 3.0F : 2.0F)));
                 if (bad && problems++ < 20) System.out.println("BAD value " + v[i] + " idx " + i + " part " + p.name);
             }
             float[] prev = last.get(p);

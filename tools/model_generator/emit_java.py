@@ -87,6 +87,10 @@ if "%%MOUTH%%" in src:
     # Deinotherium's trunk tips)
     _own = rig.get("MOUTH") if isinstance(rig, dict) else None
     src = src.replace("%%MOUTH%%", ", ".join(f(v) for v in _own) if _own else _mouth())
+# %%LIDS%% -> the LID_* constants: the eyelids fitted to the eyes (slide or fold; see eyelids.py)
+import eyelids
+if "%%LIDS%%" in src:
+    src = eyelids.fill(src, parts)
 # the glow pass draws only the parts with glowing texels (the eyes); far off, the teeth are skipped: see part_lists.py
 import part_lists
 src, lit = part_lists.fill(src, part_lists.tex_dir_for(src))
