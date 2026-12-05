@@ -12,15 +12,26 @@ body:
     id: version
     attributes:
       label: Mod version
-      description: From the jar name or the in-game mod list, e.g. 1.0.0
-      placeholder: 1.0.0
+      description: From the jar name or the in-game mod list, e.g. 1.5.1-beta.1
+      placeholder: 1.5.1-beta.1
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod loader
+      options:
+        - NeoForge
+        - Fabric
+        - Forge
     validations:
       required: true
   - type: input
-    id: neoforge
+    id: loader_version
     attributes:
-      label: NeoForge version
-      placeholder: 21.1.xx
+      label: Loader version
+      description: NeoForge (e.g. 21.1.172), Fabric Loader and Fabric API (e.g. 0.16.14 / 0.116.7) or Forge (e.g. 52.1.16)
+      placeholder: 21.1.172
     validations:
       required: true
   - type: dropdown

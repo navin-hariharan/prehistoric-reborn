@@ -12,12 +12,14 @@ Bring the ancient world into Minecraft. Raise creatures from DNA, watch herds mo
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-4b8b55?style=for-the-badge&logo=minecraft&logoColor=white)](https://www.minecraft.net/)
 [![NeoForge](https://img.shields.io/badge/NeoForge-21.1.1+-e45b32?style=for-the-badge)](https://neoforged.net/)
+[![Fabric](https://img.shields.io/badge/Fabric-0.16+-dbd0b4?style=for-the-badge)](https://fabricmc.net/)
+[![Forge](https://img.shields.io/badge/Forge-52.1+-1e2d44?style=for-the-badge)](https://files.minecraftforge.net/)
 [![Java](https://img.shields.io/badge/Java-21-d28b32?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20notices-4776a8?style=for-the-badge)](LICENSE.md)
 
 <br>
 
-<a href="https://github.com/navin-hariharan/prehistoric-reborn/releases/latest"><img src="https://img.shields.io/badge/GET_THE_MOD-Download-2ea44f?style=for-the-badge" alt="Download"></a>
+<a href="https://github.com/navin-hariharan/prehistoric-reborn/releases"><img src="https://img.shields.io/badge/GET_THE_MOD-Download-2ea44f?style=for-the-badge" alt="Download"></a>
 <a href="docs/marketplaces.md"><img src="https://img.shields.io/badge/EXPLORE-Marketplace_pages-8b6bb1?style=for-the-badge" alt="Marketplace pages"></a>
 <a href="docs/Dinosaurs-list.md"><img src="https://img.shields.io/badge/DISCOVER-Creature_roster-c58b42?style=for-the-badge" alt="Creature roster"></a>
 
@@ -288,6 +290,9 @@ Custom rigs, planted feet, leg IK and body follow-through bring movement to life
 | Java | **Java 21** |
 | Other mods | NeoForge: none. Forge: none. Fabric: [Fabric API](https://modrinth.com/mod/fabric-api) |
 
+Pick the jar for your loader: everything in the mod - animals, genetics lab, creative tab, configs - is the same on all
+three.
+
 ### Install
 
 1. Install Minecraft Java Edition 1.21.1.
@@ -358,6 +363,7 @@ The jars land in `build/release/` (with `manifest.json` describing them):
 | `versions/<minecraft>/common` | The code the loaders share for that Minecraft version. No loader API: loader differences go through `platform.Services` |
 | `versions/<minecraft>/neoforge`, `fabric`, `forge` | Each loader's entry points, event wiring and metadata (`src/main/templates`) |
 
+Building needs **JDK 21** for Minecraft 1.21.1 (Minecraft 26.x versions will need JDK 25); Gradle downloads itself.
 How the versions and loaders share the code: [Multi-version, multi-loader guide](docs/MULTILOADER.md).
 
 ## FOR MODPACKS & CREATORS
@@ -378,7 +384,7 @@ The project is primarily released under the MIT License, with separately identif
 
 **Extract. Create. Hatch. Survive.**
 
-[**DOWNLOAD PREHISTORIC REBORN**](https://github.com/navin-hariharan/prehistoric-reborn/releases/latest)
+[**DOWNLOAD PREHISTORIC REBORN**](https://github.com/navin-hariharan/prehistoric-reborn/releases)
 
 <br>
 

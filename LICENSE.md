@@ -68,7 +68,7 @@ The creative tab's frame, title plaque, corner ornaments, slot cells and section
 - **Authors:** Alexthe666 and the Citadel contributors. Citadel itself is largely derived from LLibrary, used with permission from its maintainer, Gegy1000.
 - **Licence:** GNU Lesser General Public License v3.0 only (LGPL-3.0-only), as Citadel is published on CurseForge and Modrinth; its `mods.toml` also declares the GNU LGPL. The full text is in [Appendix A](#appendix-a-gnu-lesser-general-public-license-v30), and the GPL v3 text it builds on is in [Appendix B](#appendix-b-gnu-general-public-license-v30). This file, with both texts, ships inside the mod jar as `META-INF/licenses/LICENSE.md`.
 
-Selected Citadel classes were copied, ported to Minecraft 1.21.1 / NeoForge 21.1 and relocated to the package `com.prehistoricreborn.lib.citadel`. Every file in that package keeps a header naming its original file and authors and listing what was changed. **That package stays under LGPL-3.0-only.**
+Selected Citadel classes were copied, ported to Minecraft 1.21.1 (first for NeoForge 21.1; the same code now ships in the NeoForge, Fabric and Forge jars) and relocated to the package `com.prehistoricreborn.lib.citadel`. Every file in that package keeps a header naming its original file and authors and listing what was changed. **That package stays under LGPL-3.0-only.**
 
 | Ported file (`com.prehistoricreborn.lib.citadel`) | Original Citadel file (`com.github.alexthe666.citadel`) |
 |---|---|

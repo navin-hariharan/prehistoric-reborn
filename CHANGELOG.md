@@ -28,6 +28,15 @@ workflow writes the notes from the commit messages instead.
 
 ### Added
 
+- **Fabric and Forge versions.** Prehistoric Reborn now comes for **NeoForge** (21.1.1+), **Fabric** (Loader 0.16+,
+  with Fabric API) and **Forge** (52.1+), one jar per loader for Minecraft 1.21.1:
+  `prehistoricreborn-mc1.21.1-<version>-<loader>.jar`. Everything is the same on all three: the animals and their
+  behaviour, the genetics lab, the creative tab with its collapsible sections, the HUD and camera effects, JEI and
+  Jade support (optional) and hopper automation of the lab machines.
+- **No extra mods needed.** The mod has its own config code, so NeoForge and Forge need nothing else and Fabric only
+  Fabric API (no Forge Config API Port). The config files are the same on every loader,
+  `config/prehistoricreborn-common.toml` and `-client.toml` (existing NeoForge files keep working), and are reloaded
+  when you save them; a value out of range is reset and a broken file is kept as `.bak`.
 - **See what is inside the lab machines.** Every machine shows its slots' real items where they belong (the sample in
   the extractor's clamp, discs in readers and crates, the Petri dish on the stage, the syringe in the injector's
   clamp, the egg in the cradle, the eggs on the incubator's tray...), moving with the part that holds them.
@@ -42,6 +51,11 @@ workflow writes the notes from the commit messages instead.
 
 ### Build
 
+- **One folder per Minecraft version.** The code is laid out for more Minecraft versions: `mod.properties` (the mod's
+  id, name and version), `shared/resources` (textures, models, sounds and data, shared by every version) and
+  `versions/<minecraft>/` with `common/` and one module per loader. `./build.sh` builds every version and loader into
+  `build/release/`. See `docs/MULTILOADER.md`.
+- GitHub Actions updated (checkout v7, setup-java v6, upload-artifact v7, download-artifact v8). Dependabot removed.
 - **Releases for every loader, with a choice of channel.** Every push to `main` builds and checks all jars (one per
   Minecraft version and loader, named `prehistoricreborn-mc1.21.1-1.5.1-beta.3-neoforge.jar`). To publish, run the
   Release workflow on GitHub and pick `alpha`, `beta` or `release` from the dropdown (no approval gates, so no red

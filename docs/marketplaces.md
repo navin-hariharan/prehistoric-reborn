@@ -18,6 +18,8 @@ Bring prehistoric life into your world. Create creatures from DNA, raise compani
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-4b8b55?style=for-the-badge&logo=minecraft&logoColor=white)](https://www.minecraft.net/)
 [![NeoForge](https://img.shields.io/badge/NeoForge-21.1.1+-e45b32?style=for-the-badge)](https://neoforged.net/)
+[![Fabric](https://img.shields.io/badge/Fabric-0.16+-dbd0b4?style=for-the-badge)](https://fabricmc.net/)
+[![Forge](https://img.shields.io/badge/Forge-52.1+-1e2d44?style=for-the-badge)](https://files.minecraftforge.net/)
 [![Java](https://img.shields.io/badge/Java-21-d28b32?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
 
 <img src="https://raw.githubusercontent.com/navin-hariharan/prehistoric-reborn/main/docs/images/lineup.png" alt="Prehistoric Reborn creature lineup" width="100%">
@@ -104,6 +106,7 @@ Each creature has its own model, textures, sounds and animation work. A custom a
 - Flying, swimming and water-edge behaviours.
 - An in-game Paleontologist's Handbook.
 - A dedicated creative tab for the mod's content.
+- The same mod on NeoForge, Fabric and Forge.
 - Optional JEI support for recipes and formulas.
 - Optional Jade support for creature details and machine information.
 
@@ -112,16 +115,16 @@ Each creature has its own model, textures, sounds and animation work. A custom a
 | Component | Requirement |
 |:--|:--|
 | Minecraft | Java Edition 1.21.1 |
-| Mod loader | NeoForge 21.1.1 or newer for Minecraft 1.21.1 |
+| Mod loader | NeoForge 21.1.1+, Fabric Loader 0.16+ or Forge 52.1+ (for Minecraft 1.21.1) - one jar per loader |
 | Java | 21 |
-| Required companion mods | None |
+| Required companion mods | NeoForge and Forge: none. Fabric: Fabric API |
 
 **Optional:** JEI and Jade can enhance recipe discovery and in-world information, but neither is required.
 
 ## 📚 LINKS
 
 - **Project, source code and downloads:** https://github.com/navin-hariharan/prehistoric-reborn
-- **Latest releases:** https://github.com/navin-hariharan/prehistoric-reborn/releases/latest
+- **Releases (every loader):** https://github.com/navin-hariharan/prehistoric-reborn/releases
 - **Creature gallery:** https://github.com/navin-hariharan/prehistoric-reborn/tree/main/docs/images
 - **Genetics Lab guide:** https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/GENETICS_LAB.md
 - **Creature roster:** https://github.com/navin-hariharan/prehistoric-reborn/blob/main/docs/Dinosaurs-list.md

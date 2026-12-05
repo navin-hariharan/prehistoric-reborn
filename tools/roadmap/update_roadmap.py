@@ -283,6 +283,8 @@ def main():
 ![Progress](https://img.shields.io/badge/progress-{pct(done, total)}%25-f0a500?style=for-the-badge)
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=for-the-badge)
 ![NeoForge](https://img.shields.io/badge/NeoForge-21.1-e04e14?style=for-the-badge)
+![Fabric](https://img.shields.io/badge/Fabric-0.16+-dbd0b4?style=for-the-badge)
+![Forge](https://img.shields.io/badge/Forge-52.1+-1e2d44?style=for-the-badge)
 ''' + (f'''
 <img src="images/lineup.png" alt="The animals in the mod, side by side at their true in-game size" width="100%">
 

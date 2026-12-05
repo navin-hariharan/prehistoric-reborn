@@ -107,8 +107,8 @@ scopes "Create versions" and "Write projects"). Modrinth is skipped while `MODRI
   `...-fabric.jar`, `...-forge.jar`. Alphas and betas are marked pre-release and never become "latest".
 - **CurseForge** (project 1848867): one file per jar named `mc1.21.1-1.5.1-<loader>`, release type alpha / beta /
   release, with the game version, loader and Java version set, and the dependencies from
-  [`tools/release/dependencies.json`](../tools/release/dependencies.json) (Fabric: Fabric API and Forge Config API
-  Port required; JEI and Jade optional on every loader).
+  [`tools/release/dependencies.json`](../tools/release/dependencies.json) (Fabric: Fabric API required; JEI and Jade
+  optional on every loader).
 - **Modrinth** (if set up): the same files, each as its own version `mc1.21.1-1.5.1-<loader>`.
 
 ## The scripts
