@@ -220,7 +220,7 @@ jobs:
 
       - name: Keep the jars for the upload jobs
         if: steps.claim.outputs.mode != 'skip'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-${{ inputs.channel }}
           path: build/release/

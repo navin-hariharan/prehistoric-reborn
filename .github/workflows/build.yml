@@ -66,7 +66,7 @@ jobs:
           python3 tools/release/test_release.py
 
       - name: Upload the jars
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: prehistoricreborn-${{ github.sha }}
           path: build/release/
