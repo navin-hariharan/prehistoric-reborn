@@ -9,7 +9,7 @@ so the design's frame is fitted around that window: its borders, plaque and orna
 slimmer (FRAME_SCALE), and the scroll bar and hotbar row are added in the design's own slot style. The banners and the
 slot cells are used at the design's own size (one banner = one row of 9 slots).
 
-Writes to src/main/resources/assets/prehistoricreborn/textures/gui/creative/ :
+Writes to shared/resources/assets/prehistoricreborn/textures/gui/creative/ :
   frame.png               the panel, drawn over the tab background at 4x (transparent where the vanilla scroller shows
                           through)
   tab_background.png      the same panel at 1x on a 256 x 256 sheet (the tab's vanilla background)
@@ -25,7 +25,7 @@ import motifs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures', 'gui', 'creative')
+OUT = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures', 'gui', 'creative')
 SRC = Image.open(os.path.join(HERE, 'source', 'panel_design.png')).convert('RGB')
 DIGIT_FONT = '/usr/share/fonts/truetype/google-fonts/ofl/firasans/FiraSans-Black.ttf'
 TITLE_FONT = '/usr/share/fonts/truetype/google-fonts/ofl/firasans/FiraSans-ExtraBold.ttf'

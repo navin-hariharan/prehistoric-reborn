@@ -1,27 +1,39 @@
 #!/usr/bin/env python3
 """Prepare CHANGELOG.md and the release notes for a version.
 
-    python tools/release/changelog.py 0.5.0 --out build/release-notes.md [--repo owner/name] [--date 2026-12-01]
+    python tools/release/changelog.py 1.5.1 --out build/release-notes.md [--plain-out F] [--repo owner/name]
+                                      [--manifest build/release/manifest.json] [--date 2026-12-01]
 
-What it does, in order:
- 1. If CHANGELOG.md already has a section for the version (`## [0.5.0]`), that section is used. A missing date is
+Full release (1.5.1), in order:
+ 1. If CHANGELOG.md already has a section for the version (`## [1.5.1]`), that section is used. A missing date is
     filled in with today's date.
  2. Otherwise, if the `## [Unreleased]` section has entries, they become the version's section (dated today) and a
     fresh empty `## [Unreleased]` is left on top.
- 3. Otherwise the section is written automatically from the git commits since the previous release tag, grouped by
-    their Conventional Commit type (feat -> Added, fix -> Fixed, ...). Commits without a type go under "Changed".
-With --repo, the link references at the bottom are rewritten so every version heading links to its GitHub diff.
-The release notes (the version's section plus build info and a link to the full diff) are written to --out, with the
-project banner on top; --plain-out writes the same notes without it, for the marketplaces.
-CHANGELOG.md is only rewritten when something changed; the release workflow then commits it.
+ 3. Otherwise the section is written automatically from the git commits since the previous full release tag, grouped
+    by their Conventional Commit type (feat -> Added, fix -> Fixed, ...). Commits without a type go under "Changed".
+ With --repo, the link references at the bottom are rewritten so every version heading links to its GitHub diff.
+ CHANGELOG.md is only rewritten when something changed; the release workflow then commits it.
+
+Alpha / beta (1.5.1-alpha.2, 1.5.1-beta.3): CHANGELOG.md is NOT changed; [Unreleased] keeps collecting until the full
+release. The notes are the [Unreleased] entries (or, when it is empty, the commits since the previous tag of any
+channel), marked as a test build.
+
+The release notes (the section plus the downloads table from --manifest, the requirements and a link to the full
+diff) are written to --out, with the project banner on top; --plain-out writes the same notes without it, for
+CurseForge and Modrinth.
 """
 import argparse
 import datetime as dt
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import version as versions  # noqa: E402  (tools/release/version.py)
+import publish  # noqa: E402  (tools/release/publish.py)
+
 CHANGELOG = ROOT / "CHANGELOG.md"
 HEADER = """<div align="center">
 
@@ -34,8 +46,9 @@ HEADER = """<div align="center">
 All notable changes to Prehistoric Reborn are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-Write upcoming changes under **[Unreleased]**. When a release is made they move into that version's section. If the
-section is empty, the release workflow writes it from the commit messages instead.
+Write upcoming changes under **[Unreleased]**. Alpha and beta builds (`1.5.1-beta.2`) take their release notes from
+it and leave it in place; a full release (`1.5.1`) moves it into that version's section. If it is empty, the release
+workflow writes the notes from the commit messages instead.
 
 """
 SECTION = re.compile(r"^## \[(?P<name>[^\]]+)\](?P<rest>[^\n]*)\n", re.M)
@@ -51,15 +64,19 @@ def git(*args: str) -> str:
 
 
 def previous_tag(version: str) -> str | None:
-    """The newest v* tag reachable from HEAD that isn't this version's own tag."""
+    """The newest release tag reachable from HEAD that comes before this version.
+
+    For a full release that is the previous full release (v1.5.0 for 1.5.1: the notes cover all its alphas / betas);
+    for an alpha / beta it is the previous tag of any channel (v1.5.1-beta.2 for 1.5.1-beta.3)."""
     try:
-        tags = git("tag", "--merged", "HEAD", "--list", "v*", "--sort=-v:refname").splitlines()
+        tags = git("tag", "--merged", "HEAD", "--list", "v*").splitlines()
     except subprocess.CalledProcessError:
         return None
-    for t in tags:
-        if t != f"v{version}":
-            return t
-    return None
+    me = versions.sort_key(version)
+    full = versions.parse_full(version)["channel"] == "release"
+    older = [p for p in versions.release_tags(tags)
+             if versions.sort_key(p["version"]) < me and (not full or p["channel"] == "release")]
+    return older[-1]["tag"] if older else None
 
 
 def commits_since(tag: str | None) -> list[str]:
@@ -140,8 +157,21 @@ def with_links(text: str, repo: str) -> str:
     return text + "\n" + "\n".join(refs) + "\n"
 
 
+def prerelease_body(version: str) -> str:
+    """The notes of an alpha / beta: the [Unreleased] entries, else the commits since the previous tag."""
+    text = CHANGELOG.read_text(encoding="utf-8") if CHANGELOG.exists() else ""
+    sections = dict((n, b) for n, _, b in split_sections(text)[1])
+    body = REF.sub("", sections.get("Unreleased", ""))
+    if not has_entries(body):
+        body = section_from_commits(commits_since(previous_tag(version)))
+    return body.strip("\n") + "\n"
+
+
 def prepare(version: str, date: str, repo: str | None = None) -> tuple[str, bool]:
-    """Make sure CHANGELOG.md has a dated section for the version. -> (section body, changelog changed)"""
+    """Make sure CHANGELOG.md has a dated section for the version. -> (section body, changelog changed)
+    Alpha / beta versions leave CHANGELOG.md alone."""
+    if versions.parse_full(version)["channel"] != "release":
+        return prerelease_body(version), False
     text = CHANGELOG.read_text(encoding="utf-8") if CHANGELOG.exists() else HEADER + "## [Unreleased]\n\n"
     original = text
     pre, sections = split_sections(text)
@@ -171,21 +201,32 @@ def prepare(version: str, date: str, repo: str | None = None) -> tuple[str, bool
 
 
 def read_prop(key: str) -> str:
-    m = re.search(rf"^{key}=(.*)$", (ROOT / "gradle.properties").read_text(encoding="utf-8"), re.M)
+    m = re.search(rf"^{key}=(.*)$", (ROOT / "mod.properties").read_text(encoding="utf-8"), re.M)
     return m.group(1).strip() if m else "?"
 
 
-def notes(version: str, body: str, repo: str | None, banner: bool = False) -> str:
+def notes(version: str, body: str, repo: str | None, banner: bool = False, manifest: str | None = None) -> str:
     prev = previous_tag(version)
-    mc, neo = read_prop("minecraft_version"), read_prop("neo_version_range")
-    neo_min = neo.strip("[(").split(",")[0] or "any"
+    channel = versions.parse_full(version)["channel"]
     lines = []
     if banner and repo:
-        lines += [f"![Prehistoric Reborn v{version}](https://raw.githubusercontent.com/{repo}/main/docs/branding/banner.png)", ""]
-    lines += [body.rstrip("\n"), "", "---", "",
-             f"**Minecraft** {mc} · **NeoForge** {neo_min} or newer · **Java** 21",
-             "",
-             f"Install: put `{read_prop('mod_id')}-{version}.jar` in your `mods` folder."]
+        lines += [f"![Prehistoric Reborn {version}](https://raw.githubusercontent.com/{repo}/main/docs/branding/banner.png)", ""]
+    if channel == "alpha":
+        lines += ["> **Alpha build** - an early test version: expect bugs and back up your worlds first.", ""]
+    elif channel == "beta":
+        lines += ["> **Beta build** - a test version of the next release: back up your worlds first.", ""]
+    lines += [body.rstrip("\n"), "", "---", ""]
+    entries = publish.load_manifest(manifest) if manifest and Path(manifest).exists() else None
+    if entries:
+        java = sorted({e["java"] for e in entries}, key=lambda j: int(j) if j.isdigit() else 0)
+        lines += ["**Downloads:** pick the jar for your Minecraft version and mod loader and put it in your `mods` "
+                  "folder.", "", publish.table(entries).rstrip("\n"), "",
+                  f"**Java** {' / '.join(java)}. Optional: JEI and Jade (recipes in JEI, machine and creature info "
+                  "in Jade)."]
+    else:
+        mc = read_prop("minecraft_version")
+        lines += [f"**Minecraft** {mc} · **Java** 21",
+                  "", "Install: put the jar for your mod loader in your `mods` folder."]
     if repo:
         if prev:
             lines += ["", f"**Full diff:** https://github.com/{repo}/compare/{prev}...v{version}"]
@@ -201,12 +242,17 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True, help="where to write the release notes (GitHub: with the banner on top)")
     ap.add_argument("--plain-out", help="also write the notes without the banner (for Modrinth / CurseForge)")
     ap.add_argument("--repo", help="owner/name on GitHub, for the links")
+    ap.add_argument("--manifest", help="build/release/manifest.json: adds the downloads table to the notes")
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args()
+    try:
+        versions.parse_full(a.version)
+    except ValueError as e:
+        ap.error(str(e))
     body, changed = prepare(a.version, a.date, a.repo)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(notes(a.version, body, a.repo, banner=True), encoding="utf-8")
+    out.write_text(notes(a.version, body, a.repo, banner=True, manifest=a.manifest), encoding="utf-8")
     if a.plain_out:
-        Path(a.plain_out).write_text(notes(a.version, body, a.repo), encoding="utf-8")
+        Path(a.plain_out).write_text(notes(a.version, body, a.repo, manifest=a.manifest), encoding="utf-8")
     print(f"release notes -> {out}" + (" (CHANGELOG.md updated)" if changed else ""))

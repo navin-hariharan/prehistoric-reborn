@@ -8,7 +8,7 @@ import json, os, random
 from PIL import Image, ImageDraw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-ASSETS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn')
+ASSETS = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn')
 TEX = 'prehistoricreborn:item/targeting_laser_model'
 rnd = random.Random(7)
 

@@ -284,21 +284,43 @@ Custom rigs, planted feet, leg IK and body follow-through bring movement to life
 | Component | Requirement |
 |:--|:--|
 | Minecraft | Java Edition **1.21.1** |
-| Mod loader | **NeoForge 21.1.1 or newer** for Minecraft 1.21.1 |
+| Mod loader | **NeoForge 21.1.1 or newer**, **Fabric** (Loader 0.16+) or **Forge 52.1 or newer** - for Minecraft 1.21.1 |
 | Java | **Java 21** |
-| Other mods | None required |
+| Other mods | NeoForge: none. Forge: none. Fabric: [Fabric API](https://modrinth.com/mod/fabric-api) |
 
 ### Install
 
 1. Install Minecraft Java Edition 1.21.1.
-2. Install NeoForge for Minecraft 1.21.1.
-3. Download the Prehistoric Reborn jar from the [GitHub Releases](https://github.com/navin-hariharan/prehistoric-reborn/releases) page or a supported marketplace.
-4. Place the jar in your Minecraft `mods` folder.
-5. Launch the game with the NeoForge profile.
+2. Install your mod loader for Minecraft 1.21.1: NeoForge, Fabric or Forge.
+3. Download the Prehistoric Reborn jar for that loader from the [GitHub Releases](https://github.com/navin-hariharan/prehistoric-reborn/releases) page or a supported marketplace - the file name says which: `prehistoricreborn-mc1.21.1-<version>-neoforge.jar`, `-fabric.jar` or `-forge.jar`.
+4. Place the jar in your Minecraft `mods` folder (on Fabric together with Fabric API).
+5. Launch the game with that loader's profile.
 
 **Optional integrations:** JEI can display lab recipes and formulas. Jade can show creature information and machine progress. Neither is required to play.
 
 > **World tip:** Back up existing worlds before adding or removing major mods. For the best experience, introduce Prehistoric Reborn to a world where you have room to explore, build and experiment.
+
+## RELEASES
+
+Every release comes as **one jar per Minecraft version and mod loader**, all under one tag on the
+[Releases](https://github.com/navin-hariharan/prehistoric-reborn/releases) page and on
+CurseForge. Pick the one that matches your game:
+
+| File | Minecraft | Loader |
+|:--|:--|:--|
+| `prehistoricreborn-mc1.21.1-1.5.1-neoforge.jar` | 1.21.1 | NeoForge |
+| `prehistoricreborn-mc1.21.1-1.5.1-fabric.jar` | 1.21.1 | Fabric (also needs Fabric API) |
+| `prehistoricreborn-mc1.21.1-1.5.1-forge.jar` | 1.21.1 | Forge |
+
+| Channel | Version looks like | Meant for |
+|:--|:--|:--|
+| **Release** | `1.5.1` | everyone |
+| **Beta** | `1.5.1-beta.3` | trying the next release early - back up your worlds |
+| **Alpha** | `1.5.1-alpha.2` | testing brand-new features - expect bugs |
+
+**Maintainers:** every push to `main` builds all jars and then waits on the run page (**Review deployments**) for you
+to tick `alpha`, `beta` or `release`; the chosen one is tagged, released on GitHub and uploaded to CurseForge. Setup
+(the three environments, `CURSEFORGE_TOKEN`) and details: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## PROJECT GUIDE
 
@@ -308,8 +330,35 @@ Custom rigs, planted feet, leg IK and body follow-through bring movement to life
 | Creature pictures and animations | [Gallery and documentation index](docs/README.md) |
 | Genetics machines, formulas and recipes | [Genetics Lab guide](docs/GENETICS_LAB.md) |
 | Changes between releases | [Changelog](CHANGELOG.md) |
+| How releases are made (maintainers) | [Releasing guide](docs/RELEASING.md) |
 | Report a bug or request an idea | [GitHub Issues](https://github.com/navin-hariharan/prehistoric-reborn/issues) |
 | Download the source | [GitHub repository](https://github.com/navin-hariharan/prehistoric-reborn) |
+
+## BUILDING FROM SOURCE
+
+The mod builds for NeoForge, Fabric and Forge, one jar per Minecraft version and loader. Each Minecraft version has
+its own folder under `versions/`; textures, models, sounds and data are shared by all of them (`shared/`).
+
+```
+./build.sh                                                 # every Minecraft version and loader
+VERSIONS=1.21.1 ./build.sh                                 # only some Minecraft versions
+./build.sh -Penabled_loaders=neoforge,fabric               # only some loaders
+./build.sh -Prelease_channel=beta -Prelease_number=3       # versioned: 1.5.0-beta.3 (alpha / beta / release)
+```
+
+The jars land in `build/release/` (with `manifest.json` describing them):
+`prehistoricreborn-mc<minecraft>-<version>-<loader>.jar`. Without a release channel the version is `<mod_version>-dev`
+(`mod.properties`). To work on one Minecraft version, open `versions/<minecraft>/` (its own Gradle project):
+`./gradlew build`, `./gradlew :neoforge:runClient`, `./gradlew :fabric:runClient`, `./gradlew :forge:runClient`.
+
+| Folder | What is in it |
+|:--|:--|
+| `mod.properties` | The mod's id, name, licence and version - the same for every Minecraft version |
+| `shared/resources` | Textures, models, sounds, language files and data every version ships |
+| `versions/<minecraft>/common` | The code the loaders share for that Minecraft version. No loader API: loader differences go through `platform.Services` |
+| `versions/<minecraft>/neoforge`, `fabric`, `forge` | Each loader's entry points, event wiring and metadata (`src/main/templates`) |
+
+How the versions and loaders share the code: [Multi-version, multi-loader guide](docs/MULTILOADER.md).
 
 ## FOR MODPACKS & CREATORS
 

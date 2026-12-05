@@ -7,7 +7,7 @@
     python tools/branding/assets.py
 -> docs/branding/logo.png (transparent, 1254), icon.png (1024) + icon_512/256/128/64/32.png,
    banner.png (the banner as is), social_preview.png (1280x640), emblem.png (Dilophosaurus, transparent),
-   and src/main/resources/prehistoricreborn_logo.png (512: the logo launchers and the game's mod list show)
+   and shared/resources/prehistoricreborn_logo.png (512: the logo launchers and the game's mod list show)
 The only change to the art is that the plain black around the round logos is made transparent.
 """
 import os
@@ -55,7 +55,7 @@ def main():
     logo.resize((1024, 1024), Image.LANCZOS).save(os.path.join(BR, 'icon.png'), optimize=True)
     for s in (512, 256, 128, 64, 32):
         logo.resize((s, s), Image.LANCZOS).save(os.path.join(BR, f'icon_{s}.png'), optimize=True)
-    logo.resize((512, 512), Image.LANCZOS).save(os.path.join(ROOT, 'src', 'main', 'resources', 'prehistoricreborn_logo.png'), optimize=True)
+    logo.resize((512, 512), Image.LANCZOS).save(os.path.join(ROOT, 'shared', 'resources', 'prehistoricreborn_logo.png'), optimize=True)
 
     em = square(cut_black(Image.open(os.path.join(SRC, 'dilophosaurus_emblem_art.png'))))
     em.save(os.path.join(BR, 'emblem.png'), optimize=True)

@@ -33,7 +33,7 @@ import ogg_settings  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LIB = os.path.join(ROOT, 'tools', 'sound_library')
-ASSETS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn')
+ASSETS = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn')
 SOUNDS = os.path.join(ASSETS, 'sounds')
 SR = 44100
 NS = 'prehistoricreborn:'

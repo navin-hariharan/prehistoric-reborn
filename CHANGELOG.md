@@ -9,8 +9,9 @@
 All notable changes to Prehistoric Reborn are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-Write upcoming changes under **[Unreleased]**. When a release is made they move into that version's section. If the
-section is empty, the release workflow writes it from the commit messages instead.
+Write upcoming changes under **[Unreleased]**. Alpha and beta builds (`1.5.1-beta.2`) take their release notes from
+it and leave it in place; a full release (`1.5.1`) moves it into that version's section. If it is empty, the release
+workflow writes the notes from the commit messages instead.
 
 ## [Unreleased]
 
@@ -38,6 +39,15 @@ section is empty, the release workflow writes it from the commit messages instea
 - `tools/lab_art/lab_redesign/analyse.py`: flaw checks of the machine models over their whole loop - floating parts,
   moving-part collisions (glass as a shell), z-fighting and texture problems, unsupported turning parts, liquids
   outside their glass, footprint, room for the items (0 findings; the original package had 557).
+
+### Build
+
+- **Releases for every loader, with a choice of channel.** Every push to `main` builds all jars (one per Minecraft
+  version and loader, named `prehistoricreborn-mc1.21.1-1.5.1-beta.3-neoforge.jar`) and waits for approval on GitHub
+  (Review deployments): tick `alpha`, `beta` or `release`. The chosen channel gets the next number from the git tags
+  (`1.5.1-alpha.N`, `1.5.1-beta.N`, `1.5.1`), one tag, one GitHub release with all the jars and an upload of every
+  jar to CurseForge (Modrinth optional). Other branches and pull requests build every jar as a download. Setup and
+  details: `docs/RELEASING.md`; scripts: `tools/release/` (`version.py plan`, `publish.py`, `dry_run.py`, tests).
 
 ## [1.5.0] - 2026-12-04
 

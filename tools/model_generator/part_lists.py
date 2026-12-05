@@ -7,7 +7,7 @@
 - Teeth (parts named tooth*): skipped when the animal is seen from far off, where they would be a pixel or two.
 
 emit_java.py calls fill() on the source it writes; to refresh an existing model (after repainting its glow textures):
-    python tools/model_generator/part_lists.py src/main/java/com/prehistoricreborn/client/model/OviraptorModel.java
+    python tools/model_generator/part_lists.py versions/1.21.1/common/src/main/java/com/prehistoricreborn/client/model/OviraptorModel.java
 """
 import os
 import re
@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEXTURES = os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity')
+TEXTURES = os.path.join(HERE, '..', '..', 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity')
 PART = re.compile(r'm\.put\("(\w+)", m\.get\("(\w+)"\)\.addOrReplaceChild\("\w+", CubeListBuilder\.create\(\)(.*?), PartPose')
 CUBE = re.compile(r'\.texOffs\((\d+), (\d+)\)\.addBox\([-\d.]+F, [-\d.]+F, [-\d.]+F, ([\d.]+)F, ([\d.]+)F, ([\d.]+)F\)')
 GLOW_INIT = re.compile(r'this\.unlitParts = unlit\(this\.allParts(?:, [^;]*)?\);')

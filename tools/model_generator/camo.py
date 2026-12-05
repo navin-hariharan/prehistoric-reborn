@@ -99,7 +99,7 @@ if __name__ == "__main__":
     # previews: the camo skin tinted like jungle foliage, over the normal skin (teeth / eyes show through)
     # (another creature on its own UV layout: PR_CAMO_BASE=path/to/one/of/its/skins.png)
     base = Image.open(os.environ.get("PR_CAMO_BASE") or os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                      "../../src/main/resources/assets/prehistoricreborn/textures/entity/indominus_rex/classic_white.png")).convert("RGBA")
+                      "../../shared/resources/assets/prehistoricreborn/textures/entity/indominus_rex/classic_white.png")).convert("RGBA")
     for name, tint in (("jungle", (0x30, 0xBB, 0x0B)), ("forest", (0x59, 0xAE, 0x30)), ("stone", (0x8a, 0x8a, 0x8a))):
         cam = np.asarray(Image.open(f"{OUT}/camouflage.png")).astype(float)
         bas = np.asarray(base).astype(float)

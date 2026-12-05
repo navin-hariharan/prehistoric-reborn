@@ -9,7 +9,7 @@ usage (from the repository root):  python tools/roadmap/update_roadmap.py
 import os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-ENTITIES = os.path.join(ROOT, 'src', 'main', 'java', 'com', 'prehistoricreborn', 'registry', 'ModEntities.java')
+ENTITIES = os.path.join(ROOT, 'versions', '1.21.1', 'common', 'src', 'main', 'java', 'com', 'prehistoricreborn', 'registry', 'ModEntities.java')
 OUT = os.path.join(ROOT, 'docs', 'Dinosaurs-list.md')
 
 # ------------------------------------------------------------------ the roadmap

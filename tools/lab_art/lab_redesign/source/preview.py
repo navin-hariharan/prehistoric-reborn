@@ -21,7 +21,7 @@ from paint import build_atlas  # noqa: E402
 from render import Camera, render  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
-TEX = os.path.join(ROOT, 'src/main/resources/assets/prehistoricreborn/textures')
+TEX = os.path.join(ROOT, 'shared/resources/assets/prehistoricreborn/textures')
 VIEWS = {'front': (0, 8), '34': (-38, 24), '34r': (38, 24), 'side': (-90, 6), 'top': (-20, 72), 'back': (180, 18), 'low': (-25, 2)}
 
 

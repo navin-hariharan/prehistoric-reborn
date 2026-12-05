@@ -11,7 +11,7 @@ from scipy.signal import butter, sosfilt
 
 SR = 44100
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'sounds', 'oviraptor') + os.sep
+OUT = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'sounds', 'oviraptor') + os.sep
 
 
 def lp(x, f, order=2):

@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from library_sounds import SR, encode, level  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main', 'resources', 'assets',
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'shared', 'resources', 'assets',
                    'prehistoricreborn', 'sounds', 'item')
 
 

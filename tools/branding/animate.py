@@ -133,7 +133,7 @@ def make(sp):
     ns = load_model(geom, res)
     G = ns['G']
     only = None if feather is None or feather else [p['name'] for p in G.PARTS if p.get('group') != 'feather']
-    tex_dir = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity', sp)
+    tex_dir = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity', sp)
     tex, glow = Image.open(f'{tex_dir}/{skin}.png'), Image.open(f'{tex_dir}/{skin}_glow.png')
     out_dir = os.path.join(ROOT, 'docs', 'images', sp, 'anim'); os.makedirs(out_dir, exist_ok=True)
     seq = []

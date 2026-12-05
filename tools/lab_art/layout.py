@@ -1,6 +1,6 @@
 """The machine menus' layout: one table that both the menu art (tools/lab_art/menus.py) and the game read.
 
-src/main/java/com/prehistoricreborn/lab/LabLayouts.java is generated from it (`python tools/lab_art/layout.py`).
+versions/1.21.1/common/src/main/java/com/prehistoricreborn/lab/LabLayouts.java is generated from it (`python tools/lab_art/layout.py`).
 
 Every menu is 176 x 194: a title bar, the machine's panel (its slots, progress arrows and a status screen) and the
 player's inventory. Slot positions are the top-left corner of the 16 x 16 item area, as in Minecraft.
@@ -95,7 +95,7 @@ ROLE_IDS = {'INPUT': 0, 'OUTPUT': 1, 'ENV': 2, 'LANE': 3}
 
 def emit_java():
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-    path = os.path.join(root, 'src/main/java/com/prehistoricreborn/lab/LabLayouts.java')
+    path = os.path.join(root, 'versions/1.21.1/common/src/main/java/com/prehistoricreborn/lab/LabLayouts.java')
     L = [
         'package com.prehistoricreborn.lab;',
         '',

@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-RES = os.path.join(ROOT, 'src', 'main', 'resources')
+RES = os.path.join(ROOT, 'shared', 'resources')
 ASSETS = os.path.join(RES, 'assets', 'prehistoricreborn')
 TEX = os.path.join(ASSETS, 'textures', 'block')
 MODELS = os.path.join(ASSETS, 'models', 'block')

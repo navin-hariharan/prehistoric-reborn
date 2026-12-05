@@ -4,7 +4,7 @@ The dinosaur recordings supplied for the mod (`sounds.rar`: the author's own rec
 88 animals in `dinosaurs/<animal>/<animal>_<call>.ogg`, plus four heavy stomps in `footsteps/`.
 
 This folder is **not packed into the mod jar** (it lives under `tools/`). The game uses the processed copies in
-`src/main/resources/assets/prehistoricreborn/sounds/`, made by `tools/sound_tools/library_sounds.py`. When a new
+`shared/resources/assets/prehistoricreborn/sounds/`, made by `tools/sound_tools/library_sounds.py`. When a new
 animal is added, take its calls from here and add it to that script's plan.
 
 Call names: `living` = idle / ambient, `calling` / `mate_call` = calls, `threat` = threat display, `roar`, `attack`,

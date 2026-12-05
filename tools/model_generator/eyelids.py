@@ -14,7 +14,7 @@ and a lid lying inside the eye's surface is set out over it
 the eye (the Leaellynasaura's, slid out by its poser), is left alone.
 
 emit_java.py fills %%LIDS%% from the parts it writes; to refit an existing model in place:
-    python tools/model_generator/eyelids.py src/main/java/.../PteranodonModel.java geometry_pteranodon
+    python tools/model_generator/eyelids.py versions/1.21.1/common/src/main/java/.../PteranodonModel.java geometry_pteranodon
 """
 import os
 import re

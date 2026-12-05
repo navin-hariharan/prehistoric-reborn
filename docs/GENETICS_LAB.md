@@ -150,7 +150,7 @@ animals', or two lab animals' (the Spinoraptor and the Ankylodocus).
 | Hybrid | Ankylodocus | Ankylosaurus + Diplodocus |
 
 The discs in the Hybridizer must be the formula's creatures and no others (extra copies of one are fine). The table lives in
-`src/main/java/com/prehistoricreborn/genetics/HybridFormulas.java`; `tools/lab_art/check.py` checks that every
+`versions/1.21.1/common/src/main/java/com/prehistoricreborn/genetics/HybridFormulas.java`; `tools/lab_art/check.py` checks that every
 formula can be reached in order.
 
 ## Genes

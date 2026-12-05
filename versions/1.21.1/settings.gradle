@@ -1,0 +1,55 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Fabric'
+                    url = uri('https://maven.fabricmc.net')
+                }
+            }
+            filter {
+                includeGroup('net.fabricmc')
+                includeGroup('fabric-loom')
+                includeGroup('net.fabricmc.unpick')
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Forge'
+                    url = uri('https://maven.minecraftforge.net')
+                }
+            }
+            filter {
+                includeGroupAndSubgroups('net.minecraftforge')
+            }
+        }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+// Minecraft 1.21.1 build: common/ (the code the loaders share: no loader API, compiled against vanilla Minecraft) and one
+// subproject per loader, which compiles the common code together with its own glue into its jar.
+// Which loaders are built: enabled_loaders in gradle.properties (or -Penabled_loaders=neoforge,fabric).
+rootProject.name = 'PrehistoricReborn-1.21.1'
+
+// The mod itself (id, name, version...) is the same for every Minecraft version: ../../mod.properties, given to every
+// project here as if it were in gradle.properties (a -P on the command line still wins).
+def modProps = new Properties()
+file('../../mod.properties').withInputStream { modProps.load(it) }
+gradle.beforeProject { p ->
+    modProps.each { k, v -> if (!p.hasProperty(k as String)) p.ext.set(k as String, v) }
+}
+
+include('common')
+def loaders = providers.gradleProperty('enabled_loaders').getOrElse('neoforge,fabric,forge')
+        .split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+loaders.each { loader ->
+    if (!(loader in ['neoforge', 'fabric', 'forge'])) throw new GradleException("enabled_loaders: unknown loader '${loader}' (neoforge, fabric, forge)")
+    include(loader)
+}

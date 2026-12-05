@@ -15,9 +15,9 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-A = os.path.join(ROOT, 'src/main/resources/assets/prehistoricreborn')
-D = os.path.join(ROOT, 'src/main/resources/data/prehistoricreborn')
-J = os.path.join(ROOT, 'src/main/java/com/prehistoricreborn')
+A = os.path.join(ROOT, 'shared/resources/assets/prehistoricreborn')
+D = os.path.join(ROOT, 'shared/resources/data/prehistoricreborn')
+J = os.path.join(ROOT, 'versions/1.21.1/common/src/main/java/com/prehistoricreborn')
 NS = 'prehistoricreborn'
 errors = []
 

@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ogg_settings as S  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SOUNDS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'sounds')
+SOUNDS = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'sounds')
 REF_SR = 44100
 
 

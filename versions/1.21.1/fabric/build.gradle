@@ -1,0 +1,52 @@
+// Fabric 1.21.1: the common code + fabric/src (entry points, Fabric API wiring, the multipart / event mixins).
+plugins {
+    id 'java-library'
+    id 'fabric-loom'
+}
+
+apply from: rootProject.file('gradle/loader.gradle')
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${parchment_minecraft_version}:${parchment_mappings_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // JEI and Jade: optional integrations (compiled against, in the dev runs, never required)
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+    modLocalRuntime "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+    modCompileOnly "maven.modrinth:jade:${jade_version_fabric}"
+    modLocalRuntime "maven.modrinth:jade:${jade_version_fabric}"
+}
+
+loom {
+    accessWidenerPath.set(file('src/main/resources/prehistoricreborn.accesswidener'))
+    mixin {
+        defaultRefmapName.set('prehistoricreborn.refmap.json')
+    }
+    runs {
+        client {
+            client()
+            configName = 'Fabric Client'
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            configName = 'Fabric Server'
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
+    }
+}
+
+// The development jar (named mappings) gets a classifier; remapJar makes the release jar.
+tasks.named('jar', Jar) {
+    archiveClassifier = 'dev'
+}
+tasks.named('remapJar') {
+    archiveFileName = releaseJarName
+}

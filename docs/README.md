@@ -22,6 +22,7 @@ Everything behind the project's documentation: the roadmap, the genetics lab gui
 | `images/<animal>/anim/` | Animated GIFs of the signature move and the run cycle (for the animals listed below), made by `tools/branding/animate.py` |
 | [`images/lab/`](images/lab) | The genetics lab: the machines, their menus, the items and the machines mid-motion (rendered by `tools/lab_art/`; see [`GENETICS_LAB.md`](GENETICS_LAB.md)) |
 | [`GENETICS_LAB.md`](GENETICS_LAB.md) | The genetics lab: the chain, every formula, genes, sexes, items and recipes |
+| [`MULTILOADER.md`](MULTILOADER.md) | For developers: how one codebase builds for NeoForge, Fabric and Forge, and how to build it |
 
 All rendered pictures have transparent backgrounds, so they work on both light and dark GitHub themes.
 
@@ -183,7 +184,7 @@ every size from it; the only change it makes is turning the plain black around t
 
 In the game:
 
-| File (in `src/main/resources/`) | Use |
+| File (in `shared/resources/`) | Use |
 |:--|:--|
 | `prehistoricreborn_logo.png` | The mod's logo in launchers and the in-game mod list |
 | `assets/prehistoricreborn/textures/item/logo.png` (32×32) | The icon of the Prehistoric Reborn creative tab |

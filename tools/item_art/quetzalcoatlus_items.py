@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-TEX = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures')
+TEX = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures')
 rng = np.random.default_rng(1971)                                 # (the year the first Quetzalcoatlus wing was found)
 blotch = rng.random((16, 16))
 blotch = (blotch + np.roll(blotch, 1, 0) + np.roll(blotch, 1, 1) + np.roll(blotch, (1, 1), (0, 1))) / 4.0   # soft blotches

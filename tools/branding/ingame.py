@@ -13,7 +13,7 @@ from PIL import Image
 import wordmark as WM
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-ASSETS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures')
+ASSETS = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures')
 OUTLINE = np.array((18, 13, 10, 255))
 
 

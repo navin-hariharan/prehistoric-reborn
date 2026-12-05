@@ -25,8 +25,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import mcfont  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
-ASSETS = os.path.join(ROOT, 'src/main/resources/assets/prehistoricreborn')
-JAVA = os.path.join(ROOT, 'src/main/java/com/prehistoricreborn')
+ASSETS = os.path.join(ROOT, 'shared/resources/assets/prehistoricreborn')
+JAVA = os.path.join(ROOT, 'versions/1.21.1/common/src/main/java/com/prehistoricreborn')
 
 W, H = 292, 184
 PAGE_W, TOP, LINES, LINE_H = 112, 18, 15, 9

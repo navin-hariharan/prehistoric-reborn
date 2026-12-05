@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-TEX = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures')
+TEX = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures')
 rng = np.random.default_rng(1796)       # (Cuvier named Megatherium in 1796)
 grain = rng.random((16, 16))
 yy, xx = np.mgrid[0:16, 0:16]

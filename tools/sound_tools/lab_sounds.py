@@ -14,7 +14,7 @@ import wave
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT = os.path.join(ROOT, 'src/main/resources/assets/prehistoricreborn/sounds/lab')
+OUT = os.path.join(ROOT, 'shared/resources/assets/prehistoricreborn/sounds/lab')
 SR = 44100
 rng = np.random.default_rng(7)
 

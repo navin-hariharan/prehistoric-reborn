@@ -8,7 +8,7 @@ import os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-ASSETS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures')
+ASSETS = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures')
 ART = os.path.join(ASSETS, 'gui', 'creative')
 OUT = os.path.join(ROOT, 'build', 'creative_tab_preview.png')
 S = 4

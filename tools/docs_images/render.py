@@ -594,7 +594,7 @@ CFG = ALL[SP]
 LINEUP = '--lineup' in sys.argv
 os.environ['PR_GEOM'] = CFG['geom']; os.environ['PR_RES'] = CFG['res']
 HERE = os.path.join(ROOT, 'tools', 'model_generator')
-TEX = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity', SP)
+TEX = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity', SP)
 OUTD = os.path.join(ROOT, 'docs', 'images', SP)
 # the pose pictures are only for checking the animations by eye: they go to build/ (not committed, not in the docs)
 POSED = os.path.join(ROOT, 'build', 'docs_images', SP, 'poses')

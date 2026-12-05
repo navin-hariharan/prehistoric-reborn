@@ -21,10 +21,10 @@ Safety rules, per file:
   * a file is only ever replaced by a smaller one, so running this again is harmless (already-indexed files are
     simply recompressed).
 
-    python tools/release/optimize_textures.py            # src/main/resources/**/textures
+    python tools/release/optimize_textures.py            # shared/resources/**/textures
     python tools/release/optimize_textures.py --docs     # also docs/images (the README pictures)
     python tools/release/optimize_textures.py --dry-run  # report only
-    python tools/release/optimize_textures.py src/main/resources/assets/prehistoricreborn/textures/entity   # one folder
+    python tools/release/optimize_textures.py shared/resources/assets/prehistoricreborn/textures/entity   # one folder
 
 Run it after rebuilding skins with tools/model_generator/build.py (which writes full RGBA PNGs) and before a release.
 """
@@ -40,7 +40,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'model_generator'))
 import texscale  # noqa: E402
 
-ENTITY = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity')
+ENTITY = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures', 'entity')
 TEX_W = 512          # the declared texture width of every entity model (tools/model_generator/build.py TEX_W)
 
 
@@ -108,9 +108,9 @@ def main():
     ap.add_argument('--max-error', type=float, default=5.0)
     ap.add_argument('--keep-res', action='store_true', help='do not downscale entity textures to texscale.SHIP_RES')
     ap.add_argument('--budget', type=float, default=0, help='stop after this many seconds (run again to go on)')
-    ap.add_argument('dirs', nargs='*', help='only these folders (default: src/main/resources)')
+    ap.add_argument('dirs', nargs='*', help='only these folders (default: shared/resources)')
     args = ap.parse_args()
-    dirs = [os.path.abspath(d) for d in args.dirs] or [os.path.join(ROOT, 'src', 'main', 'resources')]
+    dirs = [os.path.abspath(d) for d in args.dirs] or [os.path.join(ROOT, 'shared', 'resources')]
     if args.docs:
         dirs.append(os.path.join(ROOT, 'docs', 'images'))
     import time

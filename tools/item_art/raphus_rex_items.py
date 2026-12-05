@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-TEX = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures')
+TEX = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures')
 rng = np.random.default_rng(2015 + 1681)        # (ARK's DodoRex, 2015; the dodo, last seen 1681)
 speck = rng.random((16, 16))
 tone = rng.random((16, 16))

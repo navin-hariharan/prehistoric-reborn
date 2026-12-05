@@ -13,7 +13,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.join(HERE, "..", "model_generator")
-MODELS = os.path.join(HERE, "..", "..", "src", "main", "java", "com", "prehistoricreborn", "client", "model")
+MODELS = os.path.join(HERE, "..", "..", "versions", "1.21.1", "common", "src", "main", "java", "com", "prehistoricreborn", "client", "model")
 # the geometries whose names do not start like their model's
 NAMED = {"geometry": "IndominusRexModel", "geometry_giga": "GiganotosaurusModel", "geometry_vrex": "VastatosaurusRexModel",
          "geometry_trex": "TyrannosaurusRexModel"}

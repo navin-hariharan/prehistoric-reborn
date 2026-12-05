@@ -14,7 +14,7 @@ import os
 import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-RES = os.path.join(ROOT, 'src/main/resources')
+RES = os.path.join(ROOT, 'shared/resources')
 DATA = os.path.join(RES, 'data/prehistoricreborn')
 ASSETS = os.path.join(RES, 'assets/prehistoricreborn')
 NS = 'prehistoricreborn'
@@ -1803,7 +1803,7 @@ LANG.update({
 
 def formula_lines():
     """Every formula, grouped by stage in HybridFormulas' order (the order they can be made in)."""
-    src = open(os.path.join(ROOT, 'src/main/java/com/prehistoricreborn/genetics/HybridFormulas.java')).read()
+    src = open(os.path.join(ROOT, 'versions/1.21.1/common/src/main/java/com/prehistoricreborn/genetics/HybridFormulas.java')).read()
     tiers = re.findall(r'add\("([a-z_]+)", Tier\.([A-Z_0-9]+),', src)
     out = []
     for tier, title in (('STAGE_1', 'Stage 1 - Minecraft animals only:'), ('STAGE_2', 'Stage 2 - adds an animal you hatched:'),

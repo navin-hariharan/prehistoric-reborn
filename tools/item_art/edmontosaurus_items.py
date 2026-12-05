@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-TEX = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures')
+TEX = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures')
 rng = np.random.default_rng(1892 + 4)          # (Edmontosaurus annectens: Marsh, 1892)
 grain = rng.random((16, 16))
 speck = rng.random((16, 16)) > 0.8              # fine dark speckles

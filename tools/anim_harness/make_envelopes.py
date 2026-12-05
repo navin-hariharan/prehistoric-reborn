@@ -1,9 +1,9 @@
-"""Writes src/main/java/com/prehistoricreborn/entity/herbivore/FeedingEnvelopeData.java from the feeding envelopes the
+"""Writes versions/1.21.1/common/src/main/java/com/prehistoricreborn/entity/herbivore/FeedingEnvelopeData.java from the feeding envelopes the
 anim harness measured (run.sh writes out/feed_envelope_<species>.txt: one row per height - height, near, far in model
 units, NaN = out of reach). Run after tools/anim_harness/run.sh:   python3 tools/anim_harness/make_envelopes.py"""
 import glob, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', '..', 'src', 'main', 'java', 'com', 'prehistoricreborn', 'entity', 'herbivore', 'FeedingEnvelopeData.java')
+OUT = os.path.join(HERE, '..', '..', 'versions', '1.21.1', 'common', 'src', 'main', 'java', 'com', 'prehistoricreborn', 'entity', 'herbivore', 'FeedingEnvelopeData.java')
 def lit(v):
     return 'Float.NaN' if v == 'NaN' else f'{float(v):.2f}F'
 rows = []

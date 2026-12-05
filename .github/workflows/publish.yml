@@ -1,0 +1,309 @@
+# Publishes one release channel. Called by release.yml three times (publish-alpha, publish-beta, publish-release);
+# not run on its own.
+#
+#  approve  waits for your approval in the environment named like the channel (alpha / beta / release).
+#  release  (one at a time across all runs) works out the final version from the tags, rebuilds every jar with it,
+#           writes the notes (a full release also moves CHANGELOG.md's [Unreleased] into the version and commits that
+#           with "[skip ci]"), pushes ONE tag v<version> and makes ONE GitHub release with all the jars.
+#           If this run already published another channel (two approved at once), it does nothing.
+#  upload   one job per jar: CurseForge (and Modrinth if MODRINTH_ID is set).
+#  finish   withdraws the channels you did not pick, so the run does not wait for them.
+name: Publish
+
+on:
+  workflow_call:
+    inputs:
+      channel:
+        description: alpha, beta or release
+        type: string
+        required: true
+      bump:
+        description: none, patch, minor or major
+        type: string
+        default: none
+      candidate:
+        description: The version the build job expects (shown in the job name; the release job recomputes it)
+        type: string
+        default: ''
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  approve:
+    name: approve ${{ inputs.candidate || inputs.channel }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.channel }}
+    permissions: {}
+    steps:
+      - name: Approved
+        run: echo "Approved for the ${{ inputs.channel }} channel (${{ inputs.candidate }})."
+
+  release:
+    name: release
+    needs: approve
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # push the tag (and the changelog commit) and create the GitHub release
+    concurrency:
+      # after approval only: one release at a time, so version numbers and tags never collide
+      group: prehistoric-reborn-publish
+      cancel-in-progress: false
+    outputs:
+      mode: ${{ steps.claim.outputs.mode }}
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      url: ${{ steps.gh.outputs.url }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      BUMP: ${{ inputs.bump }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java (21 for Minecraft 1.21.x, 25 for 26.x)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+          cache: gradle
+
+      - name: Git identity and the latest tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --force --tags origin
+
+      - name: Has this run already published?
+        id: claim
+        run: |
+          prev=$(python3 tools/release/publish.py run-tag --run-id "$GITHUB_RUN_ID")
+          if [ -z "$prev" ]; then
+            echo "mode=new" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tag=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["tag"])' "$prev")
+          ch=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["channel"])' "$prev")
+          if [ "$ch" = "$CHANNEL" ]; then
+            echo "::notice::$tag was already pushed by this run (re-run): finishing it."
+            echo "mode=resume" >> "$GITHUB_OUTPUT"
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::This run already published $tag ($ch); nothing to do for $CHANNEL."
+            echo "mode=skip" >> "$GITHUB_OUTPUT"
+            echo "### Skipped: this push was already released as \`$tag\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Work out the version
+        id: v
+        if: steps.claim.outputs.mode != 'skip'
+        env:
+          MODE: ${{ steps.claim.outputs.mode }}
+          RESUME_TAG: ${{ steps.claim.outputs.tag }}
+        run: |
+          if [ "$MODE" = "resume" ]; then
+            git checkout --quiet --detach "$RESUME_TAG"
+            tag="$RESUME_TAG"
+            version="${tag#v}"
+          else
+            if [ "$BUMP" != "none" ]; then
+              python3 tools/release/version.py set "$(python3 tools/release/version.py next release --bump "$BUMP")" >/dev/null
+            fi
+            version=$(python3 tools/release/version.py next "$CHANNEL")
+            tag="v$version"
+          fi
+          read -r base _channel number < <(python3 tools/release/version.py split "$version")
+          # the build reads mod_version; make it the base (committed only for a full release or a bump)
+          [ "$(python3 tools/release/version.py get)" = "$base" ] || python3 tools/release/version.py set "$base" >/dev/null
+          {
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "base=$base"
+            echo "number=$number"
+          } >> "$GITHUB_OUTPUT"
+          echo "Publishing $version ($CHANNEL) as $tag"
+
+      - name: Build every loader and Minecraft version
+        if: steps.claim.outputs.mode != 'skip'
+        env:
+          NUMBER: ${{ steps.v.outputs.number }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          chmod +x build.sh
+          args=("-Prelease_channel=$CHANNEL")
+          if [ "$CHANNEL" != "release" ]; then args+=("-Prelease_number=$NUMBER"); fi
+          ./build.sh "${args[@]}"   # every versions/<minecraft version>/ build, then all jars in build/release/
+          python3 tools/release/publish.py check --version "$VERSION"
+
+      - name: Write the changelog and release notes
+        if: steps.claim.outputs.mode != 'skip'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          python3 tools/release/changelog.py "$VERSION" --repo "$GITHUB_REPOSITORY" \
+            --manifest build/release/manifest.json \
+            --out build/release-notes.md --plain-out build/release-notes-plain.md
+          cat build/release-notes-plain.md
+
+      - name: Tag (and commit the changelog for a full release)
+        if: steps.claim.outputs.mode == 'new'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          committed=false
+          if [ "$CHANNEL" = "release" ] || [ "$BUMP" != "none" ]; then
+            git add CHANGELOG.md mod.properties
+            for f in README.md docs/marketplaces.md; do [ -f "$f" ] && git add "$f"; done
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(release): v$VERSION [skip ci]"
+              committed=true
+            fi
+          fi
+          git tag -a "$TAG" -m "Prehistoric Reborn $VERSION" -m "Channel: $CHANNEL
+          Workflow-Run: $GITHUB_RUN_ID
+          Source: $GITHUB_SHA"
+          if [ "$committed" = "true" ]; then
+            if ! git push --atomic origin "HEAD:refs/heads/main" "refs/tags/$TAG"; then
+              echo "::error::Could not push the release commit and $TAG: main has moved on since this push (or $TAG exists). Approve the newer run instead (or start Release by hand from the Actions tab)."
+              exit 1
+            fi
+          else
+            if ! git push origin "refs/tags/$TAG"; then
+              echo "::error::Could not push $TAG (does it exist already?). Re-run this job: it counts the number again."
+              exit 1
+            fi
+          fi
+
+      - name: Publish the GitHub release
+        id: gh
+        if: steps.claim.outputs.mode != 'skip'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          mapfile -t assets < <(python3 tools/release/publish.py assets --manifest build/release/manifest.json)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${assets[@]}" --clobber
+          else
+            if [ "$CHANNEL" = "release" ]; then flags=(--latest); else flags=(--prerelease --latest=false); fi
+            gh release create "$TAG" "${assets[@]}" --verify-tag \
+              --title "Prehistoric Reborn $VERSION" --notes-file build/release-notes.md "${flags[@]}"
+          fi
+          url=$(gh release view "$TAG" --json url --jq .url)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Published $TAG ($CHANNEL)"
+            echo
+            echo "GitHub release: $url"
+            echo
+            python3 tools/release/publish.py table --manifest build/release/manifest.json
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: List the uploads
+        id: matrix
+        if: steps.claim.outputs.mode != 'skip'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          m=$(python3 tools/release/publish.py matrix --manifest build/release/manifest.json \
+                --version "$VERSION" --channel "$CHANNEL" --dir dist)
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
+          cp build/release-notes.md build/release-notes-plain.md build/release/
+
+      - name: Keep the jars for the upload jobs
+        if: steps.claim.outputs.mode != 'skip'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ inputs.channel }}
+          path: build/release/
+          if-no-files-found: error
+          retention-days: 30
+
+  upload:
+    name: upload ${{ matrix.name }}
+    needs: release
+    if: needs.release.outputs.mode == 'new' || needs.release.outputs.mode == 'resume'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.release.outputs.matrix) }}
+    env:
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+    steps:
+      - name: Get the jars
+        uses: actions/download-artifact@v4
+        with:
+          name: release-${{ inputs.channel }}
+          path: dist
+
+      - name: No CurseForge token
+        if: env.CURSEFORGE_TOKEN == ''
+        run: echo "::warning::Secret CURSEFORGE_TOKEN is not set, so ${{ matrix.name }} was not uploaded to CurseForge. See README -> Releases."
+
+      - name: Upload to CurseForge
+        if: env.CURSEFORGE_TOKEN != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          curseforge-id: ${{ vars.CURSEFORGE_ID || '1848867' }}
+          curseforge-token: ${{ env.CURSEFORGE_TOKEN }}
+          files: ${{ matrix.file }}
+          name: ${{ matrix.name }}
+          version: ${{ matrix.version }}
+          version-type: ${{ matrix.version_type }}
+          changelog-file: dist/release-notes-plain.md
+          loaders: ${{ matrix.loaders }}
+          game-versions: ${{ matrix.game_versions }}
+          game-version-filter: none
+          java: ${{ matrix.java }}
+          dependencies: ${{ matrix.dependencies }}
+          retry-attempts: 3
+          retry-delay: 15000
+
+      - name: Upload to Modrinth
+        if: vars.MODRINTH_ID != '' && env.MODRINTH_TOKEN != ''
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ env.MODRINTH_TOKEN }}
+          files: ${{ matrix.file }}
+          name: ${{ matrix.name }}
+          version: ${{ matrix.version }}
+          version-type: ${{ matrix.version_type }}
+          changelog-file: dist/release-notes-plain.md
+          loaders: ${{ matrix.loaders }}
+          game-versions: ${{ matrix.game_versions }}
+          game-version-filter: none
+          java: ${{ matrix.java }}
+          dependencies: ${{ matrix.dependencies }}
+          retry-attempts: 3
+          retry-delay: 15000
+
+  finish:
+    needs: [release, upload]
+    if: always() && (needs.release.outputs.mode == 'new' || needs.release.outputs.mode == 'resume')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write   # cancel this run's remaining approval requests
+    steps:
+      - name: Withdraw the channels you did not pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
+                      --jq '[.jobs[] | select(.status == "waiting")] | length')
+          if [ "$waiting" != "0" ]; then
+            echo "Released ${{ needs.release.outputs.tag }}; withdrawing the $waiting approval request(s) still open."
+            gh run cancel "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY"
+          fi

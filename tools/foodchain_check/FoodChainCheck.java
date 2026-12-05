@@ -100,7 +100,7 @@ public final class FoodChainCheck {
     }
 
     public static void main(String[] args) throws IOException {
-        Path dir = Path.of(args.length > 0 ? args[0] : "../../src/main/resources/data/prehistoricreborn/tags/entity_type");
+        Path dir = Path.of(args.length > 0 ? args[0] : "../../shared/resources/data/prehistoricreborn/tags/entity_type");
         Map<String, Set<String>> tags = new LinkedHashMap<>();
         Pattern id = Pattern.compile("\"(#?[a-z0-9_.-]+:[a-z0-9_/.-]+)\"");
         try (var files = Files.list(dir)) {

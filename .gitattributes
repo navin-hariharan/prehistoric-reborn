@@ -2,7 +2,7 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
-gradlew text eol=lf
+**/gradlew text eol=lf
 *.sh text eol=lf
 
 # Binary files: never touch them.

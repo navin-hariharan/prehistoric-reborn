@@ -1,0 +1,16 @@
+{
+  "_comment": "Dependencies sent to CurseForge / Modrinth with every upload, per mod loader. 'curseforge' and 'modrinth' are the project slugs on each site (the part of the project URL after /mc-mods/ or /mod/). type: required, optional, recommended, embedded, incompatible. A manifest entry can override this list with its own 'dependencies' (mc-publish strings).",
+  "fabric": [
+    {"id": "fabric-api", "name": "Fabric API", "type": "required", "curseforge": "fabric-api", "modrinth": "fabric-api"},
+    {"id": "jei", "name": "JEI", "type": "optional", "curseforge": "jei", "modrinth": "jei"},
+    {"id": "jade", "name": "Jade", "type": "optional", "curseforge": "jade", "modrinth": "jade"}
+  ],
+  "neoforge": [
+    {"id": "jei", "name": "JEI", "type": "optional", "curseforge": "jei", "modrinth": "jei"},
+    {"id": "jade", "name": "Jade", "type": "optional", "curseforge": "jade", "modrinth": "jade"}
+  ],
+  "forge": [
+    {"id": "jei", "name": "JEI", "type": "optional", "curseforge": "jei", "modrinth": "jei"},
+    {"id": "jade", "name": "Jade", "type": "optional", "curseforge": "jade", "modrinth": "jade"}
+  ]
+}

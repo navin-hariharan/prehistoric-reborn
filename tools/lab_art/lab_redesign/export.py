@@ -3,9 +3,9 @@
     python3 tools/lab_art/lab_redesign/export.py
 
 writes
-  src/main/java/com/prehistoricreborn/client/lab/LabMachineModels.java   the 12 models as data for client/lab/LabModel
-  src/main/java/com/prehistoricreborn/lab/LabMachineShapes.java          each machine's outline (its models' envelope)
-  src/main/resources/assets/prehistoricreborn/textures/block/lab/<model>.png / <model>_glow.png
+  versions/1.21.1/common/src/main/java/com/prehistoricreborn/client/lab/LabMachineModels.java   the 12 models as data for client/lab/LabModel
+  versions/1.21.1/common/src/main/java/com/prehistoricreborn/lab/LabMachineShapes.java          each machine's outline (its models' envelope)
+  shared/resources/assets/prehistoricreborn/textures/block/lab/<model>.png / <model>_glow.png
 
 Geometry, pivots, rotations (Minecraft order Rz*Ry*Rx), the box-UV packing, every motion, the item anchors (where each
 slot's real item is drawn), the status screens and the parts shown only while a slot holds something are taken from
@@ -44,10 +44,10 @@ import paint  # noqa: E402
 from dsl import Model, LOOP  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-ASSETS = os.path.join(ROOT, 'src/main/resources/assets/prehistoricreborn')
+ASSETS = os.path.join(ROOT, 'shared/resources/assets/prehistoricreborn')
 TEX_OUT = os.path.join(ASSETS, 'textures/block/lab')
-JAVA_OUT = os.path.join(ROOT, 'src/main/java/com/prehistoricreborn/client/lab/LabMachineModels.java')
-SHAPES_OUT = os.path.join(ROOT, 'src/main/java/com/prehistoricreborn/lab/LabMachineShapes.java')
+JAVA_OUT = os.path.join(ROOT, 'versions/1.21.1/common/src/main/java/com/prehistoricreborn/client/lab/LabMachineModels.java')
+SHAPES_OUT = os.path.join(ROOT, 'versions/1.21.1/common/src/main/java/com/prehistoricreborn/lab/LabMachineShapes.java')
 REF_TEX = os.path.join(HERE, 'reference', 'textures')
 
 # DSL model -> (the mod's model name, Java method, machine kind, what it is)

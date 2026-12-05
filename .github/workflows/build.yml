@@ -1,5 +1,6 @@
-# Builds the mod on pull requests and on every branch except main (main is built by release.yml), and keeps the jar
-# as a download on the run's page for 14 days.
+# Builds the mod on pull requests and on every branch except main (main is built by release.yml): every loader and
+# Minecraft version in build/release/manifest.json. The jars (named prehistoricreborn-mc<mc>-<version>-dev-<loader>.jar)
+# stay downloadable on the run's page for 14 days. Nothing is published from here.
 name: Build
 
 on:
@@ -11,6 +12,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,18 +23,20 @@ jobs:
       - name: Check out
         uses: actions/checkout@v6
 
-      - name: Set up Java 21
+      - name: Set up Java (21 for Minecraft 1.21.x, 25 for 26.x)
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: |
+            25
+            21
           cache: gradle
 
       - name: Check that scripts are executable
         run: |
           # Committing from Windows can drop the executable bit; Linux and Mac users then get "permission denied".
           bad=0
-          for f in gradlew tools/anim_harness/run.sh; do
+          for f in build.sh versions/*/gradlew tools/anim_harness/run.sh; do
             mode=$(git ls-files -s "$f" | cut -c1-6)
             if [ "$mode" != "100755" ]; then
               echo "::error file=$f::$f is not executable in git (mode $mode). Fix: git update-index --chmod=+x $f"
@@ -38,10 +45,14 @@ jobs:
           done
           exit $bad
 
-      - name: Build
+      - name: Build every loader and Minecraft version
         run: |
-          chmod +x gradlew
-          ./gradlew build --no-daemon --stacktrace
+          chmod +x build.sh
+          ./build.sh            # every versions/<minecraft version>/ build, then all jars in build/release/
+          ls -l build/release
+
+      - name: Check the jars against the manifest
+        run: python3 tools/release/publish.py check --version "$(python3 tools/release/version.py get)-dev"
 
       - name: Check client / server sides and the data pack
         run: |
@@ -50,12 +61,14 @@ jobs:
 
       - name: Check the release scripts
         run: |
-          python3 tools/release/version.py get
-          python3 -m py_compile tools/release/version.py tools/release/changelog.py
+          python3 tools/release/version.py plan
+          python3 -m py_compile tools/release/version.py tools/release/changelog.py tools/release/publish.py
+          python3 tools/release/test_release.py
 
-      - name: Upload the jar
+      - name: Upload the jars
         uses: actions/upload-artifact@v4
         with:
           name: prehistoricreborn-${{ github.sha }}
-          path: build/libs/*.jar
+          path: build/release/
+          if-no-files-found: error
           retention-days: 14

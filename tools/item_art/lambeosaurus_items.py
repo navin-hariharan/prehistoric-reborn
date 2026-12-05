@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-TEX = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'prehistoricreborn', 'textures')
+TEX = os.path.join(ROOT, 'shared', 'resources', 'assets', 'prehistoricreborn', 'textures')
 rng = np.random.default_rng(1923)              # (Lambeosaurus: named by Parks, 1923)
 grain = rng.random((16, 16))
 # dark brown streaks running down the shell: noise smoothed along the columns only

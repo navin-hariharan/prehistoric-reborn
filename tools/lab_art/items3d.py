@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pixel import Canvas, BRASS, COPPER, IRON, OAK, PARCH, LIQUID, AMETHYST, EMERALD, DIAMOND, REDSTONE
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-ASSETS = os.path.join(ROOT, 'src/main/resources/assets/prehistoricreborn')
+ASSETS = os.path.join(ROOT, 'shared/resources/assets/prehistoricreborn')
 TEX = os.path.join(ASSETS, 'textures/item/model')
 NS = 'prehistoricreborn'
 EPS = 0.002

@@ -7,19 +7,29 @@ usage:
 A dedicated server has no net.minecraft.client / com.mojang.blaze3d / NeoForge client classes. A class that the server
 loads and that names one of them - in an import, a field or method signature, a lambda, an inner class, a
 fully-qualified name in code - fails with NoClassDefFoundError (often only when that code first runs, e.g. when an
-entity spawns). This script parses every .java file under src/main/java (comments and string literals removed) and:
+entity spawns). This script parses every .java file of the common code (versions/<mc>/common/src/main/java) and of each
+loader module (versions/<mc>/neoforge|fabric|forge/src/main/java; comments and string literals removed). Each loader is checked as what ships
+in its jar: the common code (minus the per-loader classes it replaces) + the module. It:
+
+0. Multi-loader rules: the common code names no loader API (net.neoforged / net.minecraftforge / net.fabricmc / fuzs /
+   mixin) - not even for its config (the mod's own config.ConfigSpec); a loader module names no other loader's API;
+   META-INF/services name existing classes.
 
 1. Splits the mod's classes into CLIENT-ONLY and COMMON:
    client-only = files under com/prehistoricreborn/client/, com/prehistoricreborn/lib/citadel/client/,
-   com/prehistoricreborn/compat/jei/ (JEI only loads plugins on the client), and any class marked
+   com/prehistoricreborn/compat/jei/ (JEI only loads plugins on the client), the loader modules' .../client/ packages
+   (and the Fabric client mixins, listed under "client" in the mixin config), and any class marked
    @Mod(dist = Dist.CLIENT), @EventBusSubscriber(value = Dist.CLIENT) or @OnlyIn(Dist.CLIENT) at class level.
    Everything else is common: it may load on a dedicated server.
 2. ERROR for every common class that imports or names (fully qualified or by simple name through an import /
    the same package) a client-only vanilla/NeoForge package or one of the mod's client-only classes.
    Allowed: string literals, comments and {@link ...} javadoc (removed before parsing).
 3. Transitive closure from the server entry points (@Mod without dist, @EventBusSubscriber without Dist.CLIENT,
-   @WailaPlugin): every mod class reachable through references; a client-only class reached is an ERROR with the
-   chain that reaches it (this catches the same bugs as 2 but shows how the server gets there).
+   @WailaPlugin, the Fabric "main" / "jade" entrypoints and common mixins, the META-INF/services implementations, the
+   common PrehistoricReborn): every mod class reachable through references; a client-only class reached is an ERROR
+   with the chain that reaches it (this catches the same bugs as 2 but shows how the server gets there). A reference on
+   a line guarded by "if (FMLEnvironment.dist == Dist.CLIENT)" (Forge's client bootstrap) is not followed: the JVM only
+   loads that class when the guarded call runs.
 4. Optional mods: snownee.jade.* may only be named under compat/jade/, mezz.jei.* only under compat/jei/, and no
    class outside compat/ may name a compat class (the plugins are found by Jade / JEI through their annotations,
    so nothing else needs to load them, and a missing optional mod can never break the base mod).
@@ -28,9 +38,10 @@ entity spawns). This script parses every .java file under src/main/java (comment
 6. Vanilla members that exist only in the client jar of 1.21.1 (a short list of known ones: called from common
    code they throw NoSuchMethodError on a dedicated server) - WARN with file:line. With -v also INFO for client-only
    effects called from common code (Level#playLocalSound: legal, but only meaningful inside client-side code).
-7. neoforge.mods.toml (src/main/templates/META-INF): every dependency has a valid type and side; jade / jei are
-   type = "optional" (never required: the mod must run without them).
-8. Data pack (src/main/resources/data - loaded by the SERVER; one bad file fails a whole /reload or world load with
+7. Metadata: neoforge/src/main/templates/META-INF/neoforge.mods.toml (every dependency has a valid type and side;
+   jade / jei are type = "optional"), forge/.../META-INF/mods.toml (mandatory / side; jade / jei mandatory = false) and
+   fabric/src/main/templates/fabric.mod.json (entrypoint and mixin classes exist; jade / jei never in "depends").
+8. Data pack (shared/resources/data - loaded by the SERVER; one bad file fails a whole /reload or world load with
    errors in the server log): every .json parses; recipes use the 1.21.1 format (result "id", shaped keys match the
    pattern, ingredients name an item or a tag); loot tables have a known type and their item entries name real items;
    tags name real ids (or "#tags"; optional entries may be anything); every block has a block loot table; ids are
@@ -47,14 +58,37 @@ import sys
 from collections import deque
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SRC = os.path.join(ROOT, 'src', 'main', 'java')
-MODS_TOML = os.path.join(ROOT, 'src', 'main', 'templates', 'META-INF', 'neoforge.mods.toml')
+# the Minecraft version checked: versions/<MC>/ (its common/ and loader modules); env PR_MC (default 1.21.1)
+MC = os.environ.get('PR_MC', '1.21.1')
+VROOT = os.path.join(ROOT, 'versions', MC)
+SRC = os.path.join(VROOT, 'common', 'src', 'main', 'java')
+SHARED = os.path.join(ROOT, 'shared', 'resources')
+MODS_TOML = os.path.join(VROOT, 'neoforge', 'src', 'main', 'templates', 'META-INF', 'neoforge.mods.toml')
+FORGE_TOML = os.path.join(VROOT, 'forge', 'src', 'main', 'templates', 'META-INF', 'mods.toml')
+FABRIC_JSON = os.path.join(VROOT, 'fabric', 'src', 'main', 'templates', 'fabric.mod.json')
+LOADERS = ('neoforge', 'fabric', 'forge')
+# classes every loader module has its own copy of (the common copy is only for compiling the common code)
+PER_LOADER = ('com/prehistoricreborn/platform/PartEntityBase.java', 'com/prehistoricreborn/platform/MultipartAnimal.java')
+# loader APIs (rule 0): what each module may name
+LOADER_API = {'neoforge': ('net.neoforged.',), 'forge': ('net.minecraftforge.',),
+              'fabric': ('net.fabricmc.', 'org.spongepowered.')}
+COMMON_ALLOWED_API = ()
 MOD_PKG = 'com.prehistoricreborn'
 
 CLIENT_DIRS = ('com/prehistoricreborn/client/', 'com/prehistoricreborn/lib/citadel/client/',
-               'com/prehistoricreborn/compat/jei/')
+               'com/prehistoricreborn/compat/jei/', 'com/prehistoricreborn/neoforge/client/',
+               'com/prehistoricreborn/fabric/client/', 'com/prehistoricreborn/fabric/mixin/client/',
+               'com/prehistoricreborn/forge/client/')
 CLIENT_PACKAGES = ('net.minecraft.client.', 'com.mojang.blaze3d.', 'com.mojang.realmsclient.', 'net.minecraft.realms.',
-                   'net.neoforged.neoforge.client.')
+                   'net.neoforged.neoforge.client.', 'net.minecraftforge.client.', 'net.fabricmc.fabric.api.client.')
+# packages under a client package that are on the dedicated server too (Forge's item / block client-extension
+# interfaces, which Forge's items name in initializeClient)
+NOT_CLIENT_PACKAGES = ('net.minecraftforge.client.extensions.common.',)
+
+
+def is_client_name(name):
+    name = name if name.endswith('.') else name + '.'
+    return any(name.startswith(p) for p in CLIENT_PACKAGES) and not any(name.startswith(p) for p in NOT_CLIENT_PACKAGES)
 OPTIONAL = {'snownee.jade.': 'com/prehistoricreborn/compat/jade/', 'mezz.jei.': 'com/prehistoricreborn/compat/jei/'}
 
 # Members of common vanilla classes that are only in the CLIENT jar (Mojang strips them from the server jar):
@@ -121,9 +155,11 @@ def strip_code(text, keep_strings=False):
 
 
 class JFile:
-    def __init__(self, path):
+    def __init__(self, path, module='common', src=SRC):
         self.path = path
-        self.rel = os.path.relpath(path, SRC).replace(os.sep, '/')
+        self.module = module
+        self.rel = os.path.relpath(path, src).replace(os.sep, '/')
+        self.shown = os.path.relpath(path, ROOT).replace(os.sep, '/') if module != 'common' else self.rel
         with open(path, encoding='utf-8') as f:
             self.raw = f.read()
         self.code = strip_code(self.raw)
@@ -146,23 +182,25 @@ class JFile:
         return self.body_offset_lines + self.body.count('\n', 0, body_index) + 1
 
 
-def load():
+def load(module='common'):
+    src = SRC if module == 'common' else os.path.join(VROOT, module, 'src', 'main', 'java')
     files = []
-    for d, _, names in os.walk(SRC):
+    for d, _, names in os.walk(src):
         for n in sorted(names):
             if n.endswith('.java'):
-                files.append(JFile(os.path.join(d, n)))
+                files.append(JFile(os.path.join(d, n), module, src))
     files.sort(key=lambda f: f.rel)
     return files
 
 
-DATA = os.path.join(ROOT, 'src', 'main', 'resources', 'data')
+DATA = os.path.join(SHARED, 'data')
 JAVA = os.path.join(SRC, 'com', 'prehistoricreborn')
 
 
 def vanilla_ids(artifacts):
     """(items, blocks, entities, {registry: tags}) of vanilla + NeoForge, or None if the jars are not found."""
-    dirs = [artifacts] if artifacts else [os.path.join(ROOT, 'build', 'moddev', 'artifacts'),
+    dirs = [artifacts] if artifacts else [os.path.join(VROOT, 'common', 'build', 'moddev', 'artifacts'),
+                                          os.path.join(VROOT, 'neoforge', 'build', 'moddev', 'artifacts'),
                                           '/mnt/user-data/uploads/PrehistoricReborn/build/moddev/artifacts']
     for d in dirs:
         extra = sorted(glob.glob(os.path.join(d or '', 'neoforge-*-client-extra*.jar')))
@@ -358,19 +396,40 @@ def check_data(artifacts, errors, warns):
     check_data.counts = (n_json, len(blocks), len(items), len(ents), van is not None)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('-v', '--verbose', action='store_true')
-    ap.add_argument('--artifacts', help='folder with neoforge-*-sources.jar and neoforge-*-client-extra*.jar (vanilla ids)')
-    args = ap.parse_args()
+def services(loader):
+    """The META-INF/services implementations of a loader module (loaded by ServiceLoader on both sides)."""
+    d = os.path.join(VROOT, loader, 'src', 'main', 'resources', 'META-INF', 'services')
+    out = []
+    for p in glob.glob(os.path.join(d, '*')):
+        out += [l.strip() for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')]
+    return out
 
-    files = load()
+
+def fabric_entries(loader):
+    """Fabric: the server-side entrypoints and the common (non-client) mixins."""
+    if loader != 'fabric' or not os.path.exists(FABRIC_JSON):
+        return []
+    js = json.load(open(FABRIC_JSON, encoding='utf-8'))
+    out = []
+    for key, values in js.get('entrypoints', {}).items():
+        if key not in ('client', 'jei_mod_plugin'):              # (JEI only loads its plugins on the client)
+            out += [v if isinstance(v, str) else v.get('value', '') for v in values]
+    for cfg in js.get('mixins', []):
+        path = os.path.join(VROOT, 'fabric', 'src', 'main', 'resources', cfg if isinstance(cfg, str) else cfg.get('config', ''))
+        if os.path.exists(path):
+            mj = json.load(open(path, encoding='utf-8'))
+            out += [mj['package'] + '.' + m for m in mj.get('mixins', [])]
+    return out
+
+
+def analyze(files, extra_entries, errors, warns, infos):
+    """Rules 1-6 on one set of classes (the common code, or the common code + one loader module)."""
+
     by_fqn = {f.fqn: f for f in files}
     by_pkg = {}
     for f in files:
         by_pkg.setdefault(f.package, []).append(f)
     client = {f.fqn for f in files if f.client}
-    errors, warns = [], []
 
     fq_re = re.compile(r'\b((?:net|com|snownee|mezz)\.[a-z_][\w]*(?:\.[a-z_][\w]*)*\.[A-Z]\w*)')
 
@@ -396,28 +455,29 @@ def main():
                     d.setdefault(target, line)
             if not f.client:
                 chk = ext if ext.endswith('.') else ext + '.'
-                for p in CLIENT_PACKAGES:
-                    if chk.startswith(p):
-                        errors.append(f'{f.rel}:{line}: common class imports client-only {name}')
+                if is_client_name(chk):
+                    errors.append(f'{f.shown}:{line}: common class imports client-only {name}')
                 for p, allowed in OPTIONAL.items():
                     if chk.startswith(p) and not f.rel.startswith(allowed):
-                        errors.append(f'{f.rel}:{line}: optional-mod class {name} named outside {allowed}')
+                        errors.append(f'{f.shown}:{line}: optional-mod class {name} named outside {allowed}')
         # fully qualified names in code
+        guarded = {f.line_of(g.start()) for g in re.finditer(r'if\s*\(\s*FMLEnvironment\.dist\s*==\s*Dist\.CLIENT\s*\)', f.body)}
         for mm in fq_re.finditer(f.body):
             name = mm.group(1)
             line = f.line_of(mm.start())
+            if line in guarded:
+                continue
             t = name
             while t not in by_fqn and t.count('.') > 2 and t.rsplit('.', 1)[0].rsplit('.', 1)[-1][:1].isupper():
                 t = t.rsplit('.', 1)[0]
             if t in by_fqn:
                 d.setdefault(t, line)
             if not f.client:
-                for p in CLIENT_PACKAGES:
-                    if (name + '.').startswith(p):
-                        errors.append(f'{f.rel}:{line}: common class names client-only {name}')
+                if is_client_name(name + '.'):
+                    errors.append(f'{f.shown}:{line}: common class names client-only {name}')
                 for p, allowed in OPTIONAL.items():
                     if name.startswith(p) and not f.rel.startswith(allowed):
-                        errors.append(f'{f.rel}:{line}: optional-mod class {name} named outside {allowed}')
+                        errors.append(f'{f.shown}:{line}: optional-mod class {name} named outside {allowed}')
         # same-package simple names
         tokens = set(re.findall(r'\b([A-Z]\w*)\b', f.body))
         for g in by_pkg.get(f.package, []):
@@ -433,9 +493,9 @@ def main():
             continue
         for dep, line in sorted(deps[f.fqn].items(), key=lambda kv: kv[1]):
             if dep in client:
-                errors.append(f'{f.rel}:{line}: common class references client-only {dep}')
+                errors.append(f'{f.shown}:{line}: common class references client-only {dep}')
             if '.compat.' in dep and '.compat.' not in f.fqn:
-                errors.append(f'{f.rel}:{line}: references compat class {dep} (load it only through Jade/JEI)')
+                errors.append(f'{f.shown}:{line}: references compat class {dep} (load it only through Jade/JEI)')
 
     # 3. closure from server entry points
     entries = []
@@ -444,6 +504,7 @@ def main():
             continue
         if re.search(r'@Mod\s*\(', f.code) or re.search(r'@EventBusSubscriber\b', f.code) or re.search(r'@WailaPlugin\b', f.code):
             entries.append(f.fqn)
+    entries += [e for e in extra_entries if e in by_fqn and e not in entries]
     seen = {e: None for e in entries}
     q = deque(entries)
     while q:
@@ -463,10 +524,10 @@ def main():
     # 5. EventBusSubscriber / DistExecutor
     for f in files:
         for mm in re.finditer(r'\bDistExecutor\b', f.code):
-            errors.append(f'{f.rel}:{f.code.count(chr(10), 0, mm.start()) + 1}: DistExecutor (removed in NeoForge 1.21) - use a dist=CLIENT @Mod class or FMLEnvironment.dist')
+            errors.append(f'{f.shown}:{f.code.count(chr(10), 0, mm.start()) + 1}: DistExecutor (removed in NeoForge 1.21) - use a dist=CLIENT @Mod class or FMLEnvironment.dist')
         for mm in re.finditer(r'@EventBusSubscriber\b(\s*\([^)]*\))?', f.code):
             if 'Dist.CLIENT' not in (mm.group(1) or '') and f.rel.startswith(CLIENT_DIRS):
-                errors.append(f'{f.rel}:{f.code.count(chr(10), 0, mm.start()) + 1}: client-package @EventBusSubscriber without value = Dist.CLIENT')
+                errors.append(f'{f.shown}:{f.code.count(chr(10), 0, mm.start()) + 1}: client-package @EventBusSubscriber without value = Dist.CLIENT')
 
     # 6. client-only vanilla members called from common code (skip overrides: "public ... name(" declarations)
     for f in files:
@@ -479,15 +540,60 @@ def main():
                     continue
                 if mm.group(0).startswith('.animateTick') and 'super.animateTick' in line_text:
                     continue
-                warns.append(f'{f.rel}:{f.line_of(mm.start())}: calls {desc} from a common class - make sure it only runs on the client')
+                warns.append(f'{f.shown}:{f.line_of(mm.start())}: calls {desc} from a common class - make sure it only runs on the client')
 
-    infos = []
     for f in files:
         if f.client:
             continue
         for rx, desc in CLIENT_EFFECTS:
             for mm in re.finditer(rx, f.body):
-                infos.append(f'{f.rel}:{f.line_of(mm.start())}: {desc}')
+                infos.append(f'{f.shown}:{f.line_of(mm.start())}: {desc}')
+    return client, entries, seen, unreached
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('-v', '--verbose', action='store_true')
+    ap.add_argument('--artifacts', help='folder with neoforge-*-sources.jar and neoforge-*-client-extra*.jar (vanilla ids)')
+    args = ap.parse_args()
+    errors, warns, infos = [], [], []
+    common = load()
+    # the common code alone: it may only name vanilla, NeoForge's config classes and the optional mods' APIs
+    for f in common:
+        for line, name, static, wild in f.imports:
+            for loader, apis in LOADER_API.items():
+                if name.startswith(apis) and not name.startswith(COMMON_ALLOWED_API):
+                    errors.append(f'{f.rel}:{line}: the common code names {name} ({loader} API) - put it in the {loader} module')
+        for mm in re.finditer(r'\b((?:net\.neoforged|net\.minecraftforge|net\.fabricmc|fuzs|org\.spongepowered)\.[\w.]+)', f.body):
+            if not mm.group(1).startswith(COMMON_ALLOWED_API):
+                errors.append(f'{f.rel}:{f.line_of(mm.start())}: the common code names {mm.group(1)} - loader APIs belong in the loader modules')
+    client, entries, seen, unreached = analyze(common, ['com.prehistoricreborn.PrehistoricReborn'], errors, warns, infos)
+    files = common
+    loaders_checked = []
+    loader_summary = []
+    for loader in LOADERS:
+        mod = load(loader)
+        if not mod:
+            warns.append(f'no {loader}/src/main/java')
+            continue
+        loaders_checked.append(loader)
+        for f in mod:
+            for line, name, static, wild in f.imports:
+                for other, apis in LOADER_API.items():
+                    if other != loader and name.startswith(apis) and not name.startswith(COMMON_ALLOWED_API):
+                        errors.append(f'{f.shown}:{line}: the {loader} module names {name} ({other} API)')
+        shipped = [f for f in common if f.rel not in PER_LOADER] + mod
+        missing = [p for p in PER_LOADER if p not in {f.rel for f in mod}]
+        for p in missing:
+            errors.append(f'{loader}: no {loader} copy of the per-loader class {p}')
+        extra = ['com.prehistoricreborn.PrehistoricReborn'] + services(loader) + fabric_entries(loader)
+        lc, le, ls, lu = analyze(shipped, extra, errors, warns, infos)
+        loader_summary.append(f'{loader}: {len(shipped)} classes ({len(lc)} client-only); {len(le)} server entry points reach '
+                              f'{sum(1 for c in ls if c not in lc)} common classes')
+    for loader in loaders_checked:
+        for impl in services(loader):
+            if not os.path.exists(os.path.join(VROOT, loader, 'src', 'main', 'java', *impl.split('.')) + '.java'):
+                errors.append(f'{loader}: META-INF/services names {impl}, which does not exist')
 
     # 7. mods.toml
     if os.path.exists(MODS_TOML):
@@ -510,13 +616,74 @@ def main():
         if re.search(r'^\s*\[\[mixins\]\]', toml, re.M):
             warns.append('neoforge.mods.toml declares mixins - check their client/server lists by hand')
     else:
-        warns.append('no src/main/templates/META-INF/neoforge.mods.toml')
+        warns.append('no neoforge/src/main/templates/META-INF/neoforge.mods.toml')
+    if os.path.exists(FORGE_TOML):
+        toml = open(FORGE_TOML, encoding='utf-8').read()
+        for block in re.split(r'\n(?=\[\[)', toml):
+            if not block.startswith('[[dependencies'):
+                continue
+            mid = re.search(r'modId\s*=\s*"([^"]+)"', block)
+            mand = re.search(r'mandatory\s*=\s*(true|false)', block)
+            side = re.search(r'side\s*=\s*"([^"]+)"', block)
+            mid = mid.group(1) if mid else '?'
+            if not mand:
+                errors.append(f'forge mods.toml: dependency {mid}: missing mandatory = true|false')
+            if not side or side.group(1) not in ('BOTH', 'CLIENT', 'SERVER'):
+                errors.append(f'forge mods.toml: dependency {mid}: missing/invalid side')
+            if mid in ('jade', 'jei') and mand and mand.group(1) != 'false':
+                errors.append(f'forge mods.toml: {mid} must be mandatory = false')
+    elif 'forge' in loaders_checked:
+        warns.append('no forge/src/main/templates/META-INF/mods.toml')
+    # every jar needs pack.mcmeta at its root: without it Forge loads none of the mod's assets or data
+    mcmeta = [os.path.join(d, 'pack.mcmeta') for d in (os.path.join(VROOT, 'common', 'src', 'main', 'resources'), SHARED)]
+    found = [m for m in mcmeta if os.path.exists(m)]
+    if not found:
+        errors.append(f'no pack.mcmeta (versions/{MC}/common/src/main/resources or shared/resources): Forge would load no assets / data')
+    else:
+        try:
+            fmt = json.load(open(found[0], encoding='utf-8'))['pack']['pack_format']
+            if not isinstance(fmt, int):
+                errors.append(f'{os.path.relpath(found[0], ROOT)}: pack_format is not a number')
+        except (ValueError, KeyError) as e:
+            errors.append(f'{os.path.relpath(found[0], ROOT)}: not a valid pack.mcmeta ({e})')
+    if os.path.exists(FABRIC_JSON):
+        try:
+            js = json.load(open(FABRIC_JSON, encoding='utf-8'))
+        except ValueError as e:
+            errors.append(f'fabric.mod.json: invalid JSON ({e})')
+            js = {}
+        for mid in ('jade', 'jei'):
+            if mid in js.get('depends', {}):
+                errors.append(f'fabric.mod.json: {mid} must not be in "depends" (optional: "suggests")')
+        fab = os.path.join(VROOT, 'fabric', 'src', 'main', 'java')
+        for key, values in js.get('entrypoints', {}).items():
+            for v in values:
+                cls = v if isinstance(v, str) else v.get('value', '')
+                if not any(os.path.exists(os.path.join(d, *cls.split('.')) + '.java') for d in (fab, SRC)):
+                    errors.append(f'fabric.mod.json: entrypoint {key} names {cls}, which does not exist')
+        for cfg in js.get('mixins', []):
+            path = os.path.join(VROOT, 'fabric', 'src', 'main', 'resources', cfg)
+            if not os.path.exists(path):
+                errors.append(f'fabric.mod.json: no mixin config {cfg}')
+                continue
+            mj = json.load(open(path, encoding='utf-8'))
+            for side in ('mixins', 'client', 'server'):
+                for m in mj.get(side, []):
+                    if not os.path.exists(os.path.join(fab, *mj['package'].split('.'), *m.split('.')) + '.java'):
+                        errors.append(f'{cfg}: mixin {m} does not exist')
+        aw = js.get('accessWidener')
+        if aw and not os.path.exists(os.path.join(VROOT, 'fabric', 'src', 'main', 'resources', aw)):
+            errors.append(f'fabric.mod.json: no access widener {aw}')
+    elif 'fabric' in loaders_checked:
+        warns.append('no fabric/src/main/templates/fabric.mod.json')
 
     check_data(args.artifacts, errors, warns)
 
     n_common = sum(1 for f in files if not f.client)
     print(f'check_sides: {len(files)} classes ({len(client)} client-only, {n_common} common); '
           f'{len(entries)} server entry points reach {sum(1 for c in seen if c not in client)} common classes')
+    for line in loader_summary:
+        print('  ' + line)
     if args.verbose:
         print('server entry points:', ', '.join(sorted(entries)))
         print('common classes not reached from an entry point (still checked):', len(unreached))

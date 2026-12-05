@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.prehistoricreborn.fabric.mixin",
+  "refmap": "prehistoricreborn.refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EntityMixin",
+    "ExplosionMixin",
+    "LevelMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ProjectileMixin",
+    "ServerLevelMixin"
+  ],
+  "client": [
+    "client.AbstractContainerScreenAccessor",
+    "client.AbstractContainerScreenMixin",
+    "client.CameraMixin",
+    "client.CreativeModeInventoryScreenAccessor",
+    "client.CreativeModeInventoryScreenMixin",
+    "client.GameRendererMixin",
+    "client.GuiMixin",
+    "client.LivingEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,76 @@
+// Minecraft 1.21.1: the build of this Minecraft version (its own Gradle build, with its own wrapper and plugin versions).
+// Subprojects: common/ (the code shared by the loaders, compiled against vanilla Minecraft only) and the loaders
+// neoforge/, fabric/, forge/ (see settings.gradle), each compiling common/ + its own glue + ../../shared/resources into
+// its jar. `./gradlew build` then collects the jars in build/release/ with manifest.json (task releaseManifest).
+// The mod's id, name and version come from ../../mod.properties (settings.gradle), the same for every version.
+plugins {
+    id 'base'
+    // declared here so the subprojects share one plugin classpath
+    id 'net.neoforged.moddev' version '2.0.148' apply false
+    id 'fabric-loom' version '1.10-SNAPSHOT' apply false
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+// ------------------------------------------------------------------------------------------------ the version
+// mod_version (../../mod.properties) + optional -Prelease_channel=alpha|beta|release and -Prelease_number=N:
+//   alpha/beta + N -> 1.5.0-beta.3     alpha/beta -> 1.5.0-beta     release -> 1.5.0     nothing -> 1.5.0-dev
+def releaseChannel = (findProperty('release_channel') ?: '').toString().trim().toLowerCase()
+def releaseNumber = (findProperty('release_number') ?: '').toString().trim()
+String fullVersion
+if (releaseChannel == 'release') {
+    fullVersion = mod_version
+} else if (releaseChannel == 'alpha' || releaseChannel == 'beta') {
+    if (releaseNumber && !(releaseNumber ==~ /\d+/)) throw new GradleException("release_number must be a number (got '${releaseNumber}')")
+    fullVersion = releaseNumber ? "${mod_version}-${releaseChannel}.${releaseNumber}" : "${mod_version}-${releaseChannel}"
+} else if (releaseChannel.isEmpty()) {
+    fullVersion = "${mod_version}-dev"
+} else {
+    throw new GradleException("release_channel must be alpha, beta or release (got '${releaseChannel}')")
+}
+ext.full_version = fullVersion
+allprojects {
+    version = fullVersion
+    group = mod_group_id
+}
+
+// ------------------------------------------------------------------------------------------------ the release
+// After `./gradlew build`: build/release/ holds every loader's jar and manifest.json describing them (read by the
+// GitHub release workflow). See the contract in README "Building".
+def releaseJars = [
+        neoforge: [task: 'jar', display: 'NeoForge'],
+        fabric  : [task: 'remapJar', display: 'Fabric'],
+        forge   : [task: 'jar', display: 'Forge'],
+]
+tasks.register('releaseManifest') {
+    group = 'build'
+    description = 'Copies every loader jar to build/release/ and writes build/release/manifest.json'
+    def built = releaseJars.keySet().findAll { findProject(":${it}") != null }
+    built.each { loader -> dependsOn(":${loader}:${releaseJars[loader].task}") }
+    def outDir = layout.buildDirectory.dir('release')
+    def mc = minecraft_version
+    def javaVersion = java_version
+    outputs.dir(outDir)
+    outputs.upToDateWhen { false }
+    doLast {
+        def dir = outDir.get().asFile
+        project.delete(dir)
+        dir.mkdirs()
+        def entries = []
+        built.each { loader ->
+            def jarFile = project(":${loader}").tasks.named(releaseJars[loader].task).get().archiveFile.get().asFile
+            def dest = new File(dir, jarFile.name)
+            java.nio.file.Files.copy(jarFile.toPath(), dest.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            entries << [file: "build/release/${jarFile.name}", loader: loader, mc: mc, java: javaVersion,
+                        game_versions: [mc], display_loader: releaseJars[loader].display]
+        }
+        new File(dir, 'manifest.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(entries)) + '\n'
+        logger.lifecycle("Release ${fullVersion}: ${entries.size()} jar(s) in ${dir}")
+    }
+}
+tasks.named('build') {
+    finalizedBy('releaseManifest')
+}
+

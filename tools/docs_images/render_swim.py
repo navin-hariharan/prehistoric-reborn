@@ -54,7 +54,7 @@ SHOTS = [('swim_cruise', 'cruise_side', -1.5708, 0.05), ('swim_cruise', 'cruise_
 
 
 def waterlines():
-    src = open(os.path.join(ROOT, 'src/main/java/com/prehistoricreborn/entity/swim/SwimProfile.java')).read()
+    src = open(os.path.join(ROOT, 'versions/1.21.1/common/src/main/java/com/prehistoricreborn/entity/swim/SwimProfile.java')).read()
     out = {}
     for name, args in re.findall(r'public static final SwimProfile (\w+) = new SwimProfile\(([^)]*)\)', src):
         out[name] = float(args.split(',')[3].strip().rstrip('F'))
@@ -86,7 +86,7 @@ def main():
     from PIL import Image, ImageDraw
     G = g['G']
     poses = json.load(open(os.path.join(ROOT, 'tools', 'anim_harness', f'poses_swim_{harness}.json')))
-    tex_dir = os.path.join(ROOT, 'src/main/resources/assets/prehistoricreborn/textures/entity', sp)
+    tex_dir = os.path.join(ROOT, 'shared/resources/assets/prehistoricreborn/textures/entity', sp)
     TX = np.asarray(Image.open(f'{tex_dir}/{variant}.png').convert('RGB'), float)
     feather_parts = [p['name'] for p in G.PARTS if p.get('group') == 'feather']
 

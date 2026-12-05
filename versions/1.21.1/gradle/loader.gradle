@@ -1,0 +1,121 @@
+// Shared setup of the loader modules (neoforge/, fabric/, forge/), applied from their build.gradle after their plugins.
+// Each loader module compiles the COMMON code (common/src/main/java, plus ../../shared/resources and common's own
+// resources) together with its own src/main/java and src/main/resources into one jar, named
+//     prehistoricreborn-mc<minecraft_version>-<version>-<loader>.jar   (e.g. prehistoricreborn-mc1.21.1-1.5.0-beta.3-neoforge.jar)
+// The per-loader classes (same name in every loader module, different superclass) replace the common copies, which
+// only exist so the common code compiles on its own.
+
+def loader = project.name
+// the common code of this Minecraft version (resolved here: inside some closures project(...) means a dependency)
+def commonDir = rootProject.file('common')
+def perLoaderClasses = [
+        'com/prehistoricreborn/platform/PartEntityBase.java',
+        'com/prehistoricreborn/platform/MultipartAnimal.java',
+]
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+
+base {
+    archivesName = "${mod_id}-mc${minecraft_version}"
+}
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'ParchmentMC'
+                url = 'https://maven.parchmentmc.org/'
+            }
+        }
+        filter { includeGroupAndSubgroups('org.parchmentmc') }
+    }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei' }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+}
+
+tasks.named('compileJava', JavaCompile) {
+    source(fileTree(new File(commonDir, 'src/main/java')) { exclude perLoaderClasses })
+    options.encoding = 'UTF-8'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Resources: this Minecraft version's own (common/src/main/resources: additions and overrides) first, then what every
+// version shares (../../shared/resources: textures, models, sounds, lang, data) - a version's own file wins.
+tasks.named('processResources', ProcessResources) {
+    from(new File(commonDir, 'src/main/resources')) {
+        exclude('**/*.bbmodel')                       // BlockBench project files
+    }
+    from(rootProject.file('../../shared/resources')) {
+        exclude('**/*.bbmodel')
+    }
+    from(new File(commonDir, 'src/generated/resources')) {
+        exclude('.cache/**')                          // datagen cache
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// The mod's metadata (neoforge.mods.toml / META-INF/mods.toml / fabric.mod.json) from this module's src/main/templates,
+// filled in from gradle.properties / ../../mod.properties (and the full version). A missing property fails the build.
+def metadataProps = [
+        minecraft_version                     : minecraft_version,
+        minecraft_version_range               : minecraft_version_range,
+        neo_version                           : neo_version,
+        neo_version_range                     : neo_version_range,
+        loader_version_range                  : loader_version_range,
+        fabric_loader_version_range           : fabric_loader_version_range,
+        fabric_api_version_range              : fabric_api_version_range,
+        forge_version_range                   : forge_version_range,
+        forge_loader_version_range            : forge_loader_version_range,
+        java_version                          : java_version,
+        mod_id                                : mod_id,
+        mod_name                              : mod_name,
+        mod_license                           : mod_license,
+        mod_description                       : mod_description,
+        mod_version                           : project.version.toString(),
+]
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    inputs.properties metadataProps
+    expand metadataProps
+    from 'src/main/templates'
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+sourceSets.main.resources.srcDir(generateModMetadata)
+
+// Ship LICENSE.md inside the jar (the MIT License asks for its notice to travel with copies, and the LGPL requires it for
+// lib/citadel): the mod's MIT licence, its exceptions, the third-party notices and the full LGPL-3.0 and GPL-3.0 texts.
+tasks.named('jar', Jar) {
+    from(rootProject.file('../../LICENSE.md')) {
+        into 'META-INF/licenses'
+    }
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_name,
+                'Specification-Version' : project.version.toString(),
+                'Implementation-Title'  : "${mod_name} (${loader})",
+                'Implementation-Version': project.version.toString(),
+                'Built-On-Minecraft'    : minecraft_version,
+        ])
+    }
+}
+
+// The release jar's file name (the loader's final jar task: jar, or remapJar on Fabric) - see ext.releaseJarTask
+ext.releaseJarName = "${mod_id}-mc${minecraft_version}-${project.version}-${loader}.jar"

@@ -1,0 +1,44 @@
+# Forge 1.21.1 metadata of Prehistoric Reborn (filled in from gradle.properties by the build).
+modLoader="javafml" #mandatory
+loaderVersion="${forge_loader_version_range}" #mandatory
+license="${mod_license}"
+issueTrackerURL="https://github.com/navin-hariharan/prehistoric-reborn/issues" #optional
+
+[[mods]] #mandatory
+modId="${mod_id}" #mandatory
+version="${mod_version}" #mandatory
+displayName="${mod_name}" #mandatory
+displayURL="https://github.com/navin-hariharan/prehistoric-reborn" #optional
+logoFile="prehistoricreborn_logo.png" #optional
+credits="Animation, leg-IK and entity-property helpers adapted from Citadel by Alexthe666 (LGPL-3.0-only). Standalone: Citadel is not required. Unofficial fan-made mod, not affiliated with Universal Pictures, Amblin Entertainment, Studio Wildcard or the Jurassic World / King Kong / ARK: Survival Evolved franchises."
+description='''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Just Enough Items: optional. When present, the genetics lab's machine processes, formulas and item guides show in it.
+[[dependencies.${mod_id}]]
+    modId="jei"
+    mandatory=false
+    versionRange="[19.19,)"
+    ordering="NONE"
+    side="CLIENT"
+
+# Jade: optional. When present, looking at a dinosaur shows its sex, age and genes; a lab machine what it is doing.
+[[dependencies.${mod_id}]]
+    modId="jade"
+    mandatory=false
+    versionRange="[15.0,)"
+    ordering="NONE"
+    side="BOTH"

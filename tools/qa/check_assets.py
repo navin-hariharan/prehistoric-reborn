@@ -8,7 +8,7 @@ usage:
     python3 tools/qa/check_assets.py -v               # also print INFO lines (planes, hidden parts, orphan files)
     python3 tools/qa/check_assets.py --unused         # only: sound files, events, models, textures, lang keys nothing uses
 
-It reads the SHIPPED files (the generated client/model/*Model.java and the PNGs / JSON under src/main/resources), so
+It reads the SHIPPED files (the generated client/model/*Model.java and the PNGs / JSON under shared/resources), so
 it checks what the game will actually load, whatever generator produced it. Python 3 + numpy + Pillow.
 
 1. Textures the Java asks for (every .java file): every "textures/..." path built by a ResourceLocation - literal,
@@ -61,9 +61,9 @@ from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 NS = 'prehistoricreborn'
-A = os.path.join(ROOT, 'src/main/resources/assets', NS)
-D = os.path.join(ROOT, 'src/main/resources/data', NS)
-J = os.path.join(ROOT, 'src/main/java/com/prehistoricreborn')
+A = os.path.join(ROOT, 'shared/resources/assets', NS)
+D = os.path.join(ROOT, 'shared/resources/data', NS)
+J = os.path.join(ROOT, 'versions/1.21.1/common/src/main/java/com/prehistoricreborn')
 TEX = os.path.join(A, 'textures')
 
 findings = []   # (level, where, msg)
@@ -806,7 +806,7 @@ def check_unused():
     under a run-time prefix (a tooltip, a Jade line) is NOT caught, and a key built some other way is listed although
     used: check the code before deleting anything."""
     java = '\n'.join(strip_comments(open(f, encoding='utf-8').read()) for f in glob.glob(os.path.join(J, '**', '*.java'), recursive=True))
-    jsons = {f: open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(ROOT, 'src/main/resources/**/*.json'), recursive=True)}
+    jsons = {f: open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(ROOT, 'shared/resources/**/*.json'), recursive=True)}
     lang_path = os.path.join(A, 'lang/en_us.json')
     hay = java + ''.join(v for k, v in jsons.items() if k != lang_path)
     out = []
