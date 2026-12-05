@@ -1,13 +1,14 @@
-# Publishes one release channel. Called by release.yml three times (publish-alpha, publish-beta, publish-release);
-# not run on its own.
+# Publishes one release channel. Called by release.yml for the channel picked in Run workflow (publish-alpha,
+# publish-beta or publish-release); not run on its own.
 #
-#  approve  waits for your approval in the environment named like the channel (alpha / beta / release).
+# No approval gate and no GitHub environment: picking the channel in Run workflow is the decision. (A rejected
+# environment approval always marks the run failed - a red cross on the commit - so there is none to reject.)
+#
 #  release  (one at a time across all runs) works out the final version from the tags, rebuilds every jar with it,
 #           writes the notes (a full release also moves CHANGELOG.md's [Unreleased] into the version and commits that
 #           with "[skip ci]"), pushes ONE tag v<version> and makes ONE GitHub release with all the jars.
-#           If this run already published another channel (two approved at once), it does nothing.
+#           If this run already published another channel, it does nothing.
 #  upload   one job per jar: CurseForge (and Modrinth if MODRINTH_ID is set).
-#  finish   withdraws the channels you did not pick, so the run does not wait for them.
 name: Publish
 
 on:
@@ -31,23 +32,13 @@ defaults:
     shell: bash
 
 jobs:
-  approve:
-    name: approve ${{ inputs.candidate || inputs.channel }}
-    runs-on: ubuntu-latest
-    environment: ${{ inputs.channel }}
-    permissions: {}
-    steps:
-      - name: Approved
-        run: echo "Approved for the ${{ inputs.channel }} channel (${{ inputs.candidate }})."
-
   release:
-    name: release
-    needs: approve
+    name: release ${{ inputs.candidate || inputs.channel }}
     runs-on: ubuntu-latest
     permissions:
       contents: write   # push the tag (and the changelog commit) and create the GitHub release
     concurrency:
-      # after approval only: one release at a time, so version numbers and tags never collide
+      # one release at a time, so version numbers and tags never collide
       group: prehistoric-reborn-publish
       cancel-in-progress: false
     outputs:
@@ -289,21 +280,3 @@ jobs:
           dependencies: ${{ matrix.dependencies }}
           retry-attempts: 3
           retry-delay: 15000
-
-  finish:
-    needs: [release, upload]
-    if: always() && (needs.release.outputs.mode == 'new' || needs.release.outputs.mode == 'resume')
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write   # cancel this run's remaining approval requests
-    steps:
-      - name: Withdraw the channels you did not pick
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
-                      --jq '[.jobs[] | select(.status == "waiting")] | length')
-          if [ "$waiting" != "0" ]; then
-            echo "Released ${{ needs.release.outputs.tag }}; withdrawing the $waiting approval request(s) still open."
-            gh run cancel "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY"
-          fi

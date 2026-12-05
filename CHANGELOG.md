@@ -42,9 +42,10 @@ workflow writes the notes from the commit messages instead.
 
 ### Build
 
-- **Releases for every loader, with a choice of channel.** Every push to `main` builds all jars (one per Minecraft
-  version and loader, named `prehistoricreborn-mc1.21.1-1.5.1-beta.3-neoforge.jar`) and waits for approval on GitHub
-  (Review deployments): tick `alpha`, `beta` or `release`. The chosen channel gets the next number from the git tags
+- **Releases for every loader, with a choice of channel.** Every push to `main` builds and checks all jars (one per
+  Minecraft version and loader, named `prehistoricreborn-mc1.21.1-1.5.1-beta.3-neoforge.jar`). To publish, run the
+  Release workflow on GitHub and pick `alpha`, `beta` or `release` from the dropdown (no approval gates, so no red
+  crosses on the repository page). The chosen channel gets the next number from the git tags
   (`1.5.1-alpha.N`, `1.5.1-beta.N`, `1.5.1`), one tag, one GitHub release with all the jars and an upload of every
   jar to CurseForge (Modrinth optional). Other branches and pull requests build every jar as a download. Setup and
   details: `docs/RELEASING.md`; scripts: `tools/release/` (`version.py plan`, `publish.py`, `dry_run.py`, tests).

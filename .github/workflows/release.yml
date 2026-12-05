@@ -1,21 +1,16 @@
-# Every push to main builds every jar (all loaders and Minecraft versions in build/release/manifest.json) and then
-# ASKS which kind of release to publish. Nothing is published until you approve.
+# Every push to main builds every jar (all loaders and Minecraft versions in build/release/manifest.json) and runs the
+# checks. A push never publishes anything and never waits for anything, so the commit gets a green tick.
 #
-#  - The run stops at "Review deployments" with three choices: alpha, beta and release. Tick ONE, press
-#    "Approve and deploy". That channel's job then rebuilds the jars with the final version, tags the commit, makes one
-#    GitHub release with all the jars and uploads every jar to CurseForge (and Modrinth when set up).
-#    The two choices you did not pick are withdrawn automatically once the release is out (the run then shows as
-#    "Cancelled" - that is normal). Ignore a run (or reject all three) to publish nothing; the next push to main
-#    withdraws the older run's choices.
+# To publish: Actions -> Release -> Run workflow, pick the channel from the dropdown (alpha, beta or release) and
+# optionally a version bump. Picking it IS the decision: there is no approval gate (a rejected gate always shows as a
+# red cross). The run builds and checks again, then publishes that one channel: final jars, tag, one GitHub release
+# with every jar, and an upload of every jar to CurseForge (and Modrinth when set up). Not publishing = not running it.
 #  - Versions: mod_version in mod.properties is the base (1.5.0). alpha -> 1.5.0-alpha.N, beta -> 1.5.0-beta.N
-#    (N counts per channel from the existing git tags), release -> 1.5.0. Once 1.5.0 is released the next push offers
+#    (N counts per channel from the existing git tags), release -> 1.5.0. Once 1.5.0 is released the next one is
 #    1.5.1-alpha.1 / 1.5.1-beta.1 / 1.5.1. See tools/release/version.py.
 #  - Jars: prehistoricreborn-mc<minecraft>-<version>-<loader>.jar; CurseForge files: mc1.21.1-1.5.0-beta.3-neoforge.
-#  - Manual release without a push: Actions -> Release -> Run workflow, pick the channel (and optionally a version
-#    bump); it still waits for your approval of that one channel.
 #
-# One-time setup (see README "Releases"): environments alpha, beta and release with you as required reviewer,
-# secret CURSEFORGE_TOKEN (variable CURSEFORGE_ID, default 1848867), optional MODRINTH_ID + MODRINTH_TOKEN.
+# One-time setup (see docs/RELEASING.md): repository secret CURSEFORGE_TOKEN (variable CURSEFORGE_ID, default 1848867), optional MODRINTH_ID + MODRINTH_TOKEN.
 name: Release
 
 on:
@@ -24,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: Which kind of release (you still approve it on the run page)
+        description: Publish as (publishes once the build and checks pass)
         type: choice
         options: [alpha, beta, release]
         default: beta
@@ -46,7 +41,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: write   # to withdraw the approval requests of older runs (see the last step)
     outputs:
       channels: ${{ steps.plan.outputs.channels }}
       alpha: ${{ steps.plan.outputs.alpha }}
@@ -87,18 +81,23 @@ jobs:
           elif [ "$EVENT" = "workflow_dispatch" ]; then
             channels="[\"$CHANNEL\"]"
           else
-            channels='["alpha","beta","release"]'
+            channels='[]'   # a push only builds: publishing is Run workflow with the channel you pick
           fi
           echo "channels=$channels" >> "$GITHUB_OUTPUT"
           {
-            echo "## Choose the release"
+            if [ "$channels" = "[]" ]; then
+              echo "## Built - nothing published"
+              echo
+              echo "To publish this commit: **Actions -> Release -> Run workflow**, pick the channel. It would be:"
+            else
+              echo "## Publishing $CHANNEL"
+              echo
+              echo "When the build and checks pass, this run publishes **$CHANNEL** (nothing to approve)."
+            fi
             echo
-            echo "Open **Review deployments** at the top of this run, tick **one** environment and approve it."
-            echo
-            echo "| Environment | Version it publishes | GitHub | CurseForge |"
+            echo "| Channel | Version | GitHub | CurseForge |"
             echo "|:--|:--|:--|:--|"
             for ch in alpha beta release; do
-              case "$channels" in *"\"$ch\""*) ;; *) continue ;; esac
               v=$(python3 -c 'import json,sys; print(json.load(open("build-plan.json"))[sys.argv[1]])' "$ch")
               kind=$([ "$ch" = release ] && echo "latest release" || echo "pre-release")
               echo "| \`$ch\` | **$v** | $kind | $ch |"
@@ -132,28 +131,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Withdraw older runs that still wait for approval
-        if: github.event_name == 'push'
-        continue-on-error: true   # tidying only
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # An older push whose release you never approved is replaced by this one. Runs where a publish job has
-          # started (or finished) are left alone.
-          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow release.yml --status waiting --limit 50 \
-                        --json databaseId --jq '.[].databaseId'); do
-            [ "$id" -lt "$GITHUB_RUN_ID" ] || continue
-            touched=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?per_page=100" --jq '
-              [.jobs[] | select(
-                 (.status == "in_progress" or .status == "queued" or .status == "pending")
-                 or ((.name | test("/ release$")) and .status == "completed" and .conclusion != "skipped"))] | length')
-            if [ "$touched" = "0" ]; then
-              echo "Withdrawing run $id (superseded by this push)"
-              gh run cancel "$id" -R "$GITHUB_REPOSITORY" || true
-            fi
-          done
-
-  # One job per channel. Each waits on its own protected environment: the "Review deployments" dialog lists all three.
+  # Only the channel picked in Run workflow runs (a push runs none of these: they show as skipped, never red).
   publish-alpha:
     needs: build
     if: contains(fromJSON(needs.build.outputs.channels), 'alpha')
@@ -164,7 +142,6 @@ jobs:
       candidate: ${{ needs.build.outputs.alpha }}
     permissions:
       contents: write
-      actions: write
     secrets: inherit
 
   publish-beta:
@@ -177,7 +154,6 @@ jobs:
       candidate: ${{ needs.build.outputs.beta }}
     permissions:
       contents: write
-      actions: write
     secrets: inherit
 
   publish-release:
@@ -190,5 +166,4 @@ jobs:
       candidate: ${{ needs.build.outputs.release }}
     permissions:
       contents: write
-      actions: write
     secrets: inherit

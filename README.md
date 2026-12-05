@@ -318,9 +318,9 @@ CurseForge. Pick the one that matches your game:
 | **Beta** | `1.5.1-beta.3` | trying the next release early - back up your worlds |
 | **Alpha** | `1.5.1-alpha.2` | testing brand-new features - expect bugs |
 
-**Maintainers:** every push to `main` builds all jars and then waits on the run page (**Review deployments**) for you
-to tick `alpha`, `beta` or `release`; the chosen one is tagged, released on GitHub and uploaded to CurseForge. Setup
-(the three environments, `CURSEFORGE_TOKEN`) and details: [docs/RELEASING.md](docs/RELEASING.md).
+**Maintainers:** every push to `main` builds and checks all jars. To publish, run **Actions -> Release -> Run
+workflow** and pick `alpha`, `beta` or `release`; that one is tagged, released on GitHub and uploaded to CurseForge. Setup
+(`CURSEFORGE_TOKEN`) and details: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## PROJECT GUIDE
 
