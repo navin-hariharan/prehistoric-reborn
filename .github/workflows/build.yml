@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Java (21 for Minecraft 1.21.x, 25 for 26.x)
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: |
@@ -66,7 +66,7 @@ jobs:
           python3 tools/release/test_release.py
 
       - name: Upload the jars
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: prehistoricreborn-${{ github.sha }}
           path: build/release/
