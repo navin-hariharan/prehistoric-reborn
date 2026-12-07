@@ -488,6 +488,34 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
         return Math.abs(Mth.wrapDegrees(angle - this.yHeadRot)) <= halfAngle;
     }
 
+    /**
+     * The part of {@code box} its eyes can take in at all: the bounds of its view cone ({@link #VIEW_HALF_ANGLE} round
+     * where its head points, out to {@link #MAX_SIGHT}, and the snout zone of {@link #inViewCone}), cut out of the box.
+     * Anything it could see in the box is in here (an eyesight scan with it finds the same creatures it would with the
+     * whole box - those left out are behind or beside it, which it can't see), and it is about half the box.
+     */
+    public AABB viewConeBounds(AABB box) {
+        Vec3 eye = this.eyePoint();
+        double r = MAX_SIGHT + 1.0D;
+        double half = VIEW_HALF_ANGLE + 2.0D;                         // (Mth.atan2 is approximate: a little slack)
+        double centre = this.yHeadRot + 90.0D;                        // the heading, as inViewCone's atan2 angle
+        double minX = -1.0D, maxX = 1.0D, minZ = -1.0D, maxZ = 1.0D;  // the snout zone
+        for (int i = -1; i <= 5; i++) {
+            // the cone's two edges, and each axis direction inside the cone (the arc's extremes)
+            double a = i == -1 ? centre - half : i == 0 ? centre + half : 90.0D * (i - 1);
+            if (i > 0 && Math.abs(Mth.wrapDegrees(a - centre)) > half) continue;
+            double dx = r * Math.cos(Math.toRadians(a)), dz = r * Math.sin(Math.toRadians(a));
+            minX = Math.min(minX, dx);
+            maxX = Math.max(maxX, dx);
+            minZ = Math.min(minZ, dz);
+            maxZ = Math.max(maxZ, dz);
+        }
+        double x0 = Math.max(box.minX, eye.x + minX), x1 = Math.min(box.maxX, eye.x + maxX);
+        double z0 = Math.max(box.minZ, eye.z + minZ), z1 = Math.min(box.maxZ, eye.z + maxZ);
+        if (x0 > x1 || z0 > z1) return box;
+        return new AABB(x0, box.minY, z0, x1, box.maxY, z1);
+    }
+
     /** Clear line of sight from its eyes to the entity's eyes or chest (blocks and foliage hide you). */
     public boolean clearSight(Entity e) {
         Vec3 eye = this.eyePoint();

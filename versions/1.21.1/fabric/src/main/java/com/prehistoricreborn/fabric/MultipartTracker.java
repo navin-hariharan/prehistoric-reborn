@@ -46,12 +46,43 @@ public final class MultipartTracker {
         return LOADED.get(level);
     }
 
+    /** Slack on the measured reach: a part's offset from the animal changes a little within a tick (head / neck turn). */
+    private static final double SLACK = 2.0D;
+
+    /**
+     * Could any of this animal's parts be in the box? A test against the animal's current position and how far its
+     * parts reach from it (measured once a game tick, plus some slack), so that a query far from it skips its parts
+     * without testing each one: every entity query in the level (vanilla's entity pushing alone makes one per living
+     * entity per tick) used to test every part of every loaded animal.
+     */
+    private static boolean mayReach(Level level, MultipartAnimal animal, AABB area) {
+        long now = level.getGameTime();
+        if (animal.partReachTime != now) {
+            animal.partReachTime = now;
+            double x = animal.getX(), y = animal.getY(), z = animal.getZ();
+            double reach = 0.0D, below = 0.0D, above = 0.0D;
+            for (PartEntityBase<?> part : animal.partEntities()) {
+                AABB b = part.getBoundingBox();
+                reach = Math.max(reach, Math.max(Math.max(Math.abs(b.minX - x), Math.abs(b.maxX - x)),
+                        Math.max(Math.abs(b.minZ - z), Math.abs(b.maxZ - z))));
+                below = Math.max(below, y - b.minY);
+                above = Math.max(above, b.maxY - y);
+            }
+            animal.partReach = reach + SLACK;
+            animal.partBelow = below + SLACK;
+            animal.partAbove = above + SLACK;
+        }
+        double x = animal.getX(), y = animal.getY(), z = animal.getZ(), r = animal.partReach;
+        return area.maxX >= x - r && area.minX <= x + r && area.maxZ >= z - r && area.minZ <= z + r
+                && area.maxY >= y - animal.partBelow && area.minY <= y + animal.partAbove;
+    }
+
     /** Level#getEntities(Entity, AABB, Predicate): the body parts in the box (vanilla only adds the ender dragon's). */
     public static void addParts(Level level, @Nullable Entity except, AABB area, Predicate<? super Entity> predicate, List<Entity> out) {
         MultipartAnimal[] animals = animals(level);
         if (animals == null) return;
         for (MultipartAnimal animal : animals) {
-            if (animal.isRemoved()) continue;
+            if (animal.isRemoved() || !mayReach(level, animal, area)) continue;
             for (PartEntityBase<?> part : animal.partEntities()) {
                 if (part != except && part.getBoundingBox().intersects(area) && predicate.test(part) && !out.contains(part)) out.add(part);
             }
@@ -64,7 +95,8 @@ public final class MultipartTracker {
         MultipartAnimal[] animals = animals(level);
         if (animals == null) return;
         for (MultipartAnimal animal : animals) {
-            if (animal.isRemoved()) continue;
+            if (out.size() >= limit) return;
+            if (animal.isRemoved() || !mayReach(level, animal, area)) continue;
             for (PartEntityBase<?> part : animal.partEntities()) {
                 if (out.size() >= limit) return;
                 if (!part.getBoundingBox().intersects(area)) continue;

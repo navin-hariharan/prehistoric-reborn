@@ -77,6 +77,13 @@ tasks.named('processResources', ProcessResources) {
         exclude('.cache/**')                          // datagen cache
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    // ~1,200 JSON files (models, blockstates, loot, lang, sounds...) go in without their indentation - a JSON string
+    // never spans lines, so trimming every line changes nothing they say. UTF-8 explicitly: lang has non-ASCII text
+    // and a Windows build would otherwise filter it as cp1252.
+    filteringCharset = 'UTF-8'
+    filesMatching('**/*.json') {
+        filter { String line -> line.trim() }
+    }
 }
 
 // The mod's metadata (neoforge.mods.toml / META-INF/mods.toml / fabric.mod.json) from this module's src/main/templates,

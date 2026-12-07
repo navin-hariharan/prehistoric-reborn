@@ -70,15 +70,22 @@ public final class PrehistoricRebornNeoForge {
         bus.addListener((LivingDamageEvent.Pre e) -> e.setNewDamage(CommonEvents.fireLivingDamage(e.getEntity(), e.getSource(), e.getNewDamage())));
         bus.addListener((ServerStoppedEvent e) -> CommonEvents.fireServerStopped());
         bus.addListener((CanPlayerSleepEvent e) -> e.setProblem(CommonEvents.firePlayerSleep(e.getEntity(), e.getPos(), e.getProblem())));
-        bus.addListener(EventPriority.LOWEST, false, PlayLevelSoundEvent.AtPosition.class,
-                e -> CommonEvents.firePlaySound(e.getLevel(), e.getPosition(), null, e.getSound(), e.getSource(), e.getNewVolume()));
+        // (sounds and entity ticks: server side only, as on Fabric - the client fires these for every sound it plays and
+        // every entity it ticks, and no common handler wants them there)
+        bus.addListener(EventPriority.LOWEST, false, PlayLevelSoundEvent.AtPosition.class, e -> {
+            if (!e.getLevel().isClientSide()) {
+                CommonEvents.firePlaySound(e.getLevel(), e.getPosition(), null, e.getSound(), e.getSource(), e.getNewVolume());
+            }
+        });
         bus.addListener(EventPriority.LOWEST, false, PlayLevelSoundEvent.AtEntity.class, e -> {
-            if (e.getEntity() != null) {
+            if (e.getEntity() != null && !e.getLevel().isClientSide()) {
                 CommonEvents.firePlaySound(e.getLevel(), e.getEntity().position(), e.getEntity(), e.getSound(), e.getSource(), e.getNewVolume());
             }
         });
         bus.addListener(EventPriority.LOWEST, false, ExplosionEvent.Detonate.class, e -> CommonEvents.fireExplosion(e.getLevel(), e.getExplosion()));
-        bus.addListener((EntityTickEvent.Post e) -> CommonEvents.fireEntityTick(e.getEntity()));
+        bus.addListener((EntityTickEvent.Post e) -> {
+            if (!e.getEntity().level().isClientSide()) CommonEvents.fireEntityTick(e.getEntity());
+        });
         bus.addListener(EventPriority.LOWEST, false, ProjectileImpactEvent.class,
                 e -> CommonEvents.fireProjectileImpact(e.getProjectile(), e.getRayTraceResult()));
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {

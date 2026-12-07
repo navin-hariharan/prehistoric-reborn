@@ -49,11 +49,11 @@ public final class CommonEvents {
     public static final Hook<Runnable> SERVER_STOPPED = new Hook<>();
     /** A player tries to sleep: handlers may set a problem (null = allowed). */
     public static final Hook<PlayerSleep> PLAYER_SLEEP = new Hook<>();
-    /** A sound is played in a level (both sides on NeoForge / Forge; server side on Fabric). */
+    /** A sound is played in a level (server side, on every loader). */
     public static final Hook<PlaySound> PLAY_SOUND = new Hook<>();
     /** An explosion is detonating. */
     public static final Hook<ExplosionDetonate> EXPLOSION = new Hook<>();
-    /** After an entity ticked (Forge: at the start of a living entity's tick - Forge has no post-tick entity event). */
+    /** After an entity ticked, server side (Forge: at the start of a living entity's tick - Forge has no post-tick entity event). */
     public static final Hook<EntityTick> ENTITY_TICK = new Hook<>();
     /** A projectile hit something. */
     public static final Hook<ProjectileImpact> PROJECTILE_IMPACT = new Hook<>();

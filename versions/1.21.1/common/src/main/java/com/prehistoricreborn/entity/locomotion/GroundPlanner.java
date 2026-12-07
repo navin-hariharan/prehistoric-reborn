@@ -2,7 +2,6 @@ package com.prehistoricreborn.entity.locomotion;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.PriorityQueue;
 
@@ -142,7 +141,7 @@ public final class GroundPlanner {
         final Terrain t;
         final Gait g;
         final Options o;
-        final HashMap<Long, N> nodes = new HashMap<>();
+        final NodeMap nodes = new NodeMap();
         final int w, h;
         /** Plants counted by the last columnCost / windowCost calls. */
         int plants;
@@ -152,6 +151,56 @@ public final class GroundPlanner {
             this.o = o;
             this.w = g.window;
             this.h = g.cellsHigh();
+        }
+    }
+
+    /**
+     * The search's nodes by cell key: open addressing on a mixed hash. (A HashMap&lt;Long, N&gt; boxed every key, and the
+     * packed keys hash so badly as Longs - x and y share bits - that its buckets turned into trees: a third of the
+     * planner's time went into that map.)
+     */
+    static final class NodeMap {
+        private long[] keys = new long[512];
+        private N[] vals = new N[512];
+        private int size;
+
+        N get(long k) {
+            int m = this.keys.length - 1;
+            for (int i = mix(k) & m; this.vals[i] != null; i = (i + 1) & m) {
+                if (this.keys[i] == k) return this.vals[i];
+            }
+            return null;
+        }
+
+        void put(long k, N v) {
+            if ((this.size + 1) * 2 > this.keys.length) this.grow();
+            int m = this.keys.length - 1;
+            int i = mix(k) & m;
+            for (; this.vals[i] != null; i = (i + 1) & m) {
+                if (this.keys[i] == k) {
+                    this.vals[i] = v;
+                    return;
+                }
+            }
+            this.keys[i] = k;
+            this.vals[i] = v;
+            this.size++;
+        }
+
+        private void grow() {
+            long[] ok = this.keys;
+            N[] ov = this.vals;
+            this.keys = new long[ok.length * 2];
+            this.vals = new N[ok.length * 2];
+            this.size = 0;
+            for (int i = 0; i < ok.length; i++) if (ov[i] != null) this.put(ok[i], ov[i]);
+        }
+
+        private static int mix(long k) {
+            // (BlockPos-style keys keep x in the top bits: fold them down, or cells along x all land in a few slots)
+            long h = k * 0x9E3779B97F4A7C15L;
+            h ^= h >>> 32;
+            return (int) (h ^ (h >>> 16));
         }
     }
 

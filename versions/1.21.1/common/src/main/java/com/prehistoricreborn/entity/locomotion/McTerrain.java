@@ -27,34 +27,62 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The game world as the planner sees it ({@link Terrain}), read straight from the loaded chunks (an unloaded chunk is
- * solid - planning never loads one) and cached per animal: cells are kept for a few seconds and dropped at once when
- * the block's collision changes (DinoNavigation#shouldRecomputePath). Cells marked by stuck recovery ({@link #avoid})
- * read as {@link Terrain#AVOID} until they expire.
+ * solid - planning never loads one) and cached: cells are kept for a few seconds and dropped at once when the block's
+ * collision changes (DinoNavigation#shouldRecomputePath). The cell cache is shared by all the animals in a level (a
+ * herd plans over the same ground: one read serves them all, and the memory is one cache per level instead of up to
+ * a couple of megabytes per animal). Cells marked by stuck recovery ({@link #avoid}) are the animal's own: they read as
+ * {@link Terrain#AVOID} for it alone until they expire.
  */
 public final class McTerrain implements Terrain {
     /** Plants a big animal crashes through / tramples (data-driven). */
     public static final TagKey<Block> CRASHABLE = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath("prehistoricreborn", "dinosaur_crashable"));
 
+    /** Cells kept in a level's shared cache before it is emptied early (~6 MB at most). */
+    private static final int SHARED_CELLS = 160000;
+
+    /** One level's cell cache (used only on that level's thread; it holds no reference to the level). */
+    private static final class Shared {
+        final LongIntCache cache = new LongIntCache();
+        long time = Long.MIN_VALUE;
+        int epoch;
+    }
+
+    private static final java.util.Map<Level, Shared> SHARED = new java.util.WeakHashMap<>();
+
+    private static Shared sharedFor(Level level) {
+        synchronized (SHARED) {
+            return SHARED.computeIfAbsent(level, l -> new Shared());
+        }
+    }
+
     private final Level level;
-    private final LongIntCache cache = new LongIntCache();
+    private final Shared shared;
+    private final LongIntCache cache;
     /** Cell (BlockPos#asLong) -> game time it stops being avoided. */
     private final java.util.HashMap<Long, Long> avoid = new java.util.HashMap<>();
-    private long cacheTime = Long.MIN_VALUE;
+    private int epoch = -1;
     private final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
     private LevelChunk chunk;
     private int chunkX = Integer.MIN_VALUE, chunkZ = Integer.MIN_VALUE;
 
     public McTerrain(Level level) {
         this.level = level;
+        this.shared = sharedFor(level);
+        this.cache = this.shared.cache;
     }
 
     /** Called at the start of each planning / following pass: old cells are dropped every 3 s. */
     public void refresh() {
         long now = this.level.getGameTime();
-        if (now - this.cacheTime > 60L || this.cache.size() > 40000) {
-            this.cache.clear();
-            this.cacheTime = now;
+        Shared s = this.shared;
+        if (now - s.time > 60L || now < s.time || s.cache.size() > SHARED_CELLS) {
+            s.cache.clear();
+            s.time = now;
+            s.epoch++;
+        }
+        if (this.epoch != s.epoch) {
+            this.epoch = s.epoch;
             this.chunk = null;
             this.chunkX = Integer.MIN_VALUE;
             if (!this.avoid.isEmpty()) this.avoid.values().removeIf(t -> t <= now);
@@ -189,8 +217,10 @@ public final class McTerrain implements Terrain {
         }
 
         private static int mix(long k) {
+            // (BlockPos-style keys keep x in the top bits: fold them down, or cells along x all land in a few slots)
             long h = k * 0x9E3779B97F4A7C15L;
-            return (int) (h ^ (h >>> 29));
+            h ^= h >>> 32;
+            return (int) (h ^ (h >>> 16));
         }
     }
 }

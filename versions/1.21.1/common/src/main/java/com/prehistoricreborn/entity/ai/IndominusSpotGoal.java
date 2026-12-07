@@ -89,9 +89,13 @@ public class IndominusSpotGoal extends Goal {
 
         LivingEntity suspect = null;
         float suspicion = 0.0F;
+        // (only the part of the vision box its view cone covers - about half: the same creatures, half the search)
         for (LivingEntity candidate : this.rex.level().getEntitiesOfClass(LivingEntity.class,
-                this.rex.getBoundingBox().inflate(IndominusRex.VISION_RANGE, 20.0D, IndominusRex.VISION_RANGE),
-                e -> e != this.rex && e.isAlive() && e != this.rex.getAmbushQuarry() && this.rex.isHuntable(e))) {
+                this.rex.viewConeBounds(this.rex.getBoundingBox().inflate(IndominusRex.VISION_RANGE, 20.0D, IndominusRex.VISION_RANGE)),
+                // (the view cone first: visionGain is 0 outside it anyway, and it is far cheaper than isHuntable's food-chain
+                // rules - most of what is round an animal is behind or beside it)
+                e -> e != this.rex && e.isAlive() && e != this.rex.getAmbushQuarry()
+                        && this.rex.inViewCone(e, IndominusRex.VIEW_HALF_ANGLE) && this.rex.isHuntable(e))) {
             float gain = this.rex.visionGain(candidate);
             if (gain <= 0.0F) continue;
             // first sight of an unbonded stranger of its own kind: sometimes courtship instead of a fight

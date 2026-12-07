@@ -35,7 +35,8 @@ Everything else is **one file (or folder) per animal**.
    relative's recipe) and `SKINS = {...}` (its own skins: name -> full scheme dict, or `("<relative skin>", {overrides})`).
    Then build, copy textures to `textures/entity/<id>/`, emit `client/model/<Name>Model.java` with emit_java.py and the
    relative's template, run `part_lists.py`, `tools/qa/fill_black_faces.py <id>` - exactly as the relative's commit did.
-   **Look at the result** (`tools/docs_images/render.py`, or the preview images build.py writes) and iterate until it
+   Then shrink the textures: `python3 tools/qa/optimize_pngs.py` (an invisible 256-colour palette + lossless
+   recompression; the jar is mostly textures). **Look at the result** (`tools/docs_images/render.py`, or the preview images build.py writes) and iterate until it
    reads as its species at a glance and matches the mod's style. A `<Name>Poser` if it has its own poses.
 7. **Renderer** `client/renderer/<Name>Renderer.java` (copy the relative's; scale, eye-shine, saddle...).
 8. **Sounds**: no recordings exist for these animals - derive them from the relative's / similar animals' recordings in
@@ -73,3 +74,4 @@ They are rebuilt after every merge. Before committing, restore them:
     sh tools/foodchain_check/run.sh
     python3 tools/qa/check_assets.py                     # 0 errors
     python3 tools/lab_art/check.py
+    python3 tools/qa/optimize_pngs.py --check            # every texture shrunk

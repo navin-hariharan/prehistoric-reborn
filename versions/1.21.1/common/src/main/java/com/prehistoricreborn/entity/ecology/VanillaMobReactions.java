@@ -143,7 +143,10 @@ public final class VanillaMobReactions {
 
     private static void onTick(Entity entity) {
         if (!(entity instanceof PathfinderMob mob) || mob.level().isClientSide() || !mob.isAlive()) return;
-        if (FoodChain.isDinoHunter(mob) && (mob.tickCount + mob.getId()) % 10 == 0) rallyParents(mob);
+        if ((mob.tickCount + mob.getId()) % 10 == 0 && FoodChain.isDinoHunter(mob)) rallyParents(mob);
+        // (the mod's own animals walk by goals, never by a brain's WALK_TARGET: nothing below is for them - done before
+        // the per-tick map lookups, as they are most of the mobs this runs for)
+        if (mob instanceof IndominusRex) return;
         boolean villager = mob instanceof Villager;
         if (villager) ensureBehavior((Villager) mob);
         if (!villager && !(mob instanceof Animal)) return;

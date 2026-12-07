@@ -15,6 +15,23 @@ workflow writes the notes from the commit messages instead.
 
 ## [Unreleased]
 
+### Changed
+
+- **A much smaller download.** The textures (most of the jar) are stored as 256-colour palettes where that is
+  invisible (every colour within 1 step of 255 on average) and recompressed losslessly: 174 MB of textures became
+  106 MB, so the jar shrinks by about 70 MB. The JSON files go into the jar without their indentation (4.1 -> 2.6 MB,
+  same content). `tools/qa/optimize_pngs.py` does it (and `--check` lists any texture not shrunk yet).
+- **Performance: lighter on servers with many animals, on every loader.** The animals behave, move and look exactly
+  as before; the same work is just cheaper. Path searches run about 1.3-1.7x faster (the planner's node lookups no
+  longer box and mis-hash their keys), and the herds in a world share one terrain cache per dimension instead of
+  each animal keeping its own (up to a couple of megabytes of memory each). An animal's eyesight scan only searches
+  the part of its surroundings its view cone covers - about half the area - and skips the food-chain checks for what
+  it can't see anyway. On Fabric, every entity query in the world (vanilla's entity pushing alone makes one per mob
+  per tick) no longer tests every body part of every loaded animal, only those of animals whose body can reach the
+  searched area. On NeoForge and Forge the mod's per-entity tick and sound hooks now run on the server only, as on
+  Fabric (the client ran them for every entity and every sound to no effect), and the vanilla mob reactions skip
+  the mod's own animals before their per-tick lookups.
+
 ### Fixed
 
 - **Hunters no longer get stuck in water chasing their prey.** The path planner only let an animal climb out of deep
