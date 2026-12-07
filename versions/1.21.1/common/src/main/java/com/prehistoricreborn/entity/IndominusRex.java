@@ -1981,6 +1981,10 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     /** The nearest dry bank it can climb out onto, searching outward in rings; null if there's none in reach. */
     @Nullable
     public Vec3 findShore(int maxRadius) {
+        // a bank it can climb out onto (SwimController hauls up ~1.6 blocks above the water) wins over a nearer high one
+        double water = com.prehistoricreborn.entity.swim.SwimController.surfaceY(this.level(), this.position(), this.getBbHeight() + 2.0D);
+        double ref = Double.isNaN(water) ? this.getY() : water;
+        Vec3 high = null;
         for (int r = 3; r <= maxRadius; r += 2) {
             Vec3 best = null;
             double bestD = Double.MAX_VALUE;
@@ -1993,6 +1997,10 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
                 if (gy - this.getY() > 4.0D || this.getY() - gy > 12.0D) continue;   // a cliff it can't climb / a drop
                 Vec3 stand = new Vec3(gx + 0.5D, gy, gz + 0.5D);
                 if (!this.isDryFooting(stand) || !this.bodyFits(stand)) continue;
+                if (gy - ref > 1.7D) {                                           // a ledge too high to haul onto: only if nothing else
+                    if (high == null) high = stand;
+                    continue;
+                }
                 double d = stand.distanceToSqr(this.position());
                 if (d < bestD) {
                     bestD = d;
@@ -2001,7 +2009,7 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
             }
             if (best != null) return best;
         }
-        return null;
+        return high;
     }
 
     /** Would its body fit standing here, on dry ground (foliage is fine - it pushes into it)? */

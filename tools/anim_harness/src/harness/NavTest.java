@@ -325,6 +325,22 @@ public final class NavTest {
             check(x != null && x.reached, "the T. rex wades / swims across: " + describe(x));
         }
 
+        System.out.println("--- out of deep water onto a bank above it (a chase across a river) ---");
+        {
+            // a deep river (10 wide, water 8 deep) whose banks stand a block above the water - the usual river in the game
+            World w = new World(64);
+            w.dig(10, 19, -300, 300, 9, Terrain.WATER);          // water from 62 down; the banks' top at 64
+            for (Gait g : new Gait[] {trex(), allo(), trike(), raptor(), smilodon()}) {
+                // from the middle of the river (swimming at the surface) to the far bank
+                GroundPlanner.Result r = GroundPlanner.plan(w, g, opts(false), 15.5D, 62.9D, 0.5D, 26, w.ground, 0);
+                check(r != null && r.reached, "a swimmer climbs out onto a bank a block above the water ("
+                        + g.build + " " + g.width + "): " + describe(r));
+                // and right across, bank to bank
+                GroundPlanner.Result x = plan(w, g, false, 0.5D, 0.5D, 26, 0);
+                check(x != null && x.reached, "...and crosses the river bank to bank: " + describe(x));
+            }
+        }
+
         System.out.println("--- a doorway-wide gap in a wall ---");
         {
             World w = new World(64);

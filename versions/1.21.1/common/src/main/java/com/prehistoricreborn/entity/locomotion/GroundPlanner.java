@@ -32,6 +32,8 @@ public final class GroundPlanner {
 
     /** How a step is reached from the one before it. */
     public static final byte WALK = 0, STRIDE = 1, LEAP = 2, DROP = 3, SWIM = 4;
+    /** How high above a swim node (the water's surface cell + 0.5) a bank may be to climb out onto it. */
+    static final double SWIM_EXIT_UP = 2.0D;
 
     private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
     private static final double SQRT2 = Math.sqrt(2.0D);
@@ -504,7 +506,10 @@ public final class GroundPlanner {
             }
             int nx = n.x + dx, nz = n.z + dz;
             double base = diag ? SQRT2 : 1.0D;
-            Stand s = n.swim ? findStand(c, nx, nz, n.floor, 1.2D, 1.2D) : findStand(c, nx, nz, n.floor, g.stepUp, g.safeDrop);
+            // from the water: out onto a bank up to SWIM_EXIT_UP above the swimming line (SwimController hauls a swimmer up a
+            // ledge ~1.6 blocks above the water, vanilla's swim-jump a 1-block lip) - with only its step height, most animals
+            // had no way out of a river whose banks stand a block above the water and swam about in it after their prey
+            Stand s = n.swim ? findStand(c, nx, nz, n.floor, SWIM_EXIT_UP, 1.2D) : findStand(c, nx, nz, n.floor, g.stepUp, g.safeDrop);
             N m = null;
             byte how = WALK;
             if (s != null) {
@@ -512,7 +517,9 @@ public final class GroundPlanner {
                 boolean drop = dy < -g.stepUp - EPS;
                 // stepping up: room over the old footprint at the new height; dropping: the body falls down the new one
                 boolean ok = !(dy > EPS && !n.swim && windowCost(c, n.ox, n.oz, s.floor, c.h) < 0.0D)
-                        && !(drop && windowCost(c, n.ox + dx, n.oz + dz, s.floor, c.h + (int) Math.ceil(-dy)) < 0.0D);
+                        && !(drop && !s.swim && windowCost(c, n.ox + dx, n.oz + dz, s.floor, c.h + (int) Math.ceil(-dy)) < 0.0D);
+                // (sliding off a bank into deep water: the body settles where node() places it, not straight under the old
+                // footprint - checked there; a wide animal's old footprint still overlaps the bank it slides off)
                 m = ok ? node(c, nx, nz, s) : null;
                 if (m != null) {
                     dy = m.floor - n.floor;

@@ -81,6 +81,9 @@ public class IndominusHuntGoal extends Goal {
     private int repath;
     private int unseenTicks;
     private int stuckTicks;
+    /** In the water: the closest it has got to its aim, and how long since it last got closer. */
+    private double waterBest = Double.MAX_VALUE;
+    private int waterNoProgress;
     private boolean pathOk;
     private boolean unreachable;
     /** Ticks it has had the quarry in sight and close, but no attack could land (holed up behind a door / wall). */
@@ -173,6 +176,8 @@ public class IndominusHuntGoal extends Goal {
         this.repath = 0;
         this.unseenTicks = 0;
         this.stuckTicks = 0;
+        this.waterBest = Double.MAX_VALUE;
+        this.waterNoProgress = 0;
         this.attackCooldown = 0;
         this.chargeCooldown = 60;
         this.unreachable = false;
@@ -705,6 +710,12 @@ public class IndominusHuntGoal extends Goal {
     }
 
     private void trackStuck(Vec3 aim) {
+        if (this.rex.isInWater()) {
+            if (this.trackWater(aim)) return;
+        } else {
+            this.waterBest = Double.MAX_VALUE;
+            this.waterNoProgress = 0;
+        }
         double moved = this.rex.getDeltaMovement().horizontalDistanceSqr();
         // no path (e.g. beyond its path-finding range) is only "stuck" if the straight shove isn't getting it anywhere
         boolean blocked = moved < (this.pathOk ? 0.0004D : 0.004D) && this.rex.distanceToSqr(aim) > 25.0D;
@@ -715,6 +726,34 @@ public class IndominusHuntGoal extends Goal {
         } else {
             this.stuckTicks = Math.max(0, this.stuckTicks - 2);
         }
+    }
+
+    /**
+     * In the water. A path that ends in the water (no way out onto the far bank found) or has run out would leave it
+     * swimming about there after its prey: it swims straight for the quarry instead (and hauls itself up the bank, see
+     * SwimController). And bobbing on the water looks like moving, so it is judged by getting closer: ten seconds without
+     * gaining on its aim and it gives the chase up (it then leaves the water). True if it gave up.
+     */
+    private boolean trackWater(Vec3 aim) {
+        net.minecraft.world.level.pathfinder.Path p = this.rex.getNavigation().getPath();
+        if (p == null || p.isDone() || !p.canReach()) {
+            if (p != null && !p.isDone()) this.rex.getNavigation().stop();
+            this.rex.getMoveControl().setWantedPosition(aim.x, aim.y, aim.z, IndominusRex.SPEED_RUN);
+        }
+        double dx = aim.x - this.rex.getX(), dz = aim.z - this.rex.getZ();
+        double d = Math.sqrt(dx * dx + dz * dz);
+        if (d < this.waterBest - 0.75D) {
+            this.waterBest = d;
+            this.waterNoProgress = 0;
+        } else if (++this.waterNoProgress > 200) {
+            ModLog.info("{} makes no headway through the water after {} - gives up the chase", ModLog.who(this.rex),
+                    this.quarry == null ? "its prey" : ModLog.who(this.quarry));
+            this.waterNoProgress = 0;
+            this.waterBest = Double.MAX_VALUE;
+            this.giveUp(true);
+            return true;
+        }
+        return false;
     }
 
     /** Quarry is safe indoors: break off (stop() then sets up the ambush away from its line of sight). */

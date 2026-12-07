@@ -15,6 +15,16 @@ workflow writes the notes from the commit messages instead.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Hunters no longer get stuck in water chasing their prey.** The path planner only let an animal climb out of deep
+  water as high as its step height, so most of them (raptors, ceratopsians, the Smilodon...) found no way up a river
+  bank standing a block above the water - the usual river - and swam about at the end of the path, still locked on to
+  the prey, never giving up (bobbing on the water counted as moving). Now a swimmer plans its way out onto any bank it
+  can haul itself up (about 1.6 blocks above the water), wide animals slide off a bank into deep water, a hunter whose
+  path runs out in the water swims straight for its prey and climbs out, it gives the chase up after 10 seconds
+  without gaining on it (and swims for the shore), and the shore it picks is one it can climb.
+
 ## [3.0.0] - 2026-12-07
 
 ### Changed
