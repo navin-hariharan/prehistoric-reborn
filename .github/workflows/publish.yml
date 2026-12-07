@@ -127,10 +127,10 @@ jobs:
           NUMBER: ${{ steps.v.outputs.number }}
           VERSION: ${{ steps.v.outputs.version }}
         run: |
-          chmod +x build.sh
+          chmod +x build.sh tools/release/build_with_retry.sh
           args=("-Prelease_channel=$CHANNEL")
           if [ "$CHANNEL" != "release" ]; then args+=("-Prelease_number=$NUMBER"); fi
-          ./build.sh "${args[@]}"   # every versions/<minecraft version>/ build, then all jars in build/release/
+          tools/release/build_with_retry.sh "${args[@]}"   # = ./build.sh, retried on download errors (429); every versions/<minecraft version>/ build, then all jars in build/release/
           python3 tools/release/publish.py check --version "$VERSION"
 
       - name: Write the changelog and release notes

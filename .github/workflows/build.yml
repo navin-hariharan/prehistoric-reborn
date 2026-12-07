@@ -47,8 +47,8 @@ jobs:
 
       - name: Build every loader and Minecraft version
         run: |
-          chmod +x build.sh
-          ./build.sh            # every versions/<minecraft version>/ build, then all jars in build/release/
+          chmod +x build.sh tools/release/build_with_retry.sh
+          tools/release/build_with_retry.sh   # = ./build.sh, retried on download errors (429); every versions/<minecraft version>/ build, then all jars in build/release/
           ls -l build/release
 
       - name: Check the jars against the manifest

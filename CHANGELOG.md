@@ -267,6 +267,9 @@ workflow writes the notes from the commit messages instead.
 
 ### Build
 
+- Builds no longer fail when Maven Central rate-limits GitHub's runners ("429 Too Many Requests"): Google's mirror
+  of Maven Central is tried first, Gradle retries downloads longer, and CI re-runs the build (up to 3 tries) when
+  the failure was a download, not the code (`tools/release/build_with_retry.sh`).
 - `neoforge-build.sh`, `fabric-build.sh`, `forge-build.sh`: build one loader (they run `build.sh
   -Penabled_loaders=<loader>`; any other arguments pass through).
 - **One folder per Minecraft version.** The code is laid out for more Minecraft versions: `mod.properties` (the mod's

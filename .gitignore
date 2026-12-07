@@ -75,3 +75,4 @@ gradle-local.properties
 Thumbs.db
 desktop.ini
 javac.*.args
+build.log
