@@ -1,0 +1,89 @@
+{
+  "parent": "prehistoricreborn:flight/sky_giant",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:tropeognathus_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.flight.air_fleet.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.flight.air_fleet.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pteranodon": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:pteranodon",
+            "flags": {
+              "is_on_ground": false
+            }
+          }
+        }
+      }
+    },
+    "quetzalcoatlus": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:quetzalcoatlus",
+            "flags": {
+              "is_on_ground": false
+            }
+          }
+        }
+      }
+    },
+    "tropeognathus": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:tropeognathus",
+            "flags": {
+              "is_on_ground": false
+            }
+          }
+        }
+      }
+    },
+    "moganopterus": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:moganopterus",
+            "flags": {
+              "is_on_ground": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pteranodon"
+    ],
+    [
+      "quetzalcoatlus"
+    ],
+    [
+      "tropeognathus"
+    ],
+    [
+      "moganopterus"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

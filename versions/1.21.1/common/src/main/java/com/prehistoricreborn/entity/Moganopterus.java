@@ -10,6 +10,8 @@ import com.prehistoricreborn.entity.flight.FlightSnatchGoal;
 import com.prehistoricreborn.entity.flight.SnatchPhase;
 import com.prehistoricreborn.entity.flight.SnatchProfile;
 import com.prehistoricreborn.entity.flight.SnatchingFlier;
+import com.prehistoricreborn.entity.mount.FlyingMount;
+import com.prehistoricreborn.entity.mount.FlyingMount.FlightProfile;
 import com.prehistoricreborn.entity.ecology.FoodChain;
 import com.prehistoricreborn.entity.ecology.FoodChainRules;
 import com.prehistoricreborn.registry.ModBlocks;
@@ -82,7 +84,8 @@ import java.util.List;
  * </ul>
  * Sexes: the male's parietal crest is longer; a female's is a short low ridge.
  */
-public class Moganopterus extends IndominusRex implements SnatchingFlier {
+public class Moganopterus extends IndominusRex implements SnatchingFlier, com.prehistoricreborn.entity.mount.TamedFlier,
+        net.minecraft.world.entity.OwnableEntity, net.minecraft.world.entity.PlayerRideableJumping {
 
     public static final String[] VARIANT_NAMES = {"yixian", "heron", "gannet", "ashfall"};
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[VARIANT_NAMES.length];
@@ -111,6 +114,12 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     private static final EntityDataAccessor<Byte> DATA_MOGA = SynchedEntityData.defineId(Moganopterus.class, EntityDataSerializers.BYTE);
     private static final int F_FLYING = 1, F_GLIDING = 2, F_DIVING = 4, F_FEMALE = 8, F_SKIM = 16, F_THERMAL = 32, F_GAPE = 64, F_FISHING = 128;
     private static final EntityDataAccessor<Byte> DATA_SNATCH = SynchedEntityData.defineId(Moganopterus.class, EntityDataSerializers.BYTE);
+    /** Tamed (FlierTaming): its owner, and the saddle / sit flags. */
+    private static final EntityDataAccessor<java.util.Optional<java.util.UUID>> DATA_TAME_OWNER =
+            SynchedEntityData.defineId(Moganopterus.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Float> DATA_STAMINA = SynchedEntityData.defineId(Moganopterus.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Byte> DATA_TAME_FLAGS = SynchedEntityData.defineId(Moganopterus.class, EntityDataSerializers.BYTE);
+    private static final FlightProfile RIDDEN = new FlightProfile(0.72D, 1.1D, 1.9D, 0.1D, 0.75D, 2600.0D);
     /** The snatch: small prey only, always in the tips of the jaws (grip point measured on the model's carrying pose:
      *  MoganopterusPoser / the anim harness, carry_beak). */
     private static final SnatchProfile SNATCH = new SnatchProfile(0.3F, MALE_SCALE, true, 1.0F,
@@ -177,6 +186,8 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
+        com.prehistoricreborn.entity.mount.FlierTaming.define(builder, DATA_TAME_OWNER, DATA_TAME_FLAGS);
+        builder.define(DATA_STAMINA, 1.0F);
         builder.define(DATA_MOGA, (byte) 0);
         builder.define(DATA_SNATCH, (byte) 0);
     }
@@ -184,9 +195,11 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        com.prehistoricreborn.entity.mount.FlierPetGoals.addTo(this, this.goalSelector, this.targetSelector);   // (tamed: ridden, sit, follow, defend)
         // no ambushes from cover: it fishes, it doesn't stalk
         this.goalSelector.removeAllGoals(g -> g instanceof IndominusAmbushGoal);
         this.goalSelector.addGoal(0, new FlightSnatchGoal(this));
+        this.goalSelector.addGoal(1, new com.prehistoricreborn.entity.flight.FlierWaryGoal<>(this, 12.0D));   // someone walks up: it takes off
         this.goalSelector.addGoal(1, new MoganopterusFlightGoal(this));
         this.goalSelector.addGoal(2, new RiverFishingGoal(this, this.fishing()));
     }
@@ -325,6 +338,12 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void chooseSpawnVariant(Holder<Biome> biome) {
         this.setVariantId(this.random.nextInt(VARIANT_NAMES.length));
+    }
+
+    /** Its wingbeat (long wings, slow strokes). */
+    @Override
+    public float wingbeatRate() {
+        return 0.7F;
     }
 
     @Override
@@ -505,12 +524,17 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     }
 
     @Override
+    /** Server: the exact stamina; clients get a synced copy in steps of 1 % (a rider's client flies on it). */
     public float getFlightStamina() {
-        return this.stamina;
+        return this.level().isClientSide() ? this.entityData.get(DATA_STAMINA) : this.stamina;
     }
 
     public void setFlightStamina(float stamina) {
         this.stamina = Mth.clamp(stamina, 0.0F, 1.0F);
+        float synced = this.entityData.get(DATA_STAMINA);
+        if (Math.abs(this.stamina - synced) >= 0.01F || this.stamina != synced && (this.stamina == 0.0F || this.stamina == 1.0F)) {
+            this.entityData.set(DATA_STAMINA, this.stamina);
+        }
     }
 
     public void playFlapSound() {
@@ -607,6 +631,7 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
         }
         boolean thermal = this.isRidingThermal();
         if (this.stamina < 0.05F && want.y > 0.0D && !thermal) want = new Vec3(want.x, -0.05D, want.z);
+        want = com.prehistoricreborn.entity.flight.AirborneHabits.meander(this, want, dist, this.isDiving());   // (a slow weave: no ruler-straight flight)
         Vec3 v = this.getDeltaMovement();
         double steer = this.isDiving() ? 0.22D : this.isSkimming() ? 0.14D : 0.09D;
         v = v.add(want.subtract(v).scale(steer));
@@ -618,7 +643,8 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
             this.yBodyRot = this.getYRot();
             this.yHeadRot = this.getYRot();
         }
-        boolean glide = !this.isDiving() && load < 0.05F && (thermal || this.isSkimming() || v.y < 0.05D && want.y < 0.1D && v.length() > 0.3D);
+        boolean glide = !this.isDiving() && load < 0.05F && (thermal || this.isSkimming() || v.y < 0.05D && want.y < 0.1D && v.length() > 0.3D)
+                && (thermal || this.isSkimming() || !com.prehistoricreborn.entity.flight.AirborneHabits.flapBout(this));                             // (now and then a few strong beats, then on it glides)
         this.setGliding(glide);
         if (!glide && !this.isDiving() && --this.flapSoundIn <= 0) {
             this.playFlapSound();
@@ -630,6 +656,11 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
 
     @Override
     public void travel(Vec3 input) {
+        if (this.taming().travel()) return;                               // its rider flies it
+        if (this.getControllingPassenger() != null && !this.isFlying()) {
+            super.travel(input);                                          // ...or walks it
+            return;
+        }
         if (this.isFlying()) {
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.setDeltaMovement(this.getDeltaMovement().scale(0.97D));
@@ -725,6 +756,8 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
      */
     @Override
     public boolean isHuntable(LivingEntity e) {
+        if (this.taming().spares(e)) return false;                        // its owner, their animals
+        if (this.taming().isTame() && e instanceof Player && e != this.getTarget()) return false;   // (only one it defends against)
         if (e == this || !e.isAlive() || !this.canAttack(e)) return false;
         if (e instanceof Moganopterus) return false;
         if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return false;
@@ -800,6 +833,7 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
 
     @Override
     public boolean canSnatchNow() {
+        if (this.taming().isTame()) return false;                       // (a tamed one leaves people and pets be)
         return this.escapeTicks <= 0 && !this.isSkimming() && !this.fishing().isFishing() && this.intruder == null;
     }
 
@@ -818,7 +852,7 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Nullable
     @Override
     public LivingEntity getCarried() {
-        return this.getFirstPassenger() instanceof LivingEntity le ? le : null;
+        return this.taming().carried();                                   // (its rider isn't prey)
     }
 
     @Override
@@ -841,32 +875,39 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
         this.playSound(ModSounds.MOGA_ATTACK.get(), 1.6F, this.getVoicePitch());
     }
 
+    /** Its saddled owner steers it (FlierTaming); nobody else - what it carries least of all. */
     @Nullable
     @Override
     public LivingEntity getControllingPassenger() {
-        return null;
+        return this.taming().controller();
     }
 
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction callback) {
         if (!this.hasPassenger(passenger)) return;
+        if (this.taming().isRider(passenger)) {
+            this.taming().positionRider(passenger, callback);              // its rider, on its back between the wings
+            return;
+        }
         this.snatch().positionVictim(passenger, callback);
     }
 
     @Override
     protected void addPassenger(Entity passenger) {
         super.addPassenger(passenger);
-        this.snatch().onVictimAttached(passenger);
+        if (!this.taming().isRider(passenger)) this.snatch().onVictimAttached(passenger);
     }
 
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        if (this.taming().isRider(passenger)) return super.getDismountLocationForPassenger(passenger);
         return this.snatch().dismountSpot(passenger);
     }
 
+    /** Its rider sits; what it carries hangs. */
     @Override
     public boolean shouldRiderSit() {
-        return false;
+        return this.getCarried() == null;
     }
 
     @Override
@@ -878,7 +919,104 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     public void die(DamageSource source) {
         this.snatch().onDeath();
         this.fishing().drop();
+        this.taming().dropSaddle();
         super.die(source);
+    }
+
+    // =========================================================================== taming and riding (FlierTaming)
+
+    /** (Made on first use: registerGoals runs inside the superclass constructor, before field initialisers.) */
+    private com.prehistoricreborn.entity.mount.FlierTaming taming;
+
+    @Override
+    public com.prehistoricreborn.entity.mount.FlierTaming taming() {
+        if (this.taming == null) {
+            this.taming = new com.prehistoricreborn.entity.mount.FlierTaming(this, DATA_TAME_OWNER, DATA_TAME_FLAGS,
+                    new com.prehistoricreborn.entity.mount.FlierTaming.Settings(this::isFood, IndominusConfig::flymountMogaTaming,
+                            IndominusConfig::flymountMogaRiding, 4, 6, 4.6D, 4.45D, 0.42D));
+        }
+        return this.taming;
+    }
+
+    @Nullable
+    @Override
+    public java.util.UUID getOwnerUUID() {
+        return this.taming().ownerUUID();
+    }
+
+    public boolean isTame() {
+        return this.taming().isTame();
+    }
+
+    @Override
+    public FlightProfile flightProfile() {
+        return RIDDEN;
+    }
+
+    @Override
+    public void allowDismount(boolean allow) {
+        this.taming().allowDismount(allow);
+    }
+
+    @Override
+    public boolean dismountAllowed() {
+        return this.taming().dismountAllowed();
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        net.minecraft.world.InteractionResult r = this.taming().interact(player, hand);
+        return r != null ? r : super.mobInteract(player, hand);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!this.taming().handleEntityEvent(id)) super.handleEntityEvent(id);
+    }
+
+    @Override
+    public boolean isAlliedTo(Entity entity) {
+        return this.taming().spares(entity) || super.isAlliedTo(entity);
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        return this.getPassengers().isEmpty();
+    }
+
+    @Override
+    protected void tickRidden(Player player, Vec3 travelVector) {
+        super.tickRidden(player, travelVector);
+        this.taming().flight().steerRotation(player);
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
+        return this.taming().riddenInput(player);
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player player) {
+        return (float) this.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) * (player.isSprinting() ? 1.35F : 1.0F);
+    }
+
+    @Override
+    public void onPlayerJump(int jumpPower) {
+        this.taming().onPlayerJump(jumpPower);
+    }
+
+    @Override
+    public boolean canJump() {
+        return this.taming().canJump();
+    }
+
+    @Override
+    public void handleStartJump(int jumpPower) {
+        this.taming().handleStartJump(jumpPower);
+    }
+
+    @Override
+    public void handleStopJump() {
     }
 
     // =========================================================================== being hurt
@@ -1007,6 +1145,7 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Override
     public void tick() {
         super.tick();
+        this.taming().tick();
         if (this.level().isClientSide()) {
             this.skimAnimO = this.skimAnim;
             this.skimAnim = Mth.approach(this.skimAnim, this.isSkimming() ? 1.0F : 0.0F, 0.1F);
@@ -1021,6 +1160,7 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (this.taming().serverTick()) return;                         // a rider flies it
         if (this.home == null) this.home = this.blockPosition();
         if (this.skimCooldown > 0) this.skimCooldown--;
         if (this.escapeTicks > 0 && --this.escapeTicks == 0) this.escapeFrom = null;
@@ -1121,6 +1261,7 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        this.taming().save(tag);
         tag.putBoolean("Flying", this.isFlying());
         tag.putFloat("FlightStamina", this.stamina);
         if (this.home != null) {
@@ -1133,6 +1274,7 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        this.taming().load(tag);
         this.setMFlag(F_FEMALE, super.isFemale());
         if (tag.getBoolean("Flying")) {
             this.setMFlag(F_FLYING, true);
@@ -1188,11 +1330,6 @@ public class Moganopterus extends IndominusRex implements SnatchingFlier {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.MOGA_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 260;
     }
 
     @Override

@@ -1,0 +1,20 @@
+{
+  "id": "nasutoceratops", "class": "Nasutoceratops", "const": "NASUTOCERATOPS", "name": "Nasutoceratops",
+  "doc": "Nasutoceratops, the big-nosed longhorn of Utah (a Triceratops cousin on the Styracosaurus' frame): ~6 blocks, long brow horns curving out and forward.",
+  "category": "CREATURE", "size": [1.7, 2.2], "eye_height": 1.4, "tracking": 10,
+  "attributes": "createNasutoceratopsAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkNasutoceratopsSpawnRules"],
+  "spawn_egg": ["0x8C5A3E", "0xE6DCC2"],
+  "egg_block": {"class": "NasutoceratopsEggBlock", "map_color": "TERRACOTTA_PINK", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "horned", "extra": ["net.minecraft.world.item.Items.WHEAT"]},
+  "model": "NasutoceratopsModel", "renderer": "NasutoceratopsRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:triceratops", "minecraft:cow", "minecraft:sniffer"],
+              "why": "its horned cousin; the cow: a longhorn's horns and a bull's temper; the sniffer: the great nose that smells what others can't"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "NASUTO", "events": ["ambient", "bellow", "snort", "attack", "hurt", "death", "calf", "step"]},
+  "config": "NasutoceratopsConfig",
+  "tags": [],
+  "swim_case": "new Case(\"nasuto\", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.NasutoceratopsModel<>(com.prehistoricreborn.client.model.NasutoceratopsModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"nasutoceratops\", \"herbivore\", \"shrubs, low leaves, ferns, grass, crops, berries\", \"\", GRAZE);"
+}

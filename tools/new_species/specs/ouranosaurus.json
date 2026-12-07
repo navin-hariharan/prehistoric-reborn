@@ -1,0 +1,22 @@
+{
+  "id": "ouranosaurus", "class": "Ouranosaurus", "const": "OURANOSAURUS", "name": "Ouranosaurus",
+  "doc": "Ouranosaurus nigeriensis, the sail-backed iguanodont of the Niger desert (the Iguanodon's cousin): ~8 blocks long, a tall sail of spines over the back and tail, a flat duck-like bill.",
+  "category": "CREATURE", "size": [1.8, 2.9], "eye_height": 2.2, "tracking": 10,
+  "attributes": "createOuranosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkOuranosaurusSpawnRules"],
+  "spawn_egg": ["0x6A4C34", "0xD8783A"],
+  "egg_block": {"class": "OuranosaurusEggBlock", "map_color": "SAND", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "duckbills", "extra": ["net.minecraft.world.item.Items.CACTUS"]},
+  "model": "OuranosaurusModel", "renderer": "OuranosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:iguanodon", "minecraft:camel", "minecraft:strider"],
+              "why": "its iguanodont cousin; the camel: the hump and the long desert crossings on little water; the strider: a body that warms in the heat and flushes red"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "OURANO", "events": ["ambient", "call", "alarm", "display", "attack", "hurt", "death", "calf", "step", "stab"]},
+  "config": "OuranosaurusConfig",
+  "tags": [],
+  "advancement_groups": [],
+  "swim_case": "new Case(\"ourano\", SwimStyle.HADROSAUR, false, plain, () -> new com.prehistoricreborn.client.model.OuranosaurusModel<>(com.prehistoricreborn.client.model.OuranosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"ouranosaurus\", \"herbivore\", \"shrubs, low leaves, ferns, grass, cactus and dry-country plants, fruit and berries\", \"\", GRAZE);",
+  "order": 0
+}

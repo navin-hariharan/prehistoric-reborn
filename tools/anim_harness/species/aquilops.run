@@ -1,0 +1,1 @@
+echo '--- Aquilops model (quadruped rig, raven-sized pet: the beak nip, the burrow dig; feet planted) ---' && java -cp out harness.AquilopsHarness

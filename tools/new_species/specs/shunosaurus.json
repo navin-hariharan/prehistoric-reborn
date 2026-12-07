@@ -1,0 +1,21 @@
+{
+  "id": "shunosaurus", "class": "Shunosaurus", "const": "SHUNOSAURUS", "name": "Shunosaurus",
+  "doc": "Shunosaurus, the club-tailed sauropod (the Camarasaurus' cousin): ~11 blocks long, a spiked bony club at the end of the tail; the neck and tail have their own hitboxes (entity/sauropod).",
+  "category": "CREATURE", "size": [2.0, 2.9], "eye_height": 2.7, "tracking": 10,
+  "attributes": "createShunosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkShunosaurusSpawnRules"],
+  "spawn_egg": ["0x8A805C", "0xD8C8A0"],
+  "egg_block": {"class": "ShunosaurusEggBlock", "map_color": "TERRACOTTA_GREEN", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "sauropods", "extra": ["net.minecraft.world.item.Items.BAMBOO"]},
+  "model": "ShunosaurusModel", "renderer": "ShunosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:camarasaurus", "minecraft:armadillo", "minecraft:panda"],
+              "why": "its sauropod cousin; the armadillo: a knob of armour on its tail end; the panda: a bamboo-eater of Sichuan, its home"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "SHUNO", "events": ["ambient", "call", "contact", "threat", "attack", "hurt", "death", "calf", "step", "sneeze", "club"]},
+  "config": "ShunosaurusConfig",
+  "tags": [],
+  "advancement_groups": ["sauropods"],
+  "swim_case": "new Case(\"shuno\", SwimStyle.SAUROPOD, false, () -> new SauropodHarness.Stub(), () -> new ShunoHarness.Posed(com.prehistoricreborn.client.model.ShunosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"shunosaurus\", \"herbivore\", \"mid-height leaves, tough plants (dead bushes, cacti, bamboo, cane), ferns, grass\", \"\", GRAZE);"
+}

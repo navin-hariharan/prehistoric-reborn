@@ -306,7 +306,8 @@ public class Spinosaurus extends IndominusRex {
     public boolean specialAttack(LivingEntity target, boolean sees, double dist) {
         if (!sees || this.isBaby()) return false;
         // the finisher: a beaten T. rex, within reach of its jaws - the neck-snapping bite
-        if (target instanceof TyrannosaurusRex rex && rex.getHealth() <= rex.getMaxHealth() * NECK_SNAP_HEALTH && this.canBite(rex)) {
+        if (target instanceof TyrannosaurusRex rex && rex.getHealth() <= rex.getMaxHealth() * NECK_SNAP_HEALTH && this.canBite(rex)
+                && !this.isAttacking()) {
             ModLog.info("{} goes for the NECK of {}", ModLog.who(this), ModLog.who(rex));
             this.neckSnap = true;
             this.startAttack(IndominusAction.BITE, rex);
@@ -373,7 +374,7 @@ public class Spinosaurus extends IndominusRex {
         }
         if (action == IndominusAction.BITE && this.neckSnap) {
             this.neckSnap = false;
-            if (target != null && target.isAlive() && this.inArc(target, 9.0D, 55.0F, false)
+            if (target instanceof TyrannosaurusRex && target.isAlive() && this.inArc(target, 9.0D, 55.0F, false)
                     && this.headCenter().distanceTo(target.getBoundingBox().getCenter()) < 7.0D * s + target.getBbWidth()) {
                 this.snapNeck(target);
                 return;
@@ -467,7 +468,7 @@ public class Spinosaurus extends IndominusRex {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (this.rivalRushCooldown > 0) this.rivalRushCooldown--;
-        if (this.getTarget() == null) this.neckSnap = false;
+        if (this.getTarget() == null || !this.isAttacking()) this.neckSnap = false;
         this.tickWater();
         this.seekRival();
     }
@@ -577,6 +578,13 @@ public class Spinosaurus extends IndominusRex {
     @Override
     protected SoundEvent footstepSound() {
         return ModSounds.SPINO_STEP.get();
+    }
+
+    /** Its everyday idle sound is mostly its breathing (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.SPINO_BREATH.get();
     }
 
     @Override

@@ -1,0 +1,21 @@
+{
+  "id": "liopleurodon", "class": "Liopleurodon", "const": "LIOPLEURODON", "name": "Liopleurodon",
+  "doc": "Liopleurodon: the Jurassic pliosaur - a wild apex of the sea on the swimmer framework (built on the Mosasaurus).",
+  "category": "CREATURE", "size": [1.5, 1.2], "eye_height": 0.85, "tracking": 10,
+  "attributes": "createLiopleurodonAttributes",
+  "spawn": ["IN_WATER", "MOTION_BLOCKING_NO_LEAVES", "checkLiopleurodonSpawnRules"],
+  "spawn_egg": ["0x4A5248", "0xC9C6B4"],
+  "egg_block": {"class": "LiopleurodonEggBlock", "map_color": "COLOR_GRAY", "sound": "METAL"},
+  "tab": "prehistoric",
+  "handbook": {"section": "sea", "extra": ["net.minecraft.world.item.Items.SALMON"]},
+  "model": "LiopleurodonModel", "renderer": "LiopleurodonRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:plesiosaurus", "minecraft:wolf", "minecraft:polar_bear"],
+              "why": "a pliosaur is a plesiosaur; the wolf's nose (it hunted by smell) and the polar bear: the swimming apex predator"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "LIO", "events": ["ambient", "roar", "call", "attack", "hurt", "death", "chirp", "breath", "sniff"]},
+  "config": "LiopleurodonConfig",
+  "tags": [],
+  "advancement_groups": ["sea_monsters", "apex"],
+  "food": "a(\"liopleurodon\", \"carnivore (marine)\", \"anything smaller in the water: fish, squid, dolphins, turtles; the Plesiosaurus and the Ichthyosaurus\", \"cod,salmon\", new Fits(\"Liopleurodon.java\", \"e.getBbWidth() < 2.5F\", 2.5F, 1.1F, \"cod,salmon,squid,dolphin,turtle\".split(\",\")));",
+  "order": 1
+}

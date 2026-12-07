@@ -1,0 +1,31 @@
+{
+  "parent": "prehistoricreborn:genetics/incubate",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:tyrannosaurus_rex_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.hatch.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.hatch.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

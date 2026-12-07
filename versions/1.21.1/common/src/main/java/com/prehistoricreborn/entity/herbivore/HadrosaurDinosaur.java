@@ -184,7 +184,7 @@ public abstract class HadrosaurDinosaur extends HerbivoreDinosaur {
     @Override
     public void soundAlarmCall() {
         this.playSound(this.isBaby() ? this.callSound() : this.alarmSound(), this.isBaby() ? 1.0F : 3.0F, 1.1F + this.random.nextFloat() * 0.1F);
-        if (!this.isActionLocked()) this.playAction(IndominusAction.CHIRP);
+        if (!this.isActionLocked()) this.playAction(IndominusAction.CHIRP, true);
     }
 
     @Override
@@ -319,9 +319,9 @@ public abstract class HadrosaurDinosaur extends HerbivoreDinosaur {
     }
 
     private void tickCalls() {
-        if (this.answerIn > 0 && --this.answerIn == 0 && !this.isActionLocked()) this.playAction(IndominusAction.RUMBLE);
+        if (this.answerIn > 0 && --this.answerIn == 0 && !this.isActionLocked()) this.playAction(IndominusAction.RUMBLE, true);   // the answer
         if (--this.contactCooldown > 0 || this.isBaby() || !idle(this)) return;
-        this.contactCooldown = 500 + this.random.nextInt(700);
+        this.contactCooldown = 1200 + this.random.nextInt(1200);              // a contact call every minute or two, not every few seconds
         HerbivoreDinosaur leader = super.getHerdLeader();
         if (leader == null) return;
         boolean strayed = this.distanceToSqr(leader) > this.herdRadius() * this.herdRadius() * 2.25D;
@@ -340,7 +340,7 @@ public abstract class HadrosaurDinosaur extends HerbivoreDinosaur {
         AABB box = this.getBoundingBox().move(dir.scale(this.getBbWidth() * 0.6D)).inflate(0.3D, 0.0D, 0.3D);
         long now = this.level().getGameTime();
         List<LivingEntity> hit = this.level().getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != this && e.isAlive() && !(e instanceof HerbivoreDinosaur)
+                e -> e != this && e.isAlive() && !(e instanceof HerbivoreDinosaur) && !this.sparedBySplash(e)
                         && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
                         && e.getBbWidth() * e.getBbHeight() < this.getBbWidth() * this.getBbHeight() * 0.5F);
         for (LivingEntity e : hit) {

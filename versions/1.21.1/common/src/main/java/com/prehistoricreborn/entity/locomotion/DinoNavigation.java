@@ -204,6 +204,14 @@ public class DinoNavigation extends GroundPathNavigation {
         return smart() ? this.dinoStuck : super.isStuck();
     }
 
+    /** Stopped: forget the goal too, or a pending re-plan would set it walking again on the next tick. */
+    @Override
+    public void stop() {
+        super.stop();
+        this.pendingRepath = false;
+        this.dinoTarget = null;
+    }
+
     /** Stuck recovery gave up on this path. */
     public void giveUp() {
         this.dinoStuck = true;

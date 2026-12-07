@@ -42,8 +42,10 @@ public class MoganopterusFlightGoal extends net.minecraft.world.entity.ai.goal.G
     private Mode mode = Mode.LAND;
     private int ticks;
     private int modeTicks;
+    /** Ticks until it looks round again for water to fish. */
+    private int searchIn;
     private int cooldown = 200;
-    private int soarIn = 400;
+    private int soarIn = 200;
     private int legs;
     private int runs;
     private boolean caught;
@@ -74,11 +76,14 @@ public class MoganopterusFlightGoal extends net.minecraft.world.entity.ai.goal.G
         }
         if (this.cooldown > 0) this.cooldown--;
         if (this.soarIn > 0) this.soarIn--;
-        if (b.isBaby() || b.isActionLocked() || b.isSleeping() || b.isPassenger() || b.getFlightStamina() < 0.3F) return false;
+        if (b.isBaby() || b.isActionLocked() || b.isSleeping() || b.isPassenger() || b.getFlightStamina() < 0.3F
+                || b.taming().isSitting() || b.isVehicle()) return false;
         if (b.getEscapeTicks() > 0 && b.getEscapeFrom() != null) return this.begin(Mode.ESCAPE, "escapes " + ModLog.who(b.getEscapeFrom()));
         if (this.cooldown > 0 || b.getTarget() != null || b.fishing().isFishing() || b.getNestPos() != null && b.isGaping()) return false;
         if (b.isInWater() && !b.isUnderWater() && b.getRandom().nextInt(40) == 0) return this.begin(Mode.HOME, "takes off from the water");
-        if (b.wantsToSkim()) {
+        if (this.searchIn > 0) this.searchIn--;
+        if (b.wantsToSkim() && this.searchIn <= 0) {
+            this.searchIn = 100;                                       // (a big search: if it finds nothing, not again for 5 s)
             Vec3 water = this.findOpenWater(40);
             if (water != null) {
                 this.point = water;
@@ -91,7 +96,7 @@ public class MoganopterusFlightGoal extends net.minecraft.world.entity.ai.goal.G
             }
         }
         if (b.isPerched()) {
-            if (b.getPerchTicks() > 1400 + b.getRandom().nextInt(1200)) return this.begin(Mode.SOAR, "leaves its roost to soar");
+            if (b.getPerchTicks() > (1400 + b.getRandom().nextInt(1200)) / com.prehistoricreborn.entity.flight.AirborneHabits.airborne()) return this.begin(Mode.SOAR, "leaves its roost to soar");
             return false;
         }
         BlockPos home = b.getHome();
@@ -99,8 +104,9 @@ public class MoganopterusFlightGoal extends net.minecraft.world.entity.ai.goal.G
         if (home != null && home.distSqr(b.blockPosition()) > range * range && b.getRandom().nextInt(100) == 0) {
             return this.begin(Mode.HOME, "heads back to its colony");
         }
-        if (this.soarIn <= 0 && b.thermalsHere() && b.getHealth() >= b.getMaxHealth() * 0.6F && b.getFlightStamina() > 0.7F) {
-            this.soarIn = 1600 + b.getRandom().nextInt(3200);
+        if (this.soarIn <= 0 && (b.thermalsHere() || b.level().isDay()) && b.getHealth() >= b.getMaxHealth() * 0.6F
+                && b.getFlightStamina() > 0.7F) {
+            this.soarIn = com.prehistoricreborn.entity.flight.AirborneHabits.launchDelay(b.getRandom(), 500, 900);   // (mostly on the wing)
             return this.begin(Mode.SOAR, "launches to ride the thermals over its lakes");
         }
         if (!b.level().isDay() && home != null && b.getRandom().nextInt(400) == 0 && home.distSqr(b.blockPosition()) > 24 * 24) {

@@ -925,11 +925,6 @@ public class Leptictidium extends SmallPetDinosaur {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 200;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.35F : 0.6F;
     }

@@ -826,8 +826,8 @@ def check_unused():
     snd_src = strip_comments(open(os.path.join(J, 'registry/ModSounds.java'), encoding='utf-8').read())
     registered = dict((ev, fld) for fld, ev in re.findall(r'(\w+)\s*=\s*register\("([a-z0-9_.]+)"\)', snd_src))
     for ev in sounds:
-        if ev not in registered:
-            out.append(('sounds.json event not registered in ModSounds', ev))
+        if ev not in registered and not (ev.endswith('.step_far') and ev[:-4] in registered):   # (the far footfall layer:
+            out.append(('sounds.json event not registered in ModSounds', ev))                    #  client/FootstepFX finds it)
     others = java.replace(snd_src, '')
     for ev, fld in registered.items():
         if not re.search(r'\b' + fld + r'\b', others) and len(re.findall(r'\b' + fld + r'\b', snd_src)) <= 1:

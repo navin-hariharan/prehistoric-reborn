@@ -8,4 +8,4 @@
 # prey drops (what its hatchlings live on). Prints the tables; exits 1 on a failure.
 cd "$(dirname "$0")"
 M=../../versions/1.21.1/common/src/main/java/com/prehistoricreborn
-rm -rf out && javac -d out FoodChainCheck.java FoodSources.java $M/entity/ecology/FoodChainRules.java && java -cp out FoodChainCheck ../../shared/resources/data/prehistoricreborn/tags/entity_type ../../versions/1.21.1/common/src/main/java/com/prehistoricreborn
+rm -rf out && javac -d out FoodChainCheck.java FoodSources.java GenFood.java $M/entity/ecology/FoodChainRules.java && java -cp out FoodChainCheck ../../shared/resources/data/prehistoricreborn/tags/entity_type ../../versions/1.21.1/common/src/main/java/com/prehistoricreborn

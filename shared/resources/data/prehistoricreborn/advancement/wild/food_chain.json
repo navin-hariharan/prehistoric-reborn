@@ -1,0 +1,102 @@
+{
+  "parent": "prehistoricreborn:wild/indominus",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:giganotosaurus_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.wild.food_chain.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.wild.food_chain.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tyrannosaurus_rex": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:tyrannosaurus_rex"
+        }
+      }
+    },
+    "spinosaurus": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:spinosaurus"
+        }
+      }
+    },
+    "giganotosaurus": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:giganotosaurus"
+        }
+      }
+    },
+    "carcharodontosaurus": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:carcharodontosaurus"
+        }
+      }
+    },
+    "indominus_rex": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:indominus_rex"
+        }
+      }
+    },
+    "mosasaurus": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:mosasaurus"
+        }
+      }
+    },
+    "liopleurodon": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:liopleurodon"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tyrannosaurus_rex"
+    ],
+    [
+      "spinosaurus"
+    ],
+    [
+      "giganotosaurus"
+    ],
+    [
+      "carcharodontosaurus"
+    ],
+    [
+      "indominus_rex"
+    ],
+    [
+      "mosasaurus"
+    ],
+    [
+      "liopleurodon"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

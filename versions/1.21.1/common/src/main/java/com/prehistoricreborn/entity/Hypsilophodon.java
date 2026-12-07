@@ -323,7 +323,7 @@ public class Hypsilophodon extends SmallPetDinosaur {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         boolean compass = stack.is(Items.COMPASS) || stack.is(Items.RECOVERY_COMPASS);
-        if (compass && this.isTame() && this.isOwnedBy(player) && IndominusConfig.hypsiPathfinder()) {
+        if (compass && this.isTame() && this.isOwnedBy(player) && this.pathfinder()) {
             if (this.level().isClientSide()) return InteractionResult.CONSUME;
             if (this.isBaby()) {
                 player.displayClientMessage(Component.translatable("message.prehistoricreborn.hypsilophodon.guide.too_young", this.getDisplayName()), true);
@@ -337,6 +337,52 @@ public class Hypsilophodon extends SmallPetDinosaur {
             return InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);
+    }
+
+    // ---- hooks for a cousin built on it (each its own companion abilities, calls and shyness)
+
+    /** The pathfinder (shown a compass, it leads its owner home). */
+    protected boolean pathfinder() {
+        return IndominusConfig.hypsiPathfinder();
+    }
+
+    /** The running mate (sprint with it and its pace is catching). */
+    protected boolean runningMate() {
+        return IndominusConfig.hypsiRunningMate();
+    }
+
+    /** The forager (now and then it digs up a root for its owner). */
+    protected boolean forager() {
+        return IndominusConfig.hypsiForaging();
+    }
+
+    /** What the forager digs up. */
+    protected ItemStack dugUp() {
+        return new ItemStack(ROOTS[this.random.nextInt(ROOTS.length)]);
+    }
+
+    /** Its call (the contact call, or the alarm) when it can't play the calling action. */
+    protected SoundEvent callSound(boolean alarmCall) {
+        return alarmCall ? ModSounds.HYPSI_ALARM.get() : ModSounds.HYPSI_CALL.get();
+    }
+
+    /** The message its owner sees when it warns them of a predator (%s: it, the predator). */
+    protected String alarmMessage() {
+        return "message.prehistoricreborn.hypsilophodon.alarm";
+    }
+
+    /** Playing an action as its call right now (a cousin's soundFor picks its own call / alarm by these). */
+    protected boolean callingNow() {
+        return this.calling;
+    }
+
+    protected boolean alarmCallNow() {
+        return this.calling && this.alarm;
+    }
+
+    /** How close a wild one lets a walking player come before it bolts (blocks). */
+    protected double shyDistance() {
+        return 5.0D;
     }
 
     // =========================================================================== the pathfinder
@@ -414,7 +460,7 @@ public class Hypsilophodon extends SmallPetDinosaur {
     protected void companionTick(LivingEntity owner) {
         if (this.warnCooldown > 0) this.warnCooldown--;
         // the running mate: sprint with it at your side and its pace is catching
-        if (IndominusConfig.hypsiRunningMate() && owner instanceof Player p && p.isSprinting() && !this.isSitting()
+        if (this.runningMate() && owner instanceof Player p && p.isSprinting() && !this.isSitting()
                 && this.getFleeFrom() == null && this.distanceToSqr(owner) < 8.0D * 8.0D && this.tickCount % 10 == 0) {
             MobEffectInstance cur = p.getEffect(MobEffects.MOVEMENT_SPEED);
             if (cur == null || cur.getAmplifier() == 0 && cur.getDuration() < 40) {
@@ -428,7 +474,7 @@ public class Hypsilophodon extends SmallPetDinosaur {
             if (--this.digTicks == 0) this.finishDig();
             return;
         }
-        if (this.forageCooldown <= 0 && IndominusConfig.hypsiForaging() && !this.isCarrying() && !this.isSitting() && !this.isGuiding()
+        if (this.forageCooldown <= 0 && this.forager() && !this.isCarrying() && !this.isSitting() && !this.isGuiding()
                 && this.getTarget() == null && this.getFleeFrom() == null && this.onGround() && !this.isActionLocked()
                 && this.getBehaviourState() == IndominusState.IDLE && this.distanceToSqr(owner) < 16.0D * 16.0D) {
             BlockState under = this.level().getBlockState(this.blockPosition().below());
@@ -452,8 +498,8 @@ public class Hypsilophodon extends SmallPetDinosaur {
                     12, 0.25D, 0.05D, 0.25D, 0.05D);
         }
         this.playSound(com.prehistoricreborn.platform.Services.PLATFORM.getSoundType(under, this.level(), below, this).getHitSound(), 0.6F, 1.1F);
-        this.setHeldItem(new ItemStack(ROOTS[this.random.nextInt(ROOTS.length)]));
-        this.playAction(IndominusAction.CHIRP);
+        this.setHeldItem(this.dugUp());
+        this.playAction(IndominusAction.CHIRP, true);
         ModLog.debug("{} digs up {}", ModLog.who(this), this.getHeldItem());
     }
 
@@ -463,7 +509,7 @@ public class Hypsilophodon extends SmallPetDinosaur {
         this.warnCooldown = 600;
         this.call(true);
         if (this.getOwner() instanceof Player p && p.distanceToSqr(this) < 32.0D * 32.0D) {
-            p.displayClientMessage(Component.translatable("message.prehistoricreborn.hypsilophodon.alarm", this.getDisplayName(),
+            p.displayClientMessage(Component.translatable(this.alarmMessage(), this.getDisplayName(),
                     threat.getDisplayName()), true);
         }
     }
@@ -471,7 +517,7 @@ public class Hypsilophodon extends SmallPetDinosaur {
     // =========================================================================== the herd: watching for danger
 
     /** What it runs from: the hunting dinosaurs (not the plant-eaters, not the small pets), monsters, wolves, foxes. */
-    private boolean isThreat(LivingEntity e) {
+    protected boolean isThreat(LivingEntity e) {
         if (!e.isAlive() || this.isFriend(e) || this.trusts(e)) return false;
         if (e instanceof IndominusRex r) return !r.isHerbivore() && !(r instanceof SmallPetDinosaur) && !r.isBaby();
         if (e instanceof Wolf w) return !w.isTame();
@@ -562,7 +608,7 @@ public class Hypsilophodon extends SmallPetDinosaur {
         Vec3 v = p.getDeltaMovement();
         Vec3 to = this.position().subtract(p.position());
         boolean rushing = p.isSprinting() && v.x * to.x + v.z * to.z > 0.0D;
-        double shy = p.isCrouching() ? 1.5D : lure ? 0.0D : 5.0D;
+        double shy = p.isCrouching() ? 1.5D : lure ? 0.0D : this.shyDistance();
         if (rushing && d < (this.isLookout() ? 14.0D : 10.0D) || d < shy) {
             if (this.herdSize > 1 && IndominusConfig.hypsiHerdAlarm()) {
                 this.raiseAlarm(p);
@@ -665,7 +711,7 @@ public class Hypsilophodon extends SmallPetDinosaur {
         if (this.callCooldown > 0) return;
         this.callCooldown = 30 + this.random.nextInt(30);
         if (this.isActionLocked()) {
-            this.playSound(alarmCall ? ModSounds.HYPSI_ALARM.get() : ModSounds.HYPSI_CALL.get(), 1.4F, this.getVoicePitch());
+            this.playSound(this.callSound(alarmCall), 1.4F, this.getVoicePitch());
             return;
         }
         this.calling = true;
@@ -833,11 +879,6 @@ public class Hypsilophodon extends SmallPetDinosaur {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.HYPSI_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 160;
     }
 
     @Override

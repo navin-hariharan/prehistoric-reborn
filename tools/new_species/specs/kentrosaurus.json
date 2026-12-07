@@ -1,0 +1,20 @@
+{
+  "id": "kentrosaurus", "class": "Kentrosaurus", "const": "KENTROSAURUS", "name": "Kentrosaurus",
+  "doc": "Kentrosaurus, the spiky stegosaur of Tanzania (the Stegosaurus' small cousin): ~5 blocks, plates in front, pairs of spikes over the hips and down the tail, a spike from each shoulder.",
+  "category": "CREATURE", "size": [1.3, 1.9], "eye_height": 0.8, "tracking": 10,
+  "attributes": "createKentrosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkKentrosaurusSpawnRules"],
+  "spawn_egg": ["0xA0603E", "0xE8D8B8"],
+  "egg_block": {"class": "KentrosaurusEggBlock", "map_color": "TERRACOTTA_RED", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "horned", "extra": ["net.minecraft.world.item.Items.FERN"]},
+  "model": "KentrosaurusModel", "renderer": "KentrosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:stegosaurus", "minecraft:pufferfish", "minecraft:fox"],
+              "why": "its stegosaur cousin; the pufferfish: spines that punish whatever bites; the fox: small and quick"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "KENTRO", "events": ["ambient", "bellow", "alarm", "attack", "hurt", "death", "calf", "lash", "rattle", "step"]},
+  "config": "KentrosaurusConfig",
+  "tags": [],
+  "swim_case": "new Case(\"kentro\", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.KentrosaurusModel<>(com.prehistoricreborn.client.model.KentrosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"kentrosaurus\", \"herbivore\", \"ferns, low shrubs, low leaves, grass, berries\", \"\", GRAZE);"
+}

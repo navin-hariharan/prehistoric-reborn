@@ -1,0 +1,48 @@
+{
+  "parent": "prehistoricreborn:flight/take_flight",
+  "display": {
+    "icon": {
+      "id": "minecraft:phantom_membrane"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.flight.above_clouds.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.flight.above_clouds.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "#prehistoricreborn:advancement/flying_mounts",
+            "flags": {
+              "is_on_ground": false
+            }
+          },
+          "location": {
+            "position": {
+              "y": {
+                "min": 200
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

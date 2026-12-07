@@ -1,0 +1,21 @@
+{
+  "id": "pyroraptor", "class": "Pyroraptor", "const": "PYRORAPTOR", "name": "Pyroraptor",
+  "doc": "Pyroraptor, the feathered 'fire thief' of Provence (the Velociraptor's cousin) and Jurassic World Dominion's diving raptor that hunts under the ice.",
+  "category": "CREATURE", "size": [0.7, 1.45], "eye_height": 1.3, "tracking": 10,
+  "attributes": "createPyroraptorAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkPyroraptorSpawnRules"],
+  "spawn_egg": ["0xC8401E", "0xF0A040"],
+  "egg_block": {"class": "PyroraptorEggBlock", "map_color": "TERRACOTTA_PINK", "sound": "METAL"},
+  "tab": "carnivores",
+  "handbook": {"section": "hunters", "extra": ["net.minecraft.world.item.Items.ICE"]},
+  "model": "PyroraptorModel", "renderer": "PyroraptorRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:velociraptor", "minecraft:polar_bear", "minecraft:parrot"],
+              "why": "its dromaeosaur cousin; the polar bear: at home in the ice and the cold water, swimming after its prey; the parrot: the bright red feathers"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "PYRO", "events": ["ambient", "call", "roar", "attack", "hiss", "trill", "hurt", "death", "step", "step_run"]},
+  "config": "PyroraptorConfig",
+  "tags": [],
+  "advancement_groups": ["raptors"],
+  "swim_case": "new Case(\"pyro\", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.PyroraptorModel<>(com.prehistoricreborn.client.model.PyroraptorModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"pyroraptor\", \"carnivore\", \"chickens, rabbits, foxes, pigs, sheep, goats, wolves, turtles; prey it catches in the water and on the ice\", \"chicken,rabbit,pig,sheep\", size(\"chicken,rabbit,pig,sheep,goat\"));"
+}

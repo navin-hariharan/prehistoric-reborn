@@ -221,11 +221,11 @@ public class Diplodocus extends SauropodDinosaur {
 
     /** The tip of the lash (where the crack happens), at rest. */
     public Vec3 tailTip() {
-        return this.along(BODY.tailF() - BODY.tailLength(), BODY.tailTipU() + 0.5F);
+        return this.along(this.body().tailF() - this.body().tailLength(), this.body().tailTipU() + 0.5F);
     }
 
     private double whipReach() {
-        return (BODY.tailLength() + 2.5D) * this.k();
+        return (this.body().tailLength() + 2.5D) * this.k();
     }
 
     // =========================================================================== the whip crack
@@ -241,7 +241,7 @@ public class Diplodocus extends SauropodDinosaur {
         float angle = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
         float diff = Mth.wrapDegrees(angle - this.yBodyRot + 180.0F);
         if (Math.abs(diff) > (dist < 3.0D * this.k() ? 110.0F : 75.0F)) return false;
-        return this.strikeClear(this.along(BODY.tailF(), BODY.tailU()), target);
+        return this.strikeClear(this.along(this.body().tailF(), this.body().tailU()), target);
     }
 
     /** The tail lands: the thick of it shoves, the lash at its end CRACKS - double damage, thrown far, left reeling. */
@@ -467,7 +467,7 @@ public class Diplodocus extends SauropodDinosaur {
     }
 
     private boolean adultsNear(double range) {
-        return !this.level().getEntitiesOfClass(Diplodocus.class, this.getBoundingBox().inflate(range), d -> d.isAlive() && !d.isBaby()).isEmpty();
+        return !this.level().getEntitiesOfClass(Diplodocus.class, this.getBoundingBox().inflate(range), d -> this.isSameSpecies(d) && d.isAlive() && !d.isBaby()).isEmpty();
     }
 
     /** A calf in danger - or without adults - runs for the cover of the trees and keeps still there (Walking with Dinosaurs). */
@@ -659,12 +659,12 @@ public class Diplodocus extends SauropodDinosaur {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Diplodocus && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Diplodocus;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override
@@ -737,17 +737,24 @@ public class Diplodocus extends SauropodDinosaur {
         return false;
     }
 
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.DIPLO_RUMBLE.get();
+    }
+
+    @Override
+    protected float softAmbientShare() {
+        return 0.5F;
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
         SoundEvent base = super.getAmbientSound();
         if (base == null) return null;
         return this.isBaby() ? ModSounds.DIPLO_CALF.get() : ModSounds.DIPLO_AMBIENT.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 400;
     }
 
     @Override

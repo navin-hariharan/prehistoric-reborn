@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:genetics/synthesize",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:embryo_syringe"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.embryo.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.embryo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:embryo_syringe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

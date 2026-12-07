@@ -1,0 +1,1 @@
+echo '--- Pyroraptor model (the Velociraptor frame feathered + PyroraptorPoser: the feather display, roused; swimming in SwimHarness) ---' && java -cp out harness.PyroraptorHarness && java -cp out harness.PyroraptorSlipTest

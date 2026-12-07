@@ -1,0 +1,775 @@
+{
+  "parent": "prehistoricreborn:genetics/hybrid_all",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:brachiosaurus_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.hatch_all.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.hatch_all.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "oviraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "dilophosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "velociraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "baryonyx": {
+      "trigger": "minecraft:impossible"
+    },
+    "carnotaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "allosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "ceratosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "herrerasaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "proceratosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "compsognathus": {
+      "trigger": "minecraft:impossible"
+    },
+    "hypsilophodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "dodo": {
+      "trigger": "minecraft:impossible"
+    },
+    "kairuku": {
+      "trigger": "minecraft:impossible"
+    },
+    "leptictidium": {
+      "trigger": "minecraft:impossible"
+    },
+    "leaellynasaura": {
+      "trigger": "minecraft:impossible"
+    },
+    "microraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "pteranodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "dimorphodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "triceratops": {
+      "trigger": "minecraft:impossible"
+    },
+    "protoceratops": {
+      "trigger": "minecraft:impossible"
+    },
+    "gallimimus": {
+      "trigger": "minecraft:impossible"
+    },
+    "microceratus": {
+      "trigger": "minecraft:impossible"
+    },
+    "ankylosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "stegosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "pachycephalosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "stygimoloch": {
+      "trigger": "minecraft:impossible"
+    },
+    "parasaurolophus": {
+      "trigger": "minecraft:impossible"
+    },
+    "iguanodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "brachiosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "mosasaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "dunkleosteus": {
+      "trigger": "minecraft:impossible"
+    },
+    "livyatan": {
+      "trigger": "minecraft:impossible"
+    },
+    "smilodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "hyaenodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "titanis": {
+      "trigger": "minecraft:impossible"
+    },
+    "mammoth": {
+      "trigger": "minecraft:impossible"
+    },
+    "paraceratherium": {
+      "trigger": "minecraft:impossible"
+    },
+    "dimetrodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "deinosuchus": {
+      "trigger": "minecraft:impossible"
+    },
+    "beelzebufo": {
+      "trigger": "minecraft:impossible"
+    },
+    "guanlong": {
+      "trigger": "minecraft:impossible"
+    },
+    "tyrannosaurus_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "tarbosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "vastatosaurus_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "giganotosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "carcharodontosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "spinosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "styracosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "sinoceratops": {
+      "trigger": "minecraft:impossible"
+    },
+    "chasmosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "elasmotherium": {
+      "trigger": "minecraft:impossible"
+    },
+    "megatherium": {
+      "trigger": "minecraft:impossible"
+    },
+    "vectipelta": {
+      "trigger": "minecraft:impossible"
+    },
+    "diplodocus": {
+      "trigger": "minecraft:impossible"
+    },
+    "chilesaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "mussaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "therizinosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "apatosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "brontosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "camarasaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "corythosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "edmontosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "lambeosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "maiasaura": {
+      "trigger": "minecraft:impossible"
+    },
+    "suchomimus": {
+      "trigger": "minecraft:impossible"
+    },
+    "mamenchisaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "nigersaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "dreadnoughtus": {
+      "trigger": "minecraft:impossible"
+    },
+    "patagotitan": {
+      "trigger": "minecraft:impossible"
+    },
+    "metriacanthosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "rugops": {
+      "trigger": "minecraft:impossible"
+    },
+    "ornithomimus": {
+      "trigger": "minecraft:impossible"
+    },
+    "coelurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "segisaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "troodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "othnielia": {
+      "trigger": "minecraft:impossible"
+    },
+    "tropeognathus": {
+      "trigger": "minecraft:impossible"
+    },
+    "alvarezsaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "moganopterus": {
+      "trigger": "minecraft:impossible"
+    },
+    "ludodactylus": {
+      "trigger": "minecraft:impossible"
+    },
+    "quetzalcoatlus": {
+      "trigger": "minecraft:impossible"
+    },
+    "zhenyuanopterus": {
+      "trigger": "minecraft:impossible"
+    },
+    "cearadactylus": {
+      "trigger": "minecraft:impossible"
+    },
+    "achillobator": {
+      "trigger": "minecraft:impossible"
+    },
+    "utahraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "majungasaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "indominus_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "indoraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "scorpios_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "distortus_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "mutadon": {
+      "trigger": "minecraft:impossible"
+    },
+    "spinoraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "ankylodocus": {
+      "trigger": "minecraft:impossible"
+    },
+    "raphus_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "deinotherium": {
+      "trigger": "minecraft:impossible"
+    },
+    "arsinoitherium": {
+      "trigger": "minecraft:impossible"
+    },
+    "postosuchus": {
+      "trigger": "minecraft:impossible"
+    },
+    "abelisaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "alamosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "amargasaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "aquilops": {
+      "trigger": "minecraft:impossible"
+    },
+    "atrociraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "becklespinax": {
+      "trigger": "minecraft:impossible"
+    },
+    "elaphrosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "ichthyosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "kentrosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "megalosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "monolophosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "moros": {
+      "trigger": "minecraft:impossible"
+    },
+    "nasutoceratops": {
+      "trigger": "minecraft:impossible"
+    },
+    "ouranosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "pachyrhinosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "plateosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "plesiosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "pterodactylus": {
+      "trigger": "minecraft:impossible"
+    },
+    "pyroraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "shunosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "stenonychosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "titanosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "torosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "heterodontosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "lesothosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "liopleurodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "lystrosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "nothosaurus": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "oviraptor"
+    ],
+    [
+      "dilophosaurus"
+    ],
+    [
+      "velociraptor"
+    ],
+    [
+      "baryonyx"
+    ],
+    [
+      "carnotaurus"
+    ],
+    [
+      "allosaurus"
+    ],
+    [
+      "ceratosaurus"
+    ],
+    [
+      "herrerasaurus"
+    ],
+    [
+      "proceratosaurus"
+    ],
+    [
+      "compsognathus"
+    ],
+    [
+      "hypsilophodon"
+    ],
+    [
+      "dodo"
+    ],
+    [
+      "kairuku"
+    ],
+    [
+      "leptictidium"
+    ],
+    [
+      "leaellynasaura"
+    ],
+    [
+      "microraptor"
+    ],
+    [
+      "pteranodon"
+    ],
+    [
+      "dimorphodon"
+    ],
+    [
+      "triceratops"
+    ],
+    [
+      "protoceratops"
+    ],
+    [
+      "gallimimus"
+    ],
+    [
+      "microceratus"
+    ],
+    [
+      "ankylosaurus"
+    ],
+    [
+      "stegosaurus"
+    ],
+    [
+      "pachycephalosaurus"
+    ],
+    [
+      "stygimoloch"
+    ],
+    [
+      "parasaurolophus"
+    ],
+    [
+      "iguanodon"
+    ],
+    [
+      "brachiosaurus"
+    ],
+    [
+      "mosasaurus"
+    ],
+    [
+      "dunkleosteus"
+    ],
+    [
+      "livyatan"
+    ],
+    [
+      "smilodon"
+    ],
+    [
+      "hyaenodon"
+    ],
+    [
+      "titanis"
+    ],
+    [
+      "mammoth"
+    ],
+    [
+      "paraceratherium"
+    ],
+    [
+      "dimetrodon"
+    ],
+    [
+      "deinosuchus"
+    ],
+    [
+      "beelzebufo"
+    ],
+    [
+      "guanlong"
+    ],
+    [
+      "tyrannosaurus_rex"
+    ],
+    [
+      "tarbosaurus"
+    ],
+    [
+      "vastatosaurus_rex"
+    ],
+    [
+      "giganotosaurus"
+    ],
+    [
+      "carcharodontosaurus"
+    ],
+    [
+      "spinosaurus"
+    ],
+    [
+      "styracosaurus"
+    ],
+    [
+      "sinoceratops"
+    ],
+    [
+      "chasmosaurus"
+    ],
+    [
+      "elasmotherium"
+    ],
+    [
+      "megatherium"
+    ],
+    [
+      "vectipelta"
+    ],
+    [
+      "diplodocus"
+    ],
+    [
+      "chilesaurus"
+    ],
+    [
+      "mussaurus"
+    ],
+    [
+      "therizinosaurus"
+    ],
+    [
+      "apatosaurus"
+    ],
+    [
+      "brontosaurus"
+    ],
+    [
+      "camarasaurus"
+    ],
+    [
+      "corythosaurus"
+    ],
+    [
+      "edmontosaurus"
+    ],
+    [
+      "lambeosaurus"
+    ],
+    [
+      "maiasaura"
+    ],
+    [
+      "suchomimus"
+    ],
+    [
+      "mamenchisaurus"
+    ],
+    [
+      "nigersaurus"
+    ],
+    [
+      "dreadnoughtus"
+    ],
+    [
+      "patagotitan"
+    ],
+    [
+      "metriacanthosaurus"
+    ],
+    [
+      "rugops"
+    ],
+    [
+      "ornithomimus"
+    ],
+    [
+      "coelurus"
+    ],
+    [
+      "segisaurus"
+    ],
+    [
+      "troodon"
+    ],
+    [
+      "othnielia"
+    ],
+    [
+      "tropeognathus"
+    ],
+    [
+      "alvarezsaurus"
+    ],
+    [
+      "moganopterus"
+    ],
+    [
+      "ludodactylus"
+    ],
+    [
+      "quetzalcoatlus"
+    ],
+    [
+      "zhenyuanopterus"
+    ],
+    [
+      "cearadactylus"
+    ],
+    [
+      "achillobator"
+    ],
+    [
+      "utahraptor"
+    ],
+    [
+      "majungasaurus"
+    ],
+    [
+      "indominus_rex"
+    ],
+    [
+      "indoraptor"
+    ],
+    [
+      "scorpios_rex"
+    ],
+    [
+      "distortus_rex"
+    ],
+    [
+      "mutadon"
+    ],
+    [
+      "spinoraptor"
+    ],
+    [
+      "ankylodocus"
+    ],
+    [
+      "raphus_rex"
+    ],
+    [
+      "deinotherium"
+    ],
+    [
+      "arsinoitherium"
+    ],
+    [
+      "postosuchus"
+    ],
+    [
+      "abelisaurus"
+    ],
+    [
+      "alamosaurus"
+    ],
+    [
+      "amargasaurus"
+    ],
+    [
+      "aquilops"
+    ],
+    [
+      "atrociraptor"
+    ],
+    [
+      "becklespinax"
+    ],
+    [
+      "elaphrosaurus"
+    ],
+    [
+      "ichthyosaurus"
+    ],
+    [
+      "kentrosaurus"
+    ],
+    [
+      "megalosaurus"
+    ],
+    [
+      "monolophosaurus"
+    ],
+    [
+      "moros"
+    ],
+    [
+      "nasutoceratops"
+    ],
+    [
+      "ouranosaurus"
+    ],
+    [
+      "pachyrhinosaurus"
+    ],
+    [
+      "plateosaurus"
+    ],
+    [
+      "plesiosaurus"
+    ],
+    [
+      "pterodactylus"
+    ],
+    [
+      "pyroraptor"
+    ],
+    [
+      "shunosaurus"
+    ],
+    [
+      "stenonychosaurus"
+    ],
+    [
+      "titanosaurus"
+    ],
+    [
+      "torosaurus"
+    ],
+    [
+      "heterodontosaurus"
+    ],
+    [
+      "lesothosaurus"
+    ],
+    [
+      "liopleurodon"
+    ],
+    [
+      "lystrosaurus"
+    ],
+    [
+      "nothosaurus"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

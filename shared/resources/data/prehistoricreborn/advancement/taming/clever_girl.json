@@ -1,0 +1,28 @@
+{
+  "parent": "prehistoricreborn:taming/imprint",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:velociraptor_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.clever_girl.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.clever_girl.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

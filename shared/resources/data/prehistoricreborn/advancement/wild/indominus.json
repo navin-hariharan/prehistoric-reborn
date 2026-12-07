@@ -1,0 +1,36 @@
+{
+  "parent": "prehistoricreborn:wild/apex",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:indominus_rex_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.wild.indominus.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.wild.indominus.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:indominus_rex"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

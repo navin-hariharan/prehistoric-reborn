@@ -1,0 +1,77 @@
+{
+  "parent": "prehistoricreborn:taming/biggest_mount",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:mammoth_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.stable.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.stable.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mammoth": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:mammoth"
+          }
+        }
+      }
+    },
+    "elasmotherium": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:elasmotherium"
+          }
+        }
+      }
+    },
+    "paraceratherium": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:paraceratherium"
+          }
+        }
+      }
+    },
+    "utahraptor": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:utahraptor"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mammoth"
+    ],
+    [
+      "elasmotherium"
+    ],
+    [
+      "paraceratherium"
+    ],
+    [
+      "utahraptor"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

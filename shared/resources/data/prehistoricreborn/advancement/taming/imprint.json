@@ -1,0 +1,28 @@
+{
+  "parent": "prehistoricreborn:taming/root",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:hypsilophodon_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.imprint.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.imprint.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

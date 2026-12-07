@@ -1174,11 +1174,6 @@ public class Segisaurus extends SmallPetDinosaur {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 160;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.4F : 0.75F;
     }

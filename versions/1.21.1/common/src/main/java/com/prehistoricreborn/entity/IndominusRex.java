@@ -32,6 +32,7 @@ import com.prehistoricreborn.entity.sound.IndominusHearing;
 import com.prehistoricreborn.entity.sound.HearingRules;
 import com.prehistoricreborn.entity.sound.IndominusSoundBus;
 import com.prehistoricreborn.entity.sound.SoundKind;
+import com.prehistoricreborn.entity.sound.VoiceGate;
 import com.prehistoricreborn.lib.citadel.animation.Animation;
 import com.prehistoricreborn.lib.citadel.animation.AnimationHandler;
 import com.prehistoricreborn.lib.citadel.animation.IAnimatedEntity;
@@ -138,6 +139,17 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     public static ToIntFunction<IndominusRex> camoSampler = rex -> 0x59AE30;
     /** Starts the looping heartbeat for this animal; returns "is it still playing?". */
     public static Function<IndominusRex, BooleanSupplier> heartbeatStarter = rex -> () -> false;
+    /**
+     * Client: plays a footfall (client/FootstepFX: the near step, the ground's own sound under it, the far layer that
+     * carries a big animal's steps a long way, the giants' tremor). Without the client hook: just the near step.
+     */
+    public static FootstepPlayer footstepPlayer = (rex, x, y, z, strength, sound, volume, pitch) ->
+            rex.level().playLocalSound(x, y, z, sound, rex.getSoundSource(), volume, pitch, false);
+
+    @FunctionalInterface
+    public interface FootstepPlayer {
+        void play(IndominusRex rex, double x, double y, double z, float strength, SoundEvent sound, float volume, float pitch);
+    }
     public static final float BABY_SCALE = 0.3F;
     public static final int DEATH_TICKS = 60;
 
@@ -306,6 +318,10 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     private BooleanSupplier heartbeatPlaying;
     private float lastClientHealth = -1.0F;
     private int lastHealTick = -10000;
+    /** Server: game time of its last voice sound (a call, grunt, roar...) - VoiceGate's herd rule reads it. */
+    private long lastVoiceTime = -100000L;
+    /** Set while {@link #playAction(IndominusAction, boolean)} runs an urgent call. */
+    private boolean urgentAction;
     /** Backing up a step to free its head (it can't turn and it can't go forward). */
     private int backUpTicks;
 
@@ -1024,8 +1040,24 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
         return this.animState;
     }
 
+    /**
+     * As {@link #playAction(IndominusAction)}; urgent = a call that must not be rationed by the {@link VoiceGate}
+     * (an answer to a herd-mate, an alarm, a reply to its owner). Idle actions stay voiceless either way.
+     * (Goes through the species' own playAction override.)
+     */
+    public final void playAction(IndominusAction action, boolean urgent) {
+        boolean was = this.urgentAction;
+        this.urgentAction = urgent;
+        try {
+            this.playAction(action);
+        } finally {
+            this.urgentAction = was;
+        }
+    }
+
     /** Server: start a one-shot animation on all clients, play its sound and hold the entity still if required. */
     public void playAction(IndominusAction action) {
+        boolean urgent = this.urgentAction;
         if (this.level().isClientSide() || this.isDeadOrDying()) return;
         if (ModLog.tracing()) {
             if (action == IndominusAction.CHEW || action == IndominusAction.LAP) {
@@ -1044,7 +1076,9 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
         if (action == IndominusAction.ROAR && this.getTarget() != null) this.revealTo(this.getTarget());
         SoundEvent sound = this.soundFor(action);
         if (sound != null) {
-            this.playSound(sound, this.volumeFor(action), this.getVoicePitch() * (this.isBaby() ? 1.5F : 1.0F));
+            // idle actions make no voice sound, calm chirps and rumbles are rationed (VoiceGate)
+            float volume = VoiceGate.actionVolume(this, action, sound, this.volumeFor(action), urgent);
+            if (volume > 0.0F) this.playSound(sound, volume, this.getVoicePitch() * (this.isBaby() ? 1.5F : 1.0F));
         }
         if (action == IndominusAction.ROAR) this.onRoar();
     }
@@ -1393,7 +1427,17 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
             volume = (1.8F + 1.8F * strength + (this.isCharging() ? 0.8F : 0.0F)) * this.footstepVolume();
             pitch = this.footstepPitch(strength);
         }
-        this.level().playLocalSound(x, this.getY(), z, this.footstepSound(strength), this.getSoundSource(), volume, pitch, false);
+        footstepPlayer.play(this, x, this.getY(), z, strength, this.footstepSound(strength), volume, pitch);
+    }
+
+    /**
+     * How heavy its footfalls are: the adult hitbox's width x width x height (a Velociraptor ~0.7, a T. rex ~30, a
+     * Patagotitan ~150) - the footstep layers (client/FootstepFX) go by this; a hatchling's are light whatever it is.
+     */
+    public float footstepWeight() {
+        if (this.isBaby()) return 0.2F;
+        net.minecraft.world.entity.EntityDimensions d = this.getType().getDimensions();
+        return d.width() * d.width() * d.height();
     }
 
     /** Hatchling footfall loudness (1 = the default; a species with quiet, vanilla-style steps turns it down). */
@@ -2888,11 +2932,27 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
         if (this.exhausted && this.stamina >= max * 0.4F) this.exhausted = false;
     }
 
+    /** How fast its wings beat (1 = the Mutadon's; a big pterosaur's long wings beat slower, a small one's faster). */
+    public float wingbeatRate() {
+        return 1.0F;
+    }
+
+    /**
+     * A sweeping blow (a tail whip, a stomp, a shockwave, trampling) spares this animal's own people: the player who
+     * tamed it (or, for a plant-eater, the one it imprinted on) and that player's tamed animals.
+     */
+    public boolean sparedBySplash(Entity e) {
+        java.util.UUID owner = this instanceof net.minecraft.world.entity.OwnableEntity me ? me.getOwnerUUID() : null;
+        if (owner == null) return false;
+        if (e.getUUID().equals(owner)) return true;
+        return e instanceof net.minecraft.world.entity.OwnableEntity o && owner.equals(o.getOwnerUUID());
+    }
+
     /** Area blow (claws, tail, stomp): hits everything in the arc that the striking body part can physically reach. */
     protected void hurtAll(AABB area, double reach, float halfAngle, boolean behind, float damageMul, float knockback, Vec3 origin) {
         LivingEntity target = this.getTarget();
         List<LivingEntity> hits = this.level().getEntitiesOfClass(LivingEntity.class, area,
-                e -> e != this && e.isAlive() && (!(e instanceof IndominusRex) || e == target)
+                e -> e != this && e.isAlive() && (!(e instanceof IndominusRex) || e == target) && (e == target || !this.sparedBySplash(e))
                         && !(e instanceof Player p && (p.isCreative() || p.isSpectator())));
         boolean claws = origin.equals(this.clawPoint());
         for (LivingEntity e : hits) {
@@ -3013,7 +3073,7 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
                 if (this.getTarget() != rival) this.setTarget(rival);
             } else if (badlyHurt && this.retreating) {
                 this.retreatHits++;
-                if (close != null && this.retreatHits >= 3 && !(close instanceof Player p && (p.isCreative() || p.isSpectator()))) {
+                if (close != null && this.retreatHits >= 3 && !(close instanceof Player p && (p.isCreative() || p.isSpectator())) && !this.sparedBySplash(close)) {
                     // it ran, it hid and it is still being hurt from right beside it: cornered - it turns and fights
                     ModLog.info("{} is CORNERED by {} - turns and fights", ModLog.who(this), ModLog.who(close));
                     if (this.ignoredTarget == close) this.ignoredTarget = null;   // (it had been avoiding this one)
@@ -3438,7 +3498,7 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
 
     /** Its alarm call at a frightening sound (rate-limited by the caller). Species give their own voice. */
     public void soundAlarmCall() {
-        if (!this.isActionLocked()) this.playAction(IndominusAction.CHIRP);
+        if (!this.isActionLocked()) this.playAction(IndominusAction.CHIRP, true);
     }
 
     /**
@@ -3781,6 +3841,7 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     /** Breeding lays an egg in a nest instead of spawning a baby directly. */
     @Override
     public void spawnChildFromBreeding(ServerLevel level, Animal mate) {
+        net.minecraft.server.level.ServerPlayer breeder = this.breeder(mate);
         this.setAge(6000);
         mate.setAge(6000);
         this.resetLove();
@@ -3799,7 +3860,27 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
             this.nestPos = nest;
             if (mate instanceof IndominusRex rex) rex.setNestPos(nest);
             ModLog.info("{} LAID AN EGG at {} (with {})", ModLog.who(this), nest.toShortString(), ModLog.who(mate));
+            this.awardBreeding(level, breeder, mate, null);
         }
+    }
+
+    /** The player who fed either parent into love (vanilla's love cause), read before resetLove clears it. */
+    @Nullable
+    protected net.minecraft.server.level.ServerPlayer breeder(Animal mate) {
+        net.minecraft.server.level.ServerPlayer p = this.getLoveCause();
+        return p != null ? p : mate.getLoveCause();
+    }
+
+    /**
+     * What vanilla's spawnChildFromBreeding does for the player who bred the pair (the Animals Bred stat and the
+     * bred_animals advancement trigger), which laying an egg instead skips. Without a hatchling yet, the trigger is given
+     * a young one of its species (made only for the check: never added to the world).
+     */
+    protected void awardBreeding(ServerLevel level, @Nullable net.minecraft.server.level.ServerPlayer breeder, Animal mate, @Nullable AgeableMob child) {
+        if (breeder == null) return;
+        if (child == null && this.getType().create(level) instanceof AgeableMob young) child = young;
+        breeder.awardStat(net.minecraft.stats.Stats.ANIMALS_BRED);
+        net.minecraft.advancements.CriteriaTriggers.BRED_ANIMALS.trigger(breeder, this, mate, child);
     }
 
     @Nullable
@@ -3929,9 +4010,59 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
         return ModSounds.INDOMINUS_DEATH.get();
     }
 
+    /** Realistic quiet: by size and diet (VoiceGate) - every ~25 s for a small pet, ~47 s for a hunter, ~54 s for a sauropod. */
     @Override
-    public int getAmbientSoundInterval() {
-        return 240;
+    public final int getAmbientSoundInterval() {
+        return VoiceGate.ambientInterval(this);
+    }
+
+    /** How talkative the species is (the ambient interval is divided by it): 1 = the size class' usual. */
+    public float chattiness() {
+        return 1.0F;
+    }
+
+    /**
+     * The ambient (idle) sound: at a modest volume for its size, and kept to the herd rule (VoiceGate.mayAmbient):
+     * rarer when many of its kind are near, never right over a herd-mate's call.
+     */
+    @Override
+    public void playAmbientSound() {
+        if (this.level().isClientSide()) return;
+        SoundEvent sound = this.getAmbientSound();
+        if (sound == null) return;
+        SoundEvent soft = this.softAmbientSound();
+        if (soft != null && !this.isBaby() && this.getTarget() == null && VoiceGate.calm(this)
+                && this.random.nextFloat() < this.softAmbientShare()) {
+            sound = soft;                                        // most times just a breath, a low growl or rumble
+        }
+        if (VoiceGate.isVoice(sound) && !VoiceGate.mayAmbient(this)) return;
+        this.playSound(sound, Math.min(this.getSoundVolume(), VoiceGate.ambientVolume(this)), this.getVoicePitch());
+    }
+
+    /**
+     * A softer everyday sound for its idle moments (its breathing, a low growl or rumble), played instead of the ambient
+     * call {@link #softAmbientShare()} of the time - or null (the ambient call only). Hunters and the giants have one.
+     */
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return this.getClass() == IndominusRex.class ? ModSounds.INDOMINUS_RUMBLE.get() : null;
+    }
+
+    /** How often the soft sound replaces the ambient call (0..1). */
+    protected float softAmbientShare() {
+        return 0.6F;
+    }
+
+    /** Server: notes the time of every voice sound (for the herd rule). */
+    @Override
+    public void playSound(SoundEvent sound, float volume, float pitch) {
+        super.playSound(sound, volume, pitch);
+        if (!this.level().isClientSide() && !this.isSilent() && VoiceGate.isVoice(sound)) this.lastVoiceTime = this.level().getGameTime();
+    }
+
+    /** Game time of its last voice sound (server). */
+    public long lastVoiceTime() {
+        return this.lastVoiceTime;
     }
 
     @Override
@@ -3952,4 +4083,10 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
     }
+
+    /** Jade (server side): put what {@link #jadeLines} needs into the tooltip data. Nothing by default. */
+    public void jadeServerData(net.minecraft.nbt.CompoundTag data) {}
+
+    /** Jade (client side): this animal's own tooltip lines (its colours, what it is doing). Nothing by default. */
+    public void jadeLines(net.minecraft.nbt.CompoundTag data, java.util.List<net.minecraft.network.chat.Component> lines) {}
 }

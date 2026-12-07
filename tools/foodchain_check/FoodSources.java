@@ -26,8 +26,8 @@ import java.util.stream.Stream;
  * the meat or fish its own prey drops (what its hatchlings, which can't hunt, eat besides the share of their parents'
  * kills). Prints the table (README: "What every animal eats").
  */
-final class FoodSources {
-    private FoodSources() {
+class FoodSources {
+    FoodSources() {
     }
 
     // =========================================================================== the evidence
@@ -76,6 +76,7 @@ final class FoodSources {
         String big = "chicken,rabbit,pig,sheep,goat,cow,horse,llama,camel";
         a("indominus_rex", "carnivore (hybrid)", "any vanilla animal up to camels; fish and squid at the water", big, size(big));
         a("tyrannosaurus_rex", "carnivore", "any vanilla animal up to camels, sniffers, hoglins", big, size(big + ",sniffer,hoglin"));
+        a("tarbosaurus", "carnivore", "any vanilla animal up to camels, sniffers, hoglins; the wounded, by their blood trail", big, size(big + ",sniffer,hoglin"));
         a("scorpios_rex", "carnivore (hybrid)", "any vanilla animal up to horses and camels", big, size(big));
         a("distortus_rex", "carnivore (hybrid)", "any vanilla animal up to camels", big, size(big));
         a("raphus_rex", "omnivore (hybrid)", "any vanilla animal up to camels; fruit and seeds lying about", big, size(big),
@@ -177,11 +178,13 @@ final class FoodSources {
                 {"ornithomimus", "omnivore", "grass, ferns, berries, crops; chicks, rabbits, frogs, tadpoles, silverfish it pecks up"},
                 {"kairuku", "piscivore (penguin)", "fish and squid it dives for"},
                 {"pachycephalosaurus", "herbivore", "shrubs, low leaves, ferns, grass, berries"},
+                {"stygimoloch", "herbivore", "shrubs, low leaves, ferns, grass, berries"},
                 {"stegosaurus", "herbivore", "shrubs, low leaves, ferns, grass, crops"},
                 {"ankylosaurus", "herbivore", "grass, ferns, flowers, crops, berries, moss"},
                 {"vectipelta", "herbivore", "shrubs, low leaves, ferns, grass"},
                 {"paraceratherium", "herbivore", "the tree tops (high browse), tall plants, shrubs, grass"},
                 {"parasaurolophus", "herbivore", "shrubs, leaves on its hind legs, ferns, grass, crops"},
+                {"iguanodon", "herbivore", "shrubs, leaves on its hind legs, ferns, grass, crops; fruit and berries"},
                 {"corythosaurus", "herbivore", "shrubs, leaves on its hind legs, conifer needles, ferns, grass"},
                 {"edmontosaurus", "herbivore", "shrubs, leaves on its hind legs, ferns, grass, crops"},
                 {"maiasaura", "herbivore", "shrubs, leaves, ferns, grass, crops (nestlings are fed by the adults)"},
@@ -191,6 +194,7 @@ final class FoodSources {
                 {"ankylodocus", "herbivore (hybrid)", "the tree tops, tall plants, grass and ferns"},
                 {"mamenchisaurus", "herbivore", "leaves out of reach of others (its long neck), tall plants, grass"},
                 {"apatosaurus", "herbivore", "the tree tops, tall plants, grass and ferns"},
+                {"brontosaurus", "herbivore", "the tree tops, tall plants, grass and ferns"},
                 {"nigersaurus", "herbivore", "grass, ferns and water plants at the ground (a mower), moss"},
                 {"camarasaurus", "herbivore", "the tree tops, and tough fare: dead bushes, cacti, bamboo, cane, vines"},
                 {"dreadnoughtus", "herbivore", "the tree tops, tall plants, grass and ferns"},
@@ -210,6 +214,7 @@ final class FoodSources {
                 a(g[0], g[1], g[2], "", GRAZE);
             }
         }
+        GenFood.food();   // the animals added from tools/new_species/specs (generated)
         // ---- the rest
         a("dimetrodon", "carnivore (synapsid)", "fish (river fishing); chickens to cows, llamas, pandas - when it is warm enough",
                 "cod,salmon,chicken,pig,sheep,cow", code("Dimetrodon.java", "RiverFishing", "fish"), size("chicken,rabbit,pig,sheep,cow"));
@@ -227,6 +232,7 @@ final class FoodSources {
         a("oviraptor", "omnivore (egg thief)", "eggs (from chickens it scares, turtle nests, other dinosaurs' nests); seeds, shoots and insects pecked from the ground",
                 "", code("ai/OviraptorEggGoal.java", "Items.EGG", "chicken eggs"), code("Oviraptor.java", "BlockTags.DIRT", "seeds and insects on dirt / grass"));
         a("achillobator", "carnivore", "chickens, rabbits, pigs, sheep, goats, cows", "chicken,rabbit,pig,sheep,cow", size("chicken,rabbit,pig,sheep,goat,cow"));
+        a("utahraptor", "carnivore", "chickens, rabbits, pigs, sheep, goats, cows, horses; trapped animals", "chicken,rabbit,pig,sheep,cow", size("chicken,rabbit,pig,sheep,goat,cow,horse"));
         a("titanis", "carnivore (terror bird)", "chickens, rabbits, foxes, pigs, sheep, goats; others' kills", "chicken,rabbit,pig,sheep",
                 size("chicken,rabbit,pig,sheep,goat"));
         a("guanlong", "carnivore (small)", "chickens, rabbits, frogs, foxes, cats, pigs", "chicken,rabbit,pig", size("chicken,rabbit,frog,pig"));
@@ -279,7 +285,8 @@ final class FoodSources {
             classOf.put(id, c.group(1));
             sizeOf.put(id, new float[]{Float.parseFloat(z.group(1)), Float.parseFloat(z.group(2))});
         }
-        FoodChainCheck.check(classOf.size() == 92, "expected 92 animals in ModEntities, found " + classOf.size());
+        FoodChainCheck.check(classOf.size() == 97 + GenFood.COUNT, "expected " + (97 + GenFood.COUNT) + " animals in ModEntities (97 + the "
+                + GenFood.COUNT + " from tools/new_species), found " + classOf.size());
         for (String id : classOf.keySet()) FoodChainCheck.check(FOOD.containsKey(id), "no food entry for the animal " + id);
         for (String id : FOOD.keySet()) FoodChainCheck.check(classOf.containsKey(id), "food entry for an unknown animal " + id);
 

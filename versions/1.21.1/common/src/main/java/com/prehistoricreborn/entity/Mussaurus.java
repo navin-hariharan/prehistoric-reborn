@@ -363,13 +363,13 @@ public class Mussaurus extends HerbivoreDinosaur {
     /** The juveniles of the cohort near it (itself not included). */
     public List<Mussaurus> cohortNear(double range) {
         return this.level().getEntitiesOfClass(Mussaurus.class, this.getBoundingBox().inflate(range, 8.0D, range),
-                m -> m != this && m.isAlive() && m.isJuvenile());
+                m -> m != this && this.isSameSpecies(m) && m.isAlive() && m.isJuvenile());
     }
 
     /** The hatchlings in the creche near it (itself not included). */
     public List<Mussaurus> crecheNear(double range) {
         return this.level().getEntitiesOfClass(Mussaurus.class, this.getBoundingBox().inflate(range, 6.0D, range),
-                m -> m != this && m.isAlive() && m.isHatchling());
+                m -> m != this && this.isSameSpecies(m) && m.isAlive() && m.isHatchling());
     }
 
     /** How many keep together with it: its age group within the herd range (itself included) - Jade. */
@@ -391,7 +391,8 @@ public class Mussaurus extends HerbivoreDinosaur {
 
     // =========================================================================== the nesting ground
 
-    private static boolean isMussEgg(ServerLevel level, BlockPos pos) {
+    /** Is there an egg of its own kind here (a cousin built on it lays its own eggs)? */
+    protected boolean isOwnEgg(ServerLevel level, BlockPos pos) {
         return level.getBlockState(pos).is(ModBlocks.MUSSAURUS_EGG.get());
     }
 
@@ -405,8 +406,8 @@ public class Mussaurus extends HerbivoreDinosaur {
         if (IndominusConfig.mussColonyNesting()) {
             List<BlockPos> nests = new ArrayList<>();
             for (Mussaurus m : level.getEntitiesOfClass(Mussaurus.class, this.getBoundingBox().inflate(48.0D, 10.0D, 48.0D),
-                    m -> m != this && m.isAlive() && !m.isBaby())) {
-                if (m.getNestPos() != null && isMussEgg(level, m.getNestPos())) nests.add(m.getNestPos());
+                    m -> m != this && this.isSameSpecies(m) && m.isAlive() && !m.isBaby())) {
+                if (m.getNestPos() != null && this.isOwnEgg(level, m.getNestPos())) nests.add(m.getNestPos());
             }
             BlockPos centre = !nests.isEmpty() ? nests.get(this.random.nextInt(nests.size()))
                     : this.nestingGround != null && this.nestingGround.distSqr(this.blockPosition()) < 64.0D * 64.0D ? this.nestingGround : null;
@@ -470,8 +471,13 @@ public class Mussaurus extends HerbivoreDinosaur {
         this.startAttack(IndominusAction.CLAW_SWIPE, target);
     }
 
+    /** The thumb claw's reach (blocks, a grown one; a bigger cousin built on it reaches further). */
+    protected double clawReach() {
+        return 2.4D;
+    }
+
     public boolean canSwipe(LivingEntity target) {
-        double reach = 2.4D * this.ageSize() + target.getBbWidth() * 0.5D;
+        double reach = this.clawReach() * this.ageSize() + target.getBbWidth() * 0.5D;
         return this.swipeCooldown <= 0 && this.distanceTo(target) < reach + 1.0D && this.isFacing(target.getX(), target.getZ(), 50.0F);
     }
 
@@ -480,7 +486,7 @@ public class Mussaurus extends HerbivoreDinosaur {
         if (action == IndominusAction.CLAW_SWIPE) {
             LivingEntity t = this.swipeTarget != null ? this.swipeTarget : target;
             this.swipeTarget = null;
-            double reach = 2.4D * this.ageSize() + (t == null ? 0.0D : t.getBbWidth() * 0.5D) + 0.8D;
+            double reach = this.clawReach() * this.ageSize() + (t == null ? 0.0D : t.getBbWidth() * 0.5D) + 0.8D;
             if (t != null && t.isAlive() && !this.isDeadOrDying() && this.distanceTo(t) < reach) {
                 ModLog.info("{} rakes {} with its THUMB CLAW", ModLog.who(this), ModLog.who(t));
                 this.hurtOne(t, 1.0F, 0.9F);
@@ -500,10 +506,10 @@ public class Mussaurus extends HerbivoreDinosaur {
         boolean result = super.hurt(source, amount);
         if (!result || this.level().isClientSide() || !this.isAlive()) return result;
         // a young one hurt cries out: the adults near come for whoever did it
-        if (this.isBaby() && source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof Mussaurus)
+        if (this.isBaby() && source.getEntity() instanceof LivingEntity attacker && !this.isSameSpecies(attacker)
                 && !(attacker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             for (Mussaurus m : this.level().getEntitiesOfClass(Mussaurus.class, this.getBoundingBox().inflate(20.0D, 6.0D, 20.0D),
-                    m -> m.isAlive() && !m.isBaby())) {
+                    m -> this.isSameSpecies(m) && m.isAlive() && !m.isBaby())) {
                 m.engage(attacker, 900);
             }
         }
@@ -570,12 +576,12 @@ public class Mussaurus extends HerbivoreDinosaur {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Mussaurus && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Mussaurus;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override

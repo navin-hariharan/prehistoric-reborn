@@ -419,7 +419,7 @@ public class Metriacanthosaurus extends IndominusRex {
      */
     private void tickTerritory() {
         if (this.isBaby()) return;
-        if (this.home == null) {
+        if (this.home == null && this.territoryCooldown <= 600) {          // (one driven out settles once it has moved off)
             this.home = this.blockPosition();
             ModLog.info("{} settles a home range at {}", ModLog.who(this), ModLog.pos(Vec3.atCenterOf(this.home)));
         }
@@ -696,6 +696,13 @@ public class Metriacanthosaurus extends IndominusRex {
             case HISS, SNARL -> 2.0F;
             default -> super.volumeFor(action);
         };
+    }
+
+    /** Its everyday idle sound is mostly a low growl (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.METRIA_GROWL.get();
     }
 
     @Override

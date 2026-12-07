@@ -690,11 +690,6 @@ public class Dodo extends SmallPetDinosaur {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 160;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.45F : 0.85F;
     }

@@ -1,0 +1,1 @@
+echo '--- Heterodontosaurus model (the Hypsilophodon frame: the tusked head, the long arms, the bristles) ---' && java -cp out harness.HeteroHarness && java -cp out harness.HeteroSlipTest

@@ -120,6 +120,12 @@ public abstract class SauropodDinosaur extends HerbivoreDinosaur implements Saur
     private int songDelay = -1;
     private float songPitch = 1.0F;
     private int songCooldown = 600;
+    /** Game time it last sang (a horn is answered 30 s after its own call at the soonest). */
+    private long lastSang = -100000L;
+    /** At most this many of the herd answer a call (a few voices in turn, not the whole herd). */
+    private static final int MAX_ANSWERS = 4;
+    /** After a round the whole herd waits at least this long (ticks) before the next one: a song every few minutes. */
+    private static final int HERD_SONG_GAP = 2400;
     private int hornCheck;
     private int trampleTimer;
     private int canopyTimer;
@@ -709,15 +715,19 @@ public abstract class SauropodDinosaur extends HerbivoreDinosaur implements Saur
     /** Calls - the long, singing call; the herd answers in turn (answer = false starts a round). */
     public void sing(boolean answer, float pitch) {
         if (this.level().isClientSide() || this.isDeadOrDying()) return;
-        this.songCooldown = 900 + this.random.nextInt(900);
+        this.songCooldown = 2400 + this.random.nextInt(2400);
+        this.lastSang = this.level().getGameTime();
         this.entityData.set(DATA_SONG, this.entityData.get(DATA_SONG) + 1);
-        this.playSound(this.callSound(), this.isBaby() ? 1.2F : 5.0F, pitch * (this.isBaby() ? 1.5F : 1.0F));
+        this.playSound(this.callSound(), this.isBaby() ? 1.2F : 4.0F, pitch * (this.isBaby() ? 1.5F : 1.0F));
         if (answer) return;
         ModLog.info("{} calls - the herd answers", ModLog.who(this));
         int delay = 30;
+        int answers = 0;
         for (SauropodDinosaur h : this.level().getEntitiesOfClass(SauropodDinosaur.class, this.getBoundingBox().inflate(64.0D),
                 h -> h != this && h.isAlive() && this.isSameSpecies(h))) {
-            if (h.songDelay < 0 && h.getTarget() == null) {
+            h.songCooldown = Math.max(h.songCooldown, HERD_SONG_GAP);      // the whole herd has sung: quiet a while
+            if (h.songDelay < 0 && h.getTarget() == null && answers < MAX_ANSWERS) {
+                answers++;
                 h.songDelay = delay + this.random.nextInt(20);
                 h.songPitch = 0.85F + this.random.nextFloat() * 0.3F;
                 delay += 25 + this.random.nextInt(25);
@@ -742,7 +752,8 @@ public abstract class SauropodDinosaur extends HerbivoreDinosaur implements Saur
         if (--this.hornCheck <= 0) {
             this.hornCheck = 10;
             for (Player p : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(48.0D))) {
-                if (p.isUsingItem() && p.getUseItem().is(Items.GOAT_HORN) && this.songDelay < 0 && this.songCooldown < 700) {
+                if (p.isUsingItem() && p.getUseItem().is(Items.GOAT_HORN) && this.songDelay < 0
+                        && this.level().getGameTime() - this.lastSang > 600L) {
                     ModLog.info("{} hears {}'s horn - answers", ModLog.who(this), p.getName().getString());
                     this.songDelay = 20 + this.random.nextInt(20);
                     this.songPitch = 0.9F + this.random.nextFloat() * 0.2F;
@@ -814,6 +825,7 @@ public abstract class SauropodDinosaur extends HerbivoreDinosaur implements Saur
         for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, feet.inflate(0.0D, 0.5D, 0.0D),
                 e -> e != this && e.isAlive() && e.getBbWidth() < 0.9F && e.getBbHeight() < 1.3F)) {
             if (e instanceof Player || e instanceof IndominusRex r && (this.isSameSpecies(r) || r.isBaby() && r instanceof HerbivoreDinosaur)) continue;
+            if (e instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwnerUUID() != null) continue;   // (someone's pet: it steps round)
             if (e.hurt(this.damageSources().mobAttack(this), 4.0F)) {
                 ModLog.debug("{} treads on {}", ModLog.who(this), ModLog.who(e));
                 e.push(0.0D, 0.2D, 0.0D);

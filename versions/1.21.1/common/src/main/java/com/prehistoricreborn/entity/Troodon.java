@@ -307,7 +307,7 @@ public class Troodon extends SmallPetDinosaur {
         if (this.isBaby() || !IndominusConfig.troodonBrooding()) return false;
         if (!this.isFemale()) return true;
         return this.level().getEntitiesOfClass(Troodon.class, this.getBoundingBox().inflate(24.0D),
-                t -> t != this && t.isAlive() && !t.isBaby() && !t.isFemale() && this.sameSide(t)).isEmpty();
+                t -> t != this && t.isAlive() && !t.isBaby() && !t.isFemale() && this.sameSide(t) && this.isSameSpecies(t)).isEmpty();
     }
 
     // =========================================================================== the pet
@@ -616,7 +616,7 @@ public class Troodon extends SmallPetDinosaur {
             this.groupNear = n;
         }
         if ((this.tickCount + this.getId()) % 10 != 0 || this.isBaby() || this.isSleeping() || this.brooding) return;
-        if (this.alarmCooldown <= 0 && this.tickCount % 20 == 0) {
+        if (this.alarmCooldown <= 0 && (this.tickCount + this.getId()) % 20 == 0) {   // (same stagger as above: once a second)
             IndominusRex rex = this.bigPredatorInSight(12.0D);
             if (rex != null && !(rex instanceof Troodon) && (rex.getTarget() == this || this.distanceToSqr(rex) < 8.0D * 8.0D)) {
                 this.alarmCooldown = 200;
@@ -844,11 +844,6 @@ public class Troodon extends SmallPetDinosaur {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.TROODON_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 200;
     }
 
     @Override

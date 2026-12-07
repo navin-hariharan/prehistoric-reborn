@@ -1,0 +1,21 @@
+{
+  "id": "moros", "class": "Moros", "const": "MOROS", "name": "Moros intrepidus",
+  "doc": "Moros intrepidus (the small, long-legged early tyrannosaur of Utah: sprint bursts, the harrier, hit-and-run, the stowaway).",
+  "category": "CREATURE", "size": [0.75, 1.3], "eye_height": 1.2, "tracking": 10,
+  "attributes": "createMorosAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkMorosSpawnRules"],
+  "spawn_egg": ["0x958C78", "0x2C2824"],
+  "egg_block": {"class": "MorosEggBlock", "map_color": "TERRACOTTA_LIGHT_GRAY", "sound": "METAL"},
+  "tab": "carnivores",
+  "handbook": {"section": "hunters"},
+  "model": "MorosModel", "renderer": "MorosRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:tyrannosaurus_rex", "minecraft:horse", "minecraft:fox"],
+              "why": "a tyrant; the horse's long runner's legs; the fox: small, sly, it sneaks in where it shouldn't (the stowaway)"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "MOROS", "events": ["ambient", "roar", "attack", "snarl", "call", "pant", "hurt", "death", "chirp", "step", "step_run"]},
+  "config": "MorosConfig",
+  "tags": [],
+  "swim_case": "new Case(\"moros\", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.MorosModel<>(com.prehistoricreborn.client.model.MorosModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"moros\", \"carnivore\", \"chickens, rabbits, pigs, sheep, goats (a pack: cows); runs them down\", \"chicken,rabbit,pig,sheep\", size(\"chicken,rabbit,pig,sheep\"));",
+  "order": 0
+}

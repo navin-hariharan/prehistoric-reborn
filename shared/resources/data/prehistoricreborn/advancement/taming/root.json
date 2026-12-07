@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:oviraptor_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.root.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/moss_block.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

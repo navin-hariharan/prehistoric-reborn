@@ -477,7 +477,7 @@ public class Leaellynasaura extends SmallPetDinosaur {
             }
             // the sentry's soft "all clear" clicks while nothing is about
             if (this.isSentry() && this.clickCooldown <= 0 && !this.isActionLocked()) {
-                this.clickCooldown = 160 + this.random.nextInt(160);
+                this.clickCooldown = 400 + this.random.nextInt(400);
                 this.playSound(ModSounds.LEAELLYN_CHIRP.get(), 0.6F, this.getVoicePitch());
             }
         }
@@ -735,11 +735,6 @@ public class Leaellynasaura extends SmallPetDinosaur {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.LEAELLYN_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 180;
     }
 
     @Override

@@ -152,7 +152,7 @@ jobs:
           committed=false
           if [ "$CHANNEL" = "release" ] || [ "$BUMP" != "none" ]; then
             git add CHANGELOG.md mod.properties
-            for f in README.md docs/marketplaces.md; do [ -f "$f" ] && git add "$f"; done
+            for f in README.md docs/marketplace/marketplaces.md; do [ -f "$f" ] && git add "$f"; done
             if ! git diff --cached --quiet; then
               git commit -m "chore(release): v$VERSION [skip ci]"
               committed=true

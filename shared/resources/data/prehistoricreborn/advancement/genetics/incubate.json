@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:genetics/calcify",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:hatched_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.incubate.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.incubate.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:hatched_egg"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

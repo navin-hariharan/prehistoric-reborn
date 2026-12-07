@@ -547,8 +547,8 @@ public class RiddenWalk {
         public boolean canContinueToUse() {
             Player p = this.owner;
             double stop = 5.0D + this.mount.getBbWidth();
-            return p != null && p.isAlive() && !this.mount.isSitting() && !this.mount.isVehicle() && this.mount.getTarget() == null
-                    && this.mount.distanceToSqr(p) > stop * stop;
+            return p != null && p.isAlive() && !p.isRemoved() && p.level() == this.mount.level() && !this.mount.isSitting()
+                    && !this.mount.isVehicle() && this.mount.getTarget() == null && this.mount.distanceToSqr(p) > stop * stop;
         }
 
         @Override
@@ -565,7 +565,7 @@ public class RiddenWalk {
         @Override
         public void tick() {
             Player p = this.owner;
-            if (p == null) return;
+            if (p == null || p.level() != this.mount.level()) return;   // (a background tick after the owner left the world)
             this.mount.getLookControl().setLookAt(p, 10.0F, this.mount.getMaxHeadXRot());
             if (--this.repath > 0) return;
             this.repath = 10;

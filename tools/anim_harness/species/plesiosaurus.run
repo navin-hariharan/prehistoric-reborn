@@ -1,0 +1,1 @@
+echo '--- Plesiosaurus model (swimmer rig + PlesiosaurusPoser: underwater flight, the long neck, the Loch Ness pose) ---' && java -cp out harness.PlesiosaurusHarness

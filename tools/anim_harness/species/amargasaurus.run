@@ -1,0 +1,1 @@
+echo '--- Amargasaurus model (quadruped rig + sauropod layer + AmargasaurusPoser: the whip, the neck sweep, the spine rattle and thrust; feet planted) ---' && java -cp out harness.AmargaHarness

@@ -343,7 +343,7 @@ public class Mosasaurus extends MarineAnimal {
         float s = this.sizeFactor();
         // a boat: ram it from below and capsize it (Dominion's trawler, Camp Cretaceous, Rebirth)
         if (target.getVehicle() instanceof Boat boat) {
-            if (!IndominusConfig.mosaBoats() || this.ramCooldown > 0) return false;
+            if (!this.boatsOn() || this.ramCooldown > 0) return false;
             double dx = boat.getX() - this.getX();
             double dz = boat.getZ() - this.getZ();
             if (dx * dx + dz * dz < Mth.square(5.0D * s) && this.getY() < boat.getY() - 0.5D) {
@@ -391,7 +391,7 @@ public class Mosasaurus extends MarineAnimal {
         boolean ambush = this.ambushStrikeTicks > 0
                 && (action == IndominusAction.BITE || action == IndominusAction.GRAB || action == IndominusAction.POUNCE);
         if (ambush) this.ambushStrikeTicks = 0;
-        this.strikeMul = ambush ? (float) IndominusConfig.mosaAmbushDamage() : 1.0F;
+        this.strikeMul = ambush ? (float) this.ambushDamageMul() : 1.0F;
         try {
             this.resolveStrike(action, target);
         } finally {
@@ -410,7 +410,7 @@ public class Mosasaurus extends MarineAnimal {
         float mul = damageMul * this.strikeMul;
         if (target instanceof Player p && !this.isBaby()) {
             float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * mul;
-            float cap = (float) (p.getMaxHealth() * IndominusConfig.mosaPlayerHitCap());
+            float cap = (float) (p.getMaxHealth() * this.playerHitCapShare());
             if (damage > cap && damage > 0.0F) mul *= cap / damage;
         }
         super.hurtOne(target, mul, knockback);
@@ -472,7 +472,7 @@ public class Mosasaurus extends MarineAnimal {
 
     /** Flips a boat: everyone in it is thrown into the water; a hard ram may break it apart (config). */
     public void capsize(Boat boat, boolean rammed) {
-        if (!IndominusConfig.mosaBoats()) return;
+        if (!this.boatsOn()) return;
         List<Entity> riders = new ArrayList<>(boat.getPassengers());
         boat.ejectPassengers();
         for (Entity e : riders) {
@@ -488,8 +488,8 @@ public class Mosasaurus extends MarineAnimal {
         SoundEvent crack = VanillaSounds.get("entity.zombie.break_wooden_door");
         if (rammed && crack != null) this.level().playSound(null, boat.getX(), boat.getY(), boat.getZ(), crack, this.getSoundSource(), 1.5F, 0.6F);
         ModLog.info("{} CAPSIZES a boat ({} thrown into the water){}", ModLog.who(this), riders.size(),
-                rammed && IndominusConfig.mosaBreakBoats() ? " and smashes it" : "");
-        if (rammed && IndominusConfig.mosaBreakBoats()) boat.hurt(this.damageSources().mobAttack(this), 1000.0F);
+                rammed && this.breakBoatsOn() ? " and smashes it" : "");
+        if (rammed && this.breakBoatsOn()) boat.hurt(this.damageSources().mobAttack(this), 1000.0F);
     }
 
     /** A breach coming down: the wave swamps boats close by and knocks swimmers about. */
@@ -497,7 +497,7 @@ public class Mosasaurus extends MarineAnimal {
     protected void onSplashdown(double strength) {
         float s = this.sizeFactor();
         Vec3 c = this.position();
-        if (IndominusConfig.mosaBoats() && strength > 0.6D) {
+        if (this.boatsOn() && strength > 0.6D) {
             for (Boat boat : this.boatsNear(c, 6.0D * s)) {
                 if (!boat.getPassengers().isEmpty() && this.random.nextFloat() < 0.6F) this.capsize(boat, false);
                 else boat.setDeltaMovement(boat.getDeltaMovement().add(boat.position().subtract(c).normalize().scale(0.6D)).add(0.0D, 0.3D, 0.0D));
@@ -526,9 +526,9 @@ public class Mosasaurus extends MarineAnimal {
     public boolean hurt(DamageSource source, float amount) {
         boolean result = super.hurt(source, amount);
         if (result && !this.level().isClientSide() && this.isBaby() && source.getEntity() instanceof LivingEntity attacker
-                && !(attacker instanceof Mosasaurus)) {
+                && !this.isSameSpecies(attacker)) {
             for (Mosasaurus adult : this.level().getEntitiesOfClass(Mosasaurus.class, this.getBoundingBox().inflate(40.0D),
-                    m -> !m.isBaby() && m.isAlive() && m.getTarget() == null)) {
+                    m -> m.isSameSpecies(this) && !m.isBaby() && m.isAlive() && m.getTarget() == null)) {
                 if (adult.canAttack(attacker) && adult.canReach(attacker)) {
                     ModLog.info("{} defends its young against {}", ModLog.who(adult), ModLog.who(attacker));
                     adult.setTarget(attacker);
@@ -575,7 +575,7 @@ public class Mosasaurus extends MarineAnimal {
         // in love: the mating call rolls through the water
         if (--this.callCooldown <= 0) {
             this.callCooldown = 240 + this.random.nextInt(200);
-            if (this.isInLove() && !this.isBaby()) this.playSound(ModSounds.MOSA_CALL.get(), 4.0F, this.getVoicePitch());
+            if (this.isInLove() && !this.isBaby()) this.playSound(this.matingCall(), 4.0F, this.getVoicePitch());
         }
     }
 
@@ -585,6 +585,36 @@ public class Mosasaurus extends MarineAnimal {
     }
 
     // =========================================================================== config
+
+    /** Config hooks for its hunt (a cousin built on the Mosasaurus - the Liopleurodon - reads its own switches). */
+    public boolean diveChargeOn() {
+        return IndominusConfig.mosaDiveCharge();
+    }
+
+    public double leapChance() {
+        return IndominusConfig.mosaLeapChance();
+    }
+
+    /** The call it gives in love (rolling through the water). */
+    protected SoundEvent matingCall() {
+        return ModSounds.MOSA_CALL.get();
+    }
+
+    public boolean boatsOn() {
+        return IndominusConfig.mosaBoats();
+    }
+
+    protected boolean breakBoatsOn() {
+        return IndominusConfig.mosaBreakBoats();
+    }
+
+    protected double ambushDamageMul() {
+        return IndominusConfig.mosaAmbushDamage();
+    }
+
+    protected double playerHitCapShare() {
+        return IndominusConfig.mosaPlayerHitCap();
+    }
 
     @Override
     protected boolean attackPlayersConfig() {
@@ -638,17 +668,19 @@ public class Mosasaurus extends MarineAnimal {
         };
     }
 
+    /** Its everyday idle sound is mostly its breathing (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.MOSA_BREATH.get();
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
         SoundEvent base = super.getAmbientSound();                 // null while listening, stalking or hunting
         if (base == null || this.isStranded()) return null;
         return this.isBaby() ? ModSounds.MOSA_CHIRP.get() : ModSounds.MOSA_AMBIENT.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 420;
     }
 
     @Override

@@ -45,7 +45,7 @@ public class PachycephalosaurusContestGoal extends Goal {
     public boolean canUse() {
         if (!this.rex.fitForContest() || this.rex.getRandom().nextInt(500) != 0) return false;
         for (Pachycephalosaurus p : this.rex.level().getEntitiesOfClass(Pachycephalosaurus.class, this.rex.getBoundingBox().inflate(16.0D),
-                p -> p != this.rex && p.fitForContest())) {
+                p -> p != this.rex && this.rex.isSameSpecies(p) && p.fitForContest())) {
             this.rival = p;
             return true;
         }
@@ -91,7 +91,7 @@ public class PachycephalosaurusContestGoal extends Goal {
     @Override
     public void tick() {
         Pachycephalosaurus r = this.rival;
-        if (r == null) return;
+        if (r == null || this.ticks >= 10000) return;            // (decided: a background tick can still come before stop)
         this.ticks++;
         this.phaseTicks++;
         this.rex.claimState();

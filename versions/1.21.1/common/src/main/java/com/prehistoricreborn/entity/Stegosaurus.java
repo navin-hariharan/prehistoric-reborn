@@ -355,11 +355,11 @@ public class Stegosaurus extends HerbivoreDinosaur {
         // a stranger grabbing at a calf that doesn't know them: it cries out and the parents come for them
         if (this.isBaby() && stack.isEmpty() && !this.isFriend(player) && !player.isCreative() && IndominusConfig.stegoGuardsCalves()) {
             List<Stegosaurus> adults = this.level().getEntitiesOfClass(Stegosaurus.class, this.getBoundingBox().inflate(24.0D),
-                    s -> s.isAlive() && !s.isBaby() && !s.isFriend(player));
+                    s -> this.isSameSpecies(s) && s.isAlive() && !s.isBaby() && !s.isFriend(player));
             if (!adults.isEmpty()) {
                 if (!this.level().isClientSide()) {
                     ModLog.info("{} CRIES OUT - {} grabbed at it", ModLog.who(this), player.getName().getString());
-                    this.playAction(IndominusAction.CHIRP);
+                    this.playAction(IndominusAction.CHIRP, true);
                     this.fleeFrom(player, 100);
                     for (Stegosaurus s : adults) {
                         s.startle(player);
@@ -473,12 +473,12 @@ public class Stegosaurus extends HerbivoreDinosaur {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Stegosaurus && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Stegosaurus;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override

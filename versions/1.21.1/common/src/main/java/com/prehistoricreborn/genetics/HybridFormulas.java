@@ -46,7 +46,9 @@ public final class HybridFormulas {
         add("ankylosaurus", Tier.STAGE_1, "minecraft:chicken", "minecraft:armadillo", "minecraft:turtle");
         add("stegosaurus", Tier.STAGE_1, "minecraft:chicken", "minecraft:pig", "minecraft:armadillo");
         add("pachycephalosaurus", Tier.STAGE_1, "minecraft:chicken", "minecraft:goat", "minecraft:sheep");
+        add("stygimoloch", Tier.STAGE_2, "prehistoricreborn:pachycephalosaurus", "minecraft:goat", "minecraft:rabbit");   // the dome-head made small and spiky: the goat's horns, the rabbit's quickness
         add("parasaurolophus", Tier.STAGE_1, "minecraft:chicken", "minecraft:cow", "minecraft:horse");
+        add("iguanodon", Tier.STAGE_2, "prehistoricreborn:parasaurolophus", "minecraft:horse", "minecraft:armadillo");   // the horse-like head, the armadillo's claws (the thumb spikes)
         add("brachiosaurus", Tier.STAGE_1, "minecraft:chicken", "minecraft:camel", "minecraft:sniffer");
         add("mosasaurus", Tier.STAGE_1, "minecraft:dolphin", "minecraft:guardian", "minecraft:turtle");
         add("dunkleosteus", Tier.STAGE_1, "minecraft:cod", "minecraft:guardian", "minecraft:pufferfish");
@@ -61,6 +63,7 @@ public final class HybridFormulas {
         add("beelzebufo", Tier.STAGE_1, "minecraft:frog", "minecraft:slime", "minecraft:turtle");   // the frog; the slime: its sticky tongue and paste; the turtle: the armoured head, the pond
         add("guanlong", Tier.STAGE_1, "minecraft:chicken", "minecraft:parrot", "minecraft:wolf");   // the parrot: its crest and colours; the wolf: its family packs
         add("tyrannosaurus_rex", Tier.STAGE_2, "prehistoricreborn:dilophosaurus", "minecraft:ravager", "minecraft:chicken");
+        add("tarbosaurus", Tier.STAGE_2, "prehistoricreborn:tyrannosaurus_rex", "minecraft:wolf", "minecraft:sniffer");   // the T. rex's cousin: the wolf's family and the sniffer's nose
         add("vastatosaurus_rex", Tier.STAGE_2, "prehistoricreborn:tyrannosaurus_rex", "minecraft:ravager", "minecraft:hoglin");
         add("giganotosaurus", Tier.STAGE_2, "prehistoricreborn:tyrannosaurus_rex", "minecraft:ravager", "minecraft:polar_bear");
         add("carcharodontosaurus", Tier.STAGE_2, "prehistoricreborn:allosaurus", "minecraft:ravager", "minecraft:wolf");   // an allosauroid: the Allosaurus' DNA, the ravager's bulk, the wolf's blood-lust
@@ -76,6 +79,7 @@ public final class HybridFormulas {
         add("mussaurus", Tier.STAGE_2, "prehistoricreborn:brachiosaurus", "minecraft:rabbit", "minecraft:turtle");   // the sauropods' early cousin; the "mouse lizard" (the rabbit: tiny young); the turtle: hatchlings crawling from a communal nesting beach
         add("therizinosaurus", Tier.STAGE_2, "prehistoricreborn:gallimimus", "minecraft:panda", "minecraft:polar_bear");
         add("apatosaurus", Tier.STAGE_2, "prehistoricreborn:brachiosaurus", "minecraft:cow", "minecraft:sniffer");
+        add("brontosaurus", Tier.STAGE_2, "prehistoricreborn:apatosaurus", "minecraft:camel", "minecraft:goat");   // the "thunder lizard": the camel's long, high neck, the goat's sparring
         add("camarasaurus", Tier.STAGE_2, "prehistoricreborn:brachiosaurus", "minecraft:camel", "minecraft:goat");
         add("corythosaurus", Tier.STAGE_2, "prehistoricreborn:parasaurolophus", "minecraft:parrot", "minecraft:sheep");
         add("edmontosaurus", Tier.STAGE_2, "prehistoricreborn:parasaurolophus", "minecraft:cow", "minecraft:turtle");
@@ -101,6 +105,7 @@ public final class HybridFormulas {
         add("zhenyuanopterus", Tier.STAGE_2, "prehistoricreborn:pteranodon", "minecraft:salmon", "minecraft:frog");   // a pterosaur's frame, a fisher's DNA, a lake's
         add("cearadactylus", Tier.STAGE_2, "prehistoricreborn:dimorphodon", "minecraft:salmon", "minecraft:parrot");   // a toothed pterosaur's DNA, the fish-catcher, bigger wings
         add("achillobator", Tier.STAGE_2, "prehistoricreborn:velociraptor", "minecraft:polar_bear", "minecraft:parrot");   // a giant feathered raptor
+        add("utahraptor", Tier.STAGE_2, "prehistoricreborn:velociraptor", "minecraft:horse", "minecraft:wolf");   // the biggest raptor: a family pack (the wolf) you can ride (the horse)
         add("majungasaurus", Tier.STAGE_2, "prehistoricreborn:carnotaurus", "minecraft:goat", "minecraft:hoglin");
         add("indominus_rex", Tier.HYBRID, "prehistoricreborn:tyrannosaurus_rex", "prehistoricreborn:oviraptor", "minecraft:squid", "minecraft:frog");
         add("indoraptor", Tier.HYBRID, "prehistoricreborn:indominus_rex", "prehistoricreborn:dilophosaurus", "minecraft:wolf");
@@ -116,6 +121,36 @@ public final class HybridFormulas {
         add("arsinoitherium", Tier.STAGE_2, "prehistoricreborn:elasmotherium", "minecraft:goat", "minecraft:turtle");   // a horned giant mammal; the goat's horns and clashes, the turtle's mangrove shores and water
         // (last: its parent, the Deinosuchus, is itself a lab animal - every parent must come earlier in this list)
         add("postosuchus", Tier.STAGE_2, "prehistoricreborn:deinosuchus", "minecraft:wolf", "minecraft:horse");   // a croc-line archosaur (the Deinosuchus' DNA); the wolf's hunter, the horse's long, upright legs
+        // >>> new-species:formulas (generated by tools/new_species/apply.py from tools/new_species/specs - do not edit)
+        add("abelisaurus", Tier.STAGE_2, "prehistoricreborn:majungasaurus", "minecraft:goat", "minecraft:armadillo");   // its abelisaurid cousin; the goat: the head-butt; the armadillo: the armoured, crusted skull
+        add("alamosaurus", Tier.STAGE_2, "prehistoricreborn:patagotitan", "minecraft:armadillo", "minecraft:camel");   // its titanosaur cousin; the armadillo: a back of bony scutes; the camel: a giant of the hot, dry badlands
+        add("amargasaurus", Tier.STAGE_2, "prehistoricreborn:diplodocus", "minecraft:pufferfish", "minecraft:goat");   // its diplodocoid cousin; the pufferfish: spines raised against a threat; the goat: a small, sure-footed beast of dry hills that rams back
+        add("aquilops", Tier.STAGE_2, "prehistoricreborn:protoceratops", "minecraft:parrot", "minecraft:rabbit");   // its ceratopsian cousin; the parrot: the hooked beak; the rabbit: a small, quick burrower
+        add("atrociraptor", Tier.STAGE_2, "prehistoricreborn:velociraptor", "minecraft:wolf", "minecraft:ocelot");   // its dromaeosaur cousin; the wolf: a pack animal trained to hunt what its master sends it after; the ocelot: the leaping cat that lies in wait and pounces
+        add("becklespinax", Tier.STAGE_2, "prehistoricreborn:metriacanthosaurus", "minecraft:strider", "minecraft:goat");   // its tall-spined allosauroid cousin; the strider: cold and sluggish, warmed and lively; the goat: the standoff between rivals
+        add("elaphrosaurus", Tier.STAGE_2, "prehistoricreborn:gallimimus", "minecraft:horse", "minecraft:fox");   // the ostrich-dinosaur's build (a convergent runner); the horse: the long-legged sprinter it outruns; the fox: the sly opportunist that snatches food
+        add("ichthyosaurus", Tier.STAGE_2, "prehistoricreborn:mosasaurus", "minecraft:dolphin", "minecraft:glow_squid");   // a marine reptile's DNA; the dolphin's shape, leaps and live young; the glow squid's huge eyes for the dark deep
+        add("kentrosaurus", Tier.STAGE_2, "prehistoricreborn:stegosaurus", "minecraft:pufferfish", "minecraft:fox");   // its stegosaur cousin; the pufferfish: spines that punish whatever bites; the fox: small and quick
+        add("megalosaurus", Tier.STAGE_2, "prehistoricreborn:allosaurus", "minecraft:polar_bear", "minecraft:salmon");   // an Allosaurus cousin; the polar bear's heavy build and great raking claws; the salmon: a hunter of the rivers
+        add("monolophosaurus", Tier.STAGE_2, "prehistoricreborn:dilophosaurus", "minecraft:parrot", "minecraft:salmon");   // a crested cousin; the parrot: the bright crest and its calls; the salmon: the lake fisher
+        add("moros", Tier.STAGE_2, "prehistoricreborn:tyrannosaurus_rex", "minecraft:horse", "minecraft:fox");   // a tyrant; the horse's long runner's legs; the fox: small, sly, it sneaks in where it shouldn't (the stowaway)
+        add("nasutoceratops", Tier.STAGE_2, "prehistoricreborn:triceratops", "minecraft:cow", "minecraft:sniffer");   // its horned cousin; the cow: a longhorn's horns and a bull's temper; the sniffer: the great nose that smells what others can't
+        add("ouranosaurus", Tier.STAGE_2, "prehistoricreborn:iguanodon", "minecraft:camel", "minecraft:strider");   // its iguanodont cousin; the camel: the hump and the long desert crossings on little water; the strider: a body that warms in the heat and flushes red
+        add("pachyrhinosaurus", Tier.STAGE_2, "prehistoricreborn:styracosaurus", "minecraft:goat", "minecraft:polar_bear");   // its centrosaurine cousin; the goat: a head that rams; the polar bear: a beast of the snowy north
+        add("plateosaurus", Tier.STAGE_2, "prehistoricreborn:mussaurus", "minecraft:camel", "minecraft:panda");   // its sauropodomorph cousin; the camel: a herd that treks across the desert to water; the panda: a big plant-eater that sits up and pulls branches down with its hands
+        add("plesiosaurus", Tier.STAGE_2, "prehistoricreborn:mosasaurus", "minecraft:turtle", "minecraft:llama");   // a marine reptile's DNA; the turtle's four flippers and the llama's long neck
+        add("pterodactylus", Tier.STAGE_2, "prehistoricreborn:dimorphodon", "minecraft:parrot", "minecraft:dolphin");   // its small pterosaur cousin; the parrot: the bird that rides on your shoulder; the dolphin: the friend that brings you fish
+        add("pyroraptor", Tier.STAGE_2, "prehistoricreborn:velociraptor", "minecraft:polar_bear", "minecraft:parrot");   // its dromaeosaur cousin; the polar bear: at home in the ice and the cold water, swimming after its prey; the parrot: the bright red feathers
+        add("shunosaurus", Tier.STAGE_2, "prehistoricreborn:camarasaurus", "minecraft:armadillo", "minecraft:panda");   // its sauropod cousin; the armadillo: a knob of armour on its tail end; the panda: a bamboo-eater of Sichuan, its home
+        add("stenonychosaurus", Tier.STAGE_2, "prehistoricreborn:troodon", "minecraft:parrot", "minecraft:fox");   // its troodontid cousin (the same bones, long lumped together); the parrot: the clever bird that mimics what it hears; the fox: the sly night hunter with sharp eyes
+        add("titanosaurus", Tier.STAGE_2, "prehistoricreborn:patagotitan", "minecraft:ravager", "minecraft:sniffer");   // its titanosaur cousin; the ravager: a lumbering beast that tramples crops and that riders sit on; the sniffer: an ancient giant from an old egg
+        add("torosaurus", Tier.STAGE_2, "prehistoricreborn:triceratops", "minecraft:goat", "minecraft:turtle");   // its cousin (or its own younger self, the Toroceratops idea); the goat: horns and a head-butting temper; the turtle: a great bony shield
+        add("heterodontosaurus", Tier.STAGE_2, "prehistoricreborn:hypsilophodon", "minecraft:fox", "minecraft:armadillo");   // its small ornithischian cousin; the fox: a quick little omnivore that snaps up small things and eggs; the armadillo: a digger that hides in a burrow, its body bristled
+        add("lesothosaurus", Tier.STAGE_2, "prehistoricreborn:hypsilophodon", "minecraft:rabbit", "minecraft:parrot");   // its small ornithischian cousin; the rabbit: tiny, very fast and skittish, a digger that lies up in a scrape; the parrot: the sentinel's call that every animal heeds
+        add("liopleurodon", Tier.STAGE_2, "prehistoricreborn:plesiosaurus", "minecraft:wolf", "minecraft:polar_bear");   // a pliosaur is a plesiosaur; the wolf's nose (it hunted by smell) and the polar bear: the swimming apex predator
+        add("lystrosaurus", Tier.STAGE_2, "prehistoricreborn:dimetrodon", "minecraft:pig", "minecraft:armadillo");   // its fellow synapsid; the pig: a stocky, snuffling, root-grubbing plant-eater; the armadillo: a burrowing digger that is very hard to kill
+        add("nothosaurus", Tier.STAGE_2, "prehistoricreborn:plesiosaurus", "minecraft:axolotl", "minecraft:fox");   // the plesiosaurs' Triassic cousin; the axolotl at home in the water and on land, the fox that fetches and brings you things
+        // <<< new-species:formulas
     }
 
     private static void add(String result, Tier tier, String... parents) {

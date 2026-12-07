@@ -7,8 +7,8 @@
 
 **Every dinosaur and prehistoric animal planned for the mod, and how far along each one is.**
 
-![Added](https://img.shields.io/badge/added-92%20of%20125-2ea44f?style=for-the-badge)
-![Progress](https://img.shields.io/badge/progress-74%25-f0a500?style=for-the-badge)
+![Added](https://img.shields.io/badge/added-125%20of%20125-2ea44f?style=for-the-badge)
+![Progress](https://img.shields.io/badge/progress-100%25-f0a500?style=for-the-badge)
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62b47a?style=for-the-badge)
 ![NeoForge](https://img.shields.io/badge/NeoForge-21.1-e04e14?style=for-the-badge)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-dbd0b4?style=for-the-badge)
@@ -16,7 +16,7 @@
 
 <img src="images/lineup.png" alt="The animals in the mod, side by side at their true in-game size" width="100%">
 
-<sub>Microraptor · Leptictidium · Microceratus · Dimorphodon · Beelzebufo · Compsognathus · Alvarezsaurus · Segisaurus · Dodo · Oviraptor · Protoceratops · Leaellynasaura · Othnielia · Hypsilophodon · Guanlong · Coelurus · Troodon · Proceratosaurus · Kairuku · Smilodon · Hyaenodon · Dimetrodon · Velociraptor · Cearadactylus · Ludodactylus · Titanis · Zhenyuanopterus · Pteranodon · Moganopterus · Dilophosaurus · Achillobator · Mutadon · Spinoraptor · Indoraptor · Scorpios rex · Chilesaurus · Herrerasaurus · Postosuchus · Rugops · Vectipelta · Pachycephalosaurus · Ornithomimus · Arsinoitherium · Gallimimus · Chasmosaurus · Styracosaurus · Elasmotherium · Sinoceratops · Majungasaurus · Carnotaurus · Baryonyx · Deinosuchus · Suchomimus · Ceratosaurus · Metriacanthosaurus · Allosaurus · Mussaurus · Megatherium · Ankylosaurus · Triceratops · Stegosaurus · Mammoth · Nigersaurus · Maiasaura · Corythosaurus · Parasaurolophus · Edmontosaurus · Lambeosaurus · Therizinosaurus · Deinotherium · Paraceratherium · Tropeognathus · Quetzalcoatlus · Indominus rex · Tyrannosaurus rex · Raphusrex · Spinosaurus · Vastatosaurus rex · Distortus rex · Giganotosaurus · Mosasaurus · Dunkleosteus · Livyatan · Camarasaurus · Diplodocus · Ankylodocus · Apatosaurus · Mamenchisaurus · Brachiosaurus · Dreadnoughtus · Patagotitan · Carcharodontosaurus, shown at their true in-game sizes</sub>
+<sub>Microraptor · Leptictidium · Microceratus · Aquilops · Dimorphodon · Pterodactylus · Beelzebufo · Compsognathus · Alvarezsaurus · Segisaurus · Dodo · Oviraptor · Lystrosaurus · Protoceratops · Leaellynasaura · Othnielia · Heterodontosaurus · Lesothosaurus · Hypsilophodon · Guanlong · Coelurus · Troodon · Stenonychosaurus · Proceratosaurus · Kairuku · Smilodon · Hyaenodon · Dimetrodon · Velociraptor · Pyroraptor · Atrociraptor · Cearadactylus · Ludodactylus · Titanis · Zhenyuanopterus · Pteranodon · Moganopterus · Moros intrepidus · Dilophosaurus · Achillobator · Utahraptor · Mutadon · Spinoraptor · Indoraptor · Scorpios rex · Chilesaurus · Herrerasaurus · Postosuchus · Rugops · Stygimoloch · Vectipelta · Pachycephalosaurus · Ornithomimus · Arsinoitherium · Elaphrosaurus · Gallimimus · Chasmosaurus · Styracosaurus · Nasutoceratops · Elasmotherium · Sinoceratops · Pachyrhinosaurus · Majungasaurus · Carnotaurus · Abelisaurus · Baryonyx · Deinosuchus · Suchomimus · Monolophosaurus · Ceratosaurus · Metriacanthosaurus · Becklespinax · Allosaurus · Megalosaurus · Mussaurus · Plateosaurus · Megatherium · Ankylosaurus · Triceratops · Torosaurus · Kentrosaurus · Stegosaurus · Mammoth · Nigersaurus · Amargasaurus · Maiasaura · Corythosaurus · Parasaurolophus · Iguanodon · Ouranosaurus · Edmontosaurus · Lambeosaurus · Therizinosaurus · Deinotherium · Paraceratherium · Tropeognathus · Quetzalcoatlus · Indominus rex · Tarbosaurus · Tyrannosaurus rex · Raphusrex · Spinosaurus · Vastatosaurus rex · Distortus rex · Giganotosaurus · Liopleurodon · Mosasaurus · Nothosaurus · Plesiosaurus · Ichthyosaurus · Dunkleosteus · Livyatan · Shunosaurus · Camarasaurus · Diplodocus · Ankylodocus · Apatosaurus · Brontosaurus · Mamenchisaurus · Brachiosaurus · Alamosaurus · Dreadnoughtus · Patagotitan · Titanosaurus · Carcharodontosaurus, shown at their true in-game sizes</sub>
 
 </div>
 
@@ -27,11 +27,11 @@
 | Category | Added | Total | Progress |
 |:--|:--:|:--:|:--|
 | 🧬 Lab-made (hybrids / genetically engineered) | 9 | 9 | `██████████` 100% |
-| 🌿 Herbivores | 29 | 45 | `██████░░░░` 64% |
-| 🥩 Carnivores | 24 | 35 | `██████░░░░` 69% |
+| 🌿 Herbivores | 45 | 45 | `██████████` 100% |
+| 🥩 Carnivores | 35 | 35 | `██████████` 100% |
 | 🍖 Omnivores | 3 | 3 | `██████████` 100% |
-| 🌊 Prehistoric creatures (not dinosaurs) | 27 | 33 | `████████░░` 82% |
-| **Total** | **92** | **125** | `███████░░░` **74%** |
+| 🌊 Prehistoric creatures (not dinosaurs) | 33 | 33 | `██████████` 100% |
+| **Total** | **125** | **125** | `██████████` **100%** |
 
 **Legend:** ✅ Added (crossed out in the lists below) · ⬜ Pending
 
@@ -95,6 +95,18 @@
 <p><sub>Spinosaurus x Velociraptor · pack pounce and pin · sail display · swims and fishes · glows (Lux)</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><img src="images/alamosaurus/card.png" alt="Alamosaurus" width="100%"></p>
+<p><b>Alamosaurus</b></p>
+<p><sub>Last North American titanosaur · osteoderm-armoured back turns bites and arrows · old foe of the T. rex · shield wall before the calves · a carcass that feeds the badlands</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><img src="images/amargasaurus/card.png" alt="Amargasaurus" width="100%"></p>
+<p><b>Amargasaurus</b></p>
+<p><sub>Spiny neck · spine rattle warns hunters off · spine guard stabs back · spine thrust · courtship display</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/ankylosaurus/card.png" alt="Ankylosaurus" width="100%"></p>
 <p><b>Ankylosaurus</b></p>
 <p><sub>Living tank · tail club breaks bones · hunkers down · can be flipped</sub></p>
@@ -107,9 +119,21 @@
 <p><sub>Whip-crack tail · herd mourns its dead · stampedes · calves in the middle</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><img src="images/aquilops/card.png" alt="Aquilops" width="100%"></p>
+<p><b>Aquilops</b></p>
+<p><sub>Pet · raven-sized "eagle face" · digs itself in when danger comes · beak nips that bleed · watches your back</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><img src="images/brachiosaurus/card.png" alt="Brachiosaurus" width="100%"></p>
 <p><b>Brachiosaurus</b></p>
 <p><sub>True scale giant · rears up to browse · hand-feeding · the famous sneeze</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/brontosaurus/card.png" alt="Brontosaurus" width="100%"></p>
+<p><b>Brontosaurus</b></p>
+<p><sub>Thunder stomp shockwave · neck slam · neck-sparring males · far-carrying infrasound</sub></p>
 </td>
 </tr>
 <tr>
@@ -155,21 +179,45 @@
 <p><sub>Huge migrating herds · stand-off against hunters · survives tail bites</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><img src="images/heterodontosaurus/card.png" alt="Heterodontosaurus" width="100%"></p>
+<p><b>Heterodontosaurus</b></p>
+<p><sub>Pet · tusk display and bleeding tusk bite · eats bugs and eggs, keeps pests off you · dives into a burrow and vanishes</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><img src="images/hypsilophodon/card.png" alt="Hypsilophodon" width="100%"></p>
 <p><b>Hypsilophodon</b></p>
 <p><sub>Pet · zig-zag sprinter · herd lookout · digs up crops · leads you home</sub></p>
 </td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/iguanodon/card.png" alt="Iguanodon" width="100%"></p>
+<p><b>Iguanodon</b></p>
+<p><sub>Thumb-spike stab · the herd stands together · treks to new nesting grounds</sub></p>
+</td>
 </tr>
 <tr>
+<td align="center" valign="top" width="50%">
+<p><img src="images/kentrosaurus/card.png" alt="Kentrosaurus" width="100%"></p>
+<p><b>Kentrosaurus</b></p>
+<p><sub>Spiky stegosaur · the fastest tail breaks bones, lashes back · spikes stab attackers · tail stance · warning rattle</sub></p>
+</td>
 <td align="center" valign="top" width="50%">
 <p><img src="images/lambeosaurus/card.png" alt="Lambeosaurus" width="100%"></p>
 <p><b>Lambeosaurus</b></p>
 <p><sub>Hatchet crest · herd sentinels on watch · mobs small hunters</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/leaellynasaura/card.png" alt="Leaellynasaura" width="100%"></p>
 <p><b>Leaellynasaura</b></p>
 <p><sub>Pet · polar: never freezes, grazes under snow · night eyes · tail-wrap huddle · clan with a matriarch · keeps you warm</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/lesothosaurus/card.png" alt="Lesothosaurus" width="100%"></p>
+<p><b>Lesothosaurus</b></p>
+<p><sub>Pet · tiny flock runner · the sentinel warns every plant-eater · sprint bursts · sleeps out the drought</sub></p>
 </td>
 </tr>
 <tr>
@@ -198,14 +246,26 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/nasutoceratops/card.png" alt="Nasutoceratops" width="100%"></p>
+<p><b>Nasutoceratops</b></p>
+<p><sub>Big-nosed longhorn · longhorn hook flings everything in front of it · bull's temper · smells hunters through walls · sounds the alarm for every herd</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/nigersaurus/card.png" alt="Nigersaurus" width="100%"></p>
 <p><b>Nigersaurus</b></p>
 <p><sub>Vacuum-cleaner head · mows paths through plants · 500 teeth</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/othnielia/card.png" alt="Othnielia" width="100%"></p>
 <p><b>Othnielia</b></p>
 <p><sub>Pet · lives in the sauropods' shadow · dodges their feet · sentinel alarm warns the giants · wakes you at night</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/ouranosaurus/card.png" alt="Ouranosaurus" width="100%"></p>
+<p><b>Ouranosaurus</b></p>
+<p><sub>Sail-backed iguanodont · sail display · basks in the morning sun · built for the desert · territorial pairs</sub></p>
 </td>
 </tr>
 <tr>
@@ -215,16 +275,28 @@
 <p><sub>Dome ram · smashes walls and boats · head-butting contests · territorial</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
-<p><img src="images/parasaurolophus/card.png" alt="Parasaurolophus" width="100%"></p>
-<p><b>Parasaurolophus</b></p>
-<p><sub>Crest alarm call · runs on two legs · herd stampede · mixed herds</sub></p>
+<p><img src="images/pachyrhinosaurus/card.png" alt="Pachyrhinosaurus" width="100%"></p>
+<p><b>Pachyrhinosaurus</b></p>
+<p><sub>Thick-nosed polar ceratopsian · boss ram hurls you back · breaks the ice · cold-hardy, grazes under snow · migrating herds · leader contests</sub></p>
 </td>
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/parasaurolophus/card.png" alt="Parasaurolophus" width="100%"></p>
+<p><b>Parasaurolophus</b></p>
+<p><sub>Crest alarm call · runs on two legs · herd stampede · mixed herds</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/patagotitan/card.png" alt="Patagotitan" width="100%"></p>
 <p><b>Patagotitan</b></p>
 <p><sub>Biggest of all · infrasound call heard far away · herds trek side by side · titanic stomp · guards its calves · calves hide in the forest</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><img src="images/plateosaurus/card.png" alt="Plateosaurus" width="100%"></p>
+<p><b>Plateosaurus</b></p>
+<p><sub>The best-known early dinosaur · herd treks to water · pulls branches down with its thumb claws · turns on the Postosuchus · mired in the mud</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
 <p><img src="images/protoceratops/card.png" alt="Protoceratops" width="100%"></p>
@@ -234,14 +306,26 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/shunosaurus/card.png" alt="Shunosaurus" width="100%"></p>
+<p><b>Shunosaurus</b></p>
+<p><sub>Club-tailed sauropod · spiked tail club breaks bones · club stance · warning swing · club contests</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/sinoceratops/card.png" alt="Sinoceratops" width="100%"></p>
 <p><b>Sinoceratops</b></p>
 <p><sub>Gentle and curious · licks sleeping players · calmed by food · breaks free</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/stegosaurus/card.png" alt="Stegosaurus" width="100%"></p>
 <p><b>Stegosaurus</b></p>
 <p><sub>Thagomizer tail · plates flush red · easily startled · guards its calves</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/stygimoloch/card.png" alt="Stygimoloch" width="100%"></p>
+<p><b>Stygimoloch</b></p>
+<p><sub>Spiked ram that bleeds · bowls everything over · rams its way out of pens · crown display</sub></p>
 </td>
 </tr>
 <tr>
@@ -258,6 +342,18 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/titanosaurus/card.png" alt="Titanosaurus" width="100%"></p>
+<p><b>Titanosaurus</b></p>
+<p><sub>The namesake titanosaur · ARK's walking base: up to four players ride on its back · crushing tread · too big to bother</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/torosaurus/card.png" alt="Torosaurus" width="100%"></p>
+<p><b>Torosaurus</b></p>
+<p><sub>Biggest skull of any land animal · great frill display faces hunters down · frill shield · herd ring · elder of the Triceratops herds</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><img src="images/triceratops/card.png" alt="Triceratops" width="100%"></p>
 <p><b>Triceratops</b></p>
 <p><sub>Three horns · warns, then charges · locks horns · defends calves · the sick trike</sub></p>
@@ -270,21 +366,33 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/abelisaurus/card.png" alt="Abelisaurus" width="100%"></p>
+<p><b>Abelisaurus</b></p>
+<p><sub>Namesake of the abelisaurids · head-slam combo: the ram, then the bite · rending bites that bleed · armoured skull turns blows</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/achillobator/card.png" alt="Achillobator" width="100%"></p>
 <p><b>Achillobator</b></p>
 <p><sub>The giant raptor · heavy pounce knocks prey down · talon kick · leads the Velociraptors · dominance fights</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/allosaurus/card.png" alt="Allosaurus" width="100%"></p>
 <p><b>Allosaurus</b></p>
 <p><sub>Hatchet bite · bleeds its prey · loose hunting groups · drawn to campfires</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/alvarezsaurus/card.png" alt="Alvarezsaurus" width="100%"></p>
 <p><b>Alvarezsaurus</b></p>
 <p><sub>One-claw insect digger · claws silverfish out of infested stone · night forager with owl-like ears · flock alarm</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><img src="images/atrociraptor/card.png" alt="Atrociraptor" width="100%"></p>
+<p><b>Atrociraptor</b></p>
+<p><sub>Jurassic World Dominion's attack raptor · hunts whatever your Targeting Laser marks · rooftop leaps · runs down riders · lies in wait</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
 <p><img src="images/baryonyx/card.png" alt="Baryonyx" width="100%"></p>
@@ -294,38 +402,50 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/becklespinax/card.png" alt="Becklespinax" width="100%"></p>
+<p><b>Becklespinax</b></p>
+<p><sub>Tall-spined allosauroid · sail display backs smaller hunters down · basks to warm the sail, sluggish in the cold · sail duels</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/carcharodontosaurus/card.png" alt="Carcharodontosaurus" width="100%"></p>
 <p><b>Carcharodontosaurus</b></p>
 <p><sub>Shark-toothed bite that bleeds · Bloodrage and killing frenzy · war cry · follows the blood trail</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/carnotaurus/card.png" alt="Carnotaurus" width="100%"></p>
 <p><b>Carnotaurus</b></p>
 <p><sub>Bull charge · can't turn at speed · chameleon skin at night · hunts in pairs</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/ceratosaurus/card.png" alt="Ceratosaurus" width="100%"></p>
 <p><b>Ceratosaurus</b></p>
 <p><sub>Horned river hunter · water ambush · blade teeth · rival of the Allosaurus</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/coelurus/card.png" alt="Coelurus" width="100%"></p>
 <p><b>Coelurus</b></p>
 <p><sub>Long-legged sprinter · zig-zag escape · running snatch · waits at the big hunters' kills</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/compsognathus/card.png" alt="Compsognathus" width="100%"></p>
 <p><b>Compsognathus</b></p>
 <p><sub>Pet · packs that swarm the weak · scavenger · fetches items · warns of mobs</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/dilophosaurus/card.png" alt="Dilophosaurus" width="100%"></p>
 <p><b>Dilophosaurus</b></p>
 <p><sub>Spits blinding venom · fans its frill · calls the pack to hunt</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/elaphrosaurus/card.png" alt="Elaphrosaurus" width="100%"></p>
+<p><b>Elaphrosaurus</b></p>
+<p><sub>The fastest runner: outruns a horse · the nimble dodge · snatches food off the ground and out of your hand</sub></p>
 </td>
 </tr>
 <tr>
@@ -354,21 +474,45 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/megalosaurus/card.png" alt="Megalosaurus" width="100%"></p>
+<p><b>Megalosaurus</b></p>
+<p><sub>The first dinosaur ever named · river ambush and the lunge from the bank · raking thumb claws that bleed · scavenger · the Crystal Palace statue skin</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/metriacanthosaurus/card.png" alt="Metriacanthosaurus" width="100%"></p>
 <p><b>Metriacanthosaurus</b></p>
 <p><sub>Back ridge raised in display · territorial, alone or in pairs · head-shoving contests · leaps from forest cover</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/microraptor/card.png" alt="Microraptor" width="100%"></p>
 <p><b>Microraptor</b></p>
 <p><sub>Pet · four wings · climbs and glides · rides your shoulder · slow falling</sub></p>
 </td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/monolophosaurus/card.png" alt="Monolophosaurus" width="100%"></p>
+<p><b>Monolophosaurus</b></p>
+<p><sub>Single crest · crest display · booming crest call brings its mate · hunts in pairs · lake fisher</sub></p>
+</td>
 </tr>
 <tr>
+<td align="center" valign="top" width="50%">
+<p><img src="images/moros/card.png" alt="Moros intrepidus" width="100%"></p>
+<p><b>Moros intrepidus</b></p>
+<p><sub>Small, long-legged early tyrant · sprint bursts · the harrier runs its quarry into the ground · hit-and-run bites · stowaway in boats and minecarts</sub></p>
+</td>
 <td align="center" valign="top" width="50%">
 <p><img src="images/proceratosaurus/card.png" alt="Proceratosaurus" width="100%"></p>
 <p><b>Proceratosaurus</b></p>
 <p><sub>Early tyrannosaur · scissor bite · leaps · small hunting groups · crest display · wary of big predators</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><img src="images/pyroraptor/card.png" alt="Pyroraptor" width="100%"></p>
+<p><b>Pyroraptor</b></p>
+<p><sub>Jurassic World Dominion's feathered diver · stalks from under the ice and bursts up through it · strike from below · feather display · cold-hardy</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
 <p><img src="images/rugops/card.png" alt="Rugops" width="100%"></p>
@@ -390,9 +534,21 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/stenonychosaurus/card.png" alt="Stenonychosaurus" width="100%"></p>
+<p><b>Stenonychosaurus</b></p>
+<p><sub>Big-brained troodontid · opens gates, doors and works levers · mimics calls and lures prey · sees the invisible at night · the dinosauroid</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/suchomimus/card.png" alt="Suchomimus" width="100%"></p>
 <p><b>Suchomimus</b></p>
 <p><sub>Crocodile mimic · watches from the shallows · drags prey into the water</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><img src="images/tarbosaurus/card.png" alt="Tarbosaurus" width="100%"></p>
+<p><b>Tarbosaurus</b></p>
+<p><sub>Locking bite holds and breaks bone · tracks blood trails by smell · feud with the T. rex</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
 <p><img src="images/troodon/card.png" alt="Troodon" width="100%"></p>
@@ -407,93 +563,105 @@
 <p><sub>6 variants · hunts when hungry · rexes team up · arch-rival of the Indominus</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><img src="images/utahraptor/card.png" alt="Utahraptor" width="100%"></p>
+<p><b>Utahraptor</b></p>
+<p><sub>Tame and ride it · pins prey under its sickle claws · family pack · drawn to trapped animals</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><img src="images/velociraptor/card.png" alt="Velociraptor" width="100%"></p>
 <p><b>Velociraptor</b></p>
 <p><sub>Pack hunter · flanks and pounces · opens doors · imprints · the Raptor Clicker</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/gallimimus/card.png" alt="Gallimimus" width="100%"></p>
 <p><b>Gallimimus</b></p>
 <p><sub>Fastest runner · flock that turns as one · stampedes · races your horse</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/ornithomimus/card.png" alt="Ornithomimus" width="100%"></p>
 <p><b>Ornithomimus</b></p>
 <p><sub>Feathered bird mimic · wing display · swerving escape · cornered kick · pecks up chickens, eggs and berries</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/oviraptor/card.png" alt="Oviraptor" width="100%"></p>
 <p><b>Oviraptor</b></p>
 <p><sub>Pet · tamed with eggs · egg thief · broods its clutch · flock alarm calls</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/arsinoitherium/card.png" alt="Arsinoitherium" width="100%"></p>
 <p><b>Arsinoitherium</b></p>
 <p><sub>Two-horned giant mammal of the Eocene mangroves · the horn butt that shoves you back · horn contests and clashes · the territorial bellow · foot-drum alarm · wades, wallows and swims · 4 colourings</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/beelzebufo/card.png" alt="Beelzebufo" width="100%"></p>
 <p><b>Beelzebufo</b></p>
 <p><sub>The devil frog (an amphibian) · buries itself in the mud and lures with its toes · swallows small animals whole · sticky tongue: insects give cementing paste · leaps · armoured head · puffs up and screams · night chorus · spawn, tadpoles, froglets</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/cearadactylus/card.png" alt="Cearadactylus" width="100%"></p>
 <p><b>Cearadactylus</b></p>
 <p><sub>Toothed fish-grabber · skims the water, jaws open · rosette of interlocking fangs · quad launch · colony dives on nest intruders</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/deinosuchus/card.png" alt="Deinosuchus" width="100%"></p>
 <p><b>Deinosuchus</b></p>
 <p><sub>The terror crocodile (a giant alligatoroid) · lies in wait with only its eyes out · lunge from the water · seize, drag under, DEATH ROLL · shell-crushing bite · basks agape · bellows, the water dancing · guards its nest mound · 4 hides</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/deinotherium/card.png" alt="Deinotherium" width="100%"></p>
 <p><b>Deinotherium</b></p>
 <p><sub>The hoe-tusker (a mammal) · tusks on the lower jaw, curving down: hooks, rakes and shoves · feeds with its trunk, strips bark, pulls down branches · ear-spread warning and a devastating charge · musth bulls · mud baths · 4 hides</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/dimetrodon/card.png" alt="Dimetrodon" width="100%"></p>
 <p><b>Dimetrodon</b></p>
 <p><sub>Sail-backed synapsid · basks to warm up · slow when cold · bank ambush</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/dimorphodon/card.png" alt="Dimorphodon" width="100%"></p>
 <p><b>Dimorphodon</b></p>
 <p><sub>Climbs trees and cliffs · short flights · swarms · guards its nest</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/dodo/card.png" alt="Dodo" width="100%"></p>
 <p><b>Dodo</b></p>
 <p><sub>Pet (a bird) · fearless of people · waddles and trips over its own feet · mad about melons, the flock squabbles · wing-flap display · pet: the gardener - plants your seeds and saplings, they sprout at once · hens lay eggs</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/dunkleosteus/card.png" alt="Dunkleosteus" width="100%"></p>
 <p><b>Dunkleosteus</b></p>
 <p><sub>Armoured fish · armour-cutting bite · breaks shields · suction ambush</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/elasmotherium/card.png" alt="Elasmotherium" width="100%"></p>
 <p><b>Elasmotherium</b></p>
 <p><sub>The "Siberian unicorn": a giant woolly rhino (a mammal, born from a lab pod) · the horn CHARGE: paws, snorts, then a long straight gallop - the faster, the harder the gore · bulls' horn duels · mothers charge without warning · sweeps snow aside to graze · tameable by its imprinted friend · 4 woolly coats</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/hyaenodon/card.png" alt="Hyaenodon" width="100%"></p>
 <p><b>Hyaenodon</b></p>
 <p><sub>Giant hyaenodont (a mammal) · pack hunter that flanks and whoops · bone-crushing bite through armour, cracks shields · mobs other hunters off their kills · pecking order at the carcass</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/ichthyosaurus/card.png" alt="Ichthyosaurus" width="100%"></p>
+<p><b>Ichthyosaurus</b></p>
+<p><sub>The fastest sea mount · leaps and porpoises · bow-rides boats · huge eyes: night vision for its rider · live birth, tail first</sub></p>
 </td>
 </tr>
 <tr>
@@ -510,14 +678,26 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/liopleurodon/card.png" alt="Liopleurodon" width="100%"></p>
+<p><b>Liopleurodon</b></p>
+<p><sub>Apex pliosaur · smells prey through the water · strike from the deep · beach lunge · twist-feeding · hunts the sea mounts · the Magical Liopleurodon</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/livyatan/card.png" alt="Livyatan" width="100%"></p>
 <p><b>Livyatan</b></p>
 <p><sub>Raptorial sperm whale · the biggest teeth of any animal, in both jaws · surfaces to blow · echolocates you through murky water · stunning click · rams boats with its forehead · grip and tear, drags you under · pods · fights the Mosasaurus</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/ludodactylus/card.png" alt="Ludodactylus" width="100%"></p>
 <p><b>Ludodactylus</b></p>
 <p><sub>Toothed "toy" pterosaur · fishing dives · the quad launch · cliff colonies · clockwork crest display · coughs up leaves</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
+<p><img src="images/lystrosaurus/card.png" alt="Lystrosaurus" width="100%"></p>
+<p><b>Lystrosaurus</b></p>
+<p><sub>Pet (a synapsid) · survivor of the Great Dying: sleeps in its den, shrugs off poison and heat, survives a killing blow · clinging bite · groom it: +35 % XP</sub></p>
 </td>
 </tr>
 <tr>
@@ -546,9 +726,21 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
+<p><img src="images/nothosaurus/card.png" alt="Nothosaurus" width="100%"></p>
+<p><b>Nothosaurus</b></p>
+<p><sub>Pet · seal-like Triassic shore reptile · swims far faster than it waddles · fishes and brings you part of its catch · hauls out to bask · barks</sub></p>
+</td>
+<td align="center" valign="top" width="50%">
 <p><img src="images/paraceratherium/card.png" alt="Paraceratherium" width="100%"></p>
 <p><b>Paraceratherium</b></p>
 <p><sub>Largest land mammal ever · treetop browser with a prehensile lip · calf shelters under its mother, who guards it fiercely · necking duels · rearing stomp and hind kick · dust baths, drought-hardy · tamed by hand-feeding: the biggest mount · 4 coats</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<p><img src="images/plesiosaurus/card.png" alt="Plesiosaurus" width="100%"></p>
+<p><b>Plesiosaurus</b></p>
+<p><sub>Gentle sea mount · tame it with fish, saddle and ride it · neck strike and fish for its rider · stomach-stone ballast · the Loch Ness pose</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
 <p><img src="images/postosuchus/card.png" alt="Postosuchus" width="100%"></p>
@@ -563,34 +755,42 @@
 <p><sub>Flying mount · snatches prey · fishing dives · colonies</sub></p>
 </td>
 <td align="center" valign="top" width="50%">
+<p><img src="images/pterodactylus/card.png" alt="Pterodactylus" width="100%"></p>
+<p><b>Pterodactylus</b></p>
+<p><sub>Shoulder pet · the first pterosaur ever named · perches on your shoulder, flies alongside · scouts for monsters · brings you fish</sub></p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
 <p><img src="images/quetzalcoatlus/card.png" alt="Quetzalcoatlus" width="100%"></p>
 <p><b>Quetzalcoatlus</b></p>
 <p><sub>Largest flier · knocks fliers out of the sky · stalks on the ground</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/smilodon/card.png" alt="Smilodon" width="100%"></p>
 <p><b>Smilodon</b></p>
 <p><sub>Sabre-toothed cat · pounce, pin and stab · prides · born from a lab pod</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/titanis/card.png" alt="Titanis" width="100%"></p>
 <p><b>Titanis</b></p>
 <p><sub>Terror bird · hatchet strikes with a hooked beak · grabs and slams small prey · one of the fastest runners · pairs hunt: one flushes, one ambushes · crest-and-wing display · steals kills</sub></p>
 </td>
-</tr>
-<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/tropeognathus/card.png" alt="Tropeognathus" width="100%"></p>
 <p><b>Tropeognathus</b></p>
 <p><sub>Ocean soarer · skim-fishes with its keel jaws · long voyages · crest-slapping duels at the lek · keels flush red</sub></p>
 </td>
+</tr>
+<tr>
 <td align="center" valign="top" width="50%">
 <p><img src="images/zhenyuanopterus/card.png" alt="Zhenyuanopterus" width="100%"></p>
 <p><b>Zhenyuanopterus</b></p>
 <p><sub>Lake fisher · needle-tooth fish trap · sideways sweep of the jaws · floats on the water · quad launch from water · perches</sub></p>
 </td>
+<td valign="top" width="50%"></td>
 </tr>
 </table>
 
@@ -620,27 +820,27 @@ Animations, skins and close-ups for each animal are in [`images/`](images/).
 
 | # | Animal | Status | | # | Animal | Status |
 |:--:|:--|:--:|:--:|:--:|:--|:--:|
-| 1 | Alamosaurus | ⬜ | | 24 | ~~Microceratus~~ | ✅ |
-| 2 | Amargasaurus | ⬜ | | 25 | ~~Mussaurus~~ | ✅ |
-| 3 | ~~Ankylosaurus~~ | ✅ | | 26 | Nasutoceratops | ⬜ |
+| 1 | ~~Alamosaurus~~ | ✅ | | 24 | ~~Microceratus~~ | ✅ |
+| 2 | ~~Amargasaurus~~ | ✅ | | 25 | ~~Mussaurus~~ | ✅ |
+| 3 | ~~Ankylosaurus~~ | ✅ | | 26 | ~~Nasutoceratops~~ | ✅ |
 | 4 | ~~Apatosaurus~~ | ✅ | | 27 | ~~Nigersaurus~~ | ✅ |
-| 5 | Aquilops | ⬜ | | 28 | ~~Othnielia~~ | ✅ |
-| 6 | ~~Brachiosaurus~~ | ✅ | | 29 | Ouranosaurus | ⬜ |
-| 7 | Brontosaurus | ⬜ | | 30 | ~~Pachycephalosaurus~~ | ✅ |
-| 8 | ~~Camarasaurus~~ | ✅ | | 31 | Pachyrhinosaurus | ⬜ |
+| 5 | ~~Aquilops~~ | ✅ | | 28 | ~~Othnielia~~ | ✅ |
+| 6 | ~~Brachiosaurus~~ | ✅ | | 29 | ~~Ouranosaurus~~ | ✅ |
+| 7 | ~~Brontosaurus~~ | ✅ | | 30 | ~~Pachycephalosaurus~~ | ✅ |
+| 8 | ~~Camarasaurus~~ | ✅ | | 31 | ~~Pachyrhinosaurus~~ | ✅ |
 | 9 | ~~Chasmosaurus~~ | ✅ | | 32 | ~~Parasaurolophus~~ | ✅ |
 | 10 | ~~Chilesaurus~~ | ✅ | | 33 | ~~Patagotitan~~ | ✅ |
-| 11 | ~~Corythosaurus~~ | ✅ | | 34 | Plateosaurus | ⬜ |
+| 11 | ~~Corythosaurus~~ | ✅ | | 34 | ~~Plateosaurus~~ | ✅ |
 | 12 | ~~Diplodocus~~ | ✅ | | 35 | ~~Protoceratops~~ | ✅ |
-| 13 | ~~Dreadnoughtus~~ | ✅ | | 36 | Shunosaurus | ⬜ |
+| 13 | ~~Dreadnoughtus~~ | ✅ | | 36 | ~~Shunosaurus~~ | ✅ |
 | 14 | ~~Edmontosaurus~~ | ✅ | | 37 | ~~Sinoceratops~~ | ✅ |
-| 15 | Heterodontosaurus | ⬜ | | 38 | ~~Stegosaurus~~ | ✅ |
-| 16 | ~~Hypsilophodon~~ | ✅ | | 39 | Stygimoloch | ⬜ |
-| 17 | Iguanodon | ⬜ | | 40 | ~~Styracosaurus~~ | ✅ |
-| 18 | Kentrosaurus | ⬜ | | 41 | ~~Therizinosaurus~~ | ✅ |
-| 19 | ~~Lambeosaurus~~ | ✅ | | 42 | Titanosaurus | ⬜ |
-| 20 | ~~Leaellynasaura~~ | ✅ | | 43 | Torosaurus | ⬜ |
-| 21 | Lesothosaurus | ⬜ | | 44 | ~~Triceratops~~ | ✅ |
+| 15 | ~~Heterodontosaurus~~ | ✅ | | 38 | ~~Stegosaurus~~ | ✅ |
+| 16 | ~~Hypsilophodon~~ | ✅ | | 39 | ~~Stygimoloch~~ | ✅ |
+| 17 | ~~Iguanodon~~ | ✅ | | 40 | ~~Styracosaurus~~ | ✅ |
+| 18 | ~~Kentrosaurus~~ | ✅ | | 41 | ~~Therizinosaurus~~ | ✅ |
+| 19 | ~~Lambeosaurus~~ | ✅ | | 42 | ~~Titanosaurus~~ | ✅ |
+| 20 | ~~Leaellynasaura~~ | ✅ | | 43 | ~~Torosaurus~~ | ✅ |
+| 21 | ~~Lesothosaurus~~ | ✅ | | 44 | ~~Triceratops~~ | ✅ |
 | 22 | ~~Maiasaura~~ | ✅ | | 45 | ~~Vectipelta~~ | ✅ |
 | 23 | ~~Mamenchisaurus~~ | ✅ | | | | |
 
@@ -648,22 +848,22 @@ Animations, skins and close-ups for each animal are in [`images/`](images/).
 
 | # | Animal | Status | | # | Animal | Status |
 |:--:|:--|:--:|:--:|:--:|:--|:--:|
-| 1 | Abelisaurus | ⬜ | | 19 | Megalosaurus | ⬜ |
+| 1 | ~~Abelisaurus~~ | ✅ | | 19 | ~~Megalosaurus~~ | ✅ |
 | 2 | ~~Achillobator~~ | ✅ | | 20 | ~~Metriacanthosaurus~~ | ✅ |
 | 3 | ~~Allosaurus~~ | ✅ | | 21 | ~~Microraptor~~ | ✅ |
-| 4 | ~~Alvarezsaurus~~ | ✅ | | 22 | Monolophosaurus | ⬜ |
-| 5 | Atrociraptor | ⬜ | | 23 | Moros intrepidus | ⬜ |
+| 4 | ~~Alvarezsaurus~~ | ✅ | | 22 | ~~Monolophosaurus~~ | ✅ |
+| 5 | ~~Atrociraptor~~ | ✅ | | 23 | ~~Moros intrepidus~~ | ✅ |
 | 6 | ~~Baryonyx~~ | ✅ | | 24 | ~~Proceratosaurus~~ | ✅ |
-| 7 | Becklespinax | ⬜ | | 25 | Pyroraptor | ⬜ |
+| 7 | ~~Becklespinax~~ | ✅ | | 25 | ~~Pyroraptor~~ | ✅ |
 | 8 | ~~Carcharodontosaurus~~ | ✅ | | 26 | ~~Rugops~~ | ✅ |
 | 9 | ~~Carnotaurus~~ | ✅ | | 27 | ~~Segisaurus~~ | ✅ |
 | 10 | ~~Ceratosaurus~~ | ✅ | | 28 | ~~Spinosaurus~~ | ✅ |
-| 11 | ~~Coelurus~~ | ✅ | | 29 | Stenonychosaurus | ⬜ |
+| 11 | ~~Coelurus~~ | ✅ | | 29 | ~~Stenonychosaurus~~ | ✅ |
 | 12 | ~~Compsognathus~~ | ✅ | | 30 | ~~Suchomimus~~ | ✅ |
-| 13 | ~~Dilophosaurus~~ | ✅ | | 31 | Tarbosaurus | ⬜ |
-| 14 | Elaphrosaurus | ⬜ | | 32 | ~~Troodon~~ | ✅ |
+| 13 | ~~Dilophosaurus~~ | ✅ | | 31 | ~~Tarbosaurus~~ | ✅ |
+| 14 | ~~Elaphrosaurus~~ | ✅ | | 32 | ~~Troodon~~ | ✅ |
 | 15 | ~~Giganotosaurus~~ | ✅ | | 33 | ~~Tyrannosaurus rex~~ | ✅ |
-| 16 | ~~Guanlong~~ | ✅ | | 34 | Utahraptor | ⬜ |
+| 16 | ~~Guanlong~~ | ✅ | | 34 | ~~Utahraptor~~ | ✅ |
 | 17 | ~~Herrerasaurus~~ | ✅ | | 35 | ~~Velociraptor~~ | ✅ |
 | 18 | ~~Majungasaurus~~ | ✅ | | | | |
 
@@ -692,23 +892,23 @@ Animations, skins and close-ups for each animal are in [`images/`](images/).
 | 9 | ~~Dunkleosteus~~ | 🐟 Prehistoric fish | ✅ |
 | 10 | ~~Elasmotherium~~ | 🐾 Prehistoric mammal | ✅ |
 | 11 | ~~Hyaenodon~~ | 🐾 Prehistoric mammal | ✅ |
-| 12 | Ichthyosaurus | 🌊 Marine reptile | ⬜ |
+| 12 | ~~Ichthyosaurus~~ | 🌊 Marine reptile | ✅ |
 | 13 | ~~Kairuku~~ | 🪶 Prehistoric bird | ✅ |
 | 14 | ~~Leptictidium~~ | 🐾 Prehistoric mammal | ✅ |
-| 15 | Liopleurodon | 🌊 Marine reptile | ⬜ |
+| 15 | ~~Liopleurodon~~ | 🌊 Marine reptile | ✅ |
 | 16 | ~~Livyatan~~ | 🐋 Prehistoric whale | ✅ |
 | 17 | ~~Ludodactylus~~ | 🪽 Flying reptile | ✅ |
-| 18 | Lystrosaurus | 🦎 Synapsid | ⬜ |
+| 18 | ~~Lystrosaurus~~ | 🦎 Synapsid | ✅ |
 | 19 | ~~Mammoth~~ | 🐾 Prehistoric mammal | ✅ |
 | 20 | ~~Megatherium~~ | 🐾 Prehistoric mammal | ✅ |
 | 21 | ~~Moganopterus~~ | 🪽 Flying reptile | ✅ |
 | 22 | ~~Mosasaurus~~ | 🌊 Marine reptile | ✅ |
-| 23 | Nothosaurus | 🌊 Marine reptile | ⬜ |
+| 23 | ~~Nothosaurus~~ | 🌊 Marine reptile | ✅ |
 | 24 | ~~Paraceratherium~~ | 🐾 Prehistoric mammal | ✅ |
-| 25 | Plesiosaurus | 🌊 Marine reptile | ⬜ |
+| 25 | ~~Plesiosaurus~~ | 🌊 Marine reptile | ✅ |
 | 26 | ~~Postosuchus~~ | 🐊 Crocodile relative | ✅ |
 | 27 | ~~Pteranodon~~ | 🪽 Flying reptile | ✅ |
-| 28 | Pterodactylus | 🪽 Flying reptile | ⬜ |
+| 28 | ~~Pterodactylus~~ | 🪽 Flying reptile | ✅ |
 | 29 | ~~Quetzalcoatlus~~ | 🪽 Flying reptile | ✅ |
 | 30 | ~~Smilodon~~ | 🐾 Prehistoric mammal | ✅ |
 | 31 | ~~Titanis~~ | 🪶 Prehistoric bird | ✅ |

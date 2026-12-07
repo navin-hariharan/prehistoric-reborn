@@ -561,6 +561,14 @@ public class Chasmosaurus extends HerbivoreDinosaur implements CalfRing.Holder {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (this.contestPartner != null && (this.tickCount + this.getId()) % 20 == 0
+                && (this.contestPartner.isRemoved() || !this.contestPartner.isAlive() || this.contestPartner.contestPartner != this)) {
+            this.contestPartner = null;                                                  // (the other one is gone: the contest is off)
+        }
+        if (this.bluffTarget != null && (this.bluffTarget.isRemoved() || !this.bluffTarget.isAlive()
+                || this.bluffTarget.level() != this.level())) {
+            this.bluffTarget = null;                                              // (gone: nothing left to bluff)
+        }
         this.calfRing().tick();
         this.tickMixedHerd();
         this.tickCourtship();

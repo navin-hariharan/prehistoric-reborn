@@ -20,7 +20,7 @@ Bring the ancient world into Minecraft. Raise creatures from DNA, watch herds mo
 <br>
 
 <a href="https://github.com/navin-hariharan/prehistoric-reborn/releases"><img src="https://img.shields.io/badge/GET_THE_MOD-Download-2ea44f?style=for-the-badge" alt="Download"></a>
-<a href="docs/marketplaces.md"><img src="https://img.shields.io/badge/EXPLORE-Marketplace_pages-8b6bb1?style=for-the-badge" alt="Marketplace pages"></a>
+<a href="docs/marketplace/marketplaces.md"><img src="https://img.shields.io/badge/EXPLORE-Marketplace_pages-8b6bb1?style=for-the-badge" alt="Marketplace pages"></a>
 <a href="docs/Dinosaurs-list.md"><img src="https://img.shields.io/badge/DISCOVER-Creature_roster-c58b42?style=for-the-badge" alt="Creature roster"></a>
 
 <br><br>
@@ -110,7 +110,7 @@ The animals search, stalk, ambush, retreat, defend territory and react to threat
 
 ### 🐾 NOT EVERYTHING WANTS TO EAT YOU
 
-Raise small creatures as companions, train a raptor, or take to the skies on a Pteranodon. Certain giant mammals can be tamed and ridden, too.
+Raise small creatures as companions, train a raptor, or take to the skies on a Pteranodon - or on a Quetzalcoatlus, a Tropeognathus or a Moganopterus. Certain giant mammals can be tamed and ridden, too.
 
 Pets are not just following decorations: they bring species-specific abilities and useful behaviours along for the adventure.
 
@@ -121,7 +121,7 @@ Pets are not just following decorations: they bring species-specific abilities a
 
 ### 🎞️ ANIMATION WITH WEIGHT
 
-Creatures use a custom animation system with procedural movement, planted feet and leg inverse kinematics. Bodies move as connected living forms, with follow-through in the neck and tail, smooth transitions and distinct attack animations.
+Creatures use a custom animation system with procedural movement, planted feet and leg inverse kinematics. Bodies move as connected living forms, with follow-through in the neck and tail, smooth transitions and distinct attack animations. Every land animal swims with its own stroke, and the fliers bank into their turns, flap and glide.
 
 </td>
 <td width="50%" valign="top">
@@ -154,14 +154,14 @@ From feathered hunters and armoured herbivores to enormous sauropods, ocean pred
 <details>
 <summary><b>🥩 Carnivores</b> · Ambush hunters, pack predators and giants</summary>
 
-Tyrannosaurus rex · Giganotosaurus · Carcharodontosaurus · Spinosaurus · Baryonyx · Suchomimus · Allosaurus · Metriacanthosaurus · Carnotaurus · Ceratosaurus · Majungasaurus · Rugops · Herrerasaurus · Dilophosaurus · Proceratosaurus · Guanlong · Coelurus · Alvarezsaurus · Velociraptor · Achillobator · Compsognathus · Segisaurus · Microraptor · Troodon
+Tyrannosaurus rex · Tarbosaurus · Moros intrepidus · Giganotosaurus · Carcharodontosaurus · Spinosaurus · Baryonyx · Suchomimus · Megalosaurus · Allosaurus · Metriacanthosaurus · Becklespinax · Monolophosaurus · Carnotaurus · Abelisaurus · Ceratosaurus · Elaphrosaurus · Majungasaurus · Rugops · Herrerasaurus · Dilophosaurus · Proceratosaurus · Guanlong · Coelurus · Alvarezsaurus · Velociraptor · Atrociraptor · Pyroraptor · Achillobator · Utahraptor · Compsognathus · Segisaurus · Microraptor · Troodon · Stenonychosaurus
 
 </details>
 
 <details>
 <summary><b>🌿 Herbivores</b> · Herds, horns, armour and giants</summary>
 
-Triceratops · Styracosaurus · Sinoceratops · Chasmosaurus · Protoceratops · Microceratus · Stegosaurus · Ankylosaurus · Vectipelta · Pachycephalosaurus · Hypsilophodon · Othnielia · Leaellynasaura · Therizinosaurus · Chilesaurus · Mussaurus · Parasaurolophus · Corythosaurus · Edmontosaurus · Lambeosaurus · Maiasaura · Brachiosaurus · Diplodocus · Apatosaurus · Mamenchisaurus · Camarasaurus · Nigersaurus · Dreadnoughtus · Patagotitan
+Triceratops · Torosaurus · Styracosaurus · Nasutoceratops · Pachyrhinosaurus · Sinoceratops · Chasmosaurus · Protoceratops · Microceratus · Aquilops · Stegosaurus · Kentrosaurus · Ankylosaurus · Vectipelta · Pachycephalosaurus · Stygimoloch · Hypsilophodon · Othnielia · Leaellynasaura · Heterodontosaurus · Lesothosaurus · Therizinosaurus · Chilesaurus · Mussaurus · Plateosaurus · Parasaurolophus · Corythosaurus · Edmontosaurus · Iguanodon · Ouranosaurus · Lambeosaurus · Maiasaura · Brachiosaurus · Diplodocus · Apatosaurus · Brontosaurus · Amargasaurus · Mamenchisaurus · Camarasaurus · Shunosaurus · Nigersaurus · Dreadnoughtus · Patagotitan · Alamosaurus · Titanosaurus
 
 </details>
 
@@ -182,14 +182,14 @@ Titanis · Dodo · Kairuku
 <details>
 <summary><b>🪽 Flying reptiles</b> · Pterosaurs of the skies</summary>
 
-Pteranodon · Quetzalcoatlus · Dimorphodon · Zhenyuanopterus · Moganopterus · Tropeognathus · Ludodactylus · Cearadactylus
+Pteranodon · Quetzalcoatlus · Dimorphodon · Pterodactylus · Zhenyuanopterus · Moganopterus · Tropeognathus · Ludodactylus · Cearadactylus
 
 </details>
 
 <details>
 <summary><b>🌊 Aquatic life</b> · Giants of the water</summary>
 
-Mosasaurus · Dunkleosteus · Livyatan
+Mosasaurus · Liopleurodon · Plesiosaurus · Ichthyosaurus · Nothosaurus · Dunkleosteus · Livyatan
 
 </details>
 
@@ -203,7 +203,7 @@ Smilodon · Hyaenodon · Woolly Mammoth · Elasmotherium · Paraceratherium · A
 <details>
 <summary><b>🐊 Other prehistoric creatures</b> · Reptiles, archosaurs and amphibians</summary>
 
-Dimetrodon · Deinosuchus · Postosuchus · Beelzebufo
+Dimetrodon · Lystrosaurus · Deinosuchus · Postosuchus · Beelzebufo
 
 </details>
 
@@ -224,7 +224,7 @@ Animals don't simply know where you are. Break their line of sight and use the e
 
 **SOUND & VIBRATION**
 
-Footsteps, activity and loud events can draw attention. Your actions have consequences.
+Footsteps, activity and loud events can draw attention - and theirs warn you: every footfall comes from where the animal is, crisp close by and a deep, distant boom from far off. Your actions have consequences.
 
 </td>
 <td width="33%" valign="top">
@@ -276,6 +276,19 @@ Custom rigs, planted feet, leg IK and body follow-through bring movement to life
 <img src="docs/images/pteranodon/card.png" alt="Pteranodon" width="32%">
 
 <sub>Engineered terror · River hunter · Sky rider</sub>
+
+</div>
+
+## THE PALEONTOLOGIST'S HANDBOOK
+
+Every player gets a field book on first join (craft another: Book + Egg + Bone). Tabs for each group of animals open a photo index; every animal has a profile spread (photo, era and place, stats, drops, facts and a sketch to scale beside a player), its abilities, skins and taming, its DNA formula and reproduction, and the full chapter text. Ribbons at the foot hold your stamps (hatched / tamed, from your advancements) and a search.
+
+<div align="center">
+
+<img src="docs/guidebook/profile.png" alt="The handbook: a profile spread" width="49%">
+<img src="docs/guidebook/index.png" alt="The handbook: a photo index" width="49%">
+<img src="docs/guidebook/abilities.png" alt="The handbook: abilities and skins" width="49%">
+<img src="docs/guidebook/genetics.png" alt="The handbook: the DNA formula" width="49%">
 
 </div>
 
@@ -348,6 +361,7 @@ its own folder under `versions/`; textures, models, sounds and data are shared b
 ./build.sh                                                 # every Minecraft version and loader
 VERSIONS=1.21.1 ./build.sh                                 # only some Minecraft versions
 ./build.sh -Penabled_loaders=neoforge,fabric               # only some loaders
+./neoforge-build.sh                                        # one loader: also ./fabric-build.sh, ./forge-build.sh
 ./build.sh -Prelease_channel=beta -Prelease_number=3       # versioned: 1.5.0-beta.3 (alpha / beta / release)
 ```
 

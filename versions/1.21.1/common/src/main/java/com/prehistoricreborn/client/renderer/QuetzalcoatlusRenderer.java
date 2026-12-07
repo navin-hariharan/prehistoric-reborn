@@ -37,6 +37,7 @@ public class QuetzalcoatlusRenderer extends MobRenderer<Quetzalcoatlus, Quetzalc
         @Override
         public void setupAnim(Quetzalcoatlus entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
             super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            this.saddle.visible = entity.taming().isSaddled() && !entity.isBaby();   // (tamed and saddled: FlierTaming)
             IndominusAnimState a = entity.getAnimState();
             if (a != null) {
                 float pt = Mth.clamp(ageInTicks - entity.tickCount, 0.0F, 1.0F);

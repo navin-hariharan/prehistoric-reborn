@@ -53,6 +53,8 @@ public class IndominusRex implements IAnimatedEntity, com.prehistoricreborn.enti
     public boolean flying, gliding, diving;
     public boolean isFlying() { return flying; }
     public boolean isGliding() { return gliding; }
+    public float wingbeat = 1.0F;
+    public float wingbeatRate() { return wingbeat; }
     public boolean isDiving() { return diving; }
     public boolean isCrouchedLow() { return low; }
     public int leap;

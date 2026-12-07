@@ -685,7 +685,7 @@ public class Mammoth extends HerbivoreDinosaur implements CalfRing.Holder, Groun
         if (!this.hasFriend()) this.imprintOn(player);
         if (player instanceof ServerPlayer sp) CriteriaTriggers.TAME_ANIMAL.trigger(sp, this);
         this.level().broadcastEntityEvent(this, (byte) 7);
-        this.playAction(IndominusAction.RUMBLE);
+        this.playAction(IndominusAction.RUMBLE, true);
         ModLog.info("{} TAMED by {}", ModLog.who(this), player.getName().getString());
     }
 
@@ -862,7 +862,7 @@ public class Mammoth extends HerbivoreDinosaur implements CalfRing.Holder, Groun
     /** Low CONTACT RUMBLES: now and then an adult rumbles; the herd's adults out of sight answer; a lost calf squeals. */
     private void tickContactCalls() {
         if (!IndominusConfig.mammothContactRumbles() || this.isVehicle()) return;
-        if (this.answerIn > 0 && --this.answerIn == 0 && !this.isActionLocked()) this.playAction(IndominusAction.RUMBLE);
+        if (this.answerIn > 0 && --this.answerIn == 0 && !this.isActionLocked()) this.playAction(IndominusAction.RUMBLE, true);
         if (this.isBaby()) {
             if (--this.calfCallIn > 0) return;
             this.calfCallIn = 80 + this.random.nextInt(60);
@@ -883,7 +883,7 @@ public class Mammoth extends HerbivoreDinosaur implements CalfRing.Holder, Groun
             return;
         }
         if (--this.rumbleIn > 0) return;
-        this.rumbleIn = 900 + this.random.nextInt(900);
+        this.rumbleIn = 1800 + this.random.nextInt(1800);                    // every 1.5-3 minutes (the VoiceGate hushes it under a herd-mate's)
         if (this.isTame() || this.getTarget() != null || this.isSleeping() || this.isActionLocked()) return;
         this.playAction(IndominusAction.RUMBLE);
         for (Mammoth m : this.level().getEntitiesOfClass(Mammoth.class, this.getBoundingBox().inflate(64.0D),

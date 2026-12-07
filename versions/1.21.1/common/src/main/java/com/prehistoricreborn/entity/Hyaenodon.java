@@ -834,6 +834,13 @@ public class Hyaenodon extends IndominusRex {
         };
     }
 
+    /** Its everyday idle sound is mostly its breathing (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.HYAENO_BREATH.get();
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {

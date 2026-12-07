@@ -127,14 +127,14 @@ public final class PrehistoricRebornForge {
     /** Item access (pipes of other mods) for every lab machine; vanilla hoppers also use the machine's container side. */
     private static void onAttachCapabilities(AttachCapabilitiesEvent<BlockEntity> event) {
         if (!(event.getObject() instanceof LabMachineBlockEntity be)) return;
+        LazyOptional<IItemHandler> handler = LazyOptional.of(() -> new ItemHandlerAdapter(be.itemHandler(null)));
         event.addCapability(ITEMS_CAP, new ICapabilityProvider() {
-            private final LazyOptional<IItemHandler> handler = LazyOptional.of(() -> new ItemHandlerAdapter(be.itemHandler(null)));
-
             @Override
             public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
-                return ForgeCapabilities.ITEM_HANDLER.orEmpty(capability, this.handler);
+                return ForgeCapabilities.ITEM_HANDLER.orEmpty(capability, handler);
             }
         });
+        event.addListener(handler::invalidate);              // (the machine broken or replaced: pipes let go of it)
     }
 
     /** The common item handler seen as Forge's IItemHandler. */

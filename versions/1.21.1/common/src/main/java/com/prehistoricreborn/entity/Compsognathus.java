@@ -836,11 +836,6 @@ public class Compsognathus extends SmallPetDinosaur {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 140;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.4F : 0.7F;
     }

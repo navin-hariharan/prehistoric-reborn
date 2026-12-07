@@ -806,6 +806,7 @@ public class Paraceratherium extends HerbivoreDinosaur implements OwnableEntity,
         this.guardThreat = null;
         this.guardTicks = 0;
         ModLog.info("{} is TAMED by {}", ModLog.who(this), player.getName().getString());
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraft.advancements.CriteriaTriggers.TAME_ANIMAL.trigger(sp, this);
         player.displayClientMessage(Component.translatable("message.prehistoricreborn.paraceratherium.tamed", this.getDisplayName()), true);
         if (this.level() instanceof ServerLevel sl) {
             sl.sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + this.getBbHeight() + 0.5D, this.getZ(), 8, 0.8D, 0.4D, 0.8D, 0.0D);
@@ -1109,6 +1110,10 @@ public class Paraceratherium extends HerbivoreDinosaur implements OwnableEntity,
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (this.neckRival != null && (this.tickCount + this.getId()) % 20 == 0
+                && (this.neckRival.isRemoved() || !this.neckRival.isAlive() || this.neckRival.neckRival != this)) {
+            this.neckRival = null;                                                // (the other one is gone: the contest is off)
+        }
         this.riddenWalk().serverTick();
         if (this.isVehicle() && this.getBehaviourState() != IndominusState.IDLE && this.getBehaviourState() != IndominusState.THREAT) {
             this.setBehaviourState(IndominusState.IDLE);

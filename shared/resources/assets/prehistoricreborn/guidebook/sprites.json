@@ -1,0 +1,1058 @@
+{
+"size": [
+1024,
+512
+],
+"sprites": {
+"ability_armor": [
+105,
+288,
+20,
+20
+],
+"ability_baby": [
+336,
+288,
+20,
+20
+],
+"ability_bite": [
+611,
+257,
+20,
+20
+],
+"ability_bleed": [
+294,
+288,
+20,
+20
+],
+"ability_call": [
+210,
+288,
+20,
+20
+],
+"ability_camouflage": [
+758,
+257,
+20,
+20
+],
+"ability_charge": [
+653,
+257,
+20,
+20
+],
+"ability_claw": [
+632,
+257,
+20,
+20
+],
+"ability_climb": [
+968,
+257,
+20,
+20
+],
+"ability_cold": [
+147,
+288,
+20,
+20
+],
+"ability_dig": [
+947,
+257,
+20,
+20
+],
+"ability_display": [
+821,
+257,
+20,
+20
+],
+"ability_door": [
+84,
+288,
+20,
+20
+],
+"ability_eat": [
+315,
+288,
+20,
+20
+],
+"ability_egg": [
+905,
+257,
+20,
+20
+],
+"ability_fish": [
+926,
+257,
+20,
+20
+],
+"ability_fly": [
+737,
+257,
+20,
+20
+],
+"ability_grab": [
+252,
+288,
+20,
+20
+],
+"ability_heal": [
+21,
+288,
+20,
+20
+],
+"ability_heat": [
+168,
+288,
+20,
+20
+],
+"ability_herd": [
+695,
+257,
+20,
+20
+],
+"ability_leap": [
+126,
+288,
+20,
+20
+],
+"ability_night": [
+884,
+257,
+20,
+20
+],
+"ability_pack": [
+674,
+257,
+20,
+20
+],
+"ability_pet": [
+231,
+288,
+20,
+20
+],
+"ability_ride": [
+989,
+257,
+20,
+20
+],
+"ability_roar": [
+800,
+257,
+20,
+20
+],
+"ability_scent": [
+42,
+288,
+20,
+20
+],
+"ability_sense": [
+189,
+288,
+20,
+20
+],
+"ability_spines": [
+273,
+288,
+20,
+20
+],
+"ability_star": [
+357,
+288,
+20,
+20
+],
+"ability_steal": [
+63,
+288,
+20,
+20
+],
+"ability_stomp": [
+863,
+257,
+20,
+20
+],
+"ability_swim": [
+716,
+257,
+20,
+20
+],
+"ability_tail": [
+842,
+257,
+20,
+20
+],
+"ability_tame": [
+0,
+288,
+20,
+20
+],
+"ability_venom": [
+779,
+257,
+20,
+20
+],
+"arrow_next": [
+969,
+127,
+26,
+16
+],
+"arrow_next_hover": [
+940,
+127,
+28,
+18
+],
+"arrow_next_on": [
+996,
+127,
+26,
+16
+],
+"arrow_prev": [
+886,
+127,
+26,
+16
+],
+"arrow_prev_hover": [
+857,
+127,
+28,
+18
+],
+"arrow_prev_on": [
+913,
+127,
+26,
+16
+],
+"arrow_right": [
+55,
+329,
+7,
+7
+],
+"banner_duckbills": [
+121,
+75,
+120,
+16
+],
+"banner_fliers": [
+878,
+50,
+120,
+16
+],
+"banner_guide": [
+394,
+50,
+120,
+16
+],
+"banner_horned": [
+0,
+75,
+120,
+16
+],
+"banner_hunters": [
+636,
+50,
+120,
+16
+],
+"banner_hybrids": [
+757,
+50,
+120,
+16
+],
+"banner_lab": [
+484,
+75,
+120,
+16
+],
+"banner_sauropods": [
+242,
+75,
+120,
+16
+],
+"banner_sea": [
+363,
+75,
+120,
+16
+],
+"banner_search": [
+726,
+75,
+120,
+16
+],
+"banner_small": [
+515,
+50,
+120,
+16
+],
+"banner_stamps": [
+605,
+75,
+120,
+16
+],
+"bookmark_search": [
+811,
+127,
+22,
+30
+],
+"bookmark_search_hover": [
+786,
+127,
+24,
+32
+],
+"bookmark_search_on": [
+834,
+127,
+22,
+30
+],
+"bookmark_stamps": [
+740,
+127,
+22,
+30
+],
+"bookmark_stamps_hover": [
+715,
+127,
+24,
+32
+],
+"bookmark_stamps_on": [
+763,
+127,
+22,
+30
+],
+"boot": [
+502,
+257,
+7,
+7
+],
+"boot_empty": [
+510,
+257,
+7,
+7
+],
+"bullet": [
+63,
+329,
+5,
+5
+],
+"close": [
+19,
+160,
+16,
+16
+],
+"close_hover": [
+0,
+160,
+18,
+18
+],
+"close_on": [
+36,
+160,
+16,
+16
+],
+"divider": [
+227,
+257,
+150,
+9
+],
+"drops_card": [
+380,
+160,
+74,
+46
+],
+"era_card": [
+305,
+160,
+74,
+64
+],
+"era_cenozoic": [
+555,
+288,
+58,
+40
+],
+"era_cretaceous": [
+496,
+288,
+58,
+40
+],
+"era_ice": [
+614,
+288,
+58,
+40
+],
+"era_jurassic": [
+437,
+288,
+58,
+40
+],
+"era_lab": [
+791,
+288,
+58,
+40
+],
+"era_paleozoic": [
+673,
+288,
+58,
+40
+],
+"era_sea_mesozoic": [
+732,
+288,
+58,
+40
+],
+"era_triassic": [
+378,
+288,
+58,
+40
+],
+"formula_slot": [
+204,
+257,
+22,
+22
+],
+"glyph_diet_carnivore": [
+534,
+257,
+10,
+10
+],
+"glyph_diet_herbivore": [
+545,
+257,
+10,
+10
+],
+"glyph_diet_omnivore": [
+567,
+257,
+10,
+10
+],
+"glyph_diet_piscivore": [
+556,
+257,
+10,
+10
+],
+"glyph_drops": [
+589,
+257,
+10,
+10
+],
+"glyph_era": [
+578,
+257,
+10,
+10
+],
+"glyph_lab": [
+600,
+257,
+10,
+10
+],
+"heart": [
+444,
+257,
+7,
+7
+],
+"heart_empty": [
+452,
+257,
+7,
+7
+],
+"heart_half": [
+460,
+257,
+7,
+7
+],
+"lefttab_off": [
+621,
+127,
+46,
+23
+],
+"lefttab_off_hover": [
+572,
+127,
+48,
+25
+],
+"lefttab_on": [
+668,
+127,
+46,
+23
+],
+"magnifier": [
+69,
+329,
+10,
+10
+],
+"mini_frame": [
+771,
+160,
+42,
+36
+],
+"mini_frame_hover": [
+726,
+160,
+44,
+38
+],
+"note_card": [
+103,
+257,
+100,
+28
+],
+"note_card_hover": [
+0,
+257,
+102,
+30
+],
+"paperclip": [
+378,
+257,
+9,
+13
+],
+"plus": [
+49,
+329,
+5,
+5
+],
+"polaroid": [
+180,
+160,
+124,
+94
+],
+"polaroid_hover": [
+53,
+160,
+126,
+96
+],
+"ribbon_duckbills": [
+197,
+25,
+196,
+24
+],
+"ribbon_fliers": [
+788,
+0,
+196,
+24
+],
+"ribbon_guide": [
+0,
+0,
+196,
+24
+],
+"ribbon_horned": [
+0,
+25,
+196,
+24
+],
+"ribbon_hunters": [
+394,
+0,
+196,
+24
+],
+"ribbon_hybrids": [
+591,
+0,
+196,
+24
+],
+"ribbon_lab": [
+788,
+25,
+196,
+24
+],
+"ribbon_sauropods": [
+394,
+25,
+196,
+24
+],
+"ribbon_sea": [
+591,
+25,
+196,
+24
+],
+"ribbon_search": [
+197,
+50,
+196,
+24
+],
+"ribbon_small": [
+197,
+0,
+196,
+24
+],
+"ribbon_stamps": [
+0,
+50,
+196,
+24
+],
+"search_box": [
+814,
+160,
+152,
+20
+],
+"sex": [
+38,
+329,
+10,
+8
+],
+"shield": [
+486,
+257,
+7,
+7
+],
+"shield_empty": [
+494,
+257,
+7,
+7
+],
+"stamp_frame": [
+687,
+160,
+38,
+30
+],
+"stamp_hatched": [
+973,
+288,
+18,
+18
+],
+"stamp_hatched_blank": [
+992,
+288,
+18,
+18
+],
+"stamp_tamed": [
+0,
+329,
+18,
+18
+],
+"stamp_tamed_blank": [
+19,
+329,
+18,
+18
+],
+"sword": [
+468,
+257,
+8,
+8
+],
+"sword_empty": [
+477,
+257,
+8,
+8
+],
+"tab_duckbills": [
+764,
+101,
+46,
+23
+],
+"tab_duckbills_hover": [
+715,
+101,
+48,
+25
+],
+"tab_duckbills_on": [
+811,
+101,
+46,
+23
+],
+"tab_fliers": [
+478,
+101,
+46,
+23
+],
+"tab_fliers_hover": [
+429,
+101,
+48,
+25
+],
+"tab_fliers_on": [
+525,
+101,
+46,
+23
+],
+"tab_guide": [
+896,
+75,
+46,
+23
+],
+"tab_guide_hover": [
+847,
+75,
+48,
+25
+],
+"tab_guide_on": [
+943,
+75,
+46,
+23
+],
+"tab_horned": [
+621,
+101,
+46,
+23
+],
+"tab_horned_hover": [
+572,
+101,
+48,
+25
+],
+"tab_horned_on": [
+668,
+101,
+46,
+23
+],
+"tab_hunters": [
+192,
+101,
+46,
+23
+],
+"tab_hunters_hover": [
+143,
+101,
+48,
+25
+],
+"tab_hunters_on": [
+239,
+101,
+46,
+23
+],
+"tab_hybrids": [
+335,
+101,
+46,
+23
+],
+"tab_hybrids_hover": [
+286,
+101,
+48,
+25
+],
+"tab_hybrids_on": [
+382,
+101,
+46,
+23
+],
+"tab_lab": [
+192,
+127,
+46,
+23
+],
+"tab_lab_hover": [
+143,
+127,
+48,
+25
+],
+"tab_lab_on": [
+239,
+127,
+46,
+23
+],
+"tab_sauropods": [
+907,
+101,
+46,
+23
+],
+"tab_sauropods_hover": [
+858,
+101,
+48,
+25
+],
+"tab_sauropods_on": [
+954,
+101,
+46,
+23
+],
+"tab_sea": [
+49,
+127,
+46,
+23
+],
+"tab_sea_hover": [
+0,
+127,
+48,
+25
+],
+"tab_sea_on": [
+96,
+127,
+46,
+23
+],
+"tab_search": [
+478,
+127,
+46,
+23
+],
+"tab_search_hover": [
+429,
+127,
+48,
+25
+],
+"tab_search_on": [
+525,
+127,
+46,
+23
+],
+"tab_small": [
+49,
+101,
+46,
+23
+],
+"tab_small_hover": [
+0,
+101,
+48,
+25
+],
+"tab_small_on": [
+96,
+101,
+46,
+23
+],
+"tab_stamps": [
+335,
+127,
+46,
+23
+],
+"tab_stamps_hover": [
+286,
+127,
+48,
+25
+],
+"tab_stamps_on": [
+382,
+127,
+46,
+23
+],
+"temper_hostile": [
+388,
+257,
+13,
+13
+],
+"temper_peaceful": [
+416,
+257,
+13,
+13
+],
+"temper_skittish": [
+430,
+257,
+13,
+13
+],
+"temper_wary": [
+402,
+257,
+13,
+13
+],
+"thumb_frame": [
+518,
+160,
+60,
+56
+],
+"thumb_frame_hover": [
+455,
+160,
+62,
+58
+],
+"tier_hybrid": [
+932,
+288,
+40,
+40
+],
+"tier_stage_1": [
+850,
+288,
+40,
+40
+],
+"tier_stage_2": [
+891,
+288,
+40,
+40
+],
+"trophy": [
+80,
+329,
+10,
+9
+],
+"variant_frame": [
+634,
+160,
+52,
+40
+],
+"variant_frame_hover": [
+579,
+160,
+54,
+42
+],
+"wing": [
+518,
+257,
+7,
+7
+],
+"wing_empty": [
+526,
+257,
+7,
+7
+]
+}
+}

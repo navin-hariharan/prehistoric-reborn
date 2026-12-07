@@ -1,0 +1,28 @@
+{
+  "parent": "prehistoricreborn:genetics/sequence",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:storage_disc"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.combine.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.combine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

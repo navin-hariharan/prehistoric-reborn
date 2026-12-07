@@ -1,0 +1,1 @@
+echo '--- Lesothosaurus model (the Hypsilophodon frame built light: the small head, short arms, the very long tail) ---' && java -cp out harness.LesothoHarness && java -cp out harness.LesothoSlipTest

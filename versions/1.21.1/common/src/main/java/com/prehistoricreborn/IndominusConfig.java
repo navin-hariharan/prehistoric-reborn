@@ -13,6 +13,8 @@ public final class IndominusConfig {
     private static final ConfigSpec.DoubleValue SWIM_HADROSAUR_SPEED;
     private static final ConfigSpec.DoubleValue SWIM_SAUROPOD_SPEED;
     private static final ConfigSpec.DoubleValue SWIM_OTHER_SPEED;
+    private static final ConfigSpec.DoubleValue SWIM_LAND_SPEED;
+    private static final ConfigSpec.BooleanValue SWIM_LAND_ANIMALS;
     private static final ConfigSpec.BooleanValue ATTACK_PLAYERS;
     private static final ConfigSpec.BooleanValue ATTACK_VILLAGERS;
     private static final ConfigSpec.BooleanValue BREAK_LEAVES;
@@ -1124,6 +1126,73 @@ public final class IndominusConfig {
     private static final ConfigSpec.BooleanValue GIVE_HANDBOOK;
     private static final ConfigSpec.BooleanValue DEBUG_TO_LATEST_LOG;
 
+    // [utahraptor]
+    private static final ConfigSpec.BooleanValue UTAH_ATTACK_PLAYERS;
+    private static final ConfigSpec.BooleanValue UTAH_ATTACK_VILLAGERS;
+    private static final ConfigSpec.BooleanValue UTAH_NATURAL_BREEDING;
+    private static final ConfigSpec.BooleanValue UTAH_PACK_CALLS;
+    private static final ConfigSpec.BooleanValue UTAH_PIN_PREY;
+    private static final ConfigSpec.BooleanValue UTAH_SICKLE_CLAWS;
+    private static final ConfigSpec.BooleanValue UTAH_TRAP_OPPORTUNIST;
+    private static final ConfigSpec.BooleanValue UTAH_DOMINANCE_FIGHTS;
+    private static final ConfigSpec.BooleanValue UTAH_MATE_DISPLAY;
+    private static final ConfigSpec.BooleanValue UTAH_TAMING;
+    private static final ConfigSpec.BooleanValue UTAH_RIDING;
+    private static final ConfigSpec.DoubleValue UTAH_MAX_HEALTH;
+    private static final ConfigSpec.DoubleValue UTAH_ATTACK_DAMAGE;
+    private static final ConfigSpec.DoubleValue UTAH_ARMOR;
+
+    // [stygimoloch]
+    private static final ConfigSpec.BooleanValue STYGI_NATURAL_BREEDING;
+    private static final ConfigSpec.BooleanValue STYGI_SPIKED_RAM;
+    private static final ConfigSpec.BooleanValue STYGI_BOWLING_CHARGE;
+    private static final ConfigSpec.BooleanValue STYGI_RESTLESS_CAPTIVE;
+    private static final ConfigSpec.BooleanValue STYGI_CROWN_DISPLAY;
+    private static final ConfigSpec.DoubleValue STYGI_MAX_HEALTH;
+    private static final ConfigSpec.DoubleValue STYGI_ATTACK_DAMAGE;
+    private static final ConfigSpec.DoubleValue STYGI_ARMOR;
+
+    // [brontosaurus]
+    private static final ConfigSpec.BooleanValue BRONTO_NATURAL_BREEDING;
+    private static final ConfigSpec.BooleanValue BRONTO_THUNDER_STOMP;
+    private static final ConfigSpec.BooleanValue BRONTO_NECK_SLAM;
+    private static final ConfigSpec.BooleanValue BRONTO_NECK_SPARRING;
+    private static final ConfigSpec.BooleanValue BRONTO_INFRASOUND_CALL;
+    private static final ConfigSpec.DoubleValue BRONTO_MAX_HEALTH;
+    private static final ConfigSpec.DoubleValue BRONTO_ATTACK_DAMAGE;
+    private static final ConfigSpec.DoubleValue BRONTO_ARMOR;
+
+    // [tarbosaurus]
+    private static final ConfigSpec.BooleanValue TARBO_ATTACK_PLAYERS;
+    private static final ConfigSpec.BooleanValue TARBO_ATTACK_VILLAGERS;
+    private static final ConfigSpec.BooleanValue TARBO_NATURAL_BREEDING;
+    private static final ConfigSpec.BooleanValue TARBO_LOCKING_BITE;
+    private static final ConfigSpec.BooleanValue TARBO_SCENT_TRACKING;
+    private static final ConfigSpec.BooleanValue TARBO_TYRANT_FEUD;
+    private static final ConfigSpec.DoubleValue TARBO_MAX_HEALTH;
+    private static final ConfigSpec.DoubleValue TARBO_ATTACK_DAMAGE;
+    private static final ConfigSpec.DoubleValue TARBO_ARMOR;
+
+    // [iguanodon]
+    private static final ConfigSpec.BooleanValue IGUANO_NATURAL_BREEDING;
+    private static final ConfigSpec.BooleanValue IGUANO_THUMB_SPIKE;
+    private static final ConfigSpec.BooleanValue IGUANO_STAND_TOGETHER;
+    private static final ConfigSpec.BooleanValue IGUANO_MIGRATION;
+    private static final ConfigSpec.DoubleValue IGUANO_MIGRATION_DAYS;
+    private static final ConfigSpec.DoubleValue IGUANO_MAX_HEALTH;
+    private static final ConfigSpec.DoubleValue IGUANO_ATTACK_DAMAGE;
+    private static final ConfigSpec.DoubleValue IGUANO_ARMOR;
+
+    // [flying_mounts]
+    private static final ConfigSpec.BooleanValue FLYMOUNT_QUETZ_TAMING;
+    private static final ConfigSpec.BooleanValue FLYMOUNT_QUETZ_RIDING;
+    private static final ConfigSpec.BooleanValue FLYMOUNT_TROPEO_TAMING;
+    private static final ConfigSpec.BooleanValue FLYMOUNT_TROPEO_RIDING;
+    private static final ConfigSpec.BooleanValue FLYMOUNT_MOGA_TAMING;
+    private static final ConfigSpec.BooleanValue FLYMOUNT_MOGA_RIDING;
+    private static final ConfigSpec.BooleanValue FLYMOUNT_TAKE_OFF;
+    private static final ConfigSpec.DoubleValue FLYMOUNT_AIRBORNE;
+
     static {
         ConfigSpec.Builder b = new ConfigSpec.Builder();
         b.push("indominus_rex");
@@ -1152,6 +1221,17 @@ public final class IndominusConfig {
         TREX_ATTACK_DAMAGE = b.comment("Bite damage - the strongest bite of any land animal (headbutt x1.2, stomp x1.0, tail x0.8).")
                 .defineInRange("attackDamage", 16.0D, 1.0D, 100.0D);
         TREX_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 7.0D, 0.0D, 30.0D);
+        b.pop();
+        b.push("tarbosaurus");
+        TARBO_ATTACK_PLAYERS = b.comment("Whether the Tarbosaurus (a wild carnivore, like the T. rex: it attacks players on sight) hunts players.").define("attackPlayers", true);
+        TARBO_ATTACK_VILLAGERS = b.comment("Whether it hunts villagers and wandering traders.").define("attackVillagers", true);
+        TARBO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        TARBO_LOCKING_BITE = b.comment("Whether its bite LOCKS on anything up to a player-sized one: held in its jaws and shaken for a few seconds,", "each shake breaking bone (Broken Bone); a player breaks free by hitting it three times (Hurum & Sabath 2003: its lower jaw", "locked stiff at the joint).").define("lockingBite", true);
+        TARBO_SCENT_TRACKING = b.comment("Whether it hunts by smell (the biggest olfactory bulbs of any tyrannosaur): it follows the blood trail", "of anything badly wounded up to 64 blocks off, and smells you out close by even when its eyes cannot (dark, invisibility).").define("scentTracking", true);
+        TARBO_TYRANT_FEUD = b.comment("Whether a Tarbosaurus and a T. rex always fight when they meet (cousins, and rivals for the same prey).").define("tyrantFeud", true);
+        TARBO_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140).").defineInRange("maxHealth", 115.0D, 10.0D, 2000.0D);
+        TARBO_ATTACK_DAMAGE = b.comment("Bite damage (each shake of the locked bite x0.45).").defineInRange("attackDamage", 14.0D, 1.0D, 300.0D);
+        TARBO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 6.0D, 0.0D, 30.0D);
         b.pop();
         b.push("scorpios_rex");
         SCORP_ATTACK_PLAYERS = b.comment("Whether the Scorpios rex attacks players (it is feral: everything it sees).").define("attackPlayers", true);
@@ -2109,6 +2189,16 @@ public final class IndominusConfig {
         PACHY_FUTILE_RAMS = b.comment("mobGriefing off: how many times it rams a fence, wall or iron door it cannot open before it",
                 "gives up (0 = it doesn't try).").defineInRange("futileRams", 2, 0, 10);
         b.pop();
+        b.push("stygimoloch");
+        STYGI_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.", "(Its ram, the grudge, the door-ramming and its hearing follow the [pachycephalosaurus] settings: it is a dome-head too.)").define("naturalBreeding", true);
+        STYGI_SPIKED_RAM = b.comment("Whether its ram rakes the target with the crown of horns (Laceration: bleeding; milk cures it).").define("spikedRam", true);
+        STYGI_BOWLING_CHARGE = b.comment("Whether its charge bowls over everything smaller in its way - not only what it is after", "(knocked aside, off its feet and slowed: Stiggy bowling the guards over in Fallen Kingdom).").define("bowlingCharge", true);
+        STYGI_RESTLESS_CAPTIVE = b.comment("Whether one shut in a small pen gets restless and rams the walls now and then -", "a wall of the weak blocks it can ram (the pachycephalosaurus_rammable tag) gives way after a few rams (needs mobGriefing).").define("restlessCaptive", true);
+        STYGI_CROWN_DISPLAY = b.comment("Whether it warns off a threat (and its rivals) with its crown display: head lowered and", "swung from side to side, the horns shown off, with a rattling snort.").define("crownDisplay", true);
+        STYGI_MAX_HEALTH = b.comment("Max health of an adult (the Pachycephalosaurus has 60).").defineInRange("maxHealth", 36.0D, 4.0D, 2000.0D);
+        STYGI_ATTACK_DAMAGE = b.comment("Ram damage (a full charging ram x1.7).").defineInRange("attackDamage", 6.0D, 1.0D, 200.0D);
+        STYGI_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 3.0D, 0.0D, 30.0D);
+        b.pop();
         b.push("chilesaurus");
         CHILE_BLUFF = b.comment("Whether it bluffs small hunters (a Compsognathus, a Coelurus, a raptor, a wolf, a fox): it rears up and",
                 "spreads its arms like a meat-eater, the herd joins in, and the hunter may back off. Off: it runs from every hunter.")
@@ -2367,6 +2457,16 @@ public final class IndominusConfig {
         EDMONTO_WATER_REFUGE = b.comment("Whether it takes to deep water to escape a land predator (not from the swimmers).")
                 .define("waterRefuge", true);
         b.pop();
+        b.push("iguanodon");
+        IGUANO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        IGUANO_THUMB_SPIKE = b.comment("Whether it fights with its thumb spikes: rearing up, it stabs down with them - a deep, bleeding wound", "(Laceration) that knocks a raised shield aside.").define("thumbSpike", true);
+        IGUANO_STAND_TOGETHER = b.comment("Whether a herd of three or more adults stands its ground against a predator instead of running:", "shoulder to shoulder, facing it, bellowing and stabbing with their thumb spikes.").define("standTogether", true);
+        IGUANO_MIGRATION = b.comment("Whether the herd now and then treks a long way across country to new nesting grounds (and next time back).").define("migration", true);
+        IGUANO_MIGRATION_DAYS = b.comment("Days between treks.").defineInRange("migrationDays", 4.0D, 1.0D, 100.0D);
+        IGUANO_MAX_HEALTH = b.comment("Max health of an adult.").defineInRange("maxHealth", 90.0D, 4.0D, 2000.0D);
+        IGUANO_ATTACK_DAMAGE = b.comment("Damage (the thumb-spike stab x1.4).").defineInRange("attackDamage", 9.0D, 1.0D, 200.0D);
+        IGUANO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 4.0D, 0.0D, 30.0D);
+        b.pop();
         b.push("lambeosaurus");
         LAMBEO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
         LAMBEO_MAX_HEALTH = b.comment("Max health of an adult (the T. rex has 140, the Corythosaurus 85): the biggest crested duck-bill, but it",
@@ -2466,6 +2566,16 @@ public final class IndominusConfig {
                 "(the eruption of Mount Sibo, Fallen Kingdom).").define("stampede", true);
         APATO_CALF_RING = b.comment("Whether the adults ring the calves (calves in the middle, the adults round them) when a predator comes.")
                 .define("calfRing", true);
+        b.pop();
+        b.push("brontosaurus");
+        BRONTO_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.", "(The whip crack, the mourning, comforting the wounded, the stampede and the calf ring follow the [apatosaurus] settings:", "it is its closest cousin.)").define("naturalBreeding", true);
+        BRONTO_THUNDER_STOMP = b.comment("Whether its rear-up stomp lands like thunder (the \"thunder lizard\"): a boom heard far off and a", "shockwave that throws everything around it back, hurts and slows it.").define("thunderStomp", true);
+        BRONTO_NECK_SLAM = b.comment("Whether it swings its long neck sideways into an attacker beside it (Taylor et al. 2015:", "apatosaurine necks as weapons) - a heavy blow that knocks it far aside.").define("neckSlam", true);
+        BRONTO_NECK_SPARRING = b.comment("Whether rival adult males now and then stand side by side and spar, slamming their necks", "together (no real wounds): the loser walks off.").define("neckSparring", true);
+        BRONTO_INFRASOUND_CALL = b.comment("Whether it keeps in touch with its herd by a deep, far-carrying rumble (heard 200 blocks off):", "a lone one walks to the call, and an alarm rumble puts every one within 96 blocks on guard.").define("infrasoundCall", true);
+        BRONTO_MAX_HEALTH = b.comment("Max health of an adult (the Apatosaurus has 280).").defineInRange("maxHealth", 300.0D, 10.0D, 4000.0D);
+        BRONTO_ATTACK_DAMAGE = b.comment("Damage (the whip crack, the neck slam x1.3, the thunder stomp x1.6 plus its shockwave).").defineInRange("attackDamage", 16.0D, 1.0D, 400.0D);
+        BRONTO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 8.0D, 0.0D, 30.0D);
         b.pop();
         b.push("camarasaurus");
         CAMARA_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
@@ -3026,6 +3136,22 @@ public final class IndominusConfig {
                 .defineInRange("attackDamage", 9.0D, 1.0D, 200.0D);
         ACHILLO_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 4.0D, 0.0D, 30.0D);
         b.pop();
+        b.push("utahraptor");
+        UTAH_ATTACK_PLAYERS = b.comment("Whether the Utahraptor (a wild carnivore: it attacks players on sight; a tamed one never does) hunts players.").define("attackPlayers", true);
+        UTAH_ATTACK_VILLAGERS = b.comment("Whether a wild one hunts villagers and wandering traders.").define("attackVillagers", true);
+        UTAH_NATURAL_BREEDING = b.comment("Whether a well-fed male and female breed on their own and lay eggs.").define("naturalBreeding", true);
+        UTAH_PACK_CALLS = b.comment("Whether one that finds prey (or is attacked) barks, and every other wild Utahraptor within 48 blocks", "barks back and joins the hunt - adults and half-grown young together (the Stikes Quarry \"megablock\").").define("packCalls", true);
+        UTAH_PIN_PREY = b.comment("Whether its pounce PINS prey no bigger than itself under its feet for a few seconds (a player can", "break free by hitting it), tearing at it while its arms beat for balance (the \"raptor prey restraint\" of Fowler et al. 2011;", "the survival games' raptor pin).").define("pinPrey", true);
+        UTAH_SICKLE_CLAWS = b.comment("Whether its pounce, the pin and its talon kick leave a bleeding wound (Laceration) from the", "sickle claws; milk cures it.").define("sickleClaws", true);
+        UTAH_TRAP_OPPORTUNIST = b.comment("Whether wild Utahraptors are drawn from far off to an animal that is stuck (in cobwebs,", "powder snow, honey or slime, pinned or crippled) - as a whole family was drawn to the mired iguanodont of the megablock.").define("trapOpportunist", true);
+        UTAH_DOMINANCE_FIGHTS = b.comment("Whether adults now and then hold a ritual dominance fight (hissing, claw swipes, shoves - no", "real wounds): the loser submits and the winner leads the pack.").define("dominanceFights", true);
+        UTAH_MATE_DISPLAY = b.comment("Whether one ready to breed raises its crest, spreads its feathered arms and tail and gives its", "mate call (others ready to breed come to it).").define("mateDisplay", true);
+        UTAH_TAMING = b.comment("Whether a lab-hatched Utahraptor imprints on the player who hatched it and can be bonded by hand-feeding", "it raw meat (then it is tamed: it follows, guards and fights for its owner).").define("taming", true);
+        UTAH_RIDING = b.comment("Whether a tamed adult takes a saddle and can be ridden (the jump key: a pounce at what you look at).").define("riding", true);
+        UTAH_MAX_HEALTH = b.comment("Max health of an adult (the Velociraptor has 30, the Achillobator 60).").defineInRange("maxHealth", 75.0D, 10.0D, 2000.0D);
+        UTAH_ATTACK_DAMAGE = b.comment("Bite damage (the claws x0.8, the talon kick x1.15, the pounce x1.5, each rake of the pin x0.6).").defineInRange("attackDamage", 11.0D, 1.0D, 200.0D);
+        UTAH_ARMOR = b.comment("Natural armor points.").defineInRange("armor", 5.0D, 0.0D, 30.0D);
+        b.pop();
         b.push("titanis");
         TITANIS_ATTACK_PLAYERS = b.comment("Whether the Titanis (a wild carnivore: it attacks players on sight) hunts players.")
                 .define("attackPlayers", true);
@@ -3062,7 +3188,7 @@ public final class IndominusConfig {
                 .define("naturalBreeding", true);
         OVI_TAMING = b.comment("Whether players can tame one by feeding it eggs (about 1 in 3 eggs works).").define("taming", true);
         OVI_RAID_NESTS = b.comment("Whether wild ones steal from turtle nests and from other dinosaurs' eggs (they always take dropped",
-                "eggs and pester chickens for theirs; tamed ones never raid nests).").define("raidNests", true);
+                "eggs and pester chickens for theirs; tamed ones never raid nests). Needs mobGriefing.").define("raidNests", true);
         OVI_FLOCK_CALLS = b.comment("Whether a flock calls to each other: alarm calls when a predator shows up (the flock flees), and the",
                 "whole flock mobs whatever attacks one of them.").define("flockCalls", true);
         OVI_FEATHERS = b.comment("Whether a tamed adult now and then drops a feather.").define("featherDrops", true);
@@ -3168,6 +3294,22 @@ public final class IndominusConfig {
                 .defineInRange("sauropodSpeed", 1.0D, 0.25D, 3.0D);
         SWIM_OTHER_SPEED = b.comment("Water speed multiplier for the T. rex, the Dimetrodon and the Smilodon.")
                 .defineInRange("otherSwimmerSpeed", 1.0D, 0.25D, 3.0D);
+        SWIM_LAND_ANIMALS = b.comment("Whether every other land animal swims too when it has to (needs realSwimming): it paddles across rivers",
+                "and lakes the way its body plan does - slower than it moves on land (see landAnimalSpeed) - instead of going a",
+                "long way round, follows its prey into the water, and gets out again as soon as it has nothing more to do there.",
+                "Off: they keep vanilla's keep-afloat and avoid water.").define("landAnimalsSwim", true);
+        SWIM_LAND_SPEED = b.comment("Water speed multiplier for those land animals (1 = about half their land speed).")
+                .defineInRange("landAnimalSpeed", 1.0D, 0.25D, 3.0D);
+        b.pop();
+        b.push("flying_mounts");
+        FLYMOUNT_QUETZ_TAMING = b.comment("The Quetzalcoatlus can be tamed: hand-feed a wild adult meat, again and again, until it trusts you (a youngster takes one meal)").define("quetzalcoatlusTaming", true);
+        FLYMOUNT_QUETZ_RIDING = b.comment("A tamed adult Quetzalcoatlus with a saddle can be ridden and flown (the Pteranodon controls)").define("quetzalcoatlusRiding", true);
+        FLYMOUNT_TROPEO_TAMING = b.comment("The Tropeognathus can be tamed: hand-feed a wild adult fish until it trusts you").define("tropeognathusTaming", true);
+        FLYMOUNT_TROPEO_RIDING = b.comment("A tamed adult Tropeognathus with a saddle can be ridden and flown").define("tropeognathusRiding", true);
+        FLYMOUNT_MOGA_TAMING = b.comment("The Moganopterus can be tamed: hand-feed a wild adult fish until it trusts you").define("moganopterusTaming", true);
+        FLYMOUNT_MOGA_RIDING = b.comment("A tamed adult Moganopterus with a saddle can be ridden and flown").define("moganopterusRiding", true);
+        FLYMOUNT_TAKE_OFF = b.comment("Wild fliers take to the air when a player walks up to them: a bold hunter climbs and comes back down at them from the sky, the rest fly off").define("takeOffWhenApproached", true);
+        FLYMOUNT_AIRBORNE = b.comment("How much of their time the big fliers spend in the air (1 = mostly on the wing; 0.25 = mostly on the ground, as before 1.6)").defineInRange("airborneTime", 1.0D, 0.25D, 3.0D);
         b.pop();
         b.push("movement");
         MOVE_SMART = b.comment("The dinosaurs' own path-finding for their real bodies: big animals thread trees where they fit (and",
@@ -3225,6 +3367,7 @@ public final class IndominusConfig {
         DEBUG_TO_LATEST_LOG = b.comment("Also write the detailed trace to logs/latest.log (useful if debug.log is disabled). Very chatty.")
                 .define("debugToLatestLog", false);
         b.pop();
+        com.prehistoricreborn.config.species.SpeciesConfigs.defineAll(b);   // the animals added from tools/new_species/specs
         SPEC = b.build();
     }
 
@@ -7253,6 +7396,14 @@ public final class IndominusConfig {
         return get(HUNT_DEBUG_LOG, false);
     }
 
+    public static boolean swimLandAnimals() {
+        return SWIM_LAND_ANIMALS.get();
+    }
+
+    public static double swimLandAnimalSpeed() {
+        return SWIM_LAND_SPEED.get();
+    }
+
     public static boolean swimRealSwimming() {
         return get(SWIM_REAL, true);
     }
@@ -7720,6 +7871,232 @@ public final class IndominusConfig {
 
     public static double hyaenoArmor() {
         return getD(HYAENO_ARMOR, 2.0D);
+    }
+
+    // ---- [utahraptor]
+    public static boolean utahAttackPlayers() {
+        return get(UTAH_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean utahAttackVillagers() {
+        return get(UTAH_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean utahNaturalBreeding() {
+        return get(UTAH_NATURAL_BREEDING, true);
+    }
+
+    public static boolean utahPackCalls() {
+        return get(UTAH_PACK_CALLS, true);
+    }
+
+    public static boolean utahPinPrey() {
+        return get(UTAH_PIN_PREY, true);
+    }
+
+    public static boolean utahSickleClaws() {
+        return get(UTAH_SICKLE_CLAWS, true);
+    }
+
+    public static boolean utahTrapOpportunist() {
+        return get(UTAH_TRAP_OPPORTUNIST, true);
+    }
+
+    public static boolean utahDominanceFights() {
+        return get(UTAH_DOMINANCE_FIGHTS, true);
+    }
+
+    public static boolean utahMateDisplay() {
+        return get(UTAH_MATE_DISPLAY, true);
+    }
+
+    public static boolean utahTaming() {
+        return get(UTAH_TAMING, true);
+    }
+
+    public static boolean utahRiding() {
+        return get(UTAH_RIDING, true);
+    }
+
+    public static double utahMaxHealth() {
+        return getD(UTAH_MAX_HEALTH, 75.0D);
+    }
+
+    public static double utahAttackDamage() {
+        return getD(UTAH_ATTACK_DAMAGE, 11.0D);
+    }
+
+    public static double utahArmor() {
+        return getD(UTAH_ARMOR, 5.0D);
+    }
+
+    // ---- [stygimoloch]
+    public static boolean stygiNaturalBreeding() {
+        return get(STYGI_NATURAL_BREEDING, true);
+    }
+
+    public static boolean stygiSpikedRam() {
+        return get(STYGI_SPIKED_RAM, true);
+    }
+
+    public static boolean stygiBowlingCharge() {
+        return get(STYGI_BOWLING_CHARGE, true);
+    }
+
+    public static boolean stygiRestlessCaptive() {
+        return get(STYGI_RESTLESS_CAPTIVE, true);
+    }
+
+    public static boolean stygiCrownDisplay() {
+        return get(STYGI_CROWN_DISPLAY, true);
+    }
+
+    public static double stygiMaxHealth() {
+        return getD(STYGI_MAX_HEALTH, 36.0D);
+    }
+
+    public static double stygiAttackDamage() {
+        return getD(STYGI_ATTACK_DAMAGE, 6.0D);
+    }
+
+    public static double stygiArmor() {
+        return getD(STYGI_ARMOR, 3.0D);
+    }
+
+    // ---- [brontosaurus]
+    public static boolean brontoNaturalBreeding() {
+        return get(BRONTO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean brontoThunderStomp() {
+        return get(BRONTO_THUNDER_STOMP, true);
+    }
+
+    public static boolean brontoNeckSlam() {
+        return get(BRONTO_NECK_SLAM, true);
+    }
+
+    public static boolean brontoNeckSparring() {
+        return get(BRONTO_NECK_SPARRING, true);
+    }
+
+    public static boolean brontoInfrasoundCall() {
+        return get(BRONTO_INFRASOUND_CALL, true);
+    }
+
+    public static double brontoMaxHealth() {
+        return getD(BRONTO_MAX_HEALTH, 300.0D);
+    }
+
+    public static double brontoAttackDamage() {
+        return getD(BRONTO_ATTACK_DAMAGE, 16.0D);
+    }
+
+    public static double brontoArmor() {
+        return getD(BRONTO_ARMOR, 8.0D);
+    }
+
+    // ---- [tarbosaurus]
+    public static boolean tarboAttackPlayers() {
+        return get(TARBO_ATTACK_PLAYERS, true);
+    }
+
+    public static boolean tarboAttackVillagers() {
+        return get(TARBO_ATTACK_VILLAGERS, true);
+    }
+
+    public static boolean tarboNaturalBreeding() {
+        return get(TARBO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean tarboLockingBite() {
+        return get(TARBO_LOCKING_BITE, true);
+    }
+
+    public static boolean tarboScentTracking() {
+        return get(TARBO_SCENT_TRACKING, true);
+    }
+
+    public static boolean tarboTyrantFeud() {
+        return get(TARBO_TYRANT_FEUD, true);
+    }
+
+    public static double tarboMaxHealth() {
+        return getD(TARBO_MAX_HEALTH, 115.0D);
+    }
+
+    public static double tarboAttackDamage() {
+        return getD(TARBO_ATTACK_DAMAGE, 14.0D);
+    }
+
+    public static double tarboArmor() {
+        return getD(TARBO_ARMOR, 6.0D);
+    }
+
+    // ---- [iguanodon]
+    public static boolean iguanoNaturalBreeding() {
+        return get(IGUANO_NATURAL_BREEDING, true);
+    }
+
+    public static boolean iguanoThumbSpike() {
+        return get(IGUANO_THUMB_SPIKE, true);
+    }
+
+    public static boolean iguanoStandTogether() {
+        return get(IGUANO_STAND_TOGETHER, true);
+    }
+
+    public static boolean iguanoMigration() {
+        return get(IGUANO_MIGRATION, true);
+    }
+
+    public static double iguanoMigrationDays() {
+        return getD(IGUANO_MIGRATION_DAYS, 4.0D);
+    }
+
+    public static double iguanoMaxHealth() {
+        return getD(IGUANO_MAX_HEALTH, 90.0D);
+    }
+
+    public static double iguanoAttackDamage() {
+        return getD(IGUANO_ATTACK_DAMAGE, 9.0D);
+    }
+
+    public static double iguanoArmor() {
+        return getD(IGUANO_ARMOR, 4.0D);
+    }
+
+    // ---- [flying_mounts]
+    public static boolean flymountQuetzTaming() {
+        return get(FLYMOUNT_QUETZ_TAMING, true);
+    }
+
+    public static boolean flymountQuetzRiding() {
+        return get(FLYMOUNT_QUETZ_RIDING, true);
+    }
+
+    public static boolean flymountTropeoTaming() {
+        return get(FLYMOUNT_TROPEO_TAMING, true);
+    }
+
+    public static boolean flymountTropeoRiding() {
+        return get(FLYMOUNT_TROPEO_RIDING, true);
+    }
+
+    public static boolean flymountMogaTaming() {
+        return get(FLYMOUNT_MOGA_TAMING, true);
+    }
+
+    public static boolean flymountMogaRiding() {
+        return get(FLYMOUNT_MOGA_RIDING, true);
+    }
+
+    public static boolean flymountTakeOff() {
+        return get(FLYMOUNT_TAKE_OFF, true);
+    }
+
+    public static double flymountAirborne() {
+        return getD(FLYMOUNT_AIRBORNE, 1.0D);
     }
 
     private static boolean get(ConfigSpec.BooleanValue value, boolean fallback) {

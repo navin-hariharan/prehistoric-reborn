@@ -1,0 +1,1 @@
+echo '--- Stenonychosaurus model (the Troodon frame, the higher-domed braincase + StenonychosaurusPoser) ---' && java -cp out harness.StenonychosaurusHarness && java -cp out harness.StenonychosaurusSlipTest

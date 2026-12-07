@@ -40,7 +40,7 @@ public class TropeognathusFlightGoal extends net.minecraft.world.entity.ai.goal.
     private int ticks;
     private int modeTicks;
     private int cooldown = 200;
-    private int soarIn = 400;
+    private int soarIn = 200;
     private int voyageIn;
     private int passes;
     /** The skim: 0 flying out to the water, 1 dropping to the surface, 2 the run along it, 3 pulling up and round. */
@@ -71,7 +71,8 @@ public class TropeognathusFlightGoal extends net.minecraft.world.entity.ai.goal.
         if (this.cooldown > 0) this.cooldown--;
         if (this.soarIn > 0) this.soarIn--;
         if (this.voyageIn > 0) this.voyageIn--;
-        if (b.isBaby() || b.isActionLocked() || b.isSleeping() || b.isDisplaying() || b.isPassenger() || b.getFlightStamina() < 0.3F) return false;
+        if (b.isBaby() || b.isActionLocked() || b.isSleeping() || b.isDisplaying() || b.isPassenger() || b.getFlightStamina() < 0.3F
+                || b.taming().isSitting() || b.isVehicle()) return false;
         if (b.isSheltering()) return false;                              // (sitting out the storm)
         if (b.getEscapeTicks() > 0 && b.getEscapeFrom() != null) return this.begin(Mode.ESCAPE, "escapes " + ModLog.who(b.getEscapeFrom()));
         // resting on the sea: once it has its breath back it launches off the water
@@ -106,7 +107,7 @@ public class TropeognathusFlightGoal extends net.minecraft.world.entity.ai.goal.
             return this.begin(Mode.VOYAGE, "sets out on a long voyage over the sea");
         }
         if (this.soarIn <= 0 && fine && b.getFlightStamina() > 0.7F && !b.isInColour()) {
-            this.soarIn = 1800 + b.getRandom().nextInt(3000);
+            this.soarIn = com.prehistoricreborn.entity.flight.AirborneHabits.launchDelay(b.getRandom(), 500, 800);   // (mostly on the wing)
             BlockPos w = this.findWater(48);
             if (w != null) {
                 this.water = w;

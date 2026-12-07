@@ -4,14 +4,18 @@ import com.prehistoricreborn.entity.sauropod.SauropodDinosaur;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 
 /**
  * The ground shakes: when a sauropod comes down from rearing up (SauropodDinosaur#thud), the camera of a player close
- * by jolts and trembles for a moment - stronger the closer they stand (none beyond ~28 blocks).
+ * by jolts and trembles for a moment - stronger the closer they stand (none beyond ~28 blocks). The giants' footfalls
+ * make it tremble a little too ({@link #tremor}, from FootstepFX).
  */
 public final class SauropodThudShake {
     private static float strength;
     private static long startTick;
+    /** The world the shake started in: another world (or the clock running backwards) ends it. */
+    private static Level shakeLevel;
 
     private SauropodThudShake() {
     }
@@ -27,14 +31,30 @@ public final class SauropodThudShake {
         float s = amount * (float) Mth.clamp(1.0D - d / 28.0D, 0.0D, 1.0D);
         if (s <= 0.02F) return;
         if (!player.onGround()) s *= 0.3F;                     // (in the air you only hear it)
-        strength = Math.max(strength * decay(), s);
+        start(player, s);
+    }
+
+    /** A tremor of this strength (0..1) under the local player's feet, now (a giant's footfall close by). */
+    public static void tremor(float s) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null || s <= 0.01F) return;
+        if (!player.onGround()) s *= 0.3F;
+        start(player, s);
+    }
+
+    private static void start(LocalPlayer player, float s) {
+        float left = strength * decay();
+        if (s < left) return;
+        strength = s;
         startTick = player.level().getGameTime();
+        shakeLevel = player.level();
     }
 
     private static float decay() {
         LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null) return 0.0F;
+        if (player == null || player.level() != shakeLevel) return 0.0F;
         float age = player.level().getGameTime() - startTick;
+        if (age < 0.0F) return 0.0F;
         return Mth.clamp(1.0F - age / 20.0F, 0.0F, 1.0F);
     }
 
@@ -51,7 +71,7 @@ public final class SauropodThudShake {
             return false;
         }
         float age = player.level().getGameTime() - startTick + partialTick;
-        if (age > 20.0F) {
+        if (age > 20.0F || age < 0.0F || player.level() != shakeLevel) {
             strength = 0.0F;
             return false;
         }

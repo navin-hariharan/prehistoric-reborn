@@ -302,7 +302,7 @@ public class Corythosaurus extends HadrosaurDinosaur {
 
     /** A male in colours shows off to the nearest female; she answers; she may be won over; a rival answers in kind. */
     private void tickCourtship() {
-        if (this.answerIn > 0 && --this.answerIn == 0 && !this.isActionLocked()) this.playAction(IndominusAction.RUMBLE);
+        if (this.answerIn > 0 && --this.answerIn == 0 && !this.isActionLocked()) this.playAction(IndominusAction.RUMBLE, true);
         if (this.yieldIn > 0 && --this.yieldIn == 0 && this.yieldTo != null && this.yieldTo.isAlive()) {
             Vec3 to = this.fleePoint(this.yieldTo.position(), 14);           // the loser walks off
             if (to != null) this.getNavigation().moveTo(to.x, to.y, to.z, SPEED_WALK);

@@ -1,0 +1,22 @@
+{
+  "id": "lystrosaurus", "class": "Lystrosaurus", "const": "LYSTROSAURUS", "name": "Lystrosaurus",
+  "doc": "Lystrosaurus: the tusked, beaked dicynodont that survived the Great Dying (a synapsid, the Dimetrodon's distant cousin) - ~1.25 blocks long, a burrowing survivor. A tameable companion (ARK's XP-boosting Lystro).",
+  "category": "CREATURE", "size": [0.55, 0.45], "eye_height": 0.38, "tracking": 8,
+  "attributes": "createLystrosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkLystrosaurusSpawnRules"],
+  "spawn_egg": ["0xA88A78", "0x4A3A30"],
+  "egg_block": {"class": "LystrosaurusEggBlock", "map_color": "TERRACOTTA_PINK", "sound": "METAL"},
+  "tab": "prehistoric",
+  "handbook": {"section": "small", "extra": ["net.minecraft.world.item.Items.TORCHFLOWER", "net.minecraft.world.item.Items.BRUSH"]},
+  "model": "LystrosaurusModel", "renderer": "LystrosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:dimetrodon", "minecraft:pig", "minecraft:armadillo"],
+              "why": "its fellow synapsid; the pig: a stocky, snuffling, root-grubbing plant-eater; the armadillo: a burrowing digger that is very hard to kill"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "LYSTRO", "events": ["ambient", "call", "threat", "attack", "hurt", "death", "chirp", "dig", "step"]},
+  "config": "LystrosaurusConfig",
+  "tags": [],
+  "advancement_groups": ["small_pets", "tameable"],
+  "swim_case": "new Case(\"lystro\", SwimStyle.CROCODILIAN, false, plain, () -> new LystroHarness.Posed(com.prehistoricreborn.client.model.LystrosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"lystrosaurus\", \"herbivore\", \"almost any plant: grass, ferns, flowers, berries, crops, low leaves; roots dug up with its tusks\", \"\", code(\"Lystrosaurus.java\", \"Blocks.SHORT_GRASS\", \"grass\"), code(\"Lystrosaurus.java\", \"SweetBerryBushBlock\", \"berries\"));",
+  "order": 1
+}

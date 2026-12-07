@@ -49,7 +49,7 @@ Permission level 2 (server operators, or single player with cheats on):
 
 ## Formulas
 
-All 92 animals, in three tiers: **stage 1** (39) needs only Minecraft animals; **stage 2** (45) adds
+All 125 animals, in three tiers: **stage 1** (39) needs only Minecraft animals; **stage 2** (78) adds
 the DNA of an animal you have hatched (so hatch that one first); the eight **hybrids**
 (the film and game monsters) mix lab animals' DNA - the T. rex's, the Oviraptor's, the Indominus rex's - with Minecraft
 animals', or two lab animals' (the Spinoraptor and the Ankylodocus).
@@ -140,6 +140,39 @@ animals', or two lab animals' (the Spinoraptor and the Ankylodocus).
 | 2 | Cearadactylus | Dimorphodon + Salmon + Parrot |
 | 2 | Achillobator | Velociraptor + Polar Bear + Parrot |
 | 2 | Livyatan | Mosasaurus + Dolphin + Squid |
+| 2 | Utahraptor | Velociraptor + Horse + Wolf |
+| 2 | Stygimoloch | Pachycephalosaurus + Goat + Rabbit |
+| 2 | Brontosaurus | Apatosaurus + Camel + Goat |
+| 2 | Tarbosaurus | T. rex + Wolf + Sniffer |
+| 2 | Iguanodon | Parasaurolophus + Horse + Armadillo |
+| 2 | Moros intrepidus | T. rex + Horse + Fox |
+| 2 | Megalosaurus | Allosaurus + Polar Bear + Salmon |
+| 2 | Alamosaurus | Patagotitan + Armadillo + Camel |
+| 2 | Abelisaurus | Majungasaurus + Goat + Armadillo |
+| 2 | Monolophosaurus | Dilophosaurus + Parrot + Salmon |
+| 2 | Titanosaurus | Patagotitan + Ravager + Sniffer |
+| 2 | Amargasaurus | Diplodocus + Pufferfish + Goat |
+| 2 | Shunosaurus | Camarasaurus + Armadillo + Panda |
+| 2 | Plateosaurus | Mussaurus + Camel + Panda |
+| 2 | Becklespinax | Metriacanthosaurus + Strider + Goat |
+| 2 | Torosaurus | Triceratops + Goat + Turtle |
+| 2 | Atrociraptor | Velociraptor + Wolf + Ocelot |
+| 2 | Ouranosaurus | Iguanodon + Camel + Strider |
+| 2 | Pyroraptor | Velociraptor + Polar Bear + Parrot |
+| 2 | Pachyrhinosaurus | Styracosaurus + Goat + Polar Bear |
+| 2 | Heterodontosaurus | Hypsilophodon + Fox + Armadillo |
+| 2 | Lesothosaurus | Hypsilophodon + Rabbit + Parrot |
+| 2 | Nasutoceratops | Triceratops + Cow + Sniffer |
+| 2 | Aquilops | Protoceratops + Parrot + Rabbit |
+| 2 | Stenonychosaurus | Troodon + Parrot + Fox |
+| 2 | Elaphrosaurus | Gallimimus + Horse + Fox |
+| 2 | Pterodactylus | Dimorphodon + Parrot + Dolphin |
+| 2 | Kentrosaurus | Stegosaurus + Pufferfish + Fox |
+| 2 | Lystrosaurus | Dimetrodon + Pig + Armadillo |
+| 2 | Plesiosaurus | Mosasaurus + Turtle + Llama |
+| 2 | Ichthyosaurus | Mosasaurus + Dolphin + Glow Squid |
+| 2 | Liopleurodon | Plesiosaurus + Wolf + Polar Bear |
+| 2 | Nothosaurus | Plesiosaurus + Axolotl + Fox |
 | Hybrid · the film monsters | Indominus rex | T. rex + Oviraptor + Squid + Frog |
 | Hybrid | Indoraptor | Indominus rex + Dilophosaurus + Wolf |
 | Hybrid | Scorpios rex | T. rex + Spider + Cave Spider |
@@ -283,7 +316,7 @@ python tools/lab_art/lab_redesign/analyse.py  # lab machine flaw checks (floatin
 python tools/lab_art/lab_redesign/export.py   # lab machine models -> Java, textures + glow, outlines, block/item models
 python tools/lab_art/lab_redesign/verify.py   # after tools/anim_harness/run.sh: Java vs DSL, collisions, renders (--sheet, --docs)
 python tools/lab_art/items3d.py     # the handbook's 3D model (textures: handbook_art.py; preview: render_model.py)
-python tools/lab_art/handbook_preview.py --out DIR   # render + check every handbook page
+python tools/guidebook/gen.py && python tools/guidebook/preview.py --out DIR   # the handbook: data, pictures, offline render + check
 python tools/lab_art/gui.py         # JEI panel, handbook art
 python tools/lab_art/data.py        # recipes, loot, sounds.json, en_us.json
 python tools/lab_art/check.py       # consistency checks

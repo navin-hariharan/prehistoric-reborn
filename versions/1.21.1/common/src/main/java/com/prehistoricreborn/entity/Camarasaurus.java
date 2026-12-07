@@ -202,18 +202,12 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
         return 12;
     }
 
-    /** A vocal herd: it calls more often than the others. */
-    @Override
-    public int getAmbientSoundInterval() {
-        return 320;
-    }
-
     // =========================================================================== feeding: spoon teeth, a tough diet
 
     /** A mid-height browser: the leaves up to its head's highest reach standing - it doesn't rear up to browse. */
     @Override
     public int browseReach() {
-        return Math.max(1, Mth.floor(BODY.highU() * (this.isBaby() ? this.babyFactor() : 1.0F)));
+        return Math.max(1, Mth.floor(this.body().highU() * (this.isBaby() ? this.babyFactor() : 1.0F)));
     }
 
     /** Hand food: leaves and the usual plants - and the tough fare only it eats (twigs, cacti, dead bushes, cane...). */
@@ -353,7 +347,7 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
     }
 
     private boolean adultsNear(double range) {
-        return !this.level().getEntitiesOfClass(Camarasaurus.class, this.getBoundingBox().inflate(range), c -> c.isAlive() && !c.isBaby()).isEmpty();
+        return !this.level().getEntitiesOfClass(Camarasaurus.class, this.getBoundingBox().inflate(range), c -> this.isSameSpecies(c) && c.isAlive() && !c.isBaby()).isEmpty();
     }
 
     /** A calf alone: it bleats; the nearest adult that can answers with a contact call and comes for it. */
@@ -361,11 +355,11 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
         if (!this.isBaby() || --this.bleatCooldown > 0) return;
         this.bleatCooldown = 160 + this.random.nextInt(120);
         if (this.isHidden() || this.isFleeing() || this.adultsNear(20.0D)) return;
-        this.playSound(ModSounds.CAMARA_CALF.get(), 1.0F, 1.0F + this.random.nextFloat() * 0.1F);
+        this.playSound(this.calfSound(), 1.0F, 1.0F + this.random.nextFloat() * 0.1F);
         Camarasaurus best = null;
         double bestD = 64.0D * 64.0D;
         for (Camarasaurus c : this.level().getEntitiesOfClass(Camarasaurus.class, this.getBoundingBox().inflate(64.0D, 16.0D, 64.0D),
-                c -> c.isAlive() && !c.isBaby() && c.getTarget() == null && !c.isMigrating() && !c.isSleeping())) {
+                c -> this.isSameSpecies(c) && c.isAlive() && !c.isBaby() && c.getTarget() == null && !c.isMigrating() && !c.isSleeping())) {
             double d = c.distanceToSqr(this);
             if (d < bestD) {
                 bestD = d;
@@ -374,7 +368,7 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
         }
         if (best != null) {
             ModLog.info("{} bleats for the herd - {} answers and comes", ModLog.who(this), ModLog.who(best));
-            best.playSound(ModSounds.CAMARA_CONTACT.get(), 3.0F, 0.95F + best.random.nextFloat() * 0.1F);
+            best.playSound(best.contactSound(), 3.0F, 0.95F + best.random.nextFloat() * 0.1F);
             best.getNavigation().moveTo(this, SPEED_WALK);
         }
     }
@@ -516,7 +510,7 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
         }
         Vec3 to = this.position().add(dir.scale(96.0D + this.random.nextInt(96)));
         List<Camarasaurus> herd = this.level().getEntitiesOfClass(Camarasaurus.class, this.getBoundingBox().inflate(48.0D, 16.0D, 48.0D),
-                h -> h != this && h.isAlive() && !h.isMigrating() && h.getTarget() == null && !h.isFleeing());
+                h -> h != this && this.isSameSpecies(h) && h.isAlive() && !h.isMigrating() && h.getTarget() == null && !h.isFleeing());
         herd.sort((p, q) -> Double.compare(p.distanceToSqr(this), q.distanceToSqr(this)));
         List<Camarasaurus> adults = new ArrayList<>();
         List<Camarasaurus> calves = new ArrayList<>();
@@ -552,9 +546,11 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
             }
             // contact calls along the column (a calf peeps)
             if (--this.contactCooldown <= 0 && !this.isActionLocked()) {
-                this.contactCooldown = 180 + this.random.nextInt(260);
-                this.playSound(this.isBaby() ? ModSounds.CAMARA_CALF.get() : ModSounds.CAMARA_CONTACT.get(),
-                        this.isBaby() ? 0.9F : 2.5F, 0.92F + this.random.nextFloat() * 0.16F);
+                this.contactCooldown = 600 + this.random.nextInt(600);             // (one at a time along the column: VoiceGate's herd hush)
+                if (!com.prehistoricreborn.entity.sound.VoiceGate.herdHushed(this)) {
+                    this.playSound(this.isBaby() ? this.calfSound() : this.contactSound(),
+                            this.isBaby() ? 0.9F : 1.6F, 0.92F + this.random.nextFloat() * 0.16F);
+                }
             }
             return;
         }
@@ -751,12 +747,12 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Camarasaurus && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Camarasaurus;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override
@@ -784,6 +780,16 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
     }
 
     // =========================================================================== sounds (the Camarasaurus recordings)
+
+    /** The calf's bleat (a cousin built on it has its own). */
+    protected SoundEvent calfSound() {
+        return ModSounds.CAMARA_CALF.get();
+    }
+
+    /** The soft contact call on the march (a cousin built on it has its own). */
+    protected SoundEvent contactSound() {
+        return ModSounds.CAMARA_CONTACT.get();
+    }
 
     @Override
     protected SoundEvent callSound() {
@@ -829,6 +835,18 @@ public class Camarasaurus extends SauropodDinosaur implements CalfRing.Holder {
     @Override
     protected boolean roarShakesPlayers() {
         return false;
+    }
+
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.CAMARA_RUMBLE.get();
+    }
+
+    @Override
+    protected float softAmbientShare() {
+        return 0.5F;
     }
 
     @Override

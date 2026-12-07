@@ -54,6 +54,7 @@ public final class GaitTable {
         if (rex instanceof Proceratosaurus) return Gait.Build.AGILE;           // small, light and agile: leaps
         if (rex instanceof Rugops) return Gait.Build.AGILE;                    // a small, light abelisaurid (Herrerasaurus-sized)
         if (rex instanceof Achillobator) return Gait.Build.AGILE;              // a raptor, heavy-set: shorter leaps
+        if (rex instanceof com.prehistoricreborn.entity.Utahraptor) return Gait.Build.AGILE;   // the biggest raptor: heavy, short leaps
         if (rex instanceof com.prehistoricreborn.entity.Titanis) return Gait.Build.AGILE;   // a terror bird: long runner's legs, leaps
         if (rex instanceof Ornithomimus) return Gait.Build.AGILE;              // the smaller ostrich-mimic (a Gallimimus: its leaps too)
         if (rex instanceof Coelurus) return Gait.Build.AGILE;                  // a light, long-legged sprinter
@@ -126,6 +127,10 @@ public final class GaitTable {
                 }
                 if (rex instanceof Achillobator) {                              // ~350 kg: a 3-block leap, a 5-block drop (the agile
                     gap = 3;                                                    // raptors manage 4 and 6)
+                    drop = 5;
+                }
+                if (rex instanceof com.prehistoricreborn.entity.Utahraptor) {   // ~500 kg on short, thick feet: a 3-block leap, a
+                    gap = 3;                                                    // 5-block drop
                     drop = 5;
                 }
                 if (rex instanceof Chilesaurus) {                               // sturdy legs, not a runner's: short hops, a careful drop

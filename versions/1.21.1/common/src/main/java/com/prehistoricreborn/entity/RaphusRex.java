@@ -609,6 +609,13 @@ public class RaphusRex extends IndominusRex {
         return 1.05F;
     }
 
+    /** Its everyday idle sound is mostly a low growl (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.RAPHUS_GROWL.get();
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {

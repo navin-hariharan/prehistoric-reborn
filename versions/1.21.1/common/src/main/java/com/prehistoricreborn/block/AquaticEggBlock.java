@@ -44,6 +44,15 @@ public abstract class AquaticEggBlock extends IndominusEggBlock implements Simpl
         return state.setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
     }
 
+    /** Laid by a parent (set straight into the water, not placed by a player): it keeps the water it was laid in. */
+    @Override
+    protected void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide() && !state.getValue(WATERLOGGED) && oldState.getFluidState().getType() == Fluids.WATER) {
+            level.setBlock(pos, state.setValue(WATERLOGGED, true), 3);
+        }
+    }
+
     @Override
     protected FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);

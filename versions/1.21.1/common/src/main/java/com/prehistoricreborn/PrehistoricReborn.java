@@ -512,6 +512,34 @@ public final class PrehistoricReborn {
                 IndominusConfig.achilloPackCalls(), IndominusConfig.achilloLeadsRaptors(), IndominusConfig.achilloHeavyPounce(),
                 IndominusConfig.achilloSickleClaws(), IndominusConfig.achilloDominanceFights(), IndominusConfig.achilloMateDisplay(),
                 IndominusConfig.achilloMaxHealth(), IndominusConfig.achilloAttackDamage(), IndominusConfig.achilloArmor());
+        ModLog.info("Config {} [utahraptor]: attackPlayers={} attackVillagers={} naturalBreeding={} packCalls={} pinPrey={} "
+                        + "sickleClaws={} trapOpportunist={} dominanceFights={} mateDisplay={} taming={} riding={} maxHealth={} attackDamage={} "
+                        + "armor={}", what,
+                IndominusConfig.utahAttackPlayers(), IndominusConfig.utahAttackVillagers(), IndominusConfig.utahNaturalBreeding(),
+                IndominusConfig.utahPackCalls(), IndominusConfig.utahPinPrey(), IndominusConfig.utahSickleClaws(),
+                IndominusConfig.utahTrapOpportunist(), IndominusConfig.utahDominanceFights(), IndominusConfig.utahMateDisplay(),
+                IndominusConfig.utahTaming(), IndominusConfig.utahRiding(),
+                IndominusConfig.utahMaxHealth(), IndominusConfig.utahAttackDamage(), IndominusConfig.utahArmor());
+        ModLog.info("Config {} [iguanodon]: naturalBreeding={} thumbSpike={} standTogether={} migration={} migrationDays={} "
+                        + "maxHealth={} attackDamage={} armor={}", what,
+                IndominusConfig.iguanoNaturalBreeding(), IndominusConfig.iguanoThumbSpike(), IndominusConfig.iguanoStandTogether(),
+                IndominusConfig.iguanoMigration(), IndominusConfig.iguanoMigrationDays(),
+                IndominusConfig.iguanoMaxHealth(), IndominusConfig.iguanoAttackDamage(), IndominusConfig.iguanoArmor());
+        ModLog.info("Config {} [tarbosaurus]: attackPlayers={} attackVillagers={} naturalBreeding={} lockingBite={} scentTracking={} "
+                        + "tyrantFeud={} maxHealth={} attackDamage={} armor={}", what,
+                IndominusConfig.tarboAttackPlayers(), IndominusConfig.tarboAttackVillagers(), IndominusConfig.tarboNaturalBreeding(),
+                IndominusConfig.tarboLockingBite(), IndominusConfig.tarboScentTracking(), IndominusConfig.tarboTyrantFeud(),
+                IndominusConfig.tarboMaxHealth(), IndominusConfig.tarboAttackDamage(), IndominusConfig.tarboArmor());
+        ModLog.info("Config {} [brontosaurus]: naturalBreeding={} thunderStomp={} neckSlam={} neckSparring={} infrasoundCall={} "
+                        + "maxHealth={} attackDamage={} armor={}", what,
+                IndominusConfig.brontoNaturalBreeding(), IndominusConfig.brontoThunderStomp(), IndominusConfig.brontoNeckSlam(),
+                IndominusConfig.brontoNeckSparring(), IndominusConfig.brontoInfrasoundCall(),
+                IndominusConfig.brontoMaxHealth(), IndominusConfig.brontoAttackDamage(), IndominusConfig.brontoArmor());
+        ModLog.info("Config {} [stygimoloch]: naturalBreeding={} spikedRam={} bowlingCharge={} restlessCaptive={} crownDisplay={} "
+                        + "maxHealth={} attackDamage={} armor={}", what,
+                IndominusConfig.stygiNaturalBreeding(), IndominusConfig.stygiSpikedRam(), IndominusConfig.stygiBowlingCharge(),
+                IndominusConfig.stygiRestlessCaptive(), IndominusConfig.stygiCrownDisplay(),
+                IndominusConfig.stygiMaxHealth(), IndominusConfig.stygiAttackDamage(), IndominusConfig.stygiArmor());
         ModLog.info("Config {} [titanis]: attackPlayers={} attackVillagers={} naturalBreeding={} hatchetStrikes={} grabAndSlam={} "
                         + "talonKick={} grassAmbush={} pairHunting={} display={} killThief={} dustBath={} maxHealth={} attackDamage={} armor={}", what,
                 IndominusConfig.titanisAttackPlayers(), IndominusConfig.titanisAttackVillagers(), IndominusConfig.titanisNaturalBreeding(),
@@ -538,6 +566,7 @@ public final class PrehistoricReborn {
         ModLog.debug("Registering every prehistoric animal's attributes");
         event.put(ModEntities.INDOMINUS_REX.get(), IndominusRex.createAttributes().build());
         event.put(ModEntities.TYRANNOSAURUS_REX.get(), TyrannosaurusRex.createTyrannosaurusAttributes().build());
+        event.put(ModEntities.TARBOSAURUS.get(), com.prehistoricreborn.entity.Tarbosaurus.createTarbosaurusAttributes().build());
         event.put(ModEntities.SCORPIOS_REX.get(), ScorpiosRex.createScorpiosAttributes().build());
         event.put(ModEntities.DISTORTUS_REX.get(), DistortusRex.createDistortusAttributes().build());
         event.put(ModEntities.RAPHUS_REX.get(), com.prehistoricreborn.entity.RaphusRex.createRaphusAttributes().build());
@@ -550,6 +579,7 @@ public final class PrehistoricReborn {
         event.put(ModEntities.GUANLONG.get(), com.prehistoricreborn.entity.Guanlong.createGuanlongAttributes().build());
         event.put(ModEntities.OVIRAPTOR.get(), Oviraptor.createOviraptorAttributes().build());
         event.put(ModEntities.ACHILLOBATOR.get(), com.prehistoricreborn.entity.Achillobator.createAchillobatorAttributes().build());
+        event.put(ModEntities.UTAHRAPTOR.get(), com.prehistoricreborn.entity.Utahraptor.createUtahraptorAttributes().build());
         event.put(ModEntities.TITANIS.get(), com.prehistoricreborn.entity.Titanis.createTitanisAttributes().build());
         event.put(ModEntities.VELOCIRAPTOR.get(), Velociraptor.createVelociraptorAttributes().build());
         event.put(ModEntities.BARYONYX.get(), Baryonyx.createBaryonyxAttributes().build());
@@ -600,11 +630,13 @@ public final class PrehistoricReborn {
         event.put(ModEntities.KAIRUKU.get(), com.prehistoricreborn.entity.Kairuku.createKairukuAttributes().build());
         event.put(ModEntities.ORNITHOMIMUS.get(), com.prehistoricreborn.entity.Ornithomimus.createOrnithomimusAttributes().build());
         event.put(ModEntities.PACHYCEPHALOSAURUS.get(), com.prehistoricreborn.entity.Pachycephalosaurus.createPachycephalosaurusAttributes().build());
+        event.put(ModEntities.STYGIMOLOCH.get(), com.prehistoricreborn.entity.Stygimoloch.createStygimolochAttributes().build());
         event.put(ModEntities.STEGOSAURUS.get(), com.prehistoricreborn.entity.Stegosaurus.createStegosaurusAttributes().build());
         event.put(ModEntities.ANKYLOSAURUS.get(), com.prehistoricreborn.entity.Ankylosaurus.createAnkylosaurusAttributes().build());
         event.put(ModEntities.VECTIPELTA.get(), com.prehistoricreborn.entity.Vectipelta.createVectipeltaAttributes().build());
         event.put(ModEntities.PARACERATHERIUM.get(), com.prehistoricreborn.entity.Paraceratherium.createParaceratheriumAttributes().build());
         event.put(ModEntities.PARASAUROLOPHUS.get(), com.prehistoricreborn.entity.Parasaurolophus.createParasaurolophusAttributes().build());
+        event.put(ModEntities.IGUANODON.get(), com.prehistoricreborn.entity.Iguanodon.createIguanodonAttributes().build());
         event.put(ModEntities.CORYTHOSAURUS.get(), com.prehistoricreborn.entity.Corythosaurus.createCorythosaurusAttributes().build());
         event.put(ModEntities.EDMONTOSAURUS.get(), com.prehistoricreborn.entity.Edmontosaurus.createEdmontosaurusAttributes().build());
         event.put(ModEntities.LAMBEOSAURUS.get(), com.prehistoricreborn.entity.Lambeosaurus.createLambeosaurusAttributes().build());
@@ -617,6 +649,7 @@ public final class PrehistoricReborn {
         event.put(ModEntities.ANKYLODOCUS.get(), com.prehistoricreborn.entity.Ankylodocus.createAnkylodocusAttributes().build());
         event.put(ModEntities.MAMENCHISAURUS.get(), com.prehistoricreborn.entity.Mamenchisaurus.createMamenchisaurusAttributes().build());
         event.put(ModEntities.APATOSAURUS.get(), com.prehistoricreborn.entity.Apatosaurus.createApatosaurusAttributes().build());
+        event.put(ModEntities.BRONTOSAURUS.get(), com.prehistoricreborn.entity.Brontosaurus.createBrontosaurusAttributes().build());
         event.put(ModEntities.CAMARASAURUS.get(), com.prehistoricreborn.entity.Camarasaurus.createCamarasaurusAttributes().build());
         event.put(ModEntities.NIGERSAURUS.get(), com.prehistoricreborn.entity.Nigersaurus.createNigersaurusAttributes().build());
         event.put(ModEntities.DREADNOUGHTUS.get(), com.prehistoricreborn.entity.Dreadnoughtus.createDreadnoughtusAttributes().build());
@@ -628,6 +661,36 @@ public final class PrehistoricReborn {
         event.put(ModEntities.THERIZINOSAURUS.get(), com.prehistoricreborn.entity.Therizinosaurus.createTherizinosaurusAttributes().build());
         event.put(ModEntities.CHILESAURUS.get(), com.prehistoricreborn.entity.Chilesaurus.createChilesaurusAttributes().build());
         event.put(ModEntities.MUSSAURUS.get(), com.prehistoricreborn.entity.Mussaurus.createMussaurusAttributes().build());
+        // >>> new-species:attributes (generated by tools/new_species/apply.py from tools/new_species/specs - do not edit)
+        event.put(ModEntities.ABELISAURUS.get(), com.prehistoricreborn.entity.Abelisaurus.createAbelisaurusAttributes().build());
+        event.put(ModEntities.ALAMOSAURUS.get(), com.prehistoricreborn.entity.Alamosaurus.createAlamosaurusAttributes().build());
+        event.put(ModEntities.AMARGASAURUS.get(), com.prehistoricreborn.entity.Amargasaurus.createAmargasaurusAttributes().build());
+        event.put(ModEntities.AQUILOPS.get(), com.prehistoricreborn.entity.Aquilops.createAquilopsAttributes().build());
+        event.put(ModEntities.ATROCIRAPTOR.get(), com.prehistoricreborn.entity.Atrociraptor.createAtrociraptorAttributes().build());
+        event.put(ModEntities.BECKLESPINAX.get(), com.prehistoricreborn.entity.Becklespinax.createBecklespinaxAttributes().build());
+        event.put(ModEntities.ELAPHROSAURUS.get(), com.prehistoricreborn.entity.Elaphrosaurus.createElaphrosaurusAttributes().build());
+        event.put(ModEntities.ICHTHYOSAURUS.get(), com.prehistoricreborn.entity.Ichthyosaurus.createIchthyosaurusAttributes().build());
+        event.put(ModEntities.KENTROSAURUS.get(), com.prehistoricreborn.entity.Kentrosaurus.createKentrosaurusAttributes().build());
+        event.put(ModEntities.MEGALOSAURUS.get(), com.prehistoricreborn.entity.Megalosaurus.createMegalosaurusAttributes().build());
+        event.put(ModEntities.MONOLOPHOSAURUS.get(), com.prehistoricreborn.entity.Monolophosaurus.createMonolophosaurusAttributes().build());
+        event.put(ModEntities.MOROS.get(), com.prehistoricreborn.entity.Moros.createMorosAttributes().build());
+        event.put(ModEntities.NASUTOCERATOPS.get(), com.prehistoricreborn.entity.Nasutoceratops.createNasutoceratopsAttributes().build());
+        event.put(ModEntities.OURANOSAURUS.get(), com.prehistoricreborn.entity.Ouranosaurus.createOuranosaurusAttributes().build());
+        event.put(ModEntities.PACHYRHINOSAURUS.get(), com.prehistoricreborn.entity.Pachyrhinosaurus.createPachyrhinosaurusAttributes().build());
+        event.put(ModEntities.PLATEOSAURUS.get(), com.prehistoricreborn.entity.Plateosaurus.createPlateosaurusAttributes().build());
+        event.put(ModEntities.PLESIOSAURUS.get(), com.prehistoricreborn.entity.Plesiosaurus.createPlesiosaurusAttributes().build());
+        event.put(ModEntities.PTERODACTYLUS.get(), com.prehistoricreborn.entity.Pterodactylus.createPterodactylusAttributes().build());
+        event.put(ModEntities.PYRORAPTOR.get(), com.prehistoricreborn.entity.Pyroraptor.createPyroraptorAttributes().build());
+        event.put(ModEntities.SHUNOSAURUS.get(), com.prehistoricreborn.entity.Shunosaurus.createShunosaurusAttributes().build());
+        event.put(ModEntities.STENONYCHOSAURUS.get(), com.prehistoricreborn.entity.Stenonychosaurus.createStenonychosaurusAttributes().build());
+        event.put(ModEntities.TITANOSAURUS.get(), com.prehistoricreborn.entity.Titanosaurus.createTitanosaurusAttributes().build());
+        event.put(ModEntities.TOROSAURUS.get(), com.prehistoricreborn.entity.Torosaurus.createTorosaurusAttributes().build());
+        event.put(ModEntities.HETERODONTOSAURUS.get(), com.prehistoricreborn.entity.Heterodontosaurus.createHeterodontosaurusAttributes().build());
+        event.put(ModEntities.LESOTHOSAURUS.get(), com.prehistoricreborn.entity.Lesothosaurus.createLesothosaurusAttributes().build());
+        event.put(ModEntities.LIOPLEURODON.get(), com.prehistoricreborn.entity.Liopleurodon.createLiopleurodonAttributes().build());
+        event.put(ModEntities.LYSTROSAURUS.get(), com.prehistoricreborn.entity.Lystrosaurus.createLystrosaurusAttributes().build());
+        event.put(ModEntities.NOTHOSAURUS.get(), com.prehistoricreborn.entity.Nothosaurus.createNothosaurusAttributes().build());
+        // <<< new-species:attributes
     }
 
     /** Natural spawning: biomes come from the biome modifier + biome tag (data/prehistoricreborn/...), editable by datapack. */
@@ -637,6 +700,8 @@ public final class PrehistoricReborn {
                 IndominusRex::checkIndominusSpawnRules);
         event.register(ModEntities.TYRANNOSAURUS_REX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 TyrannosaurusRex::checkTyrannosaurusSpawnRules);
+        event.register(ModEntities.TARBOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Tarbosaurus::checkTarbosaurusSpawnRules);
         event.register(ModEntities.SCORPIOS_REX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 ScorpiosRex::checkScorpiosSpawnRules);
         event.register(ModEntities.DISTORTUS_REX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -661,6 +726,8 @@ public final class PrehistoricReborn {
                 Oviraptor::checkOviraptorSpawnRules);
         event.register(ModEntities.ACHILLOBATOR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.prehistoricreborn.entity.Achillobator::checkAchillobatorSpawnRules);
+        event.register(ModEntities.UTAHRAPTOR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Utahraptor::checkUtahraptorSpawnRules);
         event.register(ModEntities.TITANIS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.prehistoricreborn.entity.Titanis::checkTitanisSpawnRules);
         event.register(ModEntities.VELOCIRAPTOR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -767,6 +834,8 @@ public final class PrehistoricReborn {
                 com.prehistoricreborn.entity.Ornithomimus::checkOrnithomimusSpawnRules);
         event.register(ModEntities.PACHYCEPHALOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.prehistoricreborn.entity.Pachycephalosaurus::checkPachycephalosaurusSpawnRules);
+        event.register(ModEntities.STYGIMOLOCH.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Stygimoloch::checkStygimolochSpawnRules);
         event.register(ModEntities.STEGOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.prehistoricreborn.entity.Stegosaurus::checkStegosaurusSpawnRules);
         event.register(ModEntities.ANKYLOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -777,6 +846,8 @@ public final class PrehistoricReborn {
                 com.prehistoricreborn.entity.Paraceratherium::checkParaceratheriumSpawnRules);
         event.register(ModEntities.PARASAUROLOPHUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.prehistoricreborn.entity.Parasaurolophus::checkParasaurolophusSpawnRules);
+        event.register(ModEntities.IGUANODON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Iguanodon::checkIguanodonSpawnRules);
         event.register(ModEntities.CORYTHOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.prehistoricreborn.entity.Corythosaurus::checkCorythosaurusSpawnRules);
         event.register(ModEntities.EDMONTOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -796,6 +867,8 @@ public final class PrehistoricReborn {
                 com.prehistoricreborn.entity.Mamenchisaurus::checkMamenchisaurusSpawnRules);
         event.register(ModEntities.APATOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.prehistoricreborn.entity.Apatosaurus::checkApatosaurusSpawnRules);
+        event.register(ModEntities.BRONTOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Brontosaurus::checkBrontosaurusSpawnRules);
         event.register(ModEntities.CAMARASAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.prehistoricreborn.entity.Camarasaurus::checkCamarasaurusSpawnRules);
         event.register(ModEntities.NIGERSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -818,6 +891,64 @@ public final class PrehistoricReborn {
                 com.prehistoricreborn.entity.Dunkleosteus::checkDunkleosteusSpawnRules);
         event.register(ModEntities.LIVYATAN.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
                 com.prehistoricreborn.entity.Livyatan::checkLivyatanSpawnRules);
+        // >>> new-species:spawn_placements (generated by tools/new_species/apply.py from tools/new_species/specs - do not edit)
+        event.register(ModEntities.ABELISAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Abelisaurus::checkAbelisaurusSpawnRules);
+        event.register(ModEntities.ALAMOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Alamosaurus::checkAlamosaurusSpawnRules);
+        event.register(ModEntities.AMARGASAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Amargasaurus::checkAmargasaurusSpawnRules);
+        event.register(ModEntities.AQUILOPS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Aquilops::checkAquilopsSpawnRules);
+        event.register(ModEntities.ATROCIRAPTOR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Atrociraptor::checkAtrociraptorSpawnRules);
+        event.register(ModEntities.BECKLESPINAX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Becklespinax::checkBecklespinaxSpawnRules);
+        event.register(ModEntities.ELAPHROSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Elaphrosaurus::checkElaphrosaurusSpawnRules);
+        event.register(ModEntities.ICHTHYOSAURUS.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Ichthyosaurus::checkIchthyosaurusSpawnRules);
+        event.register(ModEntities.KENTROSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Kentrosaurus::checkKentrosaurusSpawnRules);
+        event.register(ModEntities.MEGALOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Megalosaurus::checkMegalosaurusSpawnRules);
+        event.register(ModEntities.MONOLOPHOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Monolophosaurus::checkMonolophosaurusSpawnRules);
+        event.register(ModEntities.MOROS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Moros::checkMorosSpawnRules);
+        event.register(ModEntities.NASUTOCERATOPS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Nasutoceratops::checkNasutoceratopsSpawnRules);
+        event.register(ModEntities.OURANOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Ouranosaurus::checkOuranosaurusSpawnRules);
+        event.register(ModEntities.PACHYRHINOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Pachyrhinosaurus::checkPachyrhinosaurusSpawnRules);
+        event.register(ModEntities.PLATEOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Plateosaurus::checkPlateosaurusSpawnRules);
+        event.register(ModEntities.PLESIOSAURUS.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Plesiosaurus::checkPlesiosaurusSpawnRules);
+        event.register(ModEntities.PTERODACTYLUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Pterodactylus::checkPterodactylusSpawnRules);
+        event.register(ModEntities.PYRORAPTOR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Pyroraptor::checkPyroraptorSpawnRules);
+        event.register(ModEntities.SHUNOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Shunosaurus::checkShunosaurusSpawnRules);
+        event.register(ModEntities.STENONYCHOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Stenonychosaurus::checkStenonychosaurusSpawnRules);
+        event.register(ModEntities.TITANOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Titanosaurus::checkTitanosaurusSpawnRules);
+        event.register(ModEntities.TOROSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Torosaurus::checkTorosaurusSpawnRules);
+        event.register(ModEntities.HETERODONTOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Heterodontosaurus::checkHeterodontosaurusSpawnRules);
+        event.register(ModEntities.LESOTHOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Lesothosaurus::checkLesothosaurusSpawnRules);
+        event.register(ModEntities.LIOPLEURODON.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Liopleurodon::checkLiopleurodonSpawnRules);
+        event.register(ModEntities.LYSTROSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Lystrosaurus::checkLystrosaurusSpawnRules);
+        event.register(ModEntities.NOTHOSAURUS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.prehistoricreborn.entity.Nothosaurus::checkNothosaurusSpawnRules);
+        // <<< new-species:spawn_placements
     }
 
     /** One spawn egg: the colour is picked by the biome it is used in (see IndominusVariant#forBiome). */
@@ -825,6 +956,7 @@ public final class PrehistoricReborn {
         if (tab == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.INDOMINUS_REX_SPAWN_EGG.get());
             event.accept(ModItems.TYRANNOSAURUS_REX_SPAWN_EGG.get());
+            event.accept(ModItems.TARBOSAURUS_SPAWN_EGG.get());
             event.accept(ModItems.SCORPIOS_REX_SPAWN_EGG.get());
             event.accept(ModItems.DISTORTUS_REX_SPAWN_EGG.get());
             event.accept(ModItems.VASTATOSAURUS_REX_SPAWN_EGG.get());
@@ -838,6 +970,7 @@ public final class PrehistoricReborn {
             event.accept(ModItems.OVIRAPTOR_SPAWN_EGG.get());
             event.accept(ModItems.VELOCIRAPTOR_SPAWN_EGG.get());
             event.accept(ModItems.ACHILLOBATOR_SPAWN_EGG.get());
+            event.accept(ModItems.UTAHRAPTOR_SPAWN_EGG.get());
             event.accept(ModItems.TITANIS_SPAWN_EGG.get());
             event.accept(ModItems.BARYONYX_SPAWN_EGG.get());
             event.accept(ModItems.GIGANOTOSAURUS_SPAWN_EGG.get());
@@ -887,11 +1020,13 @@ public final class PrehistoricReborn {
             event.accept(ModItems.KAIRUKU_SPAWN_EGG.get());
             event.accept(ModItems.ORNITHOMIMUS_SPAWN_EGG.get());
             event.accept(ModItems.PACHYCEPHALOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.STYGIMOLOCH_SPAWN_EGG.get());
             event.accept(ModItems.STEGOSAURUS_SPAWN_EGG.get());
             event.accept(ModItems.ANKYLOSAURUS_SPAWN_EGG.get());
             event.accept(ModItems.VECTIPELTA_SPAWN_EGG.get());
             event.accept(ModItems.PARACERATHERIUM_SPAWN_EGG.get());
             event.accept(ModItems.PARASAUROLOPHUS_SPAWN_EGG.get());
+            event.accept(ModItems.IGUANODON_SPAWN_EGG.get());
             event.accept(ModItems.CORYTHOSAURUS_SPAWN_EGG.get());
             event.accept(ModItems.EDMONTOSAURUS_SPAWN_EGG.get());
             event.accept(ModItems.LAMBEOSAURUS_SPAWN_EGG.get());
@@ -904,6 +1039,7 @@ public final class PrehistoricReborn {
             event.accept(ModItems.ANKYLODOCUS_SPAWN_EGG.get());
             event.accept(ModItems.MAMENCHISAURUS_SPAWN_EGG.get());
             event.accept(ModItems.APATOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.BRONTOSAURUS_SPAWN_EGG.get());
             event.accept(ModItems.CAMARASAURUS_SPAWN_EGG.get());
             event.accept(ModItems.NIGERSAURUS_SPAWN_EGG.get());
             event.accept(ModItems.DREADNOUGHTUS_SPAWN_EGG.get());
@@ -915,9 +1051,40 @@ public final class PrehistoricReborn {
             event.accept(ModItems.THERIZINOSAURUS_SPAWN_EGG.get());
             event.accept(ModItems.CHILESAURUS_SPAWN_EGG.get());
             event.accept(ModItems.MUSSAURUS_SPAWN_EGG.get());
+            // >>> new-species:creative_spawn_eggs (generated by tools/new_species/apply.py from tools/new_species/specs - do not edit)
+            event.accept(ModItems.ABELISAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.ALAMOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.AMARGASAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.AQUILOPS_SPAWN_EGG.get());
+            event.accept(ModItems.ATROCIRAPTOR_SPAWN_EGG.get());
+            event.accept(ModItems.BECKLESPINAX_SPAWN_EGG.get());
+            event.accept(ModItems.ELAPHROSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.ICHTHYOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.KENTROSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.MEGALOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.MONOLOPHOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.MOROS_SPAWN_EGG.get());
+            event.accept(ModItems.NASUTOCERATOPS_SPAWN_EGG.get());
+            event.accept(ModItems.OURANOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.PACHYRHINOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.PLATEOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.PLESIOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.PTERODACTYLUS_SPAWN_EGG.get());
+            event.accept(ModItems.PYRORAPTOR_SPAWN_EGG.get());
+            event.accept(ModItems.SHUNOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.STENONYCHOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.TITANOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.TOROSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.HETERODONTOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.LESOTHOSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.LIOPLEURODON_SPAWN_EGG.get());
+            event.accept(ModItems.LYSTROSAURUS_SPAWN_EGG.get());
+            event.accept(ModItems.NOTHOSAURUS_SPAWN_EGG.get());
+            // <<< new-species:creative_spawn_eggs
         } else if (tab == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModItems.INDOMINUS_REX_EGG.get());
             event.accept(ModItems.TYRANNOSAURUS_REX_EGG.get());
+            event.accept(ModItems.TARBOSAURUS_EGG.get());
             event.accept(ModItems.SCORPIOS_REX_EGG.get());
             event.accept(ModItems.DISTORTUS_REX_EGG.get());
             event.accept(ModItems.VASTATOSAURUS_REX_EGG.get());
@@ -931,6 +1098,7 @@ public final class PrehistoricReborn {
             event.accept(ModItems.OVIRAPTOR_EGG.get());
             event.accept(ModItems.VELOCIRAPTOR_EGG.get());
             event.accept(ModItems.ACHILLOBATOR_EGG.get());
+            event.accept(ModItems.UTAHRAPTOR_EGG.get());
             event.accept(ModItems.TITANIS_EGG.get());
             event.accept(ModItems.BARYONYX_EGG.get());
             event.accept(ModItems.GIGANOTOSAURUS_EGG.get());
@@ -980,11 +1148,13 @@ public final class PrehistoricReborn {
             event.accept(ModItems.KAIRUKU_EGG.get());
             event.accept(ModItems.ORNITHOMIMUS_EGG.get());
             event.accept(ModItems.PACHYCEPHALOSAURUS_EGG.get());
+            event.accept(ModItems.STYGIMOLOCH_EGG.get());
             event.accept(ModItems.STEGOSAURUS_EGG.get());
             event.accept(ModItems.ANKYLOSAURUS_EGG.get());
             event.accept(ModItems.VECTIPELTA_EGG.get());
             event.accept(ModItems.PARACERATHERIUM_EGG.get());
             event.accept(ModItems.PARASAUROLOPHUS_EGG.get());
+            event.accept(ModItems.IGUANODON_EGG.get());
             event.accept(ModItems.CORYTHOSAURUS_EGG.get());
             event.accept(ModItems.EDMONTOSAURUS_EGG.get());
             event.accept(ModItems.LAMBEOSAURUS_EGG.get());
@@ -997,6 +1167,7 @@ public final class PrehistoricReborn {
             event.accept(ModItems.ANKYLODOCUS_EGG.get());
             event.accept(ModItems.MAMENCHISAURUS_EGG.get());
             event.accept(ModItems.APATOSAURUS_EGG.get());
+            event.accept(ModItems.BRONTOSAURUS_EGG.get());
             event.accept(ModItems.CAMARASAURUS_EGG.get());
             event.accept(ModItems.NIGERSAURUS_EGG.get());
             event.accept(ModItems.DREADNOUGHTUS_EGG.get());
@@ -1008,6 +1179,36 @@ public final class PrehistoricReborn {
             event.accept(ModItems.THERIZINOSAURUS_EGG.get());
             event.accept(ModItems.CHILESAURUS_EGG.get());
             event.accept(ModItems.MUSSAURUS_EGG.get());
+            // >>> new-species:creative_eggs (generated by tools/new_species/apply.py from tools/new_species/specs - do not edit)
+            event.accept(ModItems.ABELISAURUS_EGG.get());
+            event.accept(ModItems.ALAMOSAURUS_EGG.get());
+            event.accept(ModItems.AMARGASAURUS_EGG.get());
+            event.accept(ModItems.AQUILOPS_EGG.get());
+            event.accept(ModItems.ATROCIRAPTOR_EGG.get());
+            event.accept(ModItems.BECKLESPINAX_EGG.get());
+            event.accept(ModItems.ELAPHROSAURUS_EGG.get());
+            event.accept(ModItems.ICHTHYOSAURUS_EGG.get());
+            event.accept(ModItems.KENTROSAURUS_EGG.get());
+            event.accept(ModItems.MEGALOSAURUS_EGG.get());
+            event.accept(ModItems.MONOLOPHOSAURUS_EGG.get());
+            event.accept(ModItems.MOROS_EGG.get());
+            event.accept(ModItems.NASUTOCERATOPS_EGG.get());
+            event.accept(ModItems.OURANOSAURUS_EGG.get());
+            event.accept(ModItems.PACHYRHINOSAURUS_EGG.get());
+            event.accept(ModItems.PLATEOSAURUS_EGG.get());
+            event.accept(ModItems.PLESIOSAURUS_EGG.get());
+            event.accept(ModItems.PTERODACTYLUS_EGG.get());
+            event.accept(ModItems.PYRORAPTOR_EGG.get());
+            event.accept(ModItems.SHUNOSAURUS_EGG.get());
+            event.accept(ModItems.STENONYCHOSAURUS_EGG.get());
+            event.accept(ModItems.TITANOSAURUS_EGG.get());
+            event.accept(ModItems.TOROSAURUS_EGG.get());
+            event.accept(ModItems.HETERODONTOSAURUS_EGG.get());
+            event.accept(ModItems.LESOTHOSAURUS_EGG.get());
+            event.accept(ModItems.LIOPLEURODON_EGG.get());
+            event.accept(ModItems.LYSTROSAURUS_EGG.get());
+            event.accept(ModItems.NOTHOSAURUS_EGG.get());
+            // <<< new-species:creative_eggs
         } else if (tab == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.TARGETING_LASER.get());
             event.accept(ModItems.RAPTOR_CLICKER.get());

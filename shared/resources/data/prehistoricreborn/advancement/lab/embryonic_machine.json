@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:lab/dna_synthesizer",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:embryonic_machine"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.embryonic_machine.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.embryonic_machine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:embryonic_machine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

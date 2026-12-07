@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:genetics/root",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:paleontologists_handbook"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.handbook.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.handbook.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:paleontologists_handbook"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

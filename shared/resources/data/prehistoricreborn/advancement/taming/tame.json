@@ -1,0 +1,33 @@
+{
+  "parent": "prehistoricreborn:taming/imprint",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:oviraptor_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.tame.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.tame.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "#prehistoricreborn:advancement/tameable"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

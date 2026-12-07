@@ -863,6 +863,13 @@ public class Spinoraptor extends IndominusRex {
         };
     }
 
+    /** Its everyday idle sound is mostly its breathing (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.SPINOR_BREATH.get();
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
@@ -881,11 +888,6 @@ public class Spinoraptor extends IndominusRex {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.SPINOR_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 200;
     }
 
     @Override

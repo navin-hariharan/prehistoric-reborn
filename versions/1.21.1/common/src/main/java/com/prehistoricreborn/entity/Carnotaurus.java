@@ -119,6 +119,8 @@ public class Carnotaurus extends IndominusRex {
     // ---- the pair
     @Nullable
     private UUID partner;
+    /** How many checks in a row (every 10 s) its partner was nowhere to be found. */
+    private int partnerMissing;
     private int callCooldown;
     private boolean answering;
 
@@ -577,9 +579,12 @@ public class Carnotaurus extends IndominusRex {
             // its partner died (or is gone for good): it may pair up again
             if ((this.tickCount + this.getId()) % 200 == 0 && this.level() instanceof ServerLevel sl) {
                 net.minecraft.world.entity.Entity mate = sl.getEntity(this.partner);
-                if (mate == null || !mate.isAlive()) {
+                // (not found may only mean it is in a chunk that isn't loaded: give up on it after ~15 minutes apart)
+                this.partnerMissing = mate == null ? this.partnerMissing + 1 : 0;
+                if (mate != null && !mate.isAlive() || this.partnerMissing >= 90) {
                     ModLog.info("{} has lost its partner", ModLog.who(this));
                     this.partner = null;
+                    this.partnerMissing = 0;
                 }
             }
             return;
@@ -720,6 +725,13 @@ public class Carnotaurus extends IndominusRex {
             case HISS, SNARL -> 2.0F;
             default -> super.volumeFor(action);
         };
+    }
+
+    /** Its everyday idle sound is mostly its breathing (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.CARNO_BREATH.get();
     }
 
     @Override

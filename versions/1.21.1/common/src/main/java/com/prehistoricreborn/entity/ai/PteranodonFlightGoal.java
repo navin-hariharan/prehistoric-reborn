@@ -98,7 +98,7 @@ public class PteranodonFlightGoal extends net.minecraft.world.entity.ai.goal.Goa
         }
         if (b.isTame()) return false;                                   // (a pet stays with its owner)
         if (b.isPerched()) {
-            if (b.getPerchTicks() > 1200 + b.getRandom().nextInt(1200)) return this.begin(Mode.PATROL, "leaves its perch to soar");
+            if (b.getPerchTicks() > (1200 + b.getRandom().nextInt(1200)) / com.prehistoricreborn.entity.flight.AirborneHabits.airborne()) return this.begin(Mode.PATROL, "leaves its perch to soar");
             return false;
         }
         BlockPos roost = b.getRoost();
@@ -106,7 +106,7 @@ public class PteranodonFlightGoal extends net.minecraft.world.entity.ai.goal.Goa
             return this.begin(Mode.HOME, "heads back to its roost");
         }
         if (--this.patrolIn <= 0) {
-            this.patrolIn = 600 + b.getRandom().nextInt(900);
+            this.patrolIn = com.prehistoricreborn.entity.flight.AirborneHabits.launchDelay(b.getRandom(), 300, 500);   // (mostly on the wing)
             if (b.getHealth() >= b.getMaxHealth() * 0.5F) return this.begin(Mode.PATROL, "soars over its range");
         }
         return false;

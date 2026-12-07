@@ -1,0 +1,20 @@
+{
+  "id": "pterodactylus", "class": "Pterodactylus", "const": "PTERODACTYLUS", "name": "Pterodactylus",
+  "doc": "Pterodactylus, the first pterosaur ever named (Solnhofen; on the Dimorphodon's rig): a hatch-imprinted shoulder pet that flies alongside, scouts for monsters and fetches fish.",
+  "category": "CREATURE", "size": [0.35, 0.4], "eye_height": 0.34, "tracking": 8,
+  "attributes": "createPterodactylusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkPterodactylusSpawnRules"],
+  "spawn_egg": ["0x8C7C6A", "0xD24A30"],
+  "egg_block": {"class": "PterodactylusEggBlock", "map_color": "TERRACOTTA_WHITE", "sound": "METAL"},
+  "tab": "prehistoric",
+  "handbook": {"section": "fliers", "extra": ["net.minecraft.world.item.Items.COD"]},
+  "model": "PterodactylusModel", "renderer": "PterodactylusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:dimorphodon", "minecraft:parrot", "minecraft:dolphin"],
+              "why": "its small pterosaur cousin; the parrot: the bird that rides on your shoulder; the dolphin: the friend that brings you fish"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "PTERODAC", "events": ["ambient", "call", "alert", "threat", "attack", "hurt", "death", "chick"]},
+  "config": "PterodactylusConfig",
+  "tags": [],
+  "advancement_groups": ["small_pets", "tameable"],
+  "food": "a(\"pterodactylus\", \"piscivore (pterosaur)\", \"fish at the surface, insects, frogs, small prey; a pet: the fish it catches and your fish\", \"cod,salmon\", code(\"Dimorphodon.java\", \"e instanceof AbstractFish\", \"fish\"));"
+}

@@ -86,7 +86,8 @@ public class MarineStrandedGoal extends Goal {
     private Vec3 findWater() {
         MarineAnimal a = this.animal;
         Vec3 last = a.lastWater();
-        if (last != null && last.distanceToSqr(a.position()) < 24.0D * 24.0D) return last;
+        if (last != null && last.distanceToSqr(a.position()) < 24.0D * 24.0D
+                && a.level().getFluidState(BlockPos.containing(last)).is(FluidTags.WATER)) return last;   // (still water: not drained, filled in)
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int r = 1; r <= 16; r++) {
             Vec3 best = null;

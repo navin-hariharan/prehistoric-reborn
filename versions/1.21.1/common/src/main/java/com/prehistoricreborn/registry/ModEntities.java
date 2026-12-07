@@ -82,6 +82,14 @@ public final class ModEntities {
                     .clientTrackingRange(12)
                     .build("tyrannosaurus_rex"));
 
+    /** The T. rex's Asian cousin: ~3.8 blocks tall, ~11 blocks from snout to tail. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Tarbosaurus>> TARBOSAURUS =
+            ENTITY_TYPES.register("tarbosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Tarbosaurus::new, MobCategory.CREATURE)
+                    .sized(2.2F, 3.8F)
+                    .eyeHeight(3.3F)
+                    .clientTrackingRange(12)
+                    .build("tarbosaurus"));
+
     /** Smaller and leaner than the Indominus: about 3.1 blocks tall, ~11 blocks from snout to tail tip. */
     public static final DeferredHolder<EntityType<?>, EntityType<ScorpiosRex>> SCORPIOS_REX =
             ENTITY_TYPES.register("scorpios_rex", () -> EntityType.Builder.of(ScorpiosRex::new, MobCategory.CREATURE)
@@ -586,6 +594,14 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build("pachycephalosaurus"));
 
+    /** The small dome-head: the top of the crown ~1.5 blocks up, ~3.2 blocks from beak to tail tip (head, neck and tail have their own hitboxes). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Stygimoloch>> STYGIMOLOCH =
+            ENTITY_TYPES.register("stygimoloch", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Stygimoloch::new, MobCategory.CREATURE)
+                    .sized(0.5F, 1.35F)
+                    .eyeHeight(1.2F)
+                    .clientTrackingRange(10)
+                    .build("stygimoloch"));
+
     /** The plated herbivore: ~3.6 blocks to the top of the hips, ~4.5 to the tips of the biggest plates, ~10 blocks from
      *  the beak to the thagomizer (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<Stegosaurus>> STEGOSAURUS =
@@ -649,6 +665,14 @@ public final class ModEntities {
                     .eyeHeight(3.05F)
                     .clientTrackingRange(10)
                     .build("edmontosaurus"));
+
+    /** The thumb-spiked iguanodont: ~2.7 blocks at the hip, ~11.5 blocks from beak to tail tip. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Iguanodon>> IGUANODON =
+            ENTITY_TYPES.register("iguanodon", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Iguanodon::new, MobCategory.CREATURE)
+                    .sized(2.2F, 3.4F)
+                    .eyeHeight(2.6F)
+                    .clientTrackingRange(10)
+                    .build("iguanodon"));
 
     /** The "good mother" duck-bill of the Egg Mountain colonies: ~2.6 blocks at the hip, ~10.5 blocks from bill to tail tip (head, neck and tail have their own hitboxes). */
     public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Maiasaura>> MAIASAURA =
@@ -725,6 +749,14 @@ public final class ModEntities {
                     .eyeHeight(4.6F)
                     .clientTrackingRange(16)
                     .build("apatosaurus"));
+
+    /** Brontosaurus - the Apatosaurus' cousin at the true scale: the head carried ~9 blocks up on a longer, higher neck, ~22 blocks from nose to whip tip. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Brontosaurus>> BRONTOSAURUS =
+            ENTITY_TYPES.register("brontosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Brontosaurus::new, MobCategory.CREATURE)
+                    .sized(4.0F, 5.6F)
+                    .eyeHeight(4.8F)
+                    .clientTrackingRange(16)
+                    .build("brontosaurus"));
 
     /**
      * Nigersaurus - the small, head-down "ground mower" sauropod at the true scale: ~9.5 blocks from the muzzle to the tail
@@ -889,6 +921,13 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build("achillobator"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Utahraptor>> UTAHRAPTOR =
+            ENTITY_TYPES.register("utahraptor", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Utahraptor::new, MobCategory.CREATURE)
+                    .sized(1.3F, 2.2F)
+                    .eyeHeight(2.0F)
+                    .clientTrackingRange(10)
+                    .build("utahraptor"));
+
     /**
      * Titanis, the North American terror bird: a flightless predatory bird ~2 m tall - hips ~1.06 blocks up, the crown
      * ~1.95 blocks up, ~2 blocks from the hook of the beak to the tail plumes (head, neck and tail have their own hitboxes).
@@ -930,5 +969,203 @@ public final class ModEntities {
                     .updateInterval(10)
                     .build("venom_spit"));
 
+    // >>> new-species:entities (generated by tools/new_species/apply.py from tools/new_species/specs - do not edit)
+    /** Abelisaurus comahuensis (the namesake of the abelisaurids: the head-slam combo, rending bites, the armoured skull). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Abelisaurus>> ABELISAURUS =
+            ENTITY_TYPES.register("abelisaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Abelisaurus::new, MobCategory.CREATURE)
+                    .sized(1.6F, 2.9F)
+                    .eyeHeight(2.6F)
+                    .clientTrackingRange(10)
+                    .build("abelisaurus"));
+    /** Alamosaurus, the last North American titanosaur (the Patagotitan's cousin): ~26 blocks long, osteoderm-armoured back; the neck and tail have their own hitboxes (entity/sauropod). Tracked from far off. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Alamosaurus>> ALAMOSAURUS =
+            ENTITY_TYPES.register("alamosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Alamosaurus::new, MobCategory.CREATURE)
+                    .sized(4.2F, 6.5F)
+                    .eyeHeight(6.0F)
+                    .clientTrackingRange(16)
+                    .build("alamosaurus"));
+    /** Amargasaurus, the spiny-necked dicraeosaurid (the Diplodocus' cousin): ~10.7 blocks long, two rows of tall neck spines; the neck and tail have their own hitboxes (entity/sauropod). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Amargasaurus>> AMARGASAURUS =
+            ENTITY_TYPES.register("amargasaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Amargasaurus::new, MobCategory.CREATURE)
+                    .sized(1.9F, 2.8F)
+                    .eyeHeight(2.3F)
+                    .clientTrackingRange(10)
+                    .build("amargasaurus"));
+    /** Aquilops, the raven-sized eagle-beaked early ceratopsian (the Protoceratops' small cousin, a pet): ~0.6 blocks long. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Aquilops>> AQUILOPS =
+            ENTITY_TYPES.register("aquilops", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Aquilops::new, MobCategory.CREATURE)
+                    .sized(0.35F, 0.35F)
+                    .eyeHeight(0.25F)
+                    .clientTrackingRange(8)
+                    .build("aquilops"));
+    /** Atrociraptor, the short-snouted 'savage robber' of Alberta (the Velociraptor's cousin) and Jurassic World Dominion's laser-trained attack raptors: hunts whatever its trainer's laser marks. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Atrociraptor>> ATROCIRAPTOR =
+            ENTITY_TYPES.register("atrociraptor", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Atrociraptor::new, MobCategory.CREATURE)
+                    .sized(0.75F, 1.5F)
+                    .eyeHeight(1.35F)
+                    .clientTrackingRange(10)
+                    .build("atrociraptor"));
+    /** Becklespinax altispinax (the tall-spined allosauroid of the Wealden: the sail display, the sun-warmed sail, sail duels). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Becklespinax>> BECKLESPINAX =
+            ENTITY_TYPES.register("becklespinax", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Becklespinax::new, MobCategory.CREATURE)
+                    .sized(1.7F, 3.3F)
+                    .eyeHeight(2.9F)
+                    .clientTrackingRange(10)
+                    .build("becklespinax"));
+    /** Elaphrosaurus, the light-footed Late Jurassic ceratosaur of Tanzania (on the Gallimimus' frame): long-necked, tiny-armed, the fastest runner - a nimble, snatching omnivore. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Elaphrosaurus>> ELAPHROSAURUS =
+            ENTITY_TYPES.register("elaphrosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Elaphrosaurus::new, MobCategory.CREATURE)
+                    .sized(0.9F, 2.1F)
+                    .eyeHeight(2.0F)
+                    .clientTrackingRange(10)
+                    .build("elaphrosaurus"));
+    /** Ichthyosaurus: the dolphin-shaped fish lizard - a fast, tameable, rideable sea mount on the swimmer framework. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Ichthyosaurus>> ICHTHYOSAURUS =
+            ENTITY_TYPES.register("ichthyosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Ichthyosaurus::new, MobCategory.CREATURE)
+                    .sized(0.9F, 0.85F)
+                    .eyeHeight(0.6F)
+                    .clientTrackingRange(10)
+                    .build("ichthyosaurus"));
+    /** Kentrosaurus, the spiky stegosaur of Tanzania (the Stegosaurus' small cousin): ~5 blocks, plates in front, pairs of spikes over the hips and down the tail, a spike from each shoulder. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Kentrosaurus>> KENTROSAURUS =
+            ENTITY_TYPES.register("kentrosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Kentrosaurus::new, MobCategory.CREATURE)
+                    .sized(1.3F, 1.9F)
+                    .eyeHeight(0.8F)
+                    .clientTrackingRange(10)
+                    .build("kentrosaurus"));
+    /** Megalosaurus bucklandii (the first dinosaur ever named: the river ambush, raking thumb claws, the scavenger). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Megalosaurus>> MEGALOSAURUS =
+            ENTITY_TYPES.register("megalosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Megalosaurus::new, MobCategory.CREATURE)
+                    .sized(1.7F, 3.0F)
+                    .eyeHeight(2.7F)
+                    .clientTrackingRange(10)
+                    .build("megalosaurus"));
+    /** Monolophosaurus jiangi (the single-crested lizard: the crest display, the resonating call, pair hunting, lake fishing). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Monolophosaurus>> MONOLOPHOSAURUS =
+            ENTITY_TYPES.register("monolophosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Monolophosaurus::new, MobCategory.CREATURE)
+                    .sized(1.4F, 2.6F)
+                    .eyeHeight(2.4F)
+                    .clientTrackingRange(10)
+                    .build("monolophosaurus"));
+    /** Moros intrepidus (the small, long-legged early tyrannosaur of Utah: sprint bursts, the harrier, hit-and-run, the stowaway). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Moros>> MOROS =
+            ENTITY_TYPES.register("moros", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Moros::new, MobCategory.CREATURE)
+                    .sized(0.75F, 1.3F)
+                    .eyeHeight(1.2F)
+                    .clientTrackingRange(10)
+                    .build("moros"));
+    /** Nasutoceratops, the big-nosed longhorn of Utah (a Triceratops cousin on the Styracosaurus' frame): ~6 blocks, long brow horns curving out and forward. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Nasutoceratops>> NASUTOCERATOPS =
+            ENTITY_TYPES.register("nasutoceratops", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Nasutoceratops::new, MobCategory.CREATURE)
+                    .sized(1.7F, 2.2F)
+                    .eyeHeight(1.4F)
+                    .clientTrackingRange(10)
+                    .build("nasutoceratops"));
+    /** Ouranosaurus nigeriensis, the sail-backed iguanodont of the Niger desert (the Iguanodon's cousin): ~8 blocks long, a tall sail of spines over the back and tail, a flat duck-like bill. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Ouranosaurus>> OURANOSAURUS =
+            ENTITY_TYPES.register("ouranosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Ouranosaurus::new, MobCategory.CREATURE)
+                    .sized(1.8F, 2.9F)
+                    .eyeHeight(2.2F)
+                    .clientTrackingRange(10)
+                    .build("ouranosaurus"));
+    /** Pachyrhinosaurus, the thick-nosed ceratopsian of the polar herds (the Styracosaurus' cousin): ~8 blocks, a huge bony boss on its nose instead of a horn. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Pachyrhinosaurus>> PACHYRHINOSAURUS =
+            ENTITY_TYPES.register("pachyrhinosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Pachyrhinosaurus::new, MobCategory.CREATURE)
+                    .sized(2.0F, 2.6F)
+                    .eyeHeight(1.7F)
+                    .clientTrackingRange(10)
+                    .build("pachyrhinosaurus"));
+    /** Plateosaurus, the Triassic sauropodomorph (the Mussaurus' cousin): ~8.5 blocks long, walks on two legs (its hatchlings on four), a long neck, a huge thumb claw. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Plateosaurus>> PLATEOSAURUS =
+            ENTITY_TYPES.register("plateosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Plateosaurus::new, MobCategory.CREATURE)
+                    .sized(1.8F, 2.7F)
+                    .eyeHeight(2.6F)
+                    .clientTrackingRange(10)
+                    .build("plateosaurus"));
+    /** Plesiosaurus: the long-necked plesiosaur - a gentle, tameable, rideable sea mount on the swimmer framework. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Plesiosaurus>> PLESIOSAURUS =
+            ENTITY_TYPES.register("plesiosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Plesiosaurus::new, MobCategory.CREATURE)
+                    .sized(1.1F, 0.85F)
+                    .eyeHeight(0.6F)
+                    .clientTrackingRange(10)
+                    .build("plesiosaurus"));
+    /** Pterodactylus, the first pterosaur ever named (Solnhofen; on the Dimorphodon's rig): a hatch-imprinted shoulder pet that flies alongside, scouts for monsters and fetches fish. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Pterodactylus>> PTERODACTYLUS =
+            ENTITY_TYPES.register("pterodactylus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Pterodactylus::new, MobCategory.CREATURE)
+                    .sized(0.35F, 0.4F)
+                    .eyeHeight(0.34F)
+                    .clientTrackingRange(8)
+                    .build("pterodactylus"));
+    /** Pyroraptor, the feathered 'fire thief' of Provence (the Velociraptor's cousin) and Jurassic World Dominion's diving raptor that hunts under the ice. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Pyroraptor>> PYRORAPTOR =
+            ENTITY_TYPES.register("pyroraptor", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Pyroraptor::new, MobCategory.CREATURE)
+                    .sized(0.7F, 1.45F)
+                    .eyeHeight(1.3F)
+                    .clientTrackingRange(10)
+                    .build("pyroraptor"));
+    /** Shunosaurus, the club-tailed sauropod (the Camarasaurus' cousin): ~11 blocks long, a spiked bony club at the end of the tail; the neck and tail have their own hitboxes (entity/sauropod). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Shunosaurus>> SHUNOSAURUS =
+            ENTITY_TYPES.register("shunosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Shunosaurus::new, MobCategory.CREATURE)
+                    .sized(2.0F, 2.9F)
+                    .eyeHeight(2.7F)
+                    .clientTrackingRange(10)
+                    .build("shunosaurus"));
+    /** Stenonychosaurus, the big-brained, big-eyed troodontid of Alberta (the Troodon's cousin, a tameable small pet): clever hands, mimicry, the lure; the 'dinosauroid' easter egg. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Stenonychosaurus>> STENONYCHOSAURUS =
+            ENTITY_TYPES.register("stenonychosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Stenonychosaurus::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.25F)
+                    .eyeHeight(1.15F)
+                    .clientTrackingRange(10)
+                    .build("stenonychosaurus"));
+    /** Titanosaurus, the namesake titanosaur (the Patagotitan's cousin; ARK's walking base): ~32 blocks long, massive; players it trusts ride on its back; the neck and tail have their own hitboxes (entity/sauropod). Tracked from far off. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Titanosaurus>> TITANOSAURUS =
+            ENTITY_TYPES.register("titanosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Titanosaurus::new, MobCategory.CREATURE)
+                    .sized(4.8F, 7.2F)
+                    .eyeHeight(6.6F)
+                    .clientTrackingRange(16)
+                    .build("titanosaurus"));
+    /** Torosaurus, the biggest skull of any land animal (the Triceratops' great cousin): ~11 blocks, a huge frill pierced by two oval openings, long brow horns. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Torosaurus>> TOROSAURUS =
+            ENTITY_TYPES.register("torosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Torosaurus::new, MobCategory.CREATURE)
+                    .sized(2.6F, 3.6F)
+                    .eyeHeight(2.3F)
+                    .clientTrackingRange(10)
+                    .build("torosaurus"));
+    /** Heterodontosaurus: the tiny tusked, bristled ornithischian of the Early Jurassic (the Hypsilophodon's cousin) - ~1.3 blocks long, three kinds of teeth, an omnivore that hides in a burrow. A tameable companion. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Heterodontosaurus>> HETERODONTOSAURUS =
+            ENTITY_TYPES.register("heterodontosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Heterodontosaurus::new, MobCategory.CREATURE)
+                    .sized(0.45F, 0.7F)
+                    .eyeHeight(0.62F)
+                    .clientTrackingRange(8)
+                    .build("heterodontosaurus"));
+    /** Lesothosaurus: one of the first ornithischians, a tiny, very fast flock runner of the Early Jurassic (the Hypsilophodon's cousin) - ~1.3 blocks long, the flock's sentinel. A tameable companion. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Lesothosaurus>> LESOTHOSAURUS =
+            ENTITY_TYPES.register("lesothosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Lesothosaurus::new, MobCategory.CREATURE)
+                    .sized(0.4F, 0.62F)
+                    .eyeHeight(0.55F)
+                    .clientTrackingRange(8)
+                    .build("lesothosaurus"));
+    /** Liopleurodon: the Jurassic pliosaur - a wild apex of the sea on the swimmer framework (built on the Mosasaurus). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Liopleurodon>> LIOPLEURODON =
+            ENTITY_TYPES.register("liopleurodon", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Liopleurodon::new, MobCategory.CREATURE)
+                    .sized(1.5F, 1.2F)
+                    .eyeHeight(0.85F)
+                    .clientTrackingRange(10)
+                    .build("liopleurodon"));
+    /** Lystrosaurus: the tusked, beaked dicynodont that survived the Great Dying (a synapsid, the Dimetrodon's distant cousin) - ~1.25 blocks long, a burrowing survivor. A tameable companion (ARK's XP-boosting Lystro). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Lystrosaurus>> LYSTROSAURUS =
+            ENTITY_TYPES.register("lystrosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Lystrosaurus::new, MobCategory.CREATURE)
+                    .sized(0.55F, 0.45F)
+                    .eyeHeight(0.38F)
+                    .clientTrackingRange(8)
+                    .build("lystrosaurus"));
+    /** Nothosaurus: the seal-like Triassic sauropterygian - a tameable shore pet that swims, fishes and basks on the shore. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.prehistoricreborn.entity.Nothosaurus>> NOTHOSAURUS =
+            ENTITY_TYPES.register("nothosaurus", () -> EntityType.Builder.of(com.prehistoricreborn.entity.Nothosaurus::new, MobCategory.CREATURE)
+                    .sized(0.7F, 0.5F)
+                    .eyeHeight(0.4F)
+                    .clientTrackingRange(10)
+                    .build("nothosaurus"));
+    // <<< new-species:entities
     private ModEntities() {}
 }

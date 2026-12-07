@@ -36,7 +36,7 @@ jobs:
         run: |
           # Committing from Windows can drop the executable bit; Linux and Mac users then get "permission denied".
           bad=0
-          for f in build.sh versions/*/gradlew tools/anim_harness/run.sh; do
+          for f in build.sh neoforge-build.sh fabric-build.sh forge-build.sh versions/*/gradlew tools/anim_harness/run.sh; do
             mode=$(git ls-files -s "$f" | cut -c1-6)
             if [ "$mode" != "100755" ]; then
               echo "::error file=$f::$f is not executable in git (mode $mode). Fix: git update-index --chmod=+x $f"

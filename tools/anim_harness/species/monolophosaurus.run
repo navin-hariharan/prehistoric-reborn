@@ -1,0 +1,1 @@
+echo '--- Monolophosaurus model (the Allosaurus frame, the single crest; the crest display, the fishing snap) ---' && java -cp out harness.MonolophosaurusHarness && java -cp out harness.MonolophosaurusSlipTest

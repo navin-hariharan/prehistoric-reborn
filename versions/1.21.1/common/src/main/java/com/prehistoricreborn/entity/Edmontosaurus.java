@@ -425,7 +425,7 @@ public class Edmontosaurus extends HadrosaurDinosaur implements HerbivoreMigrati
 
     /** A flushed male shows his comb to the nearest female and bellows; a well-fed one may be won over. */
     private void tickCourtship() {
-        if (this.answerIn > 0 && --this.answerIn == 0 && !this.isActionLocked()) this.playAction(IndominusAction.RUMBLE);
+        if (this.answerIn > 0 && --this.answerIn == 0 && !this.isActionLocked()) this.playAction(IndominusAction.RUMBLE, true);
         if (this.courtCooldown > 0) {
             this.courtCooldown--;
             return;

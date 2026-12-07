@@ -674,7 +674,10 @@ public class Deinosuchus extends IndominusRex {
         super.resolveAttack(action, target);
         if (target == null || this.getLastHurtMob() != target || target.getHealth() >= before || !target.isAlive()) return;
         if (action != IndominusAction.BITE) return;
-        if (ambush && target.isAlive()) this.hurtOne(target, 0.5F, 0.2F);   // the lunge from the water: x1.5
+        if (ambush && target.isAlive()) {                                    // the lunge from the water: x1.5
+            target.invulnerableTime = 0;                                      // (the same blow: past the hurt cooldown)
+            this.hurtOne(target, 0.5F, 0.2F);
+        }
         if (target.isAlive()) this.crush(target, ambush ? 1.5F : 1.0F);
     }
 
@@ -1145,8 +1148,8 @@ public class Deinosuchus extends IndominusRex {
     /** Hatchlings chirp now and then (calling the mother); she answers with a soft grunt. */
     private void tickHatchling() {
         if (!this.isBaby() || --this.babyCheck > 0) return;
-        this.babyCheck = 200 + this.random.nextInt(200);
-        if (this.isSilent() || this.random.nextInt(2) != 0) return;
+        this.babyCheck = 400 + this.random.nextInt(400);
+        if (this.isSilent() || this.random.nextInt(2) != 0 || com.prehistoricreborn.entity.sound.VoiceGate.herdHushed(this)) return;
         this.playSound(ModSounds.DSUCH_HATCHLING.get(), 0.8F, this.getVoicePitch());
         Deinosuchus mother = this.level().getEntitiesOfClass(Deinosuchus.class, this.getBoundingBox().inflate(24.0D),
                 d -> d.isAlive() && !d.isBaby() && d.isFemale() && d.isClanmate(this)).stream().findFirst().orElse(null);
@@ -1357,11 +1360,6 @@ public class Deinosuchus extends IndominusRex {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.DSUCH_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 400;
     }
 
     @Override

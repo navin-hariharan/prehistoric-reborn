@@ -131,8 +131,10 @@ public final class KairukuGoals {
             if (this.item != null) {
                 this.k.getLookControl().setLookAt(this.item, 30.0F, 30.0F);
                 if (this.k.distanceToSqr(this.item) < 1.6D * 1.6D) {
-                    this.item.getItem().shrink(1);
-                    if (this.item.getItem().isEmpty()) this.item.discard();
+                    net.minecraft.world.item.ItemStack left = this.item.getItem().copy();   // (shrink a copy and set it back:
+                    left.shrink(1);                                                        //  the change reaches the clients)
+                    if (left.isEmpty()) this.item.discard();
+                    else this.item.setItem(left);
                     this.swallow();
                     this.item = null;
                     return;

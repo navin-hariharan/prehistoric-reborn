@@ -417,6 +417,7 @@ public class Coelurus extends IndominusRex {
             // small prey is caught and gulped down there and then
             if (target.isAlive() && !(target instanceof Player) && target.getMaxHealth() <= GULP_HEALTH && this.isPrey(target)) {
                 ModLog.info("{} gulps down {}", ModLog.who(this), ModLog.who(target));
+                target.invulnerableTime = 0;                              // (the bite a moment ago: its hurt cooldown)
                 target.hurt(this.damageSources().mobAttack(this), target.getHealth() + 1.0F);
             }
             if (!target.isAlive()) {

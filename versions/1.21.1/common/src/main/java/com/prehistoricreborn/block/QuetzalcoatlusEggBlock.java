@@ -36,6 +36,10 @@ public class QuetzalcoatlusEggBlock extends IndominusEggBlock {
     /** The nest is the hatchling's home ground: its soaring flights range out from here when it is grown. */
     @Override
     protected void onHatched(ServerLevel level, BlockPos pos, IndominusRex baby) {
-        if (baby instanceof Quetzalcoatlus q) q.setHome(pos);
+        if (!(baby instanceof Quetzalcoatlus q)) return;
+        q.setHome(pos);
+        // the hatchling bonds with the nearest player within 8 blocks (FlierTaming: as the Pteranodon's)
+        net.minecraft.world.entity.player.Player player = level.getNearestPlayer(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 8.0D, false);
+        if (player != null) q.taming().imprintOn(player);
     }
 }

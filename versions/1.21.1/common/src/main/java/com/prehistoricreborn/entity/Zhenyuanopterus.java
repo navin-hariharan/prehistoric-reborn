@@ -185,6 +185,7 @@ public class Zhenyuanopterus extends IndominusRex implements SnatchingFlier {
         // no ambushes from cover: it is no hunter of big game
         this.goalSelector.removeAllGoals(g -> g instanceof IndominusAmbushGoal);
         this.goalSelector.addGoal(0, new FlightSnatchGoal(this));
+        this.goalSelector.addGoal(1, new com.prehistoricreborn.entity.flight.FlierWaryGoal<>(this, 9.0D));   // someone walks up: it takes off
         this.goalSelector.addGoal(1, new ZhenyuanopterusFlightGoal(this));
         this.goalSelector.addGoal(2, new ZhenyuanopterusFishGoal(this));
     }
@@ -234,6 +235,12 @@ public class Zhenyuanopterus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void chooseSpawnVariant(Holder<Biome> biome) {
         this.setVariantId(this.random.nextInt(VARIANT_NAMES.length));
+    }
+
+    /** Its wingbeat (a smallish pterosaur: quicker beats). */
+    @Override
+    public float wingbeatRate() {
+        return 1.1F;
     }
 
     @Override
@@ -1042,11 +1049,6 @@ public class Zhenyuanopterus extends IndominusRex implements SnatchingFlier {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.ZHEN_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 260;
     }
 
     @Override

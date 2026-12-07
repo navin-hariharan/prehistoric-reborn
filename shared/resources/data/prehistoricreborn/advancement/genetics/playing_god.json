@@ -1,0 +1,31 @@
+{
+  "parent": "prehistoricreborn:genetics/second_generation",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:indominus_rex_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.playing_god.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.playing_god.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

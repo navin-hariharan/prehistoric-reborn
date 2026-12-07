@@ -1,0 +1,21 @@
+{
+  "id": "becklespinax", "class": "Becklespinax", "const": "BECKLESPINAX", "name": "Becklespinax",
+  "doc": "Becklespinax altispinax (the tall-spined allosauroid of the Wealden: the sail display, the sun-warmed sail, sail duels).",
+  "category": "CREATURE", "size": [1.7, 3.3], "eye_height": 2.9, "tracking": 10,
+  "attributes": "createBecklespinaxAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkBecklespinaxSpawnRules"],
+  "spawn_egg": ["0x78603E", "0xBE6E3C"],
+  "egg_block": {"class": "BecklespinaxEggBlock", "map_color": "TERRACOTTA_ORANGE", "sound": "METAL"},
+  "tab": "carnivores",
+  "handbook": {"section": "hunters"},
+  "model": "BecklespinaxModel", "renderer": "BecklespinaxRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:metriacanthosaurus", "minecraft:strider", "minecraft:goat"],
+              "why": "its tall-spined allosauroid cousin; the strider: cold and sluggish, warmed and lively; the goat: the standoff between rivals"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "BECKLE", "events": ["ambient", "roar", "attack", "threat", "growl", "hurt", "death", "chirp", "step"]},
+  "config": "BecklespinaxConfig",
+  "tags": [],
+  "swim_case": "new Case(\"beckle\", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.BecklespinaxModel<>(com.prehistoricreborn.client.model.BecklespinaxModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"becklespinax\", \"carnivore\", \"any vanilla animal up to camels\", \"chicken,pig,sheep,cow,horse\", size(\"chicken,pig,sheep,cow,horse,llama,camel\"));",
+  "order": 0
+}

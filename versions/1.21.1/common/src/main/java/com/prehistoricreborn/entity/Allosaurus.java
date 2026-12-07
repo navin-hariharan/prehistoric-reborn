@@ -216,7 +216,10 @@ public class Allosaurus extends IndominusRex {
 
     /** Badly hurt it limps (Big Al): below 30 % of its health until it is back above half. */
     public boolean isLimping() {
-        return !this.isBaby() && this.isAlive() && this.getHealth() < this.getMaxHealth() * 0.3F;
+        if (this.isBaby() || !this.isAlive()) return false;
+        AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);     // (synced: the client sees it too)
+        return this.getHealth() < this.getMaxHealth() * 0.3F
+                || speed != null && speed.hasModifier(LIMP_ID) && this.getHealth() < this.getMaxHealth() * 0.5F;
     }
 
     // =========================================================================== temperament
@@ -293,6 +296,7 @@ public class Allosaurus extends IndominusRex {
 
     @Override
     public boolean specialAttack(LivingEntity target, boolean sees, double dist) {
+        if (this.pendingHatchet && !this.isAttacking()) this.pendingHatchet = false;   // (the bite was cut short)
         if (this.gapeTicks > 0 || this.pendingHatchet) return true;              // (busy: the hunt goal waits)
         if (!IndominusConfig.alloHatchetBite() || !sees || this.isBaby() || this.isInWater() || this.hatchetCooldown > 0
                 || this.isAttacking()) {
@@ -316,6 +320,7 @@ public class Allosaurus extends IndominusRex {
 
     private void tickHatchet() {
         if (this.hatchetCooldown > 0) this.hatchetCooldown--;
+        if (this.pendingHatchet && !this.isAttacking()) this.pendingHatchet = false;   // (another action cut the bite short)
         if (this.gapeTicks <= 0) return;
         LivingEntity t = this.gapeTarget;
         if (t == null || !t.isAlive() || t != this.getTarget() || this.isRetreating() || this.stampedeTicks > 0) {
@@ -612,7 +617,7 @@ public class Allosaurus extends IndominusRex {
         AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed == null) return;
         boolean limping = speed.hasModifier(LIMP_ID);
-        if (!limping && this.isLimping()) {
+        if (!limping && !this.isBaby() && this.getHealth() < this.getMaxHealth() * 0.3F) {
             ModLog.info("{} is badly hurt - it LIMPS", ModLog.who(this));
             speed.addOrUpdateTransientModifier(new AttributeModifier(LIMP_ID, -0.25D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         } else if (limping && (this.getHealth() >= this.getMaxHealth() * 0.5F || this.isBaby())) {

@@ -112,7 +112,8 @@ public class LabMenu extends AbstractContainerMenu {
         if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
         else slot.setChanged();
         if (stack.getCount() == copy.getCount()) return ItemStack.EMPTY;
-        slot.onTake(player, stack);
+        // (a machine slot gets what was taken: the rest is empty when it all moved, and the lab advancements look at it)
+        slot.onTake(player, index < this.machineSlots ? copy : stack);
         return copy;
     }
 
@@ -129,6 +130,12 @@ public class LabMenu extends AbstractContainerMenu {
         public boolean mayPlace(ItemStack stack) {
             return this.isActive() && !LabMenu.this.kind.isOutput(this.index)
                     && LabMachineBlockEntity.accepts(LabMenu.this.kind, this.index, stack, LabMenu.this.level);
+        }
+
+        @Override
+        public void onTake(net.minecraft.world.entity.player.Player player, ItemStack stack) {
+            super.onTake(player, stack);
+            if (LabMenu.this.kind.isOutput(this.index)) com.prehistoricreborn.advancement.ModAdvancements.onLabOutput(player, LabMenu.this.kind, this.index, stack);
         }
 
         /** The Combinator's slots only show in Combinator mode, the Hybridizer's in Hybridizer mode (the original two screens). */

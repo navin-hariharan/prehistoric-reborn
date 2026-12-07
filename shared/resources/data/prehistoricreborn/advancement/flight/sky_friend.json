@@ -1,0 +1,33 @@
+{
+  "parent": "prehistoricreborn:flight/root",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:pteranodon_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.flight.sky_friend.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.flight.sky_friend.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "#prehistoricreborn:advancement/flying_mounts"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

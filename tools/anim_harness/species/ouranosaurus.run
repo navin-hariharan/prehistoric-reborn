@@ -1,0 +1,1 @@
+echo '--- Ouranosaurus model (hadrosaur rig on the Iguanodon frame: the sail over the back, hips and tail, the broad bill) ---' && java -cp out harness.OuranosaurusHarness

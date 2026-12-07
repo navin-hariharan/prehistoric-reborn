@@ -888,11 +888,6 @@ public class Livyatan extends MarineAnimal {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 440;
-    }
-
-    @Override
     protected SoundEvent getHurtSound(DamageSource source) {
         return this.isBaby() ? ModSounds.LIVY_CALF.get() : ModSounds.LIVY_HURT.get();
     }

@@ -629,6 +629,7 @@ public class Dimetrodon extends IndominusRex {
         if (action != IndominusAction.BITE || target == null || this.getLastHurtMob() != target || target.getHealth() >= before) return;
         if (ambush && target.isAlive()) {                                    // the lunge from cover: a second, deeper bite
             ModLog.info("{} AMBUSH BITE on {}", ModLog.who(this), ModLog.who(target));
+            target.invulnerableTime = 0;                                     // (the same blow: past the hurt cooldown)
             this.hurtOne(target, AMBUSH_BITE - 1.0F, 0.2F);
         }
         if (!IndominusConfig.dimetroTwoKindsOfTeeth() || !target.isAlive() || target instanceof Player p && (p.isCreative() || p.isSpectator())) {
@@ -738,7 +739,7 @@ public class Dimetrodon extends IndominusRex {
         this.getNavigation().stop();
         if (this.getBehaviourState() != IndominusState.REST) this.setBehaviourState(IndominusState.REST);
         this.claimState();
-        if (this.lurkInDark && this.lurkTicks % 300 == 0 && this.random.nextInt(2) == 0) {
+        if (this.lurkInDark && this.lurkTicks % 1200 == 0 && this.random.nextInt(2) == 0) {   // rare: a lurker keeps quiet
             this.playSound(ModSounds.DIMETRO_CALL.get(), 1.4F, this.getVoicePitch());          // an eerie, almost human call
         }
         if (this.lurkTicks % 5 != 0) return;
@@ -967,11 +968,6 @@ public class Dimetrodon extends IndominusRex {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 320;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.6F : 1.2F;
     }
@@ -1083,7 +1079,7 @@ public class Dimetrodon extends IndominusRex {
                 r.setBehaviourState(IndominusState.REST);
             }
             r.claimState();
-            if (this.ticks % 200 == 100 && r.getRandom().nextInt(3) == 0) r.playAction(IndominusAction.RUMBLE);
+            if (this.ticks % 200 == 100 && r.getRandom().nextInt(6) == 0) r.playAction(IndominusAction.RUMBLE);   // a contented rumble, now and then
         }
 
         @Override

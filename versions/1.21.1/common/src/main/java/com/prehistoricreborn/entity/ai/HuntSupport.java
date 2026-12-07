@@ -200,6 +200,7 @@ public final class HuntSupport {
         if (rex instanceof Spinoraptor) return PursuitPlanner.Style.PURSUIT;     // the raptor's speed and stamina
         if (rex instanceof com.prehistoricreborn.entity.Carcharodontosaurus) return PursuitPlanner.Style.AMBUSHER;   // crocodile-like eyes: waits, then rushes
         if (rex instanceof Achillobator) return PursuitPlanner.Style.AMBUSHER;   // built for power, not sustained speed: stalk and pounce
+        if (rex instanceof com.prehistoricreborn.entity.Utahraptor) return PursuitPlanner.Style.AMBUSHER;   // a grappler: stalk, pounce and pin
         if (rex instanceof com.prehistoricreborn.entity.Titanis) return PursuitPlanner.Style.PURSUIT;   // a terror bird: one of the fastest runners, it runs prey down
         if (rex instanceof com.prehistoricreborn.entity.Majungasaurus) return PursuitPlanner.Style.AMBUSHER;   // stocky: a short rush from cover
         if (rex instanceof com.prehistoricreborn.entity.Deinosuchus) return PursuitPlanner.Style.AMBUSHER;   // lies in wait, then the short lunge
@@ -221,13 +222,14 @@ public final class HuntSupport {
         if (rex instanceof Spinoraptor) return true;                           // the Velociraptor's cunning
         if (rex instanceof com.prehistoricreborn.entity.Proceratosaurus) return true;   // a small group hunter: it dances in and out
         if (rex instanceof Achillobator) return true;                          // a raptor: it feints too
+        if (rex instanceof com.prehistoricreborn.entity.Utahraptor) return true;   // a raptor: it feints too
         return rex instanceof Velociraptor || rex instanceof Dilophosaurus || rex instanceof Compsognathus;
     }
 
     /** Does it really swim (and so follow its quarry into deep water)? */
     public static boolean swims(LivingEntity e) {
         if (e instanceof WaterAnimal) return true;
-        return e instanceof IndominusRex r && r.swimProfile() != null && IndominusConfig.swimRealSwimming();
+        return e instanceof IndominusRex r && com.prehistoricreborn.entity.swim.SwimController.active(r) != null;
     }
 
     // ------------------------------------------------------------------ prey flight

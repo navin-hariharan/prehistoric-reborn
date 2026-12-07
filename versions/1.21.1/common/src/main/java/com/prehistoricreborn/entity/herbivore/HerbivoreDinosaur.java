@@ -558,7 +558,7 @@ public abstract class HerbivoreDinosaur extends IndominusRex implements FeedingP
         if (this.alarmCooldown <= 0) {
             this.alarmCooldown = 200;
             ModLog.info("{} spots {} - ALARM", ModLog.who(this), ModLog.who(predator));
-            if (!this.isActionLocked()) this.playAction(this.fleesFromPredators() ? IndominusAction.CHIRP : IndominusAction.ROAR);
+            if (!this.isActionLocked()) this.playAction(this.fleesFromPredators() ? IndominusAction.CHIRP : IndominusAction.ROAR, true);
             for (HerbivoreDinosaur h : this.level().getEntitiesOfClass(HerbivoreDinosaur.class, this.getBoundingBox().inflate(32.0D),
                     h -> h != this && h.isAlive() && this.isSameSpecies(h))) {
                 h.alarmCooldown = Math.max(h.alarmCooldown, 100);
@@ -778,12 +778,20 @@ public abstract class HerbivoreDinosaur extends IndominusRex implements FeedingP
         if (this.friend != null) return;
         this.friend = player.getUUID();
         this.friendName = player.getName().getString();
+        com.prehistoricreborn.advancement.ModAdvancements.onImprint(player, false);
         player.displayClientMessage(Component.translatable("message.prehistoricreborn.herbivore.imprinted", this.getDisplayName()), true);
         ModLog.info("{} IMPRINTS on {}", ModLog.who(this), this.friendName);
     }
 
     public boolean isFriend(Entity e) {
         return this.friend != null && e instanceof Player p && p.getUUID().equals(this.friend);
+    }
+
+    @Override
+    public boolean sparedBySplash(Entity e) {
+        if (super.sparedBySplash(e)) return true;
+        if (this.friend == null) return false;
+        return e.getUUID().equals(this.friend) || e instanceof net.minecraft.world.entity.OwnableEntity o && this.friend.equals(o.getOwnerUUID());
     }
 
     @Nullable
@@ -842,7 +850,7 @@ public abstract class HerbivoreDinosaur extends IndominusRex implements FeedingP
         } else if (this.getTarget() == null && !this.isRetreating()) {
             this.setTarget(attacker);
         }
-        if (this.isBaby() && !this.isActionLocked()) this.playAction(IndominusAction.CHIRP);    // the calf cries out
+        if (this.isBaby() && !this.isActionLocked()) this.playAction(IndominusAction.CHIRP, true);    // the calf cries out
         this.rallyHerd(attacker);
         return result;
     }
@@ -981,6 +989,10 @@ public abstract class HerbivoreDinosaur extends IndominusRex implements FeedingP
         if (this.leaderCheck > 0) this.leaderCheck--;
         if (this.alarmCooldown > 0) this.alarmCooldown--;
         if (this.sparCooldown > 0) this.sparCooldown--;
+        if (this.sparPartner != null && (this.tickCount + this.getId()) % 20 == 0
+                && (this.sparPartner.isRemoved() || !this.sparPartner.isAlive() || this.sparPartner.sparPartner != this)) {
+            this.sparPartner = null;                                              // (the other one is gone: the contest is off)
+        }
         if (this.runTicks > 0 && (--this.runTicks <= 0 || this.runningFrom == null || !this.runningFrom.isAlive()
                 || this.distanceToSqr(this.runningFrom) > 48.0D * 48.0D)) {
             this.runTicks = 0;

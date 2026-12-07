@@ -1,7 +1,7 @@
 """The JEI recipe panel and the Paleontologist's Handbook page art.
 
 usage (from the repository root):  python tools/lab_art/gui.py
-writes assets/prehistoricreborn/textures/gui/lab/jei.png and textures/gui/handbook.png
+writes assets/prehistoricreborn/textures/gui/lab/jei.png (the handbook's art is tools/guidebook/art.py)
 
 The machine menus themselves are the original textures (textures/gui/lab/<machine>.png), not generated here.
 """
@@ -125,40 +125,6 @@ def jei_panel():
     return g
 
 
-def handbook_art():
-    """The handbook: a leather-bound two-page spread (292 x 184) on a 512 x 512 sheet."""
-    g = G(95, 512)
-    Wb, Hb = 292, 184
-    leather = [(52, 30, 20), (74, 42, 28), (96, 56, 36), (118, 70, 46)]
-    g.rect(0, 0, Wb - 1, Hb - 1, leather[1])
-    for y in range(Hb):
-        for x in range(Wb):
-            if g.rng.random() < 0.08:
-                g.set(x, y, leather[2] if g.rng.random() < 0.5 else leather[0])
-    g.bevel(0, 0, Wb - 1, Hb - 1, leather[3], leather[0])
-    for (x0, x1) in ((8, 143), (148, 283)):                          # the two pages
-        for y in range(6, Hb - 6):
-            for x in range(x0, x1 + 1):
-                edge = min(x - x0, x1 - x)
-                shade = 3 if edge > 6 else 2 if edge > 2 else 1
-                if (x0 == 8 and x > x1 - 5) or (x0 == 148 and x < x0 + 5):
-                    shade = 1 if abs(x - 145.5) < 3 else 2           # the gutter
-                g.set(x, y, PARCH[shade])
-        g.bevel(x0, 6, x1, Hb - 7, PARCH[4], PARCH[0])
-    for x in range(144, 148):                                        # spine
-        for y in range(2, Hb - 2):
-            g.set(x, y, leather[0] if x in (144, 147) else leather[1])
-    for (x, y, fx, fy) in ((2, 2, 1, 1), (Wb - 3, 2, -1, 1), (2, Hb - 3, 1, -1), (Wb - 3, Hb - 3, -1, -1)):
-        g.bracket(x, y, fx, fy)
-    for (x0, x1) in ((20, 132), (160, 272)):                         # a ruled head line on each page
-        for x in range(x0, x1):
-            if x % 2 == 0:
-                g.set(x, 13, PARCH[2])
-    big = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
-    big.paste(g.img.crop((0, 0, Wb, Hb)), (0, 0))
-    return big
-
-
 def widgets():
     g = G(5)
     pw, ph = 48, 16
@@ -201,8 +167,7 @@ def main():
     """The JEI panel and the handbook's pages. (The machine menus are the original textures.)"""
     os.makedirs(OUT, exist_ok=True)
     jei_panel().img.save(os.path.join(OUT, 'jei.png'))
-    handbook_art().save(os.path.join(os.path.dirname(OUT), 'handbook.png'))
-    print('JEI panel and handbook art written')
+    print('JEI panel written')
 
 
 if __name__ == '__main__':

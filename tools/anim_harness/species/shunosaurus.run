@@ -1,0 +1,1 @@
+echo '--- Shunosaurus model (quadruped rig + sauropod layer + ShunosaurusPoser: the club swing; feet planted) ---' && java -cp out harness.ShunoHarness

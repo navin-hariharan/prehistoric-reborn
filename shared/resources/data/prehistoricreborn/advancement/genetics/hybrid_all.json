@@ -1,0 +1,73 @@
+{
+  "parent": "prehistoricreborn:genetics/playing_god",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:scorpios_rex_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.hybrid_all.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.hybrid_all.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "indominus_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "indoraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "scorpios_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "distortus_rex": {
+      "trigger": "minecraft:impossible"
+    },
+    "mutadon": {
+      "trigger": "minecraft:impossible"
+    },
+    "spinoraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "ankylodocus": {
+      "trigger": "minecraft:impossible"
+    },
+    "raphus_rex": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "indominus_rex"
+    ],
+    [
+      "indoraptor"
+    ],
+    [
+      "scorpios_rex"
+    ],
+    [
+      "distortus_rex"
+    ],
+    [
+      "mutadon"
+    ],
+    [
+      "spinoraptor"
+    ],
+    [
+      "ankylodocus"
+    ],
+    [
+      "raphus_rex"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

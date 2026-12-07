@@ -265,7 +265,8 @@ public class Chilesaurus extends HerbivoreDinosaur {
     @Override
     protected void onPredatorSpotted(LivingEntity predator) {
         if (IndominusConfig.chileBluff() && this.bluffable(predator) && !this.isFleeing() && this.distanceToSqr(predator) < 14.0D * 14.0D) {
-            if (this.bluffCooldown <= 0 || this.isBluffing()) {
+            if (this.isBluffing()) return;                                 // (already rearing up at it: let the bluff run)
+            if (this.bluffCooldown <= 0) {
                 this.startBluff(predator, true);
                 return;
             }

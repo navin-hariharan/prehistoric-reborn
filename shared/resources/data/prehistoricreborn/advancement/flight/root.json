@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:pteranodon_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.flight.root.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.flight.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/light_blue_concrete_powder.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -426,6 +426,7 @@ public class Postosuchus extends IndominusRex {
                 || this.getBehaviourState() != IndominusState.IDLE || this.isHungry() || this.isInWater()) {
             return false;
         }
+        if (this.markTarget != null && this.markTicks > 0) return true;     // (an overmark already picked: go and do that one)
         this.markCooldown = 200;
         BlockPos spot = this.findMarkable();
         if (spot == null) return false;
@@ -1247,6 +1248,13 @@ public class Postosuchus extends IndominusRex {
         };
     }
 
+    /** Its everyday idle sound is mostly a low growl (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.POSTO_GROWL.get();
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
@@ -1270,11 +1278,6 @@ public class Postosuchus extends IndominusRex {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.POSTO_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 300;
     }
 
     @Override

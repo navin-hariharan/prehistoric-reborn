@@ -1,6 +1,5 @@
 package com.prehistoricreborn.entity.marine.ai;
 
-import com.prehistoricreborn.IndominusConfig;
 import com.prehistoricreborn.entity.IndominusAction;
 import com.prehistoricreborn.entity.IndominusRex;
 import com.prehistoricreborn.entity.Mosasaurus;
@@ -82,7 +81,7 @@ public class MosasaurusHuntGoal extends MarineHuntGoal {
         this.plan = p;
         this.planTicks = 0;
         if (p == Plan.CHARGE) {
-            this.leapPlanned = this.mosa.canBreach() && this.mosa.getRandom().nextDouble() < IndominusConfig.mosaLeapChance();
+            this.leapPlanned = this.mosa.canBreach() && this.mosa.getRandom().nextDouble() < this.mosa.leapChance();
             this.chargeBest = Double.MAX_VALUE;
         }
     }
@@ -95,9 +94,9 @@ public class MosasaurusHuntGoal extends MarineHuntGoal {
         } else if (this.onSurface(t) && this.mosa.quarryAware(t)) {
             // it has been seen: no sinking out of sight - straight at it at full speed, a direct charge once close
             boolean close = Math.sqrt(this.horizontalDistSqr(t)) < 16.0D * this.mosa.sizeFactor();
-            this.setPlan(close && IndominusConfig.mosaDiveCharge() && this.ambushCooldown <= 0 ? Plan.CHARGE : Plan.PURSUE);
+            this.setPlan(close && this.mosa.diveChargeOn() && this.ambushCooldown <= 0 ? Plan.CHARGE : Plan.PURSUE);
             if (this.plan == Plan.CHARGE) ModLog.info("{} was seen by {} - charges straight at it", ModLog.who(this.animal), ModLog.who(t));
-        } else if (this.onSurface(t) && this.ambushCooldown <= 0 && IndominusConfig.mosaDiveCharge() && this.deepEnoughUnder(t)) {
+        } else if (this.onSurface(t) && this.ambushCooldown <= 0 && this.mosa.diveChargeOn() && this.deepEnoughUnder(t)) {
             this.setPlan(Plan.STALK);
             ModLog.info("{} sinks out of sight to come at {} from below", ModLog.who(this.animal), ModLog.who(t));
         } else {
@@ -145,7 +144,7 @@ public class MosasaurusHuntGoal extends MarineHuntGoal {
             default -> {
                 this.pursue(t, sees);
                 if (this.onSurface(t) && this.ambushCooldown <= 0 && this.planTicks > 40 && this.deepEnoughUnder(t)
-                        && IndominusConfig.mosaDiveCharge() && Math.sqrt(this.horizontalDistSqr(t)) > 10.0D * a.sizeFactor()) {
+                        && this.mosa.diveChargeOn() && Math.sqrt(this.horizontalDistSqr(t)) > 10.0D * a.sizeFactor()) {
                     this.replan();
                 }
             }
@@ -206,7 +205,7 @@ public class MosasaurusHuntGoal extends MarineHuntGoal {
         if (free && boat != null && boat.isAlive()) {
             // the ram: the snout (or the body) hits the hull from below
             boolean hit = md < 2.8D * s || a.getBoundingBox().inflate(0.6D).intersects(boat.getBoundingBox());
-            if (hit && IndominusConfig.mosaBoats()) {
+            if (hit && a.boatsOn()) {
                 a.ramBoat(boat, t);
                 this.endCharge(40, "rams the boat");
                 return;

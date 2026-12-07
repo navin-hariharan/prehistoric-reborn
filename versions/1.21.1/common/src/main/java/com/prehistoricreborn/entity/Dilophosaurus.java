@@ -501,11 +501,6 @@ public class Dilophosaurus extends IndominusRex {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 200;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.7F : 1.6F;
     }

@@ -491,6 +491,10 @@ public class Arsinoitherium extends HerbivoreDinosaur {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (this.contestPartner != null && (this.tickCount + this.getId()) % 20 == 0
+                && (this.contestPartner.isRemoved() || !this.contestPartner.isAlive() || this.contestPartner.contestPartner != this)) {
+            this.contestPartner = null;                                                  // (the other one is gone: the contest is off)
+        }
         if (this.contestCooldown > 0) this.contestCooldown--;
         if (this.drumCooldown > 0) this.drumCooldown--;
         this.tickBellow();

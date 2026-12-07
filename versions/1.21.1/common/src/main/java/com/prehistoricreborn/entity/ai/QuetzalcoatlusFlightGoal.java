@@ -40,7 +40,7 @@ public class QuetzalcoatlusFlightGoal extends net.minecraft.world.entity.ai.goal
     private int ticks;
     private int modeTicks;
     private int cooldown = 200;
-    private int soarIn = 600;
+    private int soarIn = 200;
     private int passes;
     private int legs;
     private float circle;
@@ -67,7 +67,8 @@ public class QuetzalcoatlusFlightGoal extends net.minecraft.world.entity.ai.goal
         }
         if (this.cooldown > 0) this.cooldown--;
         if (this.soarIn > 0) this.soarIn--;
-        if (b.isBaby() || b.isActionLocked() || b.isSleeping() || b.isDisplaying() || b.isPassenger() || b.getFlightStamina() < 0.3F) return false;
+        if (b.isBaby() || b.isActionLocked() || b.isSleeping() || b.isDisplaying() || b.isPassenger() || b.getFlightStamina() < 0.3F
+                || b.taming().isSitting() || b.isVehicle()) return false;
         if (b.getEscapeTicks() > 0 && b.getEscapeFrom() != null) return this.begin(Mode.ESCAPE, "escapes " + ModLog.who(b.getEscapeFrom()));
         if (this.cooldown > 0) return false;
         if (live) {
@@ -83,9 +84,11 @@ public class QuetzalcoatlusFlightGoal extends net.minecraft.world.entity.ai.goal
         if (home != null && home.distSqr(b.blockPosition()) > range * range * 1.2D && b.getRandom().nextInt(100) == 0) {
             return this.begin(Mode.HOME, "heads back to its home ground");
         }
-        if (this.soarIn <= 0 && b.thermalsHere() && b.getHealth() >= b.getMaxHealth() * 0.6F && b.getFlightStamina() > 0.7F) {
-            this.soarIn = 1800 + b.getRandom().nextInt(3600);
-            return this.begin(Mode.SOAR, "launches to ride the thermals");
+        // (on the wing most of its days: up again soon after it lands - riding a thermal by day, else a long flight)
+        if (this.soarIn <= 0 && b.getHealth() >= b.getMaxHealth() * 0.6F && b.getFlightStamina() > 0.7F) {
+            this.soarIn = com.prehistoricreborn.entity.flight.AirborneHabits.launchDelay(b.getRandom(), 500, 900);
+            if (b.thermalsHere()) return this.begin(Mode.SOAR, "launches to ride the thermals");
+            if (b.level().isDay() || b.getRandom().nextInt(3) == 0) return this.begin(Mode.TRAVEL, "takes a flight across country");
         }
         return false;
     }
@@ -147,7 +150,7 @@ public class QuetzalcoatlusFlightGoal extends net.minecraft.world.entity.ai.goal
         if (worn && this.mode != Mode.STRIKE && this.mode != Mode.LAND && this.mode != Mode.SOAR) this.setMode(Mode.LAND);
         // a flier comes into its airspace: it breaks off whatever it was doing
         if (live && Quetzalcoatlus.isAircraft(target) && (this.mode == Mode.SOAR || this.mode == Mode.TRAVEL || this.mode == Mode.HOME
-                || this.mode == Mode.LAND) && !worn) {
+                || this.mode == Mode.LAND) && !worn && this.passes < MAX_PASSES && b.isHuntable(target)) {
             this.setMode(Mode.INTERCEPT);
         }
         switch (this.mode) {
@@ -332,6 +335,10 @@ public class QuetzalcoatlusFlightGoal extends net.minecraft.world.entity.ai.goal
             if (this.legs < 3 && b.thermalsHere() && b.getRandom().nextInt(3) != 0 && this.ticks < MAX_FLIGHT * 0.7D) {
                 this.setMode(Mode.SOAR);
                 this.startThermal();
+            } else if (this.legs < 4 && this.ticks < MAX_FLIGHT * 0.7D && b.getFlightStamina() > 0.35F
+                    && b.getRandom().nextFloat() < 0.45F * com.prehistoricreborn.entity.flight.AirborneHabits.airborne()) {
+                this.legs++;
+                this.setMode(Mode.TRAVEL);                                 // on to somewhere else
             } else {
                 this.setMode(Mode.LAND);
             }

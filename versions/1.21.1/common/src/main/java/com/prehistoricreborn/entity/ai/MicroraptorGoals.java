@@ -148,6 +148,7 @@ public final class MicroraptorGoals {
 
         @Override
         public void tick() {
+            if (this.spot == null) return;                  // (settled, or ended: a background tick can come after)
             this.ticks++;
             Vec3 c = Vec3.atBottomCenterOf(this.spot);
             double h2 = (c.x - this.micro.getX()) * (c.x - this.micro.getX()) + (c.z - this.micro.getZ()) * (c.z - this.micro.getZ());

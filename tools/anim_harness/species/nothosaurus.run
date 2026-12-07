@@ -1,0 +1,1 @@
+echo '--- Nothosaurus model (quadruped rig on the crocodile frame + NothosaurusPoser: the galumph, basking hauled out, the bark, floating with the neck up, carrying a fish) ---' && java -cp out harness.NothosaurusHarness

@@ -8,6 +8,7 @@ import com.prehistoricreborn.client.model.LeaellynasauraModel;
 import com.prehistoricreborn.client.model.LeaellynasauraPoser;
 import com.prehistoricreborn.client.model.MicroceratusModel;
 import com.prehistoricreborn.client.model.PachycephalosaurusModel;
+import com.prehistoricreborn.client.model.StygimolochModel;
 import com.prehistoricreborn.client.model.TherizinosaurusModel;
 import com.prehistoricreborn.entity.IndominusRex;
 import net.minecraft.client.model.HierarchicalModel;
@@ -41,6 +42,7 @@ public final class BipedFeedHarness {
         ok &= one("galli", () -> galli());
         ok &= one("hypsi", () -> hypsi());
         ok &= one("pachy", () -> pachy());
+        ok &= one("stygi", () -> stygi());
         ok &= one("theri", () -> theri());
         ok &= one("microcera", () -> microcera());
         ok &= one("chilesaurus", () -> chile());
@@ -188,6 +190,22 @@ public final class BipedFeedHarness {
                     this.neck2, this.neck3, this.head, this.jaw, this.throat, this.tail1, this.leftUpperArm, this.rightUpperArm, this.leftForearm,
                     this.rightForearm);
             P() { super(PachycephalosaurusModel.createBodyLayer().bakeRoot()); }
+            @Override public void setupAnim(IndominusRex e, float ls, float la, float age, float yaw, float pitch) {
+                super.setupAnim(e, ls, la, age, yaw, pitch);
+                this.poser.pose(e, e.getAnimState(), Math.max(0F, Math.min(1F, age - e.tickCount)), age, e.deathTime > 0);
+            }
+            public BipedFeedPoser poser() { return this.poser; }
+            public float[] mouth() { return arr(BipedFeedPoser.PACHYCEPHALOSAURUS); }
+        }
+        return new P();
+    }
+
+    static HierarchicalModel<IndominusRex> stygi() {
+        final class P extends StygimolochModel<IndominusRex> implements HasPoser {
+            final BipedFeedPoser poser = new BipedFeedPoser(BipedFeedPoser.PACHYCEPHALOSAURUS, this.root(), this.hips, this.body, this.neck1,
+                    this.neck2, this.neck3, this.head, this.jaw, this.throat, this.tail1, this.leftUpperArm, this.rightUpperArm, this.leftForearm,
+                    this.rightForearm);
+            P() { super(StygimolochModel.createBodyLayer().bakeRoot()); }
             @Override public void setupAnim(IndominusRex e, float ls, float la, float age, float yaw, float pitch) {
                 super.setupAnim(e, ls, la, age, yaw, pitch);
                 this.poser.pose(e, e.getAnimState(), Math.max(0F, Math.min(1F, age - e.tickCount)), age, e.deathTime > 0);

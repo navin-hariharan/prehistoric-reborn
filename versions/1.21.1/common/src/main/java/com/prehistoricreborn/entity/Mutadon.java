@@ -788,11 +788,6 @@ public class Mutadon extends IndominusRex implements SnatchingFlier {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 240;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.7F : 1.8F;
     }

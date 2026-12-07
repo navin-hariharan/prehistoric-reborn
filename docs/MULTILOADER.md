@@ -12,6 +12,7 @@ data - is kept once, in `shared/`.
 ```
 mod.properties                  the mod itself: id, name, licence, version (the same for every Minecraft version)
 build.sh                        builds every version, then gathers all jars in build/release/ (+ manifest.json)
+<loader>-build.sh               neoforge-build.sh, fabric-build.sh, forge-build.sh: build.sh for one loader
 shared/resources/               assets/ and data/ every version ships (a version can override or add files)
 versions/
   1.21.1/                       Minecraft 1.21.1 - Java 21 - its own Gradle build (gradlew, settings.gradle)
@@ -62,6 +63,7 @@ A new Minecraft version starts as a copy of the nearest existing `versions/<mc>/
 ./build.sh                                              # every Minecraft version and loader -> build/release/
 VERSIONS=1.21.1 ./build.sh                              # one Minecraft version
 ./build.sh -Penabled_loaders=fabric                     # one loader (any -P is passed to every version's build)
+./fabric-build.sh                                       # the same: neoforge-build.sh, fabric-build.sh, forge-build.sh
 ./build.sh -Prelease_channel=beta -Prelease_number=3
 
 cd versions/1.21.1                                      # or work in one version directly:

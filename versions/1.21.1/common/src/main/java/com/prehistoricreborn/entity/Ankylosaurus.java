@@ -350,7 +350,7 @@ public class Ankylosaurus extends HerbivoreDinosaur {
                     SoundSource.NEUTRAL, 0.9F, 0.7F + this.random.nextFloat() * 0.2F);
         }
         if (!result || !this.isAlive()) return result;
-        if (this.isFlipped()) this.flippedTicks = Math.max(20, this.flippedTicks - 4);     // it struggles harder
+        if (this.isFlipped() && this.flippedTicks > 20) this.flippedTicks = Math.max(20, this.flippedTicks - 4);  // it struggles harder
         Entity attacker = source.getEntity();
         if (attacker instanceof IndominusRex predator && this.canBeFlippedBy(predator)) {
             float chance = 0.12F;
@@ -811,7 +811,7 @@ public class Ankylosaurus extends HerbivoreDinosaur {
         this.hunkerTicks = 0;
         if (this.contestRival != null) this.endContest();
         if (this.isSleeping()) this.wakeUp();
-        if (!this.isActionLocked()) this.playAction(this.isBaby() ? IndominusAction.CHIRP : IndominusAction.ROAR);
+        if (!this.isActionLocked()) this.playAction(this.isBaby() ? IndominusAction.CHIRP : IndominusAction.ROAR, true);
         for (Ankylosaurus a : this.level().getEntitiesOfClass(Ankylosaurus.class, this.getBoundingBox().inflate(24.0D),
                 a -> a != this && a.isAlive() && !a.isStampeding())) {
             a.startStampede(from);

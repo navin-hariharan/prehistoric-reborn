@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:dna_extractor"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.root.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/polished_basalt_side.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

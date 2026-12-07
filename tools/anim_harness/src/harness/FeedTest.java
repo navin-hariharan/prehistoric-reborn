@@ -59,6 +59,9 @@ public final class FeedTest {
 
     static {
         SPECIES.put("leaellyn", "leaellynasaura");
+        SPECIES.put("stygi", "stygimoloch");
+        SPECIES.put("bronto", "brontosaurus");
+        SPECIES.put("iguano", "iguanodon");
     }
 
     static {

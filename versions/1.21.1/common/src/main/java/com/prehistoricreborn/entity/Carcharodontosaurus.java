@@ -815,6 +815,13 @@ public class Carcharodontosaurus extends IndominusRex {
         return 1.1F;
     }
 
+    /** Its everyday idle sound is mostly a low growl (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.CARCHA_GROWL.get();
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {

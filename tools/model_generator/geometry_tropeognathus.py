@@ -339,6 +339,23 @@ for sx, nm in ((1, "left"), (-1, "right")):
     membrane(f"{nm}WingFinger1", f"{nm}Membrane3", L_UA + L_FA + L_HD, -3.0, L_F1 + 3.0, 0.0)
     membrane(f"{nm}WingFinger2", f"{nm}Membrane4", L_UA + L_FA + L_HD + L_F1, -3.0, L_F2, -0.25)
 
+# ============================================================== the saddle (shown only when saddled: the renderer)
+# (the Pteranodon's saddle - the same rig, the same seat; packed last on the UV sheet - PACK_LAST - so the rest of the
+# model's UVs are unchanged by it)
+sad = part("saddle", "body", (0, -10.25, -12.5), field=True, region="body")
+cube(sad, -5.0, -1.5, -5.5, 10.0, 1.75, 11.0, "saddle")                         # the seat
+cube(sad, -4.0, -3.25, -6.0, 8.0, 2.0, 2.0, "saddle")                           # pommel
+cube(sad, -4.5, -3.0, 4.5, 9.0, 1.75, 1.75, "saddle")                           # cantle
+cube(sad, -0.75, -4.75, -6.25, 1.5, 1.75, 1.5, "buckle")                        # the horn
+for sx in (-1, 1):
+    xo = (lambda a, w: a if sx < 0 else -a - w)
+    cube(sad, xo(-5.75, 0.75), -0.5, -4.0, 0.75, 6.0, 8.0, "saddle")             # the flaps
+    cube(sad, xo(-7.25, 0.75), 2.0, -1.0, 0.75, 9.5, 1.5, "strap")               # girth strap down the chest
+    cube(sad, xo(-7.5, 1.0), 4.5, -1.25, 1.0, 1.5, 2.0, "buckle")
+    cube(sad, xo(-6.75, 0.5), 5.5, 1.5, 0.5, 4.5, 0.5, "strap")                  # stirrup leather
+    cube(sad, xo(-7.0, 1.0), 10.0, 0.75, 1.0, 0.5, 2.0, "buckle")                # stirrup
+PACK_LAST = ["saddle"]
+
 EYES = [(sx * EYE_X, -2.4, -3.25) for sx in (-1, 1)]
 print("parts", len(PARTS), "cubes", sum(len(p["cubes"]) for p in PARTS))
 

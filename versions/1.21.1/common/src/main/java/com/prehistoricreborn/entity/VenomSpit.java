@@ -89,7 +89,8 @@ public class VenomSpit extends Projectile {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return super.canHitEntity(target) && !(target instanceof Dilophosaurus);   // never its own kind
+        return super.canHitEntity(target)                                         // never its own kind (nor its body parts)
+                && !(com.prehistoricreborn.platform.Services.PLATFORM.partOwner(target) instanceof Dilophosaurus);
     }
 
     @Override

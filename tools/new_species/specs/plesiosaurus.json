@@ -1,0 +1,21 @@
+{
+  "id": "plesiosaurus", "class": "Plesiosaurus", "const": "PLESIOSAURUS", "name": "Plesiosaurus",
+  "doc": "Plesiosaurus: the long-necked plesiosaur - a gentle, tameable, rideable sea mount on the swimmer framework.",
+  "category": "CREATURE", "size": [1.1, 0.85], "eye_height": 0.6, "tracking": 10,
+  "attributes": "createPlesiosaurusAttributes",
+  "spawn": ["IN_WATER", "MOTION_BLOCKING_NO_LEAVES", "checkPlesiosaurusSpawnRules"],
+  "spawn_egg": ["0x4E5A52", "0xDAD6C0"],
+  "egg_block": {"class": "PlesiosaurusEggBlock", "map_color": "COLOR_GREEN", "sound": "METAL"},
+  "tab": "prehistoric",
+  "handbook": {"section": "sea", "extra": ["net.minecraft.world.item.Items.SADDLE", "net.minecraft.world.item.Items.GRAVEL"]},
+  "model": "PlesiosaurusModel", "renderer": "PlesiosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:mosasaurus", "minecraft:turtle", "minecraft:llama"],
+              "why": "a marine reptile's DNA; the turtle's four flippers and the llama's long neck"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "PLESIO", "events": ["ambient", "call", "attack", "hurt", "death", "chirp", "breath"]},
+  "config": "PlesiosaurusConfig",
+  "tags": [],
+  "advancement_groups": ["tameable", "sea_mounts"],
+  "food": "a(\"plesiosaurus\", \"piscivore (marine)\", \"fish and squid, snapped up with its long neck\", \"cod,salmon\", code(\"Plesiosaurus.java\", \"FoodChain.FISH_PREY\", \"fish and squid\"));",
+  "order": 0
+}

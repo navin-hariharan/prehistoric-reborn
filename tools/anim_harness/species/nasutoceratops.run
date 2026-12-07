@@ -1,0 +1,1 @@
+echo '--- Nasutoceratops model (quadruped rig: the longhorn hook, the sniff; feet planted) ---' && java -cp out harness.NasutoHarness

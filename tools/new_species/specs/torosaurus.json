@@ -1,0 +1,20 @@
+{
+  "id": "torosaurus", "class": "Torosaurus", "const": "TOROSAURUS", "name": "Torosaurus",
+  "doc": "Torosaurus, the biggest skull of any land animal (the Triceratops' great cousin): ~11 blocks, a huge frill pierced by two oval openings, long brow horns.",
+  "category": "CREATURE", "size": [2.6, 3.6], "eye_height": 2.3, "tracking": 10,
+  "attributes": "createTorosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkTorosaurusSpawnRules"],
+  "spawn_egg": ["0x84644A", "0xCE7438"],
+  "egg_block": {"class": "TorosaurusEggBlock", "map_color": "TERRACOTTA_ORANGE", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "horned", "extra": ["net.minecraft.world.item.Items.WHEAT"]},
+  "model": "TorosaurusModel", "renderer": "TorosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:triceratops", "minecraft:goat", "minecraft:turtle"],
+              "why": "its cousin (or its own younger self, the Toroceratops idea); the goat: horns and a head-butting temper; the turtle: a great bony shield"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "TORO", "events": ["ambient", "bellow", "display", "snort", "attack", "hurt", "death", "calf", "step"]},
+  "config": "TorosaurusConfig",
+  "tags": [],
+  "swim_case": "new Case(\"toro\", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.TorosaurusModel<>(com.prehistoricreborn.client.model.TorosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"torosaurus\", \"herbivore\", \"shrubs, low leaves, ferns, grass, crops, berries\", \"\", GRAZE);"
+}

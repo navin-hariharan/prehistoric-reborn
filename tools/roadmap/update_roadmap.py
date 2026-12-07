@@ -98,6 +98,11 @@ HIGHLIGHTS = {
     'parasaurolophus': 'Crest alarm call · runs on two legs · herd stampede · mixed herds',
     'corythosaurus': 'Booming helmet call · breeding display · escapes into deep water',
     'edmontosaurus': 'Huge migrating herds · stand-off against hunters · survives tail bites',
+    'utahraptor': 'Tame and ride it · pins prey under its sickle claws · family pack · drawn to trapped animals',
+    'stygimoloch': 'Spiked ram that bleeds · bowls everything over · rams its way out of pens · crown display',
+    'brontosaurus': 'Thunder stomp shockwave · neck slam · neck-sparring males · far-carrying infrasound',
+    'tarbosaurus': 'Locking bite holds and breaks bone · tracks blood trails by smell · feud with the T. rex',
+    'iguanodon': 'Thumb-spike stab · the herd stands together · treks to new nesting grounds',
     'lambeosaurus': 'Hatchet crest · herd sentinels on watch · mobs small hunters',
     'brachiosaurus': 'True scale giant · rears up to browse · hand-feeding · the famous sneeze',
     'apatosaurus': 'Whip-crack tail · herd mourns its dead · stampedes · calves in the middle',
@@ -157,6 +162,36 @@ HIGHLIGHTS['titanis'] = 'Terror bird · hatchet strikes with a hooked beak · gr
 HIGHLIGHTS['deinosuchus'] = 'The terror crocodile (a giant alligatoroid) · lies in wait with only its eyes out · lunge from the water · seize, drag under, DEATH ROLL · shell-crushing bite · basks agape · bellows, the water dancing · guards its nest mound · 4 hides'
 HIGHLIGHTS['postosuchus'] = 'Triassic croc-line apex predator · ambush from cover · bite, grab and shake · rears up on its hind legs to threaten and fight · scent-marks its territory, dominance fights · scatters small hunter packs · dies of thirst in a drought'
 
+# 1.6.0 batch 2 (tools/new_species)
+HIGHLIGHTS['moros'] = 'Small, long-legged early tyrant · sprint bursts · the harrier runs its quarry into the ground · hit-and-run bites · stowaway in boats and minecarts'
+HIGHLIGHTS['alamosaurus'] = 'Last North American titanosaur · osteoderm-armoured back turns bites and arrows · old foe of the T. rex · shield wall before the calves · a carcass that feeds the badlands'
+HIGHLIGHTS['megalosaurus'] = 'The first dinosaur ever named · river ambush and the lunge from the bank · raking thumb claws that bleed · scavenger · the Crystal Palace statue skin'
+HIGHLIGHTS['abelisaurus'] = 'Namesake of the abelisaurids · head-slam combo: the ram, then the bite · rending bites that bleed · armoured skull turns blows'
+HIGHLIGHTS['monolophosaurus'] = 'Single crest · crest display · booming crest call brings its mate · hunts in pairs · lake fisher'
+HIGHLIGHTS['titanosaurus'] = 'The namesake titanosaur · ARK\'s walking base: up to four players ride on its back · crushing tread · too big to bother'
+HIGHLIGHTS['amargasaurus'] = 'Spiny neck · spine rattle warns hunters off · spine guard stabs back · spine thrust · courtship display'
+HIGHLIGHTS['shunosaurus'] = 'Club-tailed sauropod · spiked tail club breaks bones · club stance · warning swing · club contests'
+HIGHLIGHTS['plateosaurus'] = 'The best-known early dinosaur · herd treks to water · pulls branches down with its thumb claws · turns on the Postosuchus · mired in the mud'
+HIGHLIGHTS['becklespinax'] = 'Tall-spined allosauroid · sail display backs smaller hunters down · basks to warm the sail, sluggish in the cold · sail duels'
+HIGHLIGHTS['torosaurus'] = 'Biggest skull of any land animal · great frill display faces hunters down · frill shield · herd ring · elder of the Triceratops herds'
+HIGHLIGHTS['atrociraptor'] = 'Jurassic World Dominion\'s attack raptor · hunts whatever your Targeting Laser marks · rooftop leaps · runs down riders · lies in wait'
+HIGHLIGHTS['ouranosaurus'] = 'Sail-backed iguanodont · sail display · basks in the morning sun · built for the desert · territorial pairs'
+HIGHLIGHTS['pyroraptor'] = 'Jurassic World Dominion\'s feathered diver · stalks from under the ice and bursts up through it · strike from below · feather display · cold-hardy'
+HIGHLIGHTS['pachyrhinosaurus'] = 'Thick-nosed polar ceratopsian · boss ram hurls you back · breaks the ice · cold-hardy, grazes under snow · migrating herds · leader contests'
+HIGHLIGHTS['heterodontosaurus'] = 'Pet · tusk display and bleeding tusk bite · eats bugs and eggs, keeps pests off you · dives into a burrow and vanishes'
+HIGHLIGHTS['lesothosaurus'] = 'Pet · tiny flock runner · the sentinel warns every plant-eater · sprint bursts · sleeps out the drought'
+HIGHLIGHTS['nasutoceratops'] = 'Big-nosed longhorn · longhorn hook flings everything in front of it · bull\'s temper · smells hunters through walls · sounds the alarm for every herd'
+HIGHLIGHTS['aquilops'] = 'Pet · raven-sized "eagle face" · digs itself in when danger comes · beak nips that bleed · watches your back'
+HIGHLIGHTS['stenonychosaurus'] = 'Big-brained troodontid · opens gates, doors and works levers · mimics calls and lures prey · sees the invisible at night · the dinosauroid'
+HIGHLIGHTS['elaphrosaurus'] = 'The fastest runner: outruns a horse · the nimble dodge · snatches food off the ground and out of your hand'
+HIGHLIGHTS['pterodactylus'] = 'Shoulder pet · the first pterosaur ever named · perches on your shoulder, flies alongside · scouts for monsters · brings you fish'
+HIGHLIGHTS['kentrosaurus'] = 'Spiky stegosaur · the fastest tail breaks bones, lashes back · spikes stab attackers · tail stance · warning rattle'
+HIGHLIGHTS['lystrosaurus'] = 'Pet (a synapsid) · survivor of the Great Dying: sleeps in its den, shrugs off poison and heat, survives a killing blow · clinging bite · groom it: +35 % XP'
+HIGHLIGHTS['liopleurodon'] = 'Apex pliosaur · smells prey through the water · strike from the deep · beach lunge · twist-feeding · hunts the sea mounts · the Magical Liopleurodon'
+HIGHLIGHTS['plesiosaurus'] = 'Gentle sea mount · tame it with fish, saddle and ride it · neck strike and fish for its rider · stomach-stone ballast · the Loch Ness pose'
+HIGHLIGHTS['ichthyosaurus'] = 'The fastest sea mount · leaps and porpoises · bow-rides boats · huge eyes: night vision for its rider · live birth, tail first'
+HIGHLIGHTS['nothosaurus'] = 'Pet · seal-like Triassic shore reptile · swims far faster than it waddles · fishes and brings you part of its catch · hauls out to bask · barks'
+
 # ------------------------------------------------------------------ helpers
 
 CARD_W, CARD_H, CARD_PAD = 1200, 640, 24
@@ -178,7 +213,7 @@ def make_card(eid):
     out.save(card, optimize=True)
 
 # roadmap names whose registry name isn't simply the name lower-cased (the mod's id for the animal)
-ENTITY_IDS = {'Raphusrex (DodoRex)': 'raphus_rex'}
+ENTITY_IDS = {'Raphusrex (DodoRex)': 'raphus_rex', 'Moros intrepidus': 'moros'}
 
 def entity_id(name):
     """'Distortus rex (D-Rex)' -> 'distortus_rex' (the registry name the mod uses)."""
@@ -391,6 +426,41 @@ SCALE_ORDER['leptictidium'] = SCALE_ORDER['microceratus'] - 0.5   # ~0.8 m, most
 SCALE_ORDER['dodo'] = SCALE_ORDER['oviraptor'] - 0.5   # ~0.7 m tall, ~0.7 blocks from beak to tail tuft (as in render.py's order)
 
 SCALE_ORDER['beelzebufo'] = SCALE_ORDER['compsognathus'] - 0.5   # ~1.1 blocks long, ~0.5 tall: just before the Compsognathus (as in render.py's lineup)
+
+# 1.6.0 (as in render.py's lineup order): batch 1, then batch 2 (tools/new_species)
+SCALE_ORDER['utahraptor'] = SCALE_ORDER['mutadon'] - 0.3
+SCALE_ORDER['stygimoloch'] = SCALE_ORDER['pachycephalosaurus'] - 0.6
+SCALE_ORDER['iguanodon'] = SCALE_ORDER['edmontosaurus'] - 0.3
+SCALE_ORDER['tarbosaurus'] = SCALE_ORDER['tyrannosaurus_rex'] - 0.3
+SCALE_ORDER['brontosaurus'] = SCALE_ORDER['apatosaurus'] + 0.3
+SCALE_ORDER['moros'] = SCALE_ORDER['dilophosaurus'] - 0.3
+SCALE_ORDER['megalosaurus'] = SCALE_ORDER['allosaurus'] + 0.3
+SCALE_ORDER['abelisaurus'] = SCALE_ORDER['carnotaurus'] + 0.3
+SCALE_ORDER['monolophosaurus'] = SCALE_ORDER['ceratosaurus'] - 0.3
+SCALE_ORDER['becklespinax'] = SCALE_ORDER['metriacanthosaurus'] + 0.3
+SCALE_ORDER['pyroraptor'] = SCALE_ORDER['velociraptor'] + 0.2
+SCALE_ORDER['atrociraptor'] = SCALE_ORDER['velociraptor'] + 0.3
+SCALE_ORDER['elaphrosaurus'] = SCALE_ORDER['gallimimus'] - 0.2
+SCALE_ORDER['stenonychosaurus'] = SCALE_ORDER['troodon'] + 0.1
+SCALE_ORDER['heterodontosaurus'] = SCALE_ORDER['hypsilophodon'] - 0.3
+SCALE_ORDER['lesothosaurus'] = SCALE_ORDER['hypsilophodon'] - 0.2
+SCALE_ORDER['aquilops'] = SCALE_ORDER['microceratus'] + 0.3
+SCALE_ORDER['lystrosaurus'] = SCALE_ORDER['protoceratops'] - 0.3
+SCALE_ORDER['pterodactylus'] = SCALE_ORDER['dimorphodon'] + 0.3
+SCALE_ORDER['kentrosaurus'] = SCALE_ORDER['stegosaurus'] - 0.3
+SCALE_ORDER['nasutoceratops'] = SCALE_ORDER['styracosaurus'] + 0.3
+SCALE_ORDER['pachyrhinosaurus'] = SCALE_ORDER['sinoceratops'] + 0.3
+SCALE_ORDER['torosaurus'] = SCALE_ORDER['triceratops'] + 0.3
+SCALE_ORDER['ouranosaurus'] = SCALE_ORDER['iguanodon'] + 0.1
+SCALE_ORDER['plateosaurus'] = SCALE_ORDER['mussaurus'] + 0.1
+SCALE_ORDER['amargasaurus'] = SCALE_ORDER['nigersaurus'] + 0.3
+SCALE_ORDER['shunosaurus'] = SCALE_ORDER['camarasaurus'] - 0.3
+SCALE_ORDER['alamosaurus'] = SCALE_ORDER['dreadnoughtus'] - 0.3
+SCALE_ORDER['titanosaurus'] = SCALE_ORDER['patagotitan'] + 0.5   # the heaviest build: last of all
+SCALE_ORDER['nothosaurus'] = SCALE_ORDER['dunkleosteus'] - 0.3
+SCALE_ORDER['plesiosaurus'] = SCALE_ORDER['dunkleosteus'] - 0.2
+SCALE_ORDER['ichthyosaurus'] = SCALE_ORDER['dunkleosteus'] - 0.1
+SCALE_ORDER['liopleurodon'] = SCALE_ORDER['mosasaurus'] - 0.3
 
 if __name__ == '__main__':
     main()

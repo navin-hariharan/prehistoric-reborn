@@ -209,6 +209,7 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
         this.goalSelector.addGoal(0, new PteranodonPetGoals.Ridden(this));
         this.goalSelector.addGoal(0, new FlightSnatchGoal(this));
         this.goalSelector.addGoal(1, new PteranodonPetGoals.Sit(this));
+        this.goalSelector.addGoal(1, new com.prehistoricreborn.entity.flight.FlierWaryGoal<>(this, 12.0D));   // someone walks up: it takes off
         this.goalSelector.addGoal(1, new PteranodonFlightGoal(this));
         this.goalSelector.addGoal(4, new PteranodonPetGoals.FollowOwner(this));
         this.targetSelector.addGoal(0, new PteranodonPetGoals.DefendOwner(this));
@@ -257,6 +258,12 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
     @Override
     protected void chooseSpawnVariant(Holder<Biome> biome) {
         this.setVariantId(this.random.nextInt(VARIANT_NAMES.length));
+    }
+
+    /** Its wingbeat (long, narrow sea-going wings: unhurried beats). */
+    @Override
+    public float wingbeatRate() {
+        return 0.75F;
     }
 
     @Override
@@ -535,6 +542,7 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
             if (this.getY() - ground < 2.5D && target.y > ground + 1.5D) want = want.add(0.0D, 0.25D, 0.0D);
         }
         if (this.getFlightStamina() < 0.05F && want.y > 0.0D) want = new Vec3(want.x, -0.05D, want.z);   // worn out: down it comes
+        want = com.prehistoricreborn.entity.flight.AirborneHabits.meander(this, want, dist, this.isDiving());   // (a slow weave: no ruler-straight flight)
         Vec3 v = this.getDeltaMovement();
         double steer = this.isDiving() ? 0.24D : 0.09D;
         v = v.add(want.subtract(v).scale(steer));
@@ -547,7 +555,8 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
             this.yHeadRot = this.getYRot();
         }
         // a big soaring animal: it glides whenever it can and flaps only to climb or to get going (laden: it flaps hard)
-        boolean glide = !this.isDiving() && load < 0.05F && v.y < 0.04D && want.y < 0.08D && v.length() > 0.3D;
+        boolean glide = !this.isDiving() && load < 0.05F && v.y < 0.04D && want.y < 0.08D && v.length() > 0.3D
+                && !com.prehistoricreborn.entity.flight.AirborneHabits.flapBout(this);                             // (now and then a few strong beats, then on it glides)
         this.setGliding(glide);
         if (!glide && !this.isDiving() && --this.flapSoundIn <= 0) {
             this.playFlapSound();
@@ -804,6 +813,7 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
     public void imprintOn(Player player) {
         if (!IndominusConfig.pteroTaming() || this.isTame() || player.isSpectator()) return;
         this.tame(player);
+        com.prehistoricreborn.advancement.ModAdvancements.onImprint(player, false);
         player.displayClientMessage(Component.translatable("message.prehistoricreborn.pteranodon.imprinted"), true);
     }
 
@@ -865,7 +875,7 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
         }
         boolean sit = !this.isSitting();
         this.setSitting(sit);
-        this.playAction(IndominusAction.CHIRP);
+        this.playAction(IndominusAction.CHIRP, true);
         player.displayClientMessage(Component.translatable(sit ? "message.prehistoricreborn.pteranodon.sit"
                 : "message.prehistoricreborn.pteranodon.follow"), true);
         return InteractionResult.SUCCESS;
@@ -1136,7 +1146,7 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
         if (!this.fishForOwner) return;
         this.fishForOwner = false;
         this.spawnAtLocation(new ItemStack(this.random.nextInt(3) == 0 ? Items.SALMON : Items.COD));
-        this.playAction(IndominusAction.CHIRP);
+        this.playAction(IndominusAction.CHIRP, true);
     }
 
     // =========================================================================== being hurt
@@ -1159,8 +1169,9 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
                     this.trustOf = null;
                 }
                 if (this.isSitting()) this.setSitting(false);
+                boolean call = this.callCooldown <= 0;                       // (setTarget's screech sets the cooldown)
                 if (!this.isVehicle() && attacker != this.getCarried()) this.setTarget(attacker);
-                if (this.callCooldown <= 0) this.callColony(attacker);
+                if (call) this.callColony(attacker);
             }
         }
         return true;
@@ -1386,11 +1397,6 @@ public class Pteranodon extends IndominusRex implements OwnableEntity, PlayerRid
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.PTERO_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 260;
     }
 
     @Override

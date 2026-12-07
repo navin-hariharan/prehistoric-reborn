@@ -438,9 +438,15 @@ public class Titanis extends IndominusRex {
 
     /** Twice a second: keep in touch with its partner - a pair apart whistles to each other. */
     private void tickPair() {
-        if (this.callCooldown > 0) this.callCooldown--;
-        if (this.answerIn > 0 && --this.answerIn == 0 && this.isAlive()) this.calling(true);
-        if (this.isBaby() || --this.partnerCheck > 0) return;
+        // (runs every 10 ticks: the counters are in ticks, so they count down by 10)
+        if (this.callCooldown > 0) this.callCooldown = Math.max(0, this.callCooldown - 10);
+        if (this.answerIn > 0) {
+            this.answerIn = Math.max(0, this.answerIn - 10);
+            if (this.answerIn == 0 && this.isAlive()) this.calling(true);
+        }
+        if (this.isBaby()) return;
+        this.partnerCheck -= 10;
+        if (this.partnerCheck > 0) return;
         this.partnerCheck = 100;
         if (this.partner != null && (!this.partner.isAlive() || this.partner.level() != this.level()
                 || this.distanceToSqr(this.partner) > PAIR_RANGE * PAIR_RANGE * 4.0D)) {
@@ -1187,11 +1193,6 @@ public class Titanis extends IndominusRex {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.TITANIS_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 240;
     }
 
     @Override

@@ -318,12 +318,12 @@ public class Triceratops extends HerbivoreDinosaur {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Triceratops && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Triceratops;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override

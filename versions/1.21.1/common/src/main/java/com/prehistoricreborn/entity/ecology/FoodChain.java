@@ -228,12 +228,11 @@ public final class FoodChain {
      * the warden / wither / dragon / bosses and the never_target mobs alone, and villagers if {@code villagersArePrey} is off.
      */
     public static boolean mayTarget(IndominusRex rex, LivingEntity t) {
-        if (!enabled()) return true;
         UUID owner = ownerOf(rex);
-        if (owner != null) {
-            if (owner.equals(ownerOf(t))) return false;                     // the owner's other pets
-            if (t instanceof AbstractVillager) return false;
-        }
+        // loyalty, food chain or not: never the owner (a cornered pet hit by them), never the owner's other pets
+        if (owner != null && (owner.equals(t.getUUID()) || owner.equals(ownerOf(t)))) return false;
+        if (!enabled()) return true;
+        if (owner != null && t instanceof AbstractVillager) return false;
         if (rex instanceof HerbivoreDinosaur h && h.hasFriend()) {
             Player friend = h.getFriend();
             if (friend != null && friend.getUUID().equals(ownerOf(t))) return false;   // its friend's pets

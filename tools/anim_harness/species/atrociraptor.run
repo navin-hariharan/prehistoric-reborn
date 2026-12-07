@@ -1,0 +1,1 @@
+echo '--- Atrociraptor model (the Velociraptor frame with the short, deep skull: every behaviour, the pounce / rooftop leap, the stalk of lying in wait) ---' && java -cp out harness.AtrociraptorHarness && java -cp out harness.AtrociraptorSlipTest

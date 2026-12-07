@@ -326,10 +326,11 @@ public class Nigersaurus extends SauropodDinosaur {
             this.stopMowing("busy");
             return;
         }
-        if (--this.mowTicks <= 0 || this.mowMisses >= 4) {
+        if (this.mowTicks <= 1 || this.mowMisses >= 4) {                     // (stopMowing needs mowTicks > 0 to clean up)
             this.stopMowing(this.mowMisses >= 4 ? "nothing left here" : "done");
             return;
         }
+        this.mowTicks--;
         if (st != IndominusState.FEED) this.setBehaviourState(IndominusState.FEED);
         this.claimState();
         // the sweep: the head swings across a wide arc every ~1.5 seconds
@@ -590,17 +591,24 @@ public class Nigersaurus extends SauropodDinosaur {
         return false;
     }
 
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.NIGER_RUMBLE.get();
+    }
+
+    @Override
+    protected float softAmbientShare() {
+        return 0.5F;
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
         SoundEvent base = super.getAmbientSound();
         if (base == null) return null;
         return this.isBaby() ? ModSounds.NIGER_CALF.get() : ModSounds.NIGER_AMBIENT.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 360;
     }
 
     @Override

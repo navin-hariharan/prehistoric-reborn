@@ -1,0 +1,21 @@
+{
+  "id": "elaphrosaurus", "class": "Elaphrosaurus", "const": "ELAPHROSAURUS", "name": "Elaphrosaurus",
+  "doc": "Elaphrosaurus, the light-footed Late Jurassic ceratosaur of Tanzania (on the Gallimimus' frame): long-necked, tiny-armed, the fastest runner - a nimble, snatching omnivore.",
+  "category": "CREATURE", "size": [0.9, 2.1], "eye_height": 2.0, "tracking": 10,
+  "attributes": "createElaphrosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkElaphrosaurusSpawnRules"],
+  "spawn_egg": ["0xB2926A", "0x6A4C30"],
+  "egg_block": {"class": "ElaphrosaurusEggBlock", "map_color": "SAND", "sound": "METAL"},
+  "tab": "omnivores",
+  "handbook": {"section": "horned", "extra": ["net.minecraft.world.item.Items.SWEET_BERRIES"]},
+  "model": "ElaphrosaurusModel", "renderer": "ElaphrosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:gallimimus", "minecraft:horse", "minecraft:fox"],
+              "why": "the ostrich-dinosaur's build (a convergent runner); the horse: the long-legged sprinter it outruns; the fox: the sly opportunist that snatches food"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "ELAPHRO", "events": ["ambient", "call", "attack", "hurt", "death", "chick", "step", "step_run"]},
+  "config": "ElaphrosaurusConfig",
+  "tags": [],
+  "advancement_groups": [],
+  "swim_case": "new Case(\"elaphro\", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.ElaphrosaurusModel<>(com.prehistoricreborn.client.model.ElaphrosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"elaphrosaurus\", \"omnivore\", \"shrubs, low leaves, grass, berries; silverfish it snaps up; food lying about or in your hand\", \"\", GRAZE, code(\"ai/GallimimusSnapGoal.java\", \"e instanceof Silverfish\", \"silverfish\"));"
+}

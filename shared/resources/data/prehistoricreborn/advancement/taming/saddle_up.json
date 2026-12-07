@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:taming/tame",
+  "display": {
+    "icon": {
+      "id": "minecraft:saddle"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.saddle_up.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.saddle_up.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "#prehistoricreborn:advancement/ground_mounts"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

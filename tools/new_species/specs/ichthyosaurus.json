@@ -1,0 +1,21 @@
+{
+  "id": "ichthyosaurus", "class": "Ichthyosaurus", "const": "ICHTHYOSAURUS", "name": "Ichthyosaurus",
+  "doc": "Ichthyosaurus: the dolphin-shaped fish lizard - a fast, tameable, rideable sea mount on the swimmer framework.",
+  "category": "CREATURE", "size": [0.9, 0.85], "eye_height": 0.6, "tracking": 10,
+  "attributes": "createIchthyosaurusAttributes",
+  "spawn": ["IN_WATER", "MOTION_BLOCKING_NO_LEAVES", "checkIchthyosaurusSpawnRules"],
+  "spawn_egg": ["0x4A5664", "0xE2E4E4"],
+  "egg_block": {"class": "IchthyosaurusEggBlock", "map_color": "COLOR_LIGHT_BLUE", "sound": "METAL"},
+  "tab": "prehistoric",
+  "handbook": {"section": "sea", "extra": ["net.minecraft.world.item.Items.SADDLE", "net.minecraft.world.item.Items.INK_SAC"]},
+  "model": "IchthyosaurusModel", "renderer": "IchthyosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:mosasaurus", "minecraft:dolphin", "minecraft:glow_squid"],
+              "why": "a marine reptile's DNA; the dolphin's shape, leaps and live young; the glow squid's huge eyes for the dark deep"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "ICHTHY", "events": ["ambient", "call", "click", "attack", "hurt", "death", "chirp", "breath"]},
+  "config": "IchthyosaurusConfig",
+  "tags": [],
+  "advancement_groups": ["tameable", "sea_mounts"],
+  "food": "a(\"ichthyosaurus\", \"piscivore (marine)\", \"fish and squid - hunted deep, with its huge eyes\", \"cod,salmon\", code(\"Ichthyosaurus.java\", \"e instanceof Squid\", \"squid\"));",
+  "order": 0
+}

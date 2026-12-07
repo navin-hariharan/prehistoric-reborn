@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:genetics/syringe",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:blood_sample"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.blood.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.blood.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:blood_sample"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

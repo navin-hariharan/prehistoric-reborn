@@ -1,0 +1,1 @@
+echo '--- Torosaurus model (quadruped rig + TorosaurusPoser: the great frill display and flash, the charge; feet planted) ---' && java -cp out harness.ToroHarness

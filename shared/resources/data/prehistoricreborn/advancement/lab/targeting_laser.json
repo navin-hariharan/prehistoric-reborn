@@ -1,0 +1,33 @@
+{
+  "parent": "prehistoricreborn:lab/dna_extractor",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:targeting_laser"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.targeting_laser.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.targeting_laser.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "prehistoricreborn:targeting_laser"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

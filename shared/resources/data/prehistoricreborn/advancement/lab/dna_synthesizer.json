@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:lab/dna_combinator_hybridizer",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:dna_synthesizer"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.dna_synthesizer.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.dna_synthesizer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:dna_synthesizer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

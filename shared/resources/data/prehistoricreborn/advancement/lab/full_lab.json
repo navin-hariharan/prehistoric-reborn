@@ -1,0 +1,116 @@
+{
+  "parent": "prehistoricreborn:lab/incubator",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:incubator"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.full_lab.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.full_lab.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dna_extractor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:dna_extractor"
+          }
+        ]
+      }
+    },
+    "dna_sequencer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:dna_sequencer"
+          }
+        ]
+      }
+    },
+    "dna_combinator_hybridizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:dna_combinator_hybridizer"
+          }
+        ]
+      }
+    },
+    "dna_synthesizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:dna_synthesizer"
+          }
+        ]
+      }
+    },
+    "embryonic_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:embryonic_machine"
+          }
+        ]
+      }
+    },
+    "embryo_calcification_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:embryo_calcification_machine"
+          }
+        ]
+      }
+    },
+    "incubator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:incubator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dna_extractor"
+    ],
+    [
+      "dna_sequencer"
+    ],
+    [
+      "dna_combinator_hybridizer"
+    ],
+    [
+      "dna_synthesizer"
+    ],
+    [
+      "embryonic_machine"
+    ],
+    [
+      "embryo_calcification_machine"
+    ],
+    [
+      "incubator"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

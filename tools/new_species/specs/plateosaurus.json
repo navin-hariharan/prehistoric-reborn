@@ -1,0 +1,20 @@
+{
+  "id": "plateosaurus", "class": "Plateosaurus", "const": "PLATEOSAURUS", "name": "Plateosaurus",
+  "doc": "Plateosaurus, the Triassic sauropodomorph (the Mussaurus' cousin): ~8.5 blocks long, walks on two legs (its hatchlings on four), a long neck, a huge thumb claw.",
+  "category": "CREATURE", "size": [1.8, 2.7], "eye_height": 2.6, "tracking": 10,
+  "attributes": "createPlateosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkPlateosaurusSpawnRules"],
+  "spawn_egg": ["0x7E704C", "0xC8B47C"],
+  "egg_block": {"class": "PlateosaurusEggBlock", "map_color": "TERRACOTTA_WHITE", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "sauropods", "extra": ["net.minecraft.world.item.Items.MUD"]},
+  "model": "PlateosaurusModel", "renderer": "PlateosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:mussaurus", "minecraft:camel", "minecraft:panda"],
+              "why": "its sauropodomorph cousin; the camel: a herd that treks across the desert to water; the panda: a big plant-eater that sits up and pulls branches down with its hands"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "PLATEO", "events": ["ambient", "call", "alarm", "threat", "attack", "hurt", "death", "chirp", "step", "bellow"]},
+  "config": "PlateosaurusConfig",
+  "tags": [],
+  "advancement_groups": [],
+  "food": "a(\"plateosaurus\", \"herbivore\", \"leaves and tall plants (high browse), grass and ferns\", \"\", GRAZE);"
+}

@@ -90,9 +90,11 @@ public class IndominusDrinkGoal extends Goal {
         this.rex.claimState();
         Vec3 w = Vec3.atCenterOf(this.water);
         this.rex.getLookControl().setLookAt(w.x, w.y, w.z, 30.0F, 40.0F);
-        double reach = 5.5D * this.rex.sizeScale() / IndominusRex.MODEL_SCALE;
+        // (from where it stands to the water's edge: a small animal has to walk right up to it)
+        double reach = Math.max(1.6D + this.rex.getBbWidth() * 0.5D, 5.5D * this.rex.sizeScale() / IndominusRex.MODEL_SCALE);
+        double hx = w.x - this.rex.getX(), hz = w.z - this.rex.getZ();
         if (this.drinkTicks == 0) {
-            if (this.rex.distanceToSqr(w) < reach * reach) {
+            if (hx * hx + hz * hz < reach * reach && Math.abs(w.y - this.rex.getY()) < 2.5D + this.rex.getBbHeight() * 0.5D) {
                 this.rex.getNavigation().stop();
                 if (!this.rex.isFacing(w.x, w.z, 25.0F)) {
                     this.rex.turnBodyToward(w.x, w.z, 5.0F);

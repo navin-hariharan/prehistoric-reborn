@@ -191,6 +191,7 @@ public class Cearadactylus extends IndominusRex implements SnatchingFlier {
         // no ambushes from cover: it hunts from the air (the flight goal: the skim, the dive; the snatch)
         this.goalSelector.removeAllGoals(g -> g instanceof IndominusAmbushGoal);
         this.goalSelector.addGoal(0, new FlightSnatchGoal(this));
+        this.goalSelector.addGoal(1, new com.prehistoricreborn.entity.flight.FlierWaryGoal<>(this, 10.0D));   // someone walks up: it takes off
         this.goalSelector.addGoal(1, new CearadactylusFlightGoal(this));
     }
 
@@ -1122,11 +1123,6 @@ public class Cearadactylus extends IndominusRex implements SnatchingFlier {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.CEARA_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 240;
     }
 
     @Override

@@ -115,7 +115,7 @@ SPINO_SOUNDS = {
     'attack': (['attack1', 'attack2'], 40, 'Spinosaurus snaps'),
     'hurt': ([f'hurt{i}' for i in range(1, 4)], 48, 'Spinosaurus bellows in pain'),
     'death': (['death1'], 64, 'Spinosaurus dies'),
-    'step': ([f'step{i}' for i in range(1, 5)], 32, 'Heavy footsteps'),
+    'step': ([f'step{i}' for i in range(1, 9)], 32, 'Heavy footsteps'),
 }
 
 
@@ -194,6 +194,7 @@ DINOS = {   # id: (name, formula, tameable / owned, a short line)
     'oviraptor': ('Oviraptor', 'Chicken + Parrot', 'Tameable: feed a wild one eggs (about 1 in 3).', 'Peaceful egg thief; a pet brings you eggs.'),
     'dilophosaurus': ('Dilophosaurus', 'Frog + Llama + Chicken', 'Cannot be tamed: lab-grown ones are wild too.', 'Pack hunter; spits blinding venom (block it with a shield).'),
     'tyrannosaurus_rex': ('Tyrannosaurus rex', 'Dilophosaurus + Ravager + Chicken', 'Cannot be tamed: lab-grown ones are wild too.', 'Attacks players on sight; T. rex team up.'),
+    'tarbosaurus': ('Tarbosaurus', 'T. rex + Wolf + Sniffer', 'Cannot be tamed: lab-grown ones are wild too.', 'The T. rex\'s Asian cousin: a LOCKING BITE that holds you in its jaws and breaks bone, a nose that smells you out in the dark or invisible and follows blood trails, a feud with the T. rex, and it feeds its young. Five colour schemes.'),
     'vastatosaurus_rex': ('Vastatosaurus rex', 'T. rex + Ravager + Hoglin', 'Cannot be tamed: lab-grown ones are wild too.', 'Lives in families, lies in wait, crushes prey in its jaws.'),
     'giganotosaurus': ('Giganotosaurus', 'T. rex + Ravager + Polar Bear', 'Cannot be tamed: lab-grown ones are wild too.', 'The biggest land carnivore: a slashing bite that bleeds, hunts the T. rex. Four colour schemes.'),
     'spinosaurus': ('Spinosaurus', 'Baryonyx + Ravager + Axolotl', 'Cannot be tamed: lab-grown ones are wild too.', 'River hunter: lies in wait under the water, catches fish, fights every T. rex. Four colour schemes.'),
@@ -204,6 +205,7 @@ DINOS = {   # id: (name, formula, tameable / owned, a short line)
     'velociraptor': ('Velociraptor', 'Chicken + Wolf + Fox', 'Partly tameable: be close when it hatches and it imprints on you; train it with a Raptor Clicker.', 'Pack hunter: flanks its prey, pounces, opens doors. Four colour schemes.'),
     'rugops': ('Rugops', 'Carnotaurus + Fox + Armadillo', 'Cannot be tamed: lab-grown ones are wild too.', 'The "wrinkle face": a scavenger that smells blood from afar, steals kills from bigger predators, flushes its face crest to intimidate, and goes for the wounded - but sizes up a strong foe first. Four colour schemes.'),
     'achillobator': ('Achillobator', 'Velociraptor + Polar Bear + Parrot', 'Cannot be tamed: lab-grown ones are wild too.', 'The giant Mongolian raptor: a heavy pounce that knocks down prey twice its size, a talon kick, sickle claws that bleed; hunts in packs and leads the Velociraptors; feather displays, mate calls and ritual dominance fights. Four colour schemes.'),
+    'utahraptor': ('Utahraptor', 'Velociraptor + Horse + Wolf', 'Tameable and rideable: be close when it hatches and it imprints on you; hand-feed it raw beef until it bonds, then saddle it.', 'The biggest raptor: a family pack hunter whose pounce PINS prey under its giant sickle claws; drawn to trapped animals (the Utah megablock). Tamed, it guards you; saddled, you ride it and pounce on command. Five colour schemes.'),
     'carnotaurus': ('Carnotaurus', 'Chicken + Goat + Wolf', 'Cannot be tamed: lab-grown ones are wild too.', 'The horned bull: charges and rams, chameleon skin by night, hunts in pairs. Four colour schemes.'),
     'allosaurus': ('Allosaurus', 'Chicken + Wolf + Hoglin', 'Cannot be tamed: lab-grown ones are wild too.', 'Jurassic apex hunter: hatchet bite that bleeds, hunts giants in loose groups, raids camps at night. Four colour schemes.'),
     'metriacanthosaurus': ('Metriacanthosaurus', 'Allosaurus + Fox + Goat', 'Cannot be tamed: lab-grown ones are wild too.', 'The "moderately-spined lizard" of Jurassic England (Jurassic World Evolution): a low ridge of spines along its back that it raises and flushes in display, territorial - alone or in pairs, rivals settled in head-shoving contests -, leaps from forest cover onto its prey, hunts from dusk through the night. Four colour schemes.'),
@@ -217,8 +219,8 @@ DINOS = {   # id: (name, formula, tameable / owned, a short line)
     'microraptor': ('Microraptor', 'Chicken + Parrot + Bat', 'Tameable: hand-feed it raw cod or salmon (about 1 in 3; other small prey less often).', 'The four-winged glider: climbs trees and glides down, steals shiny things, drawn to lanterns; a pet rides on your shoulder, slows your fall and spots hidden monsters. Four colour schemes.'),
     'protoceratops': ('Protoceratops', 'Chicken + Armadillo + Rabbit', 'Tameable: hand-feed it a dead bush, cactus or beetroot (about 1 in 3; grass, ferns, berries and wheat less often).', 'The sheep-sized ceratopsian of the Fighting Dinosaurs: fierce against raptors - it clamps its parrot beak on one and holds on (broken bone); nesting colonies, frill display; a pet guards you, digs up finds in sand and gravel and excavates suspicious blocks. Four colour schemes.'),
     'hypsilophodon': ('Hypsilophodon', 'Chicken + Rabbit + Goat', 'Tameable: hand-feed it sweet berries or carrots (about 1 in 3; other plant food less often).', 'The little gazelle of the fern brakes: herds with a lookout, zig-zag sprints that make blows miss; a pet speeds you up when you run together, digs up roots for you and leads you home when shown a compass. Four colour schemes.'),
-    'quetzalcoatlus': ('Quetzalcoatlus', 'Pteranodon + Phantom + Camel', 'Cannot be tamed (far too big and too wild) - and it is no mount: the Pteranodon is the one flying mount.', 'The largest animal ever to fly (~10.5 blocks of wingspan, giraffe-tall on the ground): stalks the ground on all fours and swallows small prey whole, vaults into the air off its arms, rides the thermals for miles - and knocks elytra fliers and Pteranodon riders out of its sky (Jurassic World Dominion); males spar with crest displays. Four colour schemes.'),
-    'pteranodon': ('Pteranodon', 'Parrot + Phantom + Salmon', 'Tameable: a hatchling bonds with you; win an adult over with fish. Saddle it to fly it.', 'The crested pterosaur: fishing dives, snatches prey and carries it off; the one flying mount. Four colour schemes.'),
+    'quetzalcoatlus': ('Quetzalcoatlus', 'Pteranodon + Phantom + Camel', 'Tame it by hand-feeding a wild one raw meat until it trusts you (a youngster takes one meal); saddle it to ride and fly it.', 'The largest animal ever to fly (~10.5 blocks of wingspan, giraffe-tall on the ground): stalks the ground on all fours and swallows small prey whole, vaults into the air off its arms, rides the thermals for miles - and knocks elytra fliers and Pteranodon riders out of its sky (Jurassic World Dominion); males spar with crest displays. Four colour schemes.'),
+    'pteranodon': ('Pteranodon', 'Parrot + Phantom + Salmon', 'Tameable: a hatchling bonds with you; win an adult over with fish. Saddle it to fly it.', 'The crested pterosaur: fishing dives, snatches prey and carries it off; a flying mount. Four colour schemes.'),
     'dimorphodon': ('Dimorphodon', 'Parrot + Bat + Cod', 'Cannot be tamed: lab-grown ones are wild too.', 'The little toothed pterosaur: climbs and clings to trunks and cliffs, short frantic flights, snaps up insects, frogs and fish; its flock swarms whatever threatens it or its nest. Four colour schemes.'),
     'gallimimus': ('Gallimimus', 'Chicken + Horse + Rabbit', 'Cannot be tamed, but a chick imprints on whoever hatches or feeds it.', 'The ostrich dinosaur: the fastest runner; flocks that wheel together and stampede, leaping logs and bowling you over; races riders. Four colour schemes.'),
     'triceratops': ('Triceratops', 'Chicken + Cow + Goat', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.', 'Peaceful three-horned grazer: lives in herds, defends its calves, warns you off - then charges. Four colour schemes.'),
@@ -226,12 +228,15 @@ DINOS = {   # id: (name, formula, tameable / owned, a short line)
     'stegosaurus': ('Stegosaurus', 'Chicken + Pig + Armadillo', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.', 'Peaceful plated browser: easily startled, plates flush red when alarmed, swings its spiked tail (the thagomizer) at anything near its calves. Four colour schemes.'),
     'styracosaurus': ('Styracosaurus', 'Triceratops + Goat + Armadillo', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.', 'Peaceful spiked ceratopsian: a goring nasal-horn charge, a spiked frill that hurts whatever bites it, herds that ring their calves facing outward; warns you off, then charges. Four colour schemes.'),
     'sinoceratops': ('Sinoceratops', 'Triceratops + Mooshroom + Goat', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.', 'Gentle crowned ceratopsian (Fallen Kingdom): curious - it sniffs and licks players lying down; territorial but calmed by food; rams free of a predator that bites it; stampedes from lab hybrids. Four colour schemes.'),
-    'pachycephalosaurus': ('Pachycephalosaurus', 'Chicken + Goat + Sheep', 'Cannot be tamed, but a calf imprints on whoever hatches or feeds it.', 'The dome-head: territorial - warns you off, then rams; the dome throws you, knocks you out of boats and minecarts and dents them, smashes through weak walls; rival males hold head-butting contests. Taunt it (hit it, throw or shoot anything at it, ignore its warning, ring a bell or blow a horn near it) and it holds a grudge: hide behind a door or a fence and it backs off and rams it down (mobGriefing off: it pushes doors and gates open). Four colour schemes.'),
+    'pachycephalosaurus': ('Pachycephalosaurus', 'Chicken + Goat + Sheep', 'Cannot be tamed, but a calf imprints on whoever hatches or feeds it.', 'The dome-head: territorial - warns you off, then rams; the dome throws you, knocks you out of boats and minecarts and dents them, smashes through weak walls; rival males hold head-butting contests. Taunt it (hit it, throw or shoot anything at it, ignore its warning, ring a bell or blow a horn near it) and it holds a grudge: hide behind a door or a fence and it backs off and rams it down. Four colour schemes.'),
+    'stygimoloch': ('Stygimoloch', 'Pachycephalosaurus + Goat + Rabbit', 'Cannot be tamed, but a calf imprints on whoever hatches or feeds it.', 'The little "horned devil" of Fallen Kingdom: a dome-head with a crown of horns - everything of the Pachycephalosaurus (the ram, the grudge, ramming down doors), smaller and quicker, and its horns rake what it rams (bleeding). Its charge bowls over everything in its way; shut in a small pen it gets restless and rams the walls until a weak one gives; it warns you off with a crown display. Four colour schemes.'),
     'parasaurolophus': ('Parasaurolophus', 'Chicken + Cow + Horse', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.', 'Peaceful crested duck-bill: herds, a far-carrying alarm call that sets every plant-eater running, stampedes on two legs. Four colour schemes.'),
+    'iguanodon': ('Iguanodon', 'Parasaurolophus + Horse + Armadillo', 'Cannot be tamed, but a calf imprints on whoever hatches or feeds it.', 'The thumb-spiked herd animal: corner it and it stabs with its thumb spikes (bleeding, shields knocked aside); a herd of three or more STANDS TOGETHER against a predator instead of running; the herd treks to new nesting grounds. Five colour schemes.'),
     'brachiosaurus': ('Brachiosaurus', 'Chicken + Camel + Sniffer', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'The gentle giant: ~13 blocks tall, browses the tree tops (rearing up for the highest leaves), eats from your hand - and sneezes. Four colour schemes.'),
     'diplodocus': ('Diplodocus', 'Brachiosaurus + Llama + Sniffer', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'One of the longest dinosaurs (~26 blocks): a whip tail whose lash cracks like a gunshot, rears up in a tripod on its tail, sweeps its long neck across the ground, rakes branches bare; hatchlings hide in the forest. Four colour schemes.'),
     'mamenchisaurus': ('Mamenchisaurus', 'Diplodocus + Llama + Camel', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'The longest neck of any animal (half of its ~26 blocks): feeds over a huge area from one spot - across rivers and ravines - loves bamboo, keeps the lookout for every plant-eater, swings a tail club; riders racing through the herd set it stampeding (The Lost World). Four colour schemes.'),
     'apatosaurus': ('Apatosaurus', 'Brachiosaurus + Cow + Sniffer', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'The whip-tailed giant of the Gyrosphere valley: a supersonic tail crack, herds that keep their calves in the middle, mourn their dead and stampede from fire; ground-shaking steps. Four colour schemes.'),
+    'brontosaurus': ('Brontosaurus', 'Apatosaurus + Camel + Goat', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'The "thunder lizard", the Apatosaurus\' cousin with a longer, higher neck: everything of the Apatosaurus (the whip crack, the mourning herd, the stampede), plus a THUNDER STOMP whose shockwave throws everything back, a NECK SLAM into whatever is beside it, neck-sparring males and a far-carrying infrasound rumble. Five colour schemes.'),
     'camarasaurus': ('Camarasaurus', 'Brachiosaurus + Camel + Goat', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'The commonest sauropod of the Morrison: boxy and blunt-nosed; spoon teeth that crop the tough plants others leave (it chews twigs), herds that migrate in a column, trumpeting calls, calves that hide; a crushing rear-up stomp. Four colour schemes.'),
     'nigersaurus': ('Nigersaurus', 'Diplodocus + Sheep + Rabbit', 'Cannot be tamed (too big), but a calf imprints on whoever hatches or feeds it.', 'The "Mesozoic cow": a small sauropod with a vacuum-cleaner head - a wide, flat muzzle with 500 teeth carried at the ground - it mows grass, ferns and flowers in wide sweeps, cutting paths through the vegetation, and sheds worn teeth as it goes; herds by rivers, escapes into deep water, swings its tail. Big hunters can take an adult. Four colour schemes.'),
     'dreadnoughtus': ('Dreadnoughtus', 'Brachiosaurus + Ravager + Camel', 'Cannot be tamed (far too big), but a calf imprints on whoever hatches or feeds it.', 'The titanosaur that "fears nothing", the heaviest animal in the mod (~26 blocks): osteoderm-armoured hide, unshakeable, a tail swipe that sends attackers flying, earth-shaking steps; it shoulders through forests, strips the plants bare, males boom with a blown-up throat sac, eggs buried in warm ground. Four colour schemes.'),
@@ -293,12 +298,12 @@ DINOS['zhenyuanopterus'] = ('Zhenyuanopterus', 'Pteranodon + Salmon + Frog', 'Ca
                             'The boreopterid lake fisher of the Yixian: a long, low snout lined with needle teeth - a fish trap. It '
                             'wades into the shallows or sits on the water like a duck and sweeps its open jaws sideways to trap '
                             'fish; launches off land or water, perches on cliffs and treetops. Never hunts players. Four colour schemes.')
-DINOS['moganopterus'] = ('Moganopterus', 'Pteranodon + Salmon + Axolotl', 'Cannot be tamed (a wild fisher of the lakes) - and it is no mount.',
+DINOS['moganopterus'] = ('Moganopterus', 'Pteranodon + Salmon + Axolotl', 'Tame it by hand-feeding a wild one fish until it trusts you (a youngster takes one meal); saddle it to ride and fly it.',
                          'The big fishing pterosaur with the needle head (a ~95 cm skull, ~7 blocks of wingspan): wades into the '
                          'shallows and snaps fish out with its comb of long needle teeth, skims low over lakes with its lower jaw '
                          'in the water, rides the thermals, roosts and nests in colonies - and defends its nest with the gape. '
                          'Never hunts players. Four colour schemes.')
-DINOS['tropeognathus'] = ('Tropeognathus', 'Pteranodon + Dolphin + Phantom', 'Cannot be tamed (a wild sea bird) - and it is no mount: the Pteranodon is the one flying mount.',
+DINOS['tropeognathus'] = ('Tropeognathus', 'Pteranodon + Dolphin + Phantom', 'Tame it by hand-feeding a wild one fish until it trusts you (a youngster takes one meal); saddle it to ride and fly it.',
                           'The great toothed sea pterosaur of Brazil (~8.3 blocks of wingspan; Walking with Dinosaurs\' "Ornithocheirus"): '
                           'soars over the sea like an albatross with hardly a wingbeat, skims the water for fish with the keel under its '
                           'chin, sets out on long voyages and comes home to its colony, where the males flush their keel crests red, '
@@ -449,22 +454,28 @@ LANG = {
     'jei.prehistoricreborn.note.embryo': '%s',
     'jei.prehistoricreborn.note.calcification': '%s',
     'jei.prehistoricreborn.note.incubation': '%s · temperature sets the sex',
-    'config.jade.plugin_prehistoricreborn.dinosaur': 'Prehistoric Reborn: dinosaurs (sex, age, genes)',
+    'config.jade.plugin_prehistoricreborn.dinosaur': 'Prehistoric Reborn: dinosaurs (compact; Shift for details)',
     'config.jade.plugin_prehistoricreborn.egg': 'Prehistoric Reborn: dinosaur eggs (hatching)',
     'config.jade.plugin_prehistoricreborn.machine': 'Prehistoric Reborn: lab machines',
     'jade.prehistoricreborn.sex.male': 'Male',
     'jade.prehistoricreborn.sex.female': 'Female',
-    'jade.prehistoricreborn.sex.none': 'No sex (lays eggs alone)',
-    'jade.prehistoricreborn.sex.can_change': ' (can change sex)',
+    'jade.prehistoricreborn.sex.none': 'No sex',
+    'jade.prehistoricreborn.sex.can_change': 'Can change sex',
     'jade.prehistoricreborn.age.baby': 'Baby',
-    'jade.prehistoricreborn.age.baby_grows': 'Baby: grown up in %s',
+    'jade.prehistoricreborn.age.baby_grows': 'Baby ⌛%s',
     'jade.prehistoricreborn.age.adult': 'Adult',
-    'jade.prehistoricreborn.genes': 'Size %s, strength %s, health %s, speed %s',
-    'jade.prehistoricreborn.egg.stage': 'Cracked: %s of %s',
-    'jade.prehistoricreborn.egg.time': 'Hatches in about %s min',
+    'jade.prehistoricreborn.genes': 'Genes: size %s, atk %s, HP %s, spd %s',
+    'jade.prehistoricreborn.egg.stage': 'Cracked %s/%s',
+    'jade.prehistoricreborn.egg.time': 'hatches in ~%s min',
     'jade.prehistoricreborn.egg.sex_random': 'Hatches male or female',
-    'jade.prehistoricreborn.incubator.ready': ' - hatched, take it out',
+    'jade.prehistoricreborn.incubator.ready': 'Hatched: take it out',
     'jade.prehistoricreborn.time_left': ', %s left',
+    'jade.prehistoricreborn.more': 'Shift: +%s',
+    'jade.prehistoricreborn.order.staying': 'Staying',
+    'jade.prehistoricreborn.machine.lane': 'Lane %s:',
+    'jade.prehistoricreborn.machine.progress': '%s%% · ⌛%s',
+    'jade.prehistoricreborn.machine.inputs': 'In:',
+    'jade.prehistoricreborn.machine.outputs': 'Out:',
     'entity.prehistoricreborn.velociraptor': 'Velociraptor',
     'item.prehistoricreborn.raptor_clicker': 'Raptor Clicker',
     'tooltip.prehistoricreborn.raptor_clicker.3': 'Never turn your back on them!',
@@ -502,7 +513,7 @@ LANG = {
     'variant.prehistoricreborn.baryonyx.umber': 'Umber',
     'jade.prehistoricreborn.baryonyx.colours': 'Colours: %s',
     'jade.prehistoricreborn.baryonyx.fishing': 'Fishing',
-    'jade.prehistoricreborn.baryonyx.avenging': 'Avenging its packmate: hunting %s',
+    'jade.prehistoricreborn.baryonyx.avenging': 'Avenging: %s',
     'subtitles.prehistoricreborn.baryonyx.roar': 'Baryonyx roars',
     'subtitles.prehistoricreborn.baryonyx.call': 'Baryonyx calls its pack',
     'subtitles.prehistoricreborn.baryonyx.ambient': 'Baryonyx rumbles',
@@ -538,7 +549,7 @@ LANG = {
     'variant.prehistoricreborn.raphus_rex.slate': 'Slate',
     'variant.prehistoricreborn.raphus_rex.nightfall': 'Nightfall',
     'jade.prehistoricreborn.raphus_rex.colours': 'Colours: %s',
-    'jade.prehistoricreborn.raphus_rex.display': 'Feather display: puffed up, wings spread',
+    'jade.prehistoricreborn.raphus_rex.display': 'Feather display',
     'subtitles.prehistoricreborn.raphus_rex.roar': 'Raphus rex roars',
     'subtitles.prehistoricreborn.raphus_rex.ambient': 'Raphus rex calls',
     'subtitles.prehistoricreborn.raphus_rex.call': 'Raphus rex booms',
@@ -603,10 +614,10 @@ LANG = {
     'variant.prehistoricreborn.quetzalcoatlus.lawsoni': 'Lawsoni',
     'jade.prehistoricreborn.quetzalcoatlus.colours': 'Colours: %s',
     'jade.prehistoricreborn.quetzalcoatlus.stalking': 'Stalking prey on the ground',
-    'jade.prehistoricreborn.hunt.stalking': 'Hunting %s (stalking)',
-    'jade.prehistoricreborn.hunt.spotted': 'Hunting %s (spotted)',
-    'jade.prehistoricreborn.hunt.tactic': 'Hunting %s (%s)',
-    'jade.prehistoricreborn.hunt.searching': 'Searching for %s',
+    'jade.prehistoricreborn.hunt.stalking': 'Stalking %s',
+    'jade.prehistoricreborn.hunt.spotted': 'Chasing %s',
+    'jade.prehistoricreborn.hunt.tactic': 'Tactic: %s',
+    'jade.prehistoricreborn.hunt.searching': 'Seeking %s',
     'jade.prehistoricreborn.tactic.chasing': 'chasing',
     'jade.prehistoricreborn.tactic.tracking': 'tracking',
     'jade.prehistoricreborn.tactic.intercepting': 'cutting it off',
@@ -648,8 +659,8 @@ LANG = {
     'jade.prehistoricreborn.dimorphodon.colours': 'Colours: %s',
     'jade.prehistoricreborn.dimorphodon.stamina': 'Flight stamina: %s%%',
     'jade.prehistoricreborn.dimorphodon.clinging': 'Clinging to its perch',
-    'jade.prehistoricreborn.dimorphodon.stunned': 'Knocked out of the sky (stunned)',
-    'jade.prehistoricreborn.dimorphodon.mobbing': 'Mobbing %s with its flock',
+    'jade.prehistoricreborn.dimorphodon.stunned': 'Stunned (knocked down)',
+    'jade.prehistoricreborn.dimorphodon.mobbing': 'Mobbing %s',
     'subtitles.prehistoricreborn.dimorphodon.ambient': 'Dimorphodon chatters',
     'subtitles.prehistoricreborn.dimorphodon.call': 'Dimorphodon shrieks',
     'subtitles.prehistoricreborn.dimorphodon.threat': 'Dimorphodon hisses',
@@ -672,7 +683,7 @@ LANG = {
     'variant.prehistoricreborn.rugops.sahara': 'Sahara',
     'variant.prehistoricreborn.rugops.tegama': 'Tegama',
     'jade.prehistoricreborn.rugops.colours': 'Colours: %s',
-    'jade.prehistoricreborn.rugops.display': 'Face display: crest swollen, face flushed',
+    'jade.prehistoricreborn.rugops.display': 'Face display (crest swollen)',
     'jade.prehistoricreborn.rugops.stealing': 'Stealing a kill',
     'jade.prehistoricreborn.rugops.sizing_up': 'Sizing up its quarry',
     'subtitles.prehistoricreborn.rugops.roar': 'Rugops roars',
@@ -723,7 +734,7 @@ LANG = {
     'variant.prehistoricreborn.metriacanthosaurus.taiga': 'Taiga',
     'jade.prehistoricreborn.metriacanthosaurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.metriacanthosaurus.display': 'Ridge raised: a warning',
-    'jade.prehistoricreborn.metriacanthosaurus.contest': 'Head-shoving contest with a rival',
+    'jade.prehistoricreborn.metriacanthosaurus.contest': 'Head-shoving a rival',
     'jade.prehistoricreborn.metriacanthosaurus.territory': 'Holds a territory',
     'subtitles.prehistoricreborn.metriacanthosaurus.ambient': 'Metriacanthosaurus grunts',
     'subtitles.prehistoricreborn.metriacanthosaurus.roar': 'Metriacanthosaurus roars',
@@ -764,7 +775,7 @@ LANG = {
     'variant.prehistoricreborn.herrerasaurus.nightstalker': 'Nightstalker',
     'jade.prehistoricreborn.herrerasaurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.herrerasaurus.lurking': 'Lying in wait in cover',
-    'jade.prehistoricreborn.herrerasaurus.gripping': 'Gripping its prey - hit it to break free',
+    'jade.prehistoricreborn.herrerasaurus.gripping': 'Gripping prey: hit it!',
     'subtitles.prehistoricreborn.herrerasaurus.ambient': 'Herrerasaurus growls',
     'subtitles.prehistoricreborn.herrerasaurus.roar': 'Herrerasaurus roars',
     'subtitles.prehistoricreborn.herrerasaurus.call': 'Herrerasaurus calls',
@@ -783,7 +794,7 @@ LANG = {
     'variant.prehistoricreborn.guanlong.steppe': 'Steppe',
     'jade.prehistoricreborn.guanlong.colours': 'Colours: %s',
     'jade.prehistoricreborn.guanlong.display': 'Crest display',
-    'jade.prehistoricreborn.guanlong.cracked': 'Cracked crest (it heals in a few days)',
+    'jade.prehistoricreborn.guanlong.cracked': 'Cracked crest (heals)',
     'jade.prehistoricreborn.guanlong.family': 'Family: %s grown close by',
     'subtitles.prehistoricreborn.guanlong.ambient': 'Guanlong chitters',
     'subtitles.prehistoricreborn.guanlong.call': 'Guanlong calls its family',
@@ -805,9 +816,9 @@ LANG = {
     'variant.prehistoricreborn.majungasaurus.mahajanga': 'Mahajanga',
     'jade.prehistoricreborn.majungasaurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.majungasaurus.lurking': 'Lying in wait in cover',
-    'jade.prehistoricreborn.majungasaurus.pinning': 'Holding its prey in its jaws - hit it to break free',
-    'jade.prehistoricreborn.majungasaurus.latched': 'Holding on to its prey - it won\'t let go',
-    'jade.prehistoricreborn.majungasaurus.display': 'Horn display: head down, the horn shown',
+    'jade.prehistoricreborn.majungasaurus.pinning': 'Holding prey: hit it to free it',
+    'jade.prehistoricreborn.majungasaurus.latched': 'Latched on to its prey',
+    'jade.prehistoricreborn.majungasaurus.display': 'Horn display',
     'jade.prehistoricreborn.majungasaurus.cannibal': 'Hunting its own kind',
     'subtitles.prehistoricreborn.majungasaurus.ambient': 'Majungasaurus rumbles',
     'subtitles.prehistoricreborn.majungasaurus.roar': 'Majungasaurus roars',
@@ -828,9 +839,9 @@ LANG = {
     'variant.prehistoricreborn.smilodon.glacier': 'Glacier (winter coat)',
     'jade.prehistoricreborn.smilodon.coat': 'Coat: %s',
     'jade.prehistoricreborn.smilodon.pride': 'Pride of %s',
-    'jade.prehistoricreborn.smilodon.half_tooth': 'Half Tooth: a sabre snapped off',
+    'jade.prehistoricreborn.smilodon.half_tooth': 'Half Tooth (snapped sabre)',
     'jade.prehistoricreborn.smilodon.lurking': 'Lying in wait in cover',
-    'jade.prehistoricreborn.smilodon.pinning': 'Pinning its prey - hit it hard to break free',
+    'jade.prehistoricreborn.smilodon.pinning': 'Pinning prey: hit it hard!',
     'subtitles.prehistoricreborn.smilodon.ambient': 'Smilodon growls',
     'subtitles.prehistoricreborn.smilodon.roar': 'Smilodon roars',
     'subtitles.prehistoricreborn.smilodon.growl': 'Smilodon snarls',
@@ -963,7 +974,7 @@ LANG = {
     'jade.prehistoricreborn.microceratus.colours': 'Colours: %s',
     'jade.prehistoricreborn.microceratus.herd': 'Herd of %s',
     'jade.prehistoricreborn.microceratus.hiding': 'Hiding in the undergrowth',
-    'jade.prehistoricreborn.microceratus.decoy': 'Running rings round an attacker',
+    'jade.prehistoricreborn.microceratus.decoy': 'Running rings round a foe',
     'message.prehistoricreborn.microceratus.warning': '%s squeaks an alarm: %s to the %s, %s blocks off!',
     'message.prehistoricreborn.microceratus.dir.north': 'north',
     'message.prehistoricreborn.microceratus.dir.northeast': 'north-east',
@@ -988,8 +999,8 @@ LANG = {
     'jade.prehistoricreborn.pet.mode.follow': 'Following',
     'jade.prehistoricreborn.pet.mode.sit': 'Sitting',
     'jade.prehistoricreborn.pet.mode.wander': 'Wandering',
-    'jade.prehistoricreborn.pet.carrying': 'Carrying: %s',
-    'jade.prehistoricreborn.pet.wild_likes': 'Wild - likes: %s',
+    'jade.prehistoricreborn.pet.carrying': 'Carrying %s',
+    'jade.prehistoricreborn.pet.wild_likes': 'Likes: %s',
     'entity.prehistoricreborn.triceratops': 'Triceratops',
     'item.prehistoricreborn.triceratops_spawn_egg': 'Triceratops Spawn Egg',
     'block.prehistoricreborn.triceratops_egg': 'Triceratops Egg',
@@ -998,7 +1009,7 @@ LANG = {
     'variant.prehistoricreborn.triceratops.prairie': 'Prairie',
     'variant.prehistoricreborn.triceratops.slate': 'Slate',
     'jade.prehistoricreborn.triceratops.colours': 'Colours: %s',
-    'jade.prehistoricreborn.triceratops.sick': 'Sick (lilac poisoning) - milk cures it',
+    'jade.prehistoricreborn.triceratops.sick': 'Sick (lilac): give it milk',
     'jade.prehistoricreborn.herbivore.friend': 'Imprinted on %s',
     'jade.prehistoricreborn.herbivore.leader': 'Leads its herd',
     'message.prehistoricreborn.herbivore.imprinted': 'The %s calf imprinted on you: it will follow you about.',
@@ -1038,7 +1049,7 @@ LANG = {
     'variant.prehistoricreborn.stegosaurus.dusk': 'Dusk',
     'jade.prehistoricreborn.stegosaurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.stegosaurus.flushed': 'Plates flushed - alarmed',
-    'jade.prehistoricreborn.stegosaurus.sick': 'Sick (lilac poisoning) - milk cures it',
+    'jade.prehistoricreborn.stegosaurus.sick': 'Sick (lilac): give it milk',
     'message.prehistoricreborn.stegosaurus.cured': 'The Stegosaurus is cured.',
     'message.prehistoricreborn.stegosaurus.calf_cries': 'The calf cries out - its parents are coming!',
     'subtitles.prehistoricreborn.stegosaurus.ambient': 'Stegosaurus grunts',
@@ -1108,7 +1119,7 @@ LANG = {
     'jade.prehistoricreborn.pachycephalosaurus.ramming_door': 'Battering its way through!',
     'jade.prehistoricreborn.pachycephalosaurus.opening_door': 'Pushing a door open',
     'jade.prehistoricreborn.pachycephalosaurus.listening': 'Listening...',
-    'jade.prehistoricreborn.pachycephalosaurus.grudge': 'Holds a grudge against %s',
+    'jade.prehistoricreborn.pachycephalosaurus.grudge': 'Grudge: %s',
     'subtitles.prehistoricreborn.pachycephalosaurus.ambient': 'Pachycephalosaurus grunts',
     'subtitles.prehistoricreborn.pachycephalosaurus.call': 'Pachycephalosaurus bellows',
     'subtitles.prehistoricreborn.pachycephalosaurus.threat': 'Pachycephalosaurus snorts a warning',
@@ -1126,7 +1137,7 @@ LANG = {
     'variant.prehistoricreborn.ankylosaurus.scollard': 'Scollard',
     'variant.prehistoricreborn.ankylosaurus.ash': 'Ash',
     'jade.prehistoricreborn.ankylosaurus.colours': 'Colours: %s',
-    'jade.prehistoricreborn.ankylosaurus.hunkered': 'Hunkered down - guarding its belly',
+    'jade.prehistoricreborn.ankylosaurus.hunkered': 'Hunkered down',
     'jade.prehistoricreborn.ankylosaurus.flipped': 'On its back - belly exposed!',
     'jade.prehistoricreborn.ankylosaurus.stampede': 'Stampeding',
     'jade.prehistoricreborn.ankylosaurus.contest': 'Club contest with a rival',
@@ -1148,7 +1159,7 @@ LANG = {
     'jade.prehistoricreborn.parasaurolophus.colours': 'Colours: %s',
     'jade.prehistoricreborn.hadrosaur.stampede': 'Stampeding!',
     'jade.prehistoricreborn.hadrosaur.winded': 'Winded (it can only trot)',
-    'jade.prehistoricreborn.hadrosaur.mixed_herd': "Runs with another species' herd",
+    'jade.prehistoricreborn.hadrosaur.mixed_herd': 'In a mixed herd',
     'message.prehistoricreborn.hadrosaur.alarm': 'You hear a %s sound the alarm to the %s!',
     'direction.prehistoricreborn.n': 'north',
     'direction.prehistoricreborn.ne': 'north-east',
@@ -1253,7 +1264,7 @@ LANG = {
     'jade.prehistoricreborn.apatosaurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.apatosaurus.stampede': 'Stampeding!',
     'jade.prehistoricreborn.apatosaurus.mourning': 'Mourning a fallen herd member',
-    'jade.prehistoricreborn.apatosaurus.wounded': 'Badly wounded - stroke it (empty hand) to comfort it',
+    'jade.prehistoricreborn.apatosaurus.wounded': 'Badly wounded: stroke it to calm it',
     'message.prehistoricreborn.apatosaurus.comforted': 'The %s calms under your hand.',
     'subtitles.prehistoricreborn.apatosaurus.ambient': 'Apatosaurus hums',
     'subtitles.prehistoricreborn.apatosaurus.call': 'Apatosaurus calls',
@@ -1315,7 +1326,7 @@ LANG = {
     'jade.prehistoricreborn.dreadnoughtus.colours': 'Colours: %s',
     'jade.prehistoricreborn.dreadnoughtus.fears_nothing': 'Fears nothing',
     'jade.prehistoricreborn.dreadnoughtus.feeding': 'In a feeding bout',
-    'jade.prehistoricreborn.dreadnoughtus.display': 'Throat sac blown up (displaying)',
+    'jade.prehistoricreborn.dreadnoughtus.display': 'Throat sac display',
     'subtitles.prehistoricreborn.dreadnoughtus.ambient': 'Dreadnoughtus hums',
     'subtitles.prehistoricreborn.dreadnoughtus.call': 'Dreadnoughtus calls',
     'subtitles.prehistoricreborn.dreadnoughtus.display': 'Dreadnoughtus booms',
@@ -1336,9 +1347,9 @@ LANG = {
     'variant.prehistoricreborn.dimetrodon.ember': 'Ember',
     'jade.prehistoricreborn.dimetrodon.colours': 'Colours: %s',
     'jade.prehistoricreborn.dimetrodon.synapsid': 'A synapsid - not a dinosaur',
-    'jade.prehistoricreborn.dimetrodon.cold': 'Cold and sluggish (warmth %s%%)',
-    'jade.prehistoricreborn.dimetrodon.warm': 'Warm (warmth %s%%)',
-    'jade.prehistoricreborn.dimetrodon.hot': 'Warmed up - fast and fierce (warmth %s%%)',
+    'jade.prehistoricreborn.dimetrodon.cold': 'Cold and sluggish (%s%%)',
+    'jade.prehistoricreborn.dimetrodon.warm': 'Warm (%s%%)',
+    'jade.prehistoricreborn.dimetrodon.hot': 'Hot: fast and fierce (%s%%)',
     'jade.prehistoricreborn.dimetrodon.basking': 'Basking in the sun',
     'jade.prehistoricreborn.dimetrodon.huddling': 'Huddling with its kind',
     'jade.prehistoricreborn.dimetrodon.lurking': 'Lying in wait by the water',
@@ -1363,12 +1374,12 @@ LANG = {
     'variant.prehistoricreborn.spinoraptor.lux': 'Lux (bioluminescent)',
     'variant.prehistoricreborn.spinoraptor.marsh': 'Marsh',
     'jade.prehistoricreborn.spinoraptor.colours': 'Colours: %s',
-    'jade.prehistoricreborn.spinoraptor.hybrid': 'Hybrid: Spinosaurus x Velociraptor',
-    'jade.prehistoricreborn.spinoraptor.display': 'Sail display - it is about to attack!',
+    'jade.prehistoricreborn.spinoraptor.hybrid': 'Spinosaurus x Velociraptor',
+    'jade.prehistoricreborn.spinoraptor.display': 'Sail display: attacking!',
     'jade.prehistoricreborn.spinoraptor.fishing': 'Fishing',
-    'jade.prehistoricreborn.spinoraptor.content': 'Content: %s of its kind close by',
+    'jade.prehistoricreborn.spinoraptor.content': 'Content: %s of its kind near',
     'jade.prehistoricreborn.spinoraptor.alone': 'Alone (it needs its kind)',
-    'jade.prehistoricreborn.spinoraptor.agitated': 'Agitated: alone for %s min - looking for its kind',
+    'jade.prehistoricreborn.spinoraptor.agitated': 'Agitated: alone for %s min',
     'subtitles.prehistoricreborn.spinoraptor.ambient': 'Spinoraptor chuffs',
     'subtitles.prehistoricreborn.spinoraptor.call': 'Spinoraptor barks to its pack',
     'subtitles.prehistoricreborn.spinoraptor.roar': 'Spinoraptor roars',
@@ -1463,7 +1474,7 @@ LANG = {
     'variant.prehistoricreborn.mosasaurus.abyssal': 'Abyssal',
     'variant.prehistoricreborn.mosasaurus.tiger': 'Tiger',
     'jade.prehistoricreborn.mosasaurus.colours': 'Colours: %s',
-    'jade.prehistoricreborn.marine.holding': 'Holding %s in its jaws',
+    'jade.prehistoricreborn.marine.holding': 'In its jaws: %s',
     'entity.prehistoricreborn.dunkleosteus': 'Dunkleosteus',
     'item.prehistoricreborn.dunkleosteus_spawn_egg': 'Dunkleosteus Spawn Egg',
     'block.prehistoricreborn.dunkleosteus_egg': 'Dunkleosteus Eggs',
@@ -1473,7 +1484,7 @@ LANG = {
     'variant.prehistoricreborn.dunkleosteus.barred': 'Barred',
     'jade.prehistoricreborn.dunkleosteus.colours': 'Colours: %s',
     'jade.prehistoricreborn.dunkleosteus.lurking': 'Lying in wait',
-    'jade.prehistoricreborn.dunkleosteus.digesting': 'Digesting (it will cough up the bones)',
+    'jade.prehistoricreborn.dunkleosteus.digesting': 'Digesting a meal',
     'subtitles.prehistoricreborn.dunkleosteus.ambient': 'Dunkleosteus grunts',
     'subtitles.prehistoricreborn.dunkleosteus.threat': 'Dunkleosteus threatens',
     'subtitles.prehistoricreborn.dunkleosteus.attack': 'Dunkleosteus jaws snap',
@@ -1509,7 +1520,6 @@ LANG = {
     'handbook.prehistoricreborn.section.duckbills': 'Duck-bills',
     'handbook.prehistoricreborn.section.sauropods': 'Sauropods',
     'handbook.prehistoricreborn.section.sea': 'The Seas',
-    'handbook.prehistoricreborn.section.operators': 'For Operators',
 }
 LANG.update({
     'entity.prehistoricreborn.segisaurus': 'Segisaurus',
@@ -1520,10 +1530,10 @@ LANG.update({
     'variant.prehistoricreborn.segisaurus.game_gear': 'Game Gear (The Lost World)',
     'variant.prehistoricreborn.segisaurus.ghost_dune': 'Ghost Dune',
     'jade.prehistoricreborn.segisaurus.colours': 'Colours: %s',
-    'jade.prehistoricreborn.segisaurus.flock': 'Flock of %s (a flock dares more)',
+    'jade.prehistoricreborn.segisaurus.flock': 'Flock of %s',
     'jade.prehistoricreborn.segisaurus.bathing': 'Taking a sand bath',
     'jade.prehistoricreborn.segisaurus.digging': 'Digging',
-    'jade.prehistoricreborn.segisaurus.sheltering': 'Sheltering from the midday heat',
+    'jade.prehistoricreborn.segisaurus.sheltering': 'Sheltering from the heat',
     'jade.prehistoricreborn.segisaurus.panting': 'Panting in the heat',
     'message.prehistoricreborn.segisaurus.warning': '%s hears a %s to the %s, %s blocks away!',
     'message.prehistoricreborn.segisaurus.dir.north': 'north',
@@ -1554,9 +1564,9 @@ LANG.update({
     'variant.prehistoricreborn.troodon.prince_creek': 'Prince Creek',
     'variant.prehistoricreborn.troodon.dusk': 'Dusk',
     'jade.prehistoricreborn.troodon.colours': 'Colours: %s',
-    'jade.prehistoricreborn.troodon.nocturnal': 'Sleeping the day away (a night hunter)',
+    'jade.prehistoricreborn.troodon.nocturnal': 'Asleep (a night hunter)',
     'jade.prehistoricreborn.troodon.brooding': 'Brooding its clutch',
-    'jade.prehistoricreborn.troodon.backing_off': 'Backing off - its venom is working',
+    'jade.prehistoricreborn.troodon.backing_off': 'Backing off (venom working)',
     'jade.prehistoricreborn.troodon.pack': 'Pack of %s',
     'message.prehistoricreborn.troodon.watch': '%s clicks softly - it sees %s in the dark (%s in all)',
     'subtitles.prehistoricreborn.troodon.ambient': 'Troodon trills',
@@ -1583,7 +1593,7 @@ LANG.update({
     'jade.prehistoricreborn.coelurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.coelurus.darting': 'Darting away - zig-zagging',
     'jade.prehistoricreborn.coelurus.waiting': 'Waiting at the edge of a kill',
-    'jade.prehistoricreborn.coelurus.group': 'With %s of its kind (a group dares more)',
+    'jade.prehistoricreborn.coelurus.group': 'With %s of its kind',
     'subtitles.prehistoricreborn.coelurus.ambient': 'Coelurus chirrups',
     'subtitles.prehistoricreborn.coelurus.call': 'Coelurus calls',
     'subtitles.prehistoricreborn.coelurus.alarm': 'Coelurus shrieks in alarm',
@@ -1654,13 +1664,13 @@ LANG.update({
     'variant.prehistoricreborn.tropeognathus.sooty': 'Sooty',
     'variant.prehistoricreborn.tropeognathus.santana': 'Santana',
     'jade.prehistoricreborn.tropeognathus.colours': 'Colours: %s',
-    'jade.prehistoricreborn.tropeognathus.in_colour': 'In breeding colour (keels flushed)',
+    'jade.prehistoricreborn.tropeognathus.in_colour': 'In breeding colour',
     'jade.prehistoricreborn.tropeognathus.duel': 'Crest duel at the lek',
     'jade.prehistoricreborn.tropeognathus.display': 'Lek display',
     'jade.prehistoricreborn.tropeognathus.skimming': 'Skim-fishing',
     'jade.prehistoricreborn.tropeognathus.storm': 'Sitting out the storm',
     'jade.prehistoricreborn.tropeognathus.floating': 'Resting on the water',
-    'jade.prehistoricreborn.tropeognathus.voyage': 'On a long voyage over the sea',
+    'jade.prehistoricreborn.tropeognathus.voyage': 'Voyaging over the sea',
     'jade.prehistoricreborn.tropeognathus.soaring': 'Soaring over the sea',
     'jade.prehistoricreborn.tropeognathus.gliding': 'Gliding',
     'jade.prehistoricreborn.tropeognathus.flying': 'Flying',
@@ -1684,7 +1694,7 @@ LANG.update({
     'variant.prehistoricreborn.alvarezsaurus.nightjar': 'Nightjar',
     'variant.prehistoricreborn.alvarezsaurus.ochre': 'Ochre',
     'jade.prehistoricreborn.alvarezsaurus.colours': 'Colours: %s',
-    'jade.prehistoricreborn.alvarezsaurus.bolting': 'Bolting - its flock sounds the alarm',
+    'jade.prehistoricreborn.alvarezsaurus.bolting': 'Bolting (flock alarm)',
     'jade.prehistoricreborn.alvarezsaurus.digging': 'Digging for insects',
     'jade.prehistoricreborn.alvarezsaurus.group': 'In a flock of %s',
     'subtitles.prehistoricreborn.alvarezsaurus.ambient': 'Alvarezsaurus peeps',
@@ -1709,7 +1719,7 @@ LANG.update({
     'variant.prehistoricreborn.moganopterus.gannet': 'Gannet',
     'variant.prehistoricreborn.moganopterus.ashfall': 'Ashfall',
     'jade.prehistoricreborn.moganopterus.colours': 'Colours: %s',
-    'jade.prehistoricreborn.moganopterus.gaping': 'The gape - keep away from its nest',
+    'jade.prehistoricreborn.moganopterus.gaping': 'Gaping: keep off its nest',
     'jade.prehistoricreborn.moganopterus.skimming': 'Skim-fishing',
     'jade.prehistoricreborn.moganopterus.fishing': 'Fishing in the shallows',
     'jade.prehistoricreborn.moganopterus.thermal': 'Riding a thermal',
@@ -1736,7 +1746,7 @@ LANG.update({
     'variant.prehistoricreborn.proceratosaurus.firecrest': 'Firecrest',
     'jade.prehistoricreborn.proceratosaurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.proceratosaurus.group': 'Its group: %s together',
-    'jade.prehistoricreborn.proceratosaurus.display': 'Crest display: flushed red, bobbing its head',
+    'jade.prehistoricreborn.proceratosaurus.display': 'Crest display (flushed red)',
     'subtitles.prehistoricreborn.proceratosaurus.ambient': 'Proceratosaurus chirrups',
     'subtitles.prehistoricreborn.proceratosaurus.roar': 'Proceratosaurus shrieks',
     'subtitles.prehistoricreborn.proceratosaurus.call': 'Proceratosaurus calls',
@@ -1760,7 +1770,7 @@ LANG.update({
     'jade.prehistoricreborn.carcharodontosaurus.colours': 'Colours: %s',
     'jade.prehistoricreborn.carcharodontosaurus.bloodrage': 'Bloodrage: %s / %s',
     'jade.prehistoricreborn.carcharodontosaurus.frenzy': 'Killing frenzy!',
-    'jade.prehistoricreborn.carcharodontosaurus.following': 'Following a wounded quarry\'s blood trail',
+    'jade.prehistoricreborn.carcharodontosaurus.following': 'On a blood trail',
     'subtitles.prehistoricreborn.carcharodontosaurus.roar': 'Carcharodontosaurus roars',
     'subtitles.prehistoricreborn.carcharodontosaurus.warcry': 'Carcharodontosaurus bellows a war cry',
     'subtitles.prehistoricreborn.carcharodontosaurus.ambient': 'Carcharodontosaurus rumbles',
@@ -1878,9 +1888,13 @@ HANDBOOK = {
                "hunts the silverfish.\n\n"
                "- Velociraptor: partly. One that hatches near you imprints on you; the Raptor Clicker calls and "
                "commands it - but never turn your back on it (see Velociraptor).\n\n"
-               "- Pteranodon: the one flying mount. A hatchling bonds with the player who hatches it; a grown one is won "
+               "- Pteranodon: a flying mount. A hatchling bonds with the player who hatches it; a grown one is won "
                "over with fish fed by hand (it won't attack you while you hold one out). Put a saddle on a tamed adult "
                "to ride and fly it (see Pteranodon).\n\n"
+               "- The big pterosaurs - the Quetzalcoatlus (raw meat), the Tropeognathus and the Moganopterus (fish): "
+               "hand-feed a wild one again and again until it trusts you (a youngster takes one meal). A tamed one sits "
+               "or follows, flies after you when you get far ahead and defends you; saddle an adult to ride and fly it "
+               "with the Pteranodon's controls.\n\n"
                "- Ground mounts: the Woolly Mammoth, the Elasmotherium and the Paraceratherium. A calf bonds with the "
                "player it imprinted on, who tames it by hand-feeding it (apples for the Mammoth); a tamed adult takes a "
                "saddle and is ridden - the Mammoth and the Paraceratherium carry two (see each one).\n\n"
@@ -1919,7 +1933,7 @@ HANDBOOK = {
                  "- A ditch won't stop a raptor: the small, light hunters (raptors, the Smilodon, the Compsognathus...) "
                  "leap gaps of up to 4 blocks and hop up 2-block ledges like foxes. A T. rex or a Giganotosaurus can't - it "
                  "steps over a 1-block trench and climbs a block and a half, so a 2-block wall or a wide ravine holds it. Big "
-                 "ones crash straight through hedges, bushes and leaves when they are after you (with mobGriefing on) - but "
+                 "ones crash straight through hedges, bushes and leaves when they are after you - but "
                  "never through logs, fences or walls, and a gap between trees too narrow for their body stops them.\n\n"
                  "- Milk cures Scorpios venom and washes Dilophosaurus venom from your eyes. A shield blocks the spit.\n\n"
                  "- Drop a torch or fire a firework to lure a Distortus rex away. A firework distracts a Giganotosaurus too.\n\n"
@@ -1935,8 +1949,8 @@ HANDBOOK = {
                  "- Don't run into a dead end (a pen, a corner, a cliff edge): hunters drive you toward one. Open ground "
                  "with room to turn is safer.\n\n"
                  "- Climbing out of reach (a pillar, a tree) doesn't send it away at once: it hides nearby, out of your "
-                 "sight, and waits for you to come down. Swimming away from one that can't swim? It runs along the bank "
-                 "to where you will come out.\n\n"
+                 "sight, and waits for you to come down. Swimming away? Every land animal swims after you now - slowly - "
+                 "and a slow swimmer may rather run along the bank to where you will come out.\n\n"
                  "- No house is safe from an Indoraptor or a Velociraptor: they open wooden doors. Use iron ones.\n\n"
                  "- Water is no escape from a hunter that swims: the Spinosaurus, the Baryonyx, the Suchomimus and the "
                  "Ceratosaurus are as quick in a river as on land, and a T. rex, a Smilodon or a Dimetrodon swims "
@@ -2050,16 +2064,7 @@ HANDBOOK = {
                   "leaves - even the turf under a thin snow - so any grassy spot feeds them. The insect-eaters dig "
                   "their food out of the ground, and the fish-eaters take raw fish lying about too. A hunter's "
                   "hatchlings can't hunt: they come to feed at their parents' kill and eat the meat its prey drops. "
-                  "Hunger never kills - a starving animal just stops healing.\n\n"
-                  "Server owners can switch each part of this off in the config (the food chain section). Datapacks "
-                  "can give other mods' mobs their place in it with the mod's entity type tags (small prey, hostile "
-                  "foes, dinosaur hunters, what fliers can snatch...)."),
-    'commands': ('Commands',
-                 "For operators (cheats on), to skip the hunt for DNA.\n\n"
-                 "/prehistoricreborn dna <creature> [quality]\n"
-                 "- gives a DNA disc of that creature (any quality from 1 to 100 %).\n\n"
-                 "/prehistoricreborn formula <dinosaur>\n"
-                 "- gives every disc of its formula at 100 %, ready for the Hybridizer."),
+                  "Hunger never kills - a starving animal just stops healing."),
 }
 for d, (n, f, tame, line) in DINOS.items():
     HANDBOOK[d] = (n, f"{line}\n\nFormula: {f}.\n\n{tame}")
@@ -2104,7 +2109,7 @@ HANDBOOK['spinoraptor'] = ('Spinoraptor',
     "or drugs it - not even Dilophosaurus or Scorpios venom - and arrows do less.\n\n"
     "- A social animal (Evolution: it needs a group of 2-4): with its kind close by it is content and heals faster. "
     "Kept alone for a few minutes it grows agitated: it calls, paces and roams to find its kind - and breaks through "
-    "fences, gates and glass to get out (mobGriefing). Keep two or more, behind stone.\n\n"
+    "fences, gates and glass to get out. Keep two or more, behind stone.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
 
 HANDBOOK['achillobator'] = ('Achillobator',
@@ -2127,6 +2132,32 @@ HANDBOOK['achillobator'] = ('Achillobator',
     "- Dominance fights: now and then two adults square off - hisses, claw swipes and shoves, no real wounds. The loser "
     "submits; the winner leads the pack, and the others keep near it.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
+
+HANDBOOK['utahraptor'] = ('Utahraptor',
+    "Utahraptor ostrommaysi, the biggest raptor of all, from the Early Cretaceous of Utah (the Cedar Mountain Formation, "
+    "about 130 million years ago): 6-7 metres long and up to half a tonne, with a sickle claw on each foot as long as your "
+    "forearm. A block of sandstone from Utah - the \"megablock\" - holds a whole family of them, adults, youngsters and "
+    "hatchlings, mired in quicksand with the plant-eater they came for. In the survival games it is THE raptor you tame "
+    "and ride. About 7 blocks long. Five colour schemes: Cedar, Moab, Prikosis, Ostrom and Snowfield (a pale winter coat, "
+    "mostly in the cold); a hatchling takes a parent's.\n\n"
+    "Formula: Velociraptor + Horse + Wolf (hatch a Velociraptor first).\n\n"
+    "- A wild carnivore: it attacks you on sight, and hunts animals and smaller dinosaurs when hungry.\n\n"
+    "- A family pack: one barks, the others within 48 blocks bark back and come - the half-grown young too.\n\n"
+    "- The PIN: from 4 to 10 blocks it leaps, sickle claws first. Anything no bigger than itself is pinned under its feet "
+    "for a few seconds while it tears at it, its feathered arms beating for balance (that is how scientists think raptors "
+    "held their prey). Pinned, hit it twice to break free. Bigger prey it knocks down. Close in it hops and kicks with both "
+    "sickle claws. Every strike of the claws leaves a bleeding wound (milk stops it).\n\n"
+    "- The trap: wild ones are drawn from 64 blocks to an animal that is stuck - in cobwebs or powder snow, on honey, "
+    "slowed to a crawl - and the whole family gathers on it. Stuck yourself? Expect company.\n\n"
+    "- The display: before it goes for you it raises its crest, spreads its feathered arms and tail and hisses; ready to "
+    "breed it does the same with its mate call. Now and then two adults hold a ritual dominance fight; the winner leads.\n\n"
+    "- Taming: be close when an egg hatches and the chick IMPRINTS on you. Hand-feed it raw beef (six or so) and it bonds: "
+    "it is yours. A tamed one follows you (sneak + right-click: stay / follow), goes for whatever hurts you and whatever "
+    "you attack, and never attacks players, villagers or your other pets. Feed it meat to heal it; a chick fed grows "
+    "faster.\n\n"
+    "- Riding: put a saddle on a tamed adult and right-click to ride. It is quick and nimble, and sprints while its "
+    "stamina lasts. The jump key makes it POUNCE at the creature you are looking at (and pin it if it is small enough) - "
+    "or, with nothing there, leap ahead over a gap. Shears take the saddle off.")
 
 HANDBOOK['baryonyx'] = ('Baryonyx',
     "The fish-eating spinosaurid: a long crocodile snout and a huge hooked thumb claw. Smaller than a T. rex, but at home "
@@ -2204,7 +2235,7 @@ HANDBOOK['segisaurus'] = ('Segisaurus',
     "clears whatever ails it (poison, slowness...) and soothes a scratch.\n\n"
     "As a pet (tame it with raw rabbit or chicken) - the Dune Scout:\n\n"
     "- It sniffs out suspicious sand and gravel near you and excavates it with its claws: the find pops out as if "
-    "brushed (with the mobGriefing rule on).\n\n"
+    "brushed.\n\n"
     "- On desert sand it now and then digs up a find - bones, string, rabbit hide, flint, nuggets, now and then a "
     "pottery sherd - and brings it to you.\n\n"
     "- Its ears: a monster coming for you that you can't see - over a dune, round a corner - gets an alarm call and a "
@@ -2220,9 +2251,9 @@ LANG.update({
     'variant.prehistoricreborn.maiasaura.two_medicine': 'Two Medicine',
     'variant.prehistoricreborn.maiasaura.teton': 'Teton',
     'jade.prehistoricreborn.maiasaura.colours': 'Colours: %s',
-    'jade.prehistoricreborn.maiasaura.nestling': 'Nestling - stays in its nest, fed by the adults',
+    'jade.prehistoricreborn.maiasaura.nestling': 'Nestling (fed in the nest)',
     'jade.prehistoricreborn.maiasaura.guarding': "Guarding the colony's nests",
-    'jade.prehistoricreborn.maiasaura.carrying': 'Carrying food back for the young',
+    'jade.prehistoricreborn.maiasaura.carrying': 'Carrying food to its young',
     'jade.prehistoricreborn.maiasaura.feeding': 'Feeding a nestling',
     'jade.prehistoricreborn.maiasaura.mobbing': 'Mobbing an egg thief',
     'jade.prehistoricreborn.maiasaura.migrating': 'Migrating with its herd',
@@ -2390,10 +2421,10 @@ LANG.update({
     'jade.prehistoricreborn.mammoth.tusks_long': 'Long curved tusks',
     'jade.prehistoricreborn.mammoth.tusks_huge': 'Huge spiralling tusks',
     'jade.prehistoricreborn.mammoth.matriarch': 'The herd\'s matriarch',
-    'jade.prehistoricreborn.mammoth.owner': 'Owner: %s',
-    'jade.prehistoricreborn.mammoth.friend': 'Imprinted on %s (feed it apples to bond)',
-    'jade.prehistoricreborn.mammoth.saddled': 'Saddled (two seats)',
-    'jade.prehistoricreborn.mammoth.staying': 'Staying put',
+    'jade.prehistoricreborn.mammoth.owner': 'Tamed by %s',
+    'jade.prehistoricreborn.mammoth.friend': 'Imprinted on %s',
+    'jade.prehistoricreborn.mammoth.saddled': 'Saddled',
+    'jade.prehistoricreborn.mammoth.staying': 'Staying',
     'jade.prehistoricreborn.mammoth.carrying': 'Carrying something in its trunk',
     'jade.prehistoricreborn.mammoth.mourning': 'Mourning one of its herd',
     'jade.prehistoricreborn.mammoth.sweeping': 'Sweeping snow off the grass',
@@ -2442,7 +2473,7 @@ HANDBOOK['mammoth'] = ('Woolly Mammoth',
     "climb on behind you. It walks steadily and turns slowly; SPRINT to charge - much faster, and small mobs in its "
     "way are thrown aside - until its stamina runs out. The jump key: a tap TRUMPETS (small monsters nearby are cowed, "
     "weakened and slowed); hold it for the rearing STOMP that tramples what is in front. It steps up over 1.5 blocks, "
-    "pushes through leaves and tramples snow aside (only if mobGriefing is on: otherwise it breaks nothing) and swims "
+    "pushes through leaves and tramples snow aside and swims "
     "with you, keeping your head above water.\n\n"
     "- The tusks: the TUSK SWING sweeps everything in front aside; up close the STOMP tramples what is at its feet. "
     "Hungry in the snow, it SWEEPS the snow off the grass with its tusks to graze (the polished wear on real tusks).\n\n"
@@ -2469,14 +2500,14 @@ LANG.update({
     'jade.prehistoricreborn.elasmotherium.coat': 'Coat: %s',
     'jade.prehistoricreborn.elasmotherium.horn_long': "Long horn (a bull's)",
     'jade.prehistoricreborn.elasmotherium.horn_short': "Short horn (a cow's)",
-    'jade.prehistoricreborn.elasmotherium.winding_up': 'Squaring up to charge - pawing and snorting!',
+    'jade.prehistoricreborn.elasmotherium.winding_up': 'Pawing: about to charge!',
     'jade.prehistoricreborn.elasmotherium.charging': 'CHARGING!',
     'jade.prehistoricreborn.elasmotherium.duel': 'In a horn duel with a rival bull',
-    'jade.prehistoricreborn.elasmotherium.digging': 'Sweeping the snow aside to graze',
+    'jade.prehistoricreborn.elasmotherium.digging': 'Sweeping snow to graze',
     'jade.prehistoricreborn.elasmotherium.overheated': 'Overheating in its woolly coat',
     'jade.prehistoricreborn.elasmotherium.tamed': 'Tamed by %s',
-    'jade.prehistoricreborn.elasmotherium.tamed_staying': 'Tamed by %s - staying',
-    'jade.prehistoricreborn.elasmotherium.trust': 'Trusts %s: %s / %s meals',
+    'jade.prehistoricreborn.elasmotherium.tamed_staying': 'Tamed by %s · Staying',
+    'jade.prehistoricreborn.elasmotherium.trust': 'Trusts %s %s/%s',
     'jade.prehistoricreborn.elasmotherium.saddled': 'Saddled',
     'message.prehistoricreborn.elasmotherium.trust': '%s trusts you a little more (%s / %s)',
     'message.prehistoricreborn.elasmotherium.tamed': '%s is tamed! It follows you now (sneak + empty hand: stay / follow)',
@@ -2538,7 +2569,7 @@ LANG.update({
     'jade.prehistoricreborn.arsinoitherium.colours': 'Colours: %s',
     'jade.prehistoricreborn.arsinoitherium.horns_big': 'Great horns (a big male)',
     'jade.prehistoricreborn.arsinoitherium.horns_male': 'Great horns (a male)',
-    'jade.prehistoricreborn.arsinoitherium.horns_female': 'Smaller, upright horns (a female)',
+    'jade.prehistoricreborn.arsinoitherium.horns_female': 'Smaller horns (a female)',
     'jade.prehistoricreborn.arsinoitherium.contest': 'In a horn contest with a rival',
     'jade.prehistoricreborn.arsinoitherium.clash': 'Clashing horns with a rival!',
     'jade.prehistoricreborn.arsinoitherium.bellow': 'Bellowing over its territory',
@@ -2595,16 +2626,16 @@ LANG.update({
     'jade.prehistoricreborn.paraceratherium.coat': 'Coat: %s',
     'jade.prehistoricreborn.paraceratherium.tamed': 'Tamed',
     'jade.prehistoricreborn.paraceratherium.tamed_by': 'Tamed by %s',
-    'jade.prehistoricreborn.paraceratherium.following': 'Following its owner',
-    'jade.prehistoricreborn.paraceratherium.staying': 'Staying put',
+    'jade.prehistoricreborn.paraceratherium.following': 'Following',
+    'jade.prehistoricreborn.paraceratherium.staying': 'Staying',
     'jade.prehistoricreborn.paraceratherium.wandering': 'Wandering',
-    'jade.prehistoricreborn.paraceratherium.bond': 'Bond: hand-fed %s of %s times',
-    'jade.prehistoricreborn.paraceratherium.saddled': 'Saddled (two seats)',
+    'jade.prehistoricreborn.paraceratherium.bond': 'Bond: fed %s/%s times',
+    'jade.prehistoricreborn.paraceratherium.saddled': 'Saddled',
     'jade.prehistoricreborn.paraceratherium.necking': 'Necking with a rival',
     'jade.prehistoricreborn.paraceratherium.dust_bath': 'Taking a dust bath',
     'jade.prehistoricreborn.paraceratherium.guarding': 'Standing over her calf',
     'jade.prehistoricreborn.paraceratherium.sheltering': 'Sheltering under its mother',
-    'jade.prehistoricreborn.paraceratherium.fury': 'In a fury: her calf was attacked',
+    'jade.prehistoricreborn.paraceratherium.fury': 'Fury: her calf was attacked',
     'message.prehistoricreborn.paraceratherium.tamed': '%s is yours now: it will follow you (sneak + empty hand: follow / stay / wander).',
     'message.prehistoricreborn.paraceratherium.follow': '%s follows you',
     'message.prehistoricreborn.paraceratherium.stay': '%s stays here',
@@ -2661,12 +2692,12 @@ LANG.update({
     'variant.prehistoricreborn.megatherium.bradypus': 'Bradypus (three-toed sloth)',
     'variant.prehistoricreborn.megatherium.tawny': 'Tawny (two-toed sloth)',
     'jade.prehistoricreborn.megatherium.coat': 'Coat: %s',
-    'jade.prehistoricreborn.megatherium.rearing': 'Reared up on its tail - a warning',
+    'jade.prehistoricreborn.megatherium.rearing': 'Reared up: a warning',
     'jade.prehistoricreborn.megatherium.fighting': 'Reared up to fight - claws out',
     'jade.prehistoricreborn.megatherium.claiming': 'Reared up, claiming a carcass',
-    'jade.prehistoricreborn.megatherium.stealing': 'Taking the kill of %s',
+    'jade.prehistoricreborn.megatherium.stealing': 'Robbing %s',
     'jade.prehistoricreborn.megatherium.scavenging': 'Scavenging',
-    'jade.prehistoricreborn.megatherium.rage': 'Insect rage: stronger, harder to hurt',
+    'jade.prehistoricreborn.megatherium.rage': 'Insect rage (stronger)',
     'subtitles.prehistoricreborn.megatherium.ambient': 'Megatherium grunts',
     'subtitles.prehistoricreborn.megatherium.bellow': 'Megatherium bellows',
     'subtitles.prehistoricreborn.megatherium.threat': 'Megatherium growls a warning',
@@ -2742,7 +2773,7 @@ LANG.update({
     'variant.prehistoricreborn.chilesaurus.ashfall': 'Ashfall',
     'variant.prehistoricreborn.chilesaurus.bluff': 'Bluff',
     'jade.prehistoricreborn.chilesaurus.colours': 'Colours: %s',
-    'jade.prehistoricreborn.chilesaurus.bluffing': 'Bluffing - rearing up like a hunter',
+    'jade.prehistoricreborn.chilesaurus.bluffing': 'Bluffing like a hunter',
     'jade.prehistoricreborn.chilesaurus.herd': 'Herd of %s',
     'subtitles.prehistoricreborn.chilesaurus.ambient': 'Chilesaurus grunts',
     'subtitles.prehistoricreborn.chilesaurus.call': 'Chilesaurus calls to its herd',
@@ -2837,8 +2868,8 @@ HANDBOOK['alvarezsaurus'] = ('Alvarezsaurus',
     "Formula: Compsognathus + Armadillo + Silverfish.\n\n"
     "- The insect digger: it scratches and claws into dirt, coarse dirt, podzol, rooted dirt, mud and grass, snuffling "
     "into the hole, and eats the termites and grubs it finds. The ground is left as it was.\n\n"
-    "- The silverfish hunter: it hears silverfish inside infested stone, claws the block open (with mobGriefing on: "
-    "it turns back into plain stone) and snaps up the silverfish. It eats silverfish, endermites and tadpoles - nothing "
+    "- The silverfish hunter: it hears silverfish inside infested stone, claws the block open (it turns back into "
+    "plain stone) and snaps up the silverfish. It eats silverfish, endermites and tadpoles - nothing "
     "bigger.\n\n"
     "- A night forager: it sleeps by day and comes out at night; it sees almost as well in the dark and hears faint "
     "sounds from half again as far as the others.\n\n"
@@ -2859,7 +2890,7 @@ LANG.update({
     'variant.prehistoricreborn.leaellynasaura.hibernal': 'Hibernal (snow-white winter coat)',
     'jade.prehistoricreborn.leaellynasaura.colours': 'Colours: %s',
     'jade.prehistoricreborn.leaellynasaura.clan': 'Clan of %s',
-    'jade.prehistoricreborn.leaellynasaura.matriarch': 'The clan\'s matriarch - the others follow her',
+    'jade.prehistoricreborn.leaellynasaura.matriarch': 'Clan matriarch',
     'jade.prehistoricreborn.leaellynasaura.sentry': 'Keeping watch for the clan',
     'message.prehistoricreborn.leaellynasaura.alarm': '%s calls the alarm: %s!',
     'message.prehistoricreborn.leaellynasaura.night_watch': '%s sees %s in the dark (%s blocks away) - it glows for you',
@@ -2931,7 +2962,7 @@ HANDBOOK['moganopterus'] = ('Moganopterus',
     "jaws thrown wide and a hiss - and then the teeth if you stay. Hurt it and it bites back; anything big that goes "
     "for it, it flees into the air.\n\n"
     "- A male and a female lay a single leathery egg in the colony.\n\n"
-    "Cannot be tamed, and it is no mount.")
+    "Taming: hand-feed a wild one fish again and again until it trusts you (a youngster takes one meal); then right-click to make it sit or follow - it flies after you when you get far ahead. Put a saddle on an adult to ride it: jump to take off, look where to fly, forward to beat the wings, sprint in a dive (the Pteranodon's controls).")
 
 HANDBOOK['tropeognathus'] = ('Tropeognathus',
     "Tropeognathus mesembrinus - \"keel jaw\" - named by Peter Wellnhofer in 1987, a great ornithocheirid pterosaur "
@@ -2963,7 +2994,7 @@ HANDBOOK['tropeognathus'] = ('Tropeognathus',
     "and carries them off in its teeth. Nothing near its own size, and never you.\n\n"
     "- With you: a fish-eater - it never hunts people. Hit one and it bites back. It sits out thunderstorms on the "
     "ground (as in the series), preens its fuzz, and takes to the air to escape a big predator.\n\n"
-    "Cannot be tamed, and it is no mount: the Pteranodon is the one flying mount.")
+    "Taming: hand-feed a wild one fish again and again until it trusts you (a youngster takes one meal); then right-click to make it sit or follow - it flies after you when you get far ahead. Put a saddle on an adult to ride it: jump to take off, look where to fly, forward to beat the wings, sprint in a dive (the Pteranodon's controls).")
 
 LANG.update({
     'entity.prehistoricreborn.ludodactylus': 'Ludodactylus',
@@ -2981,7 +3012,7 @@ LANG.update({
     'jade.prehistoricreborn.ludodactylus.flying': 'Flying',
     'jade.prehistoricreborn.ludodactylus.soaring': 'Soaring',
     'jade.prehistoricreborn.ludodactylus.perched': 'Perched on its lookout',
-    'jade.prehistoricreborn.ludodactylus.mobbing': 'Mobbing %s with its colony',
+    'jade.prehistoricreborn.ludodactylus.mobbing': 'Mobbing %s',
     'subtitles.prehistoricreborn.ludodactylus.ambient': 'Ludodactylus croaks',
     'subtitles.prehistoricreborn.ludodactylus.call': 'Ludodactylus screeches',
     'subtitles.prehistoricreborn.ludodactylus.threat': 'Ludodactylus hisses',
@@ -3021,7 +3052,7 @@ HANDBOOK['ludodactylus'] = ('Ludodactylus',
     "fox, a hatchling or one of the smallest dinosaurs. Hungry, it swoops on one out in the open, carries it off in "
     "its toothed jaws and drops it from a height, then lands to feed. Never players, never anyone's pet.\n\n"
     "- It is prey itself: the big hunters on the ground take it if they catch it.\n\n"
-    "Cannot be tamed, and it is no mount (the Pteranodon is the one flying mount): lab-grown ones are wild too.")
+    "Cannot be tamed, and it is no mount (the flying mounts: the Pteranodon and the big pterosaurs): lab-grown ones are wild too.")
 
 HANDBOOK['raphus_rex'] = ('Raphus rex',
     "The DodoRex of ARK: Survival Evolved - a lab-made hybrid of the T. rex and the dodo: from a distance a T. rex, "
@@ -3106,7 +3137,7 @@ HANDBOOK['quetzalcoatlus'] = ('Quetzalcoatlus',
     "fall never kills you (half a heart at worst). Hit it or press sneak again and again to struggle free.\n\n"
     "- It would rather fly than fight a big predator: bitten by one, it takes off and gets away.\n\n"
     "- Hatchlings can glide down from heights almost as soon as they hatch, as real pterosaurs could.\n\n"
-    "Cannot be tamed, and it is no mount (the Pteranodon is the one flying mount). Hatch it where there is room - "
+    "Taming: hand-feed a wild one raw meat again and again until it trusts you (a youngster takes one meal); then right-click to make it sit or follow - it flies after you when you get far ahead. Put a saddle on an adult to ride it: jump to take off, look where to fly, forward to beat the wings, sprint in a dive (the Pteranodon's controls). Hatch it where there is room - "
     "it will not stay in a pen.")
 
 LANG.update({
@@ -3119,7 +3150,7 @@ LANG.update({
     'variant.prehistoricreborn.zhenyuanopterus.ashfall': 'Ashfall',
     'jade.prehistoricreborn.zhenyuanopterus.colours': 'Colours: %s',
     'jade.prehistoricreborn.zhenyuanopterus.stamina': 'Flight stamina: %s%%',
-    'jade.prehistoricreborn.zhenyuanopterus.fishing': 'Fishing - sweeping its jaws through the water',
+    'jade.prehistoricreborn.zhenyuanopterus.fishing': 'Fishing (sweeping its jaws)',
     'jade.prehistoricreborn.zhenyuanopterus.floating': 'Sitting on the water',
     'jade.prehistoricreborn.zhenyuanopterus.perched': 'On its perch',
     'subtitles.prehistoricreborn.zhenyuanopterus.ambient': 'Zhenyuanopterus chatters',
@@ -3294,9 +3325,6 @@ HANDBOOK['ceratosaurus'] = ('Ceratosaurus',
     "Scorpios rex scares it off too).\n\n"
     "- Fallen Kingdom: it never goes near lava, and gives up a quarry standing by it. Burnt or caught in a blast, it "
     "stampedes, and the others of its kind with it.\n\n"
-    "- Camp Cretaceous (only when the server config stops carnivores attacking players): fed, it leaves you alone "
-    "unless you attack it - a curious one may even come over to sniff at you. Otherwise it is as dangerous as any "
-    "hunter.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
 
 HANDBOOK['herrerasaurus'] = ('Herrerasaurus',
@@ -3333,7 +3361,7 @@ HANDBOOK['proceratosaurus'] = ('Proceratosaurus',
     "- A glass cannon: it bites hard for its size, but it is frail.\n\n"
     "- Agile: it leaps across gaps and up ledges, and leaps at its quarry.\n\n"
     "- Small groups: they never fight each other. One that finds prey calls, and up to three others join the hunt. "
-    "Alone it leaves a healthy player be - a group of them (three, by default) does not; and if you are hurt or "
+    "Alone it leaves a healthy player be - a group of three does not; and if you are hurt or "
     "asleep, even one will come for you.\n\n"
     "- The crest display: before it takes on a player or a bigger animal it stops, holds its head high and bobs it, "
     "hissing, while its nasal crest flushes red - and its group shows off with it. A pair courts the same way, with "
@@ -3450,8 +3478,8 @@ HANDBOOK['oviraptor'] = ('Oviraptor',
     "- It snaps up dropped eggs, pesters chickens until one drops an egg, and raids turtle nests and other "
     "dinosaurs' eggs.\n\n"
     "- A pair lays a clutch in a twig nest and broods it (mostly at night). Come within 6 blocks and you get the threat "
-    "display - arms and feathers fanned, a hiss. Keep coming and a wild one pecks you (unless meat-eaters "
-    "attacking players is switched off in the config); creatures that keep coming are attacked.\n\n"
+    "display - arms and feathers fanned, a hiss. Keep coming and a wild one pecks you; creatures "
+    "that keep coming are attacked.\n\n"
     "As a pet (tame it with eggs, about 1 in 3):\n\n"
     "- It follows you, sits or wanders at your word, defends you and never turns on you. It brings you the eggs it "
     "finds, and now and then drops a feather.\n\n"
@@ -3735,8 +3763,7 @@ HANDBOOK['pachycephalosaurus'] = ('Pachycephalosaurus',
     "a goat horn or play a note block near it, and it holds a grudge for two minutes (Jade shows it). Hide in a house "
     "or behind a fence and it comes through: it walks up to the door, gate, fence or pane, paws the ground, backs off "
     "and rams it until it breaks - a glass pane takes one ram, a fence or gate two, a wooden door three, a wall four, "
-    "an iron door six - then barges in after you, room to room. Only stone walls stop it. With mobGriefing off it "
-    "pushes wooden doors and gates open instead, and gives up on the rest.\n\n"
+    "an iron door six - then barges in after you, room to room. Only stone walls stop it.\n\n"
     "- A bell rung over and over still draws it, but its angry call comes at most every 15 seconds.\n\n"
     "- The thick skull: blows and arrows from the front glance off the dome - hit it from the side.\n\n"
     "- Contests: now and then two males square up, back off and run at each other - domes meeting with a crack you "
@@ -3798,7 +3825,7 @@ LANG.update({
     'variant.prehistoricreborn.vectipelta.fernbrake': 'Fernbrake',
     'variant.prehistoricreborn.vectipelta.ashbed': 'Ashbed',
     'jade.prehistoricreborn.vectipelta.colours': 'Colours: %s',
-    'jade.prehistoricreborn.vectipelta.crouched': 'Crouched - belly to the ground, spikes out',
+    'jade.prehistoricreborn.vectipelta.crouched': 'Crouched, spikes out',
     'jade.prehistoricreborn.vectipelta.flipped': 'On its back - belly exposed!',
     'jade.prehistoricreborn.vectipelta.swing': 'Throwing its spiked flank',
     'subtitles.prehistoricreborn.vectipelta.ambient': 'Vectipelta grunts',
@@ -3843,8 +3870,8 @@ LANG.update({
     'variant.prehistoricreborn.deinotherium.pale': 'Pale',
     'jade.prehistoricreborn.deinotherium.hide': 'Hide: %s',
     'jade.prehistoricreborn.deinotherium.musth': 'In musth - keep well away!',
-    'jade.prehistoricreborn.deinotherium.mud_coat': 'Coated in mud (fire and heat burn it less)',
-    'jade.prehistoricreborn.deinotherium.dust_coat': 'Coated in dust (fire and heat burn it less)',
+    'jade.prehistoricreborn.deinotherium.mud_coat': 'Mud-coated (resists heat)',
+    'jade.prehistoricreborn.deinotherium.dust_coat': 'Dust-coated (resists heat)',
     'jade.prehistoricreborn.deinotherium.strip': 'Stripping bark with its tusks',
     'jade.prehistoricreborn.deinotherium.pull': 'Pulling down a branch',
     'jade.prehistoricreborn.deinotherium.bathe': 'Bathing',
@@ -3874,7 +3901,7 @@ HANDBOOK['deinotherium'] = ('Deinotherium',
     "embryo pod that is incubated like an egg.\n\n"
     "- A browser of the trees: it eats with its TRUNK, from the ground up into the leaves; it STRIPS BARK from tree "
     "trunks with its tusks (the log is left stripped) and PULLS DOWN BRANCHES too high for it to reach (the leaves "
-    "fall - with saplings, sticks and apples). Block changes need mobGriefing. Feed it leaves, apples, melons, cane or "
+    "fall - with saplings, sticks and apples). Feed it leaves, apples, melons, cane or "
     "bamboo by hand.\n\n"
     "- The tusks: up close it rakes them down and back through its enemy - something smaller is HOOKED, pulled in and "
     "down and slowed (a raised shield is wrenched aside); something its size is SHOVED off its feet. Its CHARGE is "
@@ -4169,7 +4196,7 @@ HANDBOOK['nigersaurus'] = ('Nigersaurus',
     "- The ground mower: it eats at the ground and only at the ground - grass, ferns, flowers, moss, seagrass - and "
     "can't reach up into the trees at all. Once it finds a good patch it MOWS: it walks slowly on with its head down, "
     "sweeping its wide muzzle from side to side, cropping a whole swath with every bite and leaving a mown path through "
-    "the vegetation behind it (only with mobGriefing on). Its wide mouth also hoovers up any food lying on the ground in "
+    "the vegetation behind it. Its wide mouth also hoovers up any food lying on the ground in "
     "front of it: seeds, wheat, grass.\n\n"
     "- 500 teeth: its teeth wear out fast and are replaced as fast - while it mows it now and then sheds a worn row "
     "(you find them as bone meal). Jade counts how many rows it has shed.\n\n"
@@ -4202,7 +4229,7 @@ HANDBOOK['dreadnoughtus'] = ('Dreadnoughtus',
     "predator staggers. Up close in front it heaves its fore quarters up and stamps down.\n\n"
     "- Earth-shaking footsteps: every footfall of an adult raises dust and shakes the view of anyone close by.\n\n"
     "- It walks through forests: leaves are torn out of its way and small trees pushed over (big trees it walks "
-    "round; mobGriefing).\n\n"
+    "round).\n\n"
     "- A giant's appetite: it feeds in long bouts, mouthful after mouthful, stripping the plants round about bare - "
     "leaves, bushes, grass down to the soil in places.\n\n"
     "- The throat sac (Prehistoric Planet's titanosaurs): a male blows up the loose skin under his neck into a big "
@@ -4260,7 +4287,7 @@ HANDBOOK['patagotitan'] = ('Patagotitan',
     "- Earth-shaking footsteps: every footfall of an adult raises dust and shakes the view of anyone close by, and "
     "small animals scatter out of its way.\n\n"
     "- It walks through forests: leaves are torn out of its way and trees of up to ten logs pushed over (bigger or "
-    "thicker trees it walks round; mobGriefing).\n\n"
+    "thicker trees it walks round).\n\n"
     "- The titanic stomp: far too heavy to rear up high, it heaves its fore quarters up and slams them down - every "
     "creature on the ground round about is knocked off its feet, thrown back and slowed, hurt the more the closer it "
     "stood; a big predator staggers. It stomps at what is in front of it, and when several attackers crowd round it.\n\n"
@@ -4445,7 +4472,7 @@ def lang():
     with open(path) as f:
         data = json.load(f)
     # clear what earlier versions wrote, then write it all again
-    stale = [k for k in data if k.startswith(f'jei.{NS}.info.') or k.startswith(f'handbook.{NS}.')
+    stale = [k for k in data if k.startswith(f'jei.{NS}.info.') or k.startswith(f'handbook.{NS}.') or k.startswith(f'guidebook.{NS}.')
              or '.details.' in k or 'soft_tissue' in k
              or k in (f'creative.{NS}.section.genetics', f'creative.{NS}.section.laboratory')
              or (k.startswith(f'tooltip.{NS}.') and k not in LANG)
@@ -4478,6 +4505,242 @@ def lang():
 
 
 # the Leptictidium (a mammal: the Snuffler pet) - its words, its chapter, and its place in the shared taming chapter
+LANG.update({'subtitles.prehistoricreborn.footsteps_far': 'Heavy footsteps, far off'})
+# the advancements' titles and descriptions (tools/advancements/gen.py)
+import importlib.util as _ilu, os as _os
+_spec = _ilu.spec_from_file_location('adv_gen', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'advancements', 'gen.py'))
+_adv = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_adv)
+LANG.update(_adv.LANG)
+LANG.update({
+    'message.prehistoricreborn.flier.sit': '%s settles down and stays',
+    'message.prehistoricreborn.flier.imprinted': 'The %s hatchling has bonded with you',
+    'message.prehistoricreborn.flier.follow': '%s follows you',
+    'message.prehistoricreborn.flier.tamed': '%s trusts you now - it is yours',
+    'message.prehistoricreborn.flier.trust': '%s takes it from your hand (trust %s / %s)',
+})
+
+# the Iguanodon (batch 1 of the 1.6 animals): its words
+LANG.update({
+    'entity.prehistoricreborn.iguanodon': 'Iguanodon',
+    'item.prehistoricreborn.iguanodon_spawn_egg': 'Iguanodon Spawn Egg',
+    'block.prehistoricreborn.iguanodon_egg': 'Iguanodon Egg',
+    'variant.prehistoricreborn.iguanodon.evolution': 'Evolution (the park games)',
+    'variant.prehistoricreborn.iguanodon.bernissart': 'Bernissart',
+    'variant.prehistoricreborn.iguanodon.wealden': 'Wealden',
+    'variant.prehistoricreborn.iguanodon.crystal_palace': 'Crystal Palace',
+    'variant.prehistoricreborn.iguanodon.isle_of_wight': 'Isle of Wight',
+    'jade.prehistoricreborn.iguanodon.colours': 'Colours: %s',
+    'jade.prehistoricreborn.iguanodon.standing': 'Standing with its herd',
+    'subtitles.prehistoricreborn.iguanodon.ambient': 'Iguanodon grunts',
+    'subtitles.prehistoricreborn.iguanodon.call': 'Iguanodon calls',
+    'subtitles.prehistoricreborn.iguanodon.alarm': 'Iguanodon sounds the alarm',
+    'subtitles.prehistoricreborn.iguanodon.stand': 'Iguanodon herd bellows together',
+    'subtitles.prehistoricreborn.iguanodon.attack': 'Iguanodon strikes',
+    'subtitles.prehistoricreborn.iguanodon.stab': 'Iguanodon stabs with its thumb spike',
+    'subtitles.prehistoricreborn.iguanodon.hurt': 'Iguanodon hurts',
+    'subtitles.prehistoricreborn.iguanodon.death': 'Iguanodon dies',
+    'subtitles.prehistoricreborn.iguanodon.calf': 'Iguanodon calf calls',
+    'subtitles.prehistoricreborn.iguanodon.step': 'Footsteps',
+})
+
+HANDBOOK['iguanodon'] = ('Iguanodon',
+    "The second dinosaur ever named (Gideon Mantell, 1825, from teeth like a giant iguana's) - a big plant-eater of "
+    "the Early Cretaceous of Europe, about 10 metres long, on all fours or on two legs. Dozens of them were found "
+    "together in a Belgian coal mine. Its famous thumb spike was first put on its nose! About 11 blocks long. Five "
+    "colour schemes: Evolution (as in the park games), Bernissart, Wealden, Crystal Palace (after the old London "
+    "statues) and Isle of Wight; a calf takes a parent's.\n\n"
+    "Formula: Parasaurolophus + Horse + Armadillo (hatch a Parasaurolophus first).\n\n"
+    "- A herd animal like the duck-bills: it grazes and browses, keeps watch, sounds the alarm, and runs on two legs. "
+    "It eats fruit and berries too (its little finger could grasp them) - hand-feed it sweet berries or apples.\n\n"
+    "- The THUMB SPIKES: corner one and it rears up and stabs down with them - a deep, bleeding wound (milk stops it) "
+    "that knocks your shield aside.\n\n"
+    "- Stand together: a herd of three or more healthy adults doesn't run from a predator - they stand shoulder to "
+    "shoulder, face it, bellow and stab. A calf or a lone one still runs, and when the herd thins out, so do the rest.\n\n"
+    "- The trek: every few days the herd sets off together across country to new nesting grounds, waiting for "
+    "stragglers - and next time back the other way.\n\n"
+    "Cannot be tamed, but a calf imprints on whoever hatches or feeds it.")
+
+
+# the Tarbosaurus (batch 1 of the 1.6 animals): its words
+LANG.update({
+    'entity.prehistoricreborn.tarbosaurus': 'Tarbosaurus',
+    'item.prehistoricreborn.tarbosaurus_spawn_egg': 'Tarbosaurus Spawn Egg',
+    'block.prehistoricreborn.tarbosaurus_egg': 'Tarbosaurus Egg',
+    'variant.prehistoricreborn.tarbosaurus.nemegt': 'Nemegt',
+    'variant.prehistoricreborn.tarbosaurus.speckles': 'Speckles (the film)',
+    'variant.prehistoricreborn.tarbosaurus.gobi': 'Gobi (feathered)',
+    'variant.prehistoricreborn.tarbosaurus.crimson': 'Crimson (male)',
+    'variant.prehistoricreborn.tarbosaurus.dune': 'Dune (female)',
+    'jade.prehistoricreborn.tarbosaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.tarbosaurus.gripping': 'Jaws locked!',
+    'jade.prehistoricreborn.tarbosaurus.trail': 'Following a blood trail',
+    'subtitles.prehistoricreborn.tarbosaurus.ambient': 'Tarbosaurus growls',
+    'subtitles.prehistoricreborn.tarbosaurus.roar': 'Tarbosaurus roars',
+    'subtitles.prehistoricreborn.tarbosaurus.attack': 'Tarbosaurus bites',
+    'subtitles.prehistoricreborn.tarbosaurus.snarl': 'Tarbosaurus snarls',
+    'subtitles.prehistoricreborn.tarbosaurus.rumble': 'Tarbosaurus rumbles',
+    'subtitles.prehistoricreborn.tarbosaurus.hurt': 'Tarbosaurus hurts',
+    'subtitles.prehistoricreborn.tarbosaurus.death': 'Tarbosaurus dies',
+    'subtitles.prehistoricreborn.tarbosaurus.chirp': 'Baby Tarbosaurus chirps',
+    'subtitles.prehistoricreborn.tarbosaurus.sniff': 'Tarbosaurus sniffs the air',
+    'subtitles.prehistoricreborn.tarbosaurus.grip': 'Tarbosaurus growls through clenched jaws',
+    'subtitles.prehistoricreborn.tarbosaurus.step': 'Heavy footsteps',
+})
+
+HANDBOOK['tarbosaurus'] = ('Tarbosaurus',
+    "Tarbosaurus bataar, the \"alarming lizard\" - the T. rex's closest cousin, from the Nemegt Formation of the Gobi "
+    "desert, Mongolia (about 70 million years ago): 10-12 metres and 5 tonnes, the top predator of its world (the "
+    "Korean film \"Speckles\" is about one). Built like a slimmer T. rex, with a narrow skull and the smallest arms of "
+    "any tyrannosaur. About 11 blocks long. Coats: Nemegt, Speckles (the film's), Gobi (a feathered coat), Crimson "
+    "(males only) and Dune (females only); every hatchling has a spotted juvenile coat.\n\n"
+    "Formula: T. rex + Wolf + Sniffer (hatch a T. rex first).\n\n"
+    "- Like the T. rex: it attacks players and villagers on sight, hunts animals when hungry, and Tarbosaurus team up - "
+    "one in a fight brings the others.\n\n"
+    "- The LOCKING BITE: its lower jaw locked stiff - a bite on anything up to your size locks on. You are held in its "
+    "jaws and shaken, every shake breaking bone (slower, weaker jumps). Hit it three times to break free, or it flings you "
+    "aside when it lets go.\n\n"
+    "- The NOSE: its eyes are a little worse than the T. rex's, but within 16 blocks it smells you out in the dark and "
+    "through an invisibility potion (sneaking helps a bit). It follows the blood trail of anything badly wounded up to 64 "
+    "blocks off - hurt and out in the open, expect it.\n\n"
+    "- The tyrants' feud: a Tarbosaurus and a T. rex always fight when they meet.\n\n"
+    "- Feeding the young: when it kills, the hatchlings of its family close by share the kill - fed, healed and growing "
+    "faster.\n\n"
+    "Cannot be tamed: lab-grown ones are wild too.")
+
+
+# the Brontosaurus (batch 1 of the 1.6 animals): its words
+LANG.update({
+    'entity.prehistoricreborn.brontosaurus': 'Brontosaurus',
+    'item.prehistoricreborn.brontosaurus_spawn_egg': 'Brontosaurus Spawn Egg',
+    'block.prehistoricreborn.brontosaurus_egg': 'Brontosaurus Egg',
+    'variant.prehistoricreborn.brontosaurus.evolution': 'Evolution (the park games)',
+    'variant.prehistoricreborn.brontosaurus.excelsus': 'Excelsus',
+    'variant.prehistoricreborn.brontosaurus.thunderhead': 'Thunderhead',
+    'variant.prehistoricreborn.brontosaurus.parvus': 'Parvus',
+    'variant.prehistoricreborn.brontosaurus.peabody': 'Peabody (the classic restoration)',
+    'jade.prehistoricreborn.brontosaurus.colours': 'Colours: %s',
+    'jade.prehistoricreborn.brontosaurus.sparring': 'Neck sparring',
+    'subtitles.prehistoricreborn.brontosaurus.ambient': 'Brontosaurus rumbles',
+    'subtitles.prehistoricreborn.brontosaurus.call': 'Brontosaurus calls',
+    'subtitles.prehistoricreborn.brontosaurus.rumble': 'Brontosaurus rumbles contentedly',
+    'subtitles.prehistoricreborn.brontosaurus.mourn': 'Brontosaurus moans',
+    'subtitles.prehistoricreborn.brontosaurus.threat': 'Brontosaurus bellows',
+    'subtitles.prehistoricreborn.brontosaurus.attack': 'Brontosaurus strikes',
+    'subtitles.prehistoricreborn.brontosaurus.spar': 'Brontosaurus swings its neck',
+    'subtitles.prehistoricreborn.brontosaurus.hurt': 'Brontosaurus hurts',
+    'subtitles.prehistoricreborn.brontosaurus.death': 'Brontosaurus dies',
+    'subtitles.prehistoricreborn.brontosaurus.calf': 'Brontosaurus calf calls',
+    'subtitles.prehistoricreborn.brontosaurus.step': 'Ground-shaking footsteps',
+    'subtitles.prehistoricreborn.brontosaurus.thunder': 'Thunder stomp',
+    'subtitles.prehistoricreborn.brontosaurus.infrasound': 'A deep rumble, far off',
+})
+
+HANDBOOK['brontosaurus'] = ('Brontosaurus',
+    "The \"thunder lizard\" of the Late Jurassic Morrison Formation - the most famous dinosaur name of all. For a "
+    "century it was called a mistake (an Apatosaurus by another name), until a 2015 study showed it really is a genus "
+    "of its own. The Apatosaurus' closest cousin: a longer, higher, slimmer neck, taller shoulders and a slimmer body. "
+    "At its true size about 22 blocks from nose to whip tip, its head carried about 9 blocks up. Five colour schemes: "
+    "Evolution (as in the park games), Excelsus, Thunderhead, Parvus and Peabody (the classic museum restoration); a "
+    "calf takes a parent's.\n\n"
+    "Formula: Apatosaurus + Camel + Goat (make an Apatosaurus first). Give it room: an adult needs a big, open pen.\n\n"
+    "- Everything in the Apatosaurus chapter goes for it too: the supersonic whip crack, the ground-shaking steps, the "
+    "calves kept in the middle and ringed, the herd that mourns its dead, comforting the wounded, the stampede from "
+    "fire. It browses a little higher.\n\n"
+    "- The THUNDER STOMP: when it rears up and comes down, it lands like thunder - a boom heard far off and a shockwave "
+    "that throws everything around it back, hurts it and slows it. Don't stand in front of a reared-up Brontosaurus.\n\n"
+    "- The NECK SLAM: stand beside it in a fight and it swings its long neck sideways into you - you are knocked far "
+    "aside (scientists think the necks of these sauropods were weapons).\n\n"
+    "- Neck sparring: now and then two adult males stand side by side and slam their necks together in turn until one "
+    "gives up and walks off. No real wounds.\n\n"
+    "- The infrasound rumble: it keeps in touch with its herd by a deep rumble heard far off. A lone one walks to the "
+    "call; when one spots a predator its alarm rumble puts every Brontosaurus nearby on guard.\n\n"
+    "- Peaceful, fights back. It never pairs with an Apatosaurus.\n\n"
+    "Cannot be tamed: it is far too big.")
+
+
+# the Stygimoloch (batch 1 of the 1.6 animals): its words
+LANG.update({
+    'entity.prehistoricreborn.stygimoloch': 'Stygimoloch',
+    'item.prehistoricreborn.stygimoloch_spawn_egg': 'Stygimoloch Spawn Egg',
+    'block.prehistoricreborn.stygimoloch_egg': 'Stygimoloch Egg',
+    'variant.prehistoricreborn.stygimoloch.fallen_kingdom': 'Fallen Kingdom (the film)',
+    'variant.prehistoricreborn.stygimoloch.styx': 'Styx',
+    'variant.prehistoricreborn.stygimoloch.dracorex': 'Dracorex',
+    'variant.prehistoricreborn.stygimoloch.prairie': 'Prairie',
+    'jade.prehistoricreborn.stygimoloch.colours': 'Colours: %s',
+    'jade.prehistoricreborn.stygimoloch.restless': 'Restless: ramming its pen',
+    'jade.prehistoricreborn.stygimoloch.display': 'Crown display',
+    'subtitles.prehistoricreborn.stygimoloch.ambient': 'Stygimoloch grunts',
+    'subtitles.prehistoricreborn.stygimoloch.call': 'Stygimoloch bellows',
+    'subtitles.prehistoricreborn.stygimoloch.threat': 'Stygimoloch snorts a warning',
+    'subtitles.prehistoricreborn.stygimoloch.display': 'Stygimoloch rattles its crown',
+    'subtitles.prehistoricreborn.stygimoloch.attack': 'Stygimoloch butts',
+    'subtitles.prehistoricreborn.stygimoloch.hurt': 'Stygimoloch hurts',
+    'subtitles.prehistoricreborn.stygimoloch.death': 'Stygimoloch dies',
+    'subtitles.prehistoricreborn.stygimoloch.calf': 'Stygimoloch calf bleats',
+    'subtitles.prehistoricreborn.stygimoloch.step': 'Footsteps',
+    'subtitles.prehistoricreborn.stygimoloch.step_run': 'Quick footsteps',
+})
+
+HANDBOOK['stygimoloch'] = ('Stygimoloch',
+    "Stygimoloch spinifer, the \"horned devil from the river Styx\" (named after Hell Creek, Montana, at the very end of "
+    "the Cretaceous): a dome-head about 3 metres long and 80 kg, its tall, narrow dome ringed by a crown of long horns. "
+    "Some scientists think it is really a half-grown Pachycephalosaurus. In Jurassic World: Fallen Kingdom \"Stiggy\" "
+    "rams its way out of its cell and bowls over the guards. About 3 blocks long. Four colour schemes: Fallen Kingdom (the "
+    "film's), Styx, Dracorex and Prairie; a calf takes a parent's.\n\n"
+    "Formula: Pachycephalosaurus + Goat + Rabbit (hatch a Pachycephalosaurus first).\n\n"
+    "- A dome-head through and through: everything in the Pachycephalosaurus chapter goes for it too - it warns you off, "
+    "then rams; it holds a grudge against whoever taunts it (hit it, throw or shoot at it, ring a bell or blow a horn "
+    "near it) and rams down the door you hide behind; blows from the front glance off its skull. Smaller and quicker.\n\n"
+    "- The spiked ram: its horns rake whatever it rams - a bleeding wound, deeper with each ram (milk stops it).\n\n"
+    "- The bowling charge: a charge bowls over everything smaller in its way, not just what it is after - knocked aside "
+    "and off its feet.\n\n"
+    "- The restless captive: shut it in a small pen and before long it gets restless and rams the walls. Planks, fences, "
+    "bars, hay and mud bricks give way after a few rams; stone holds it. Build its pen big - or of "
+    "stone.\n\n"
+    "- The crown display: before it charges it lowers its head and swings it slowly from side to side to show off its "
+    "horns, with a rattling snort. Rival males do it to each other too.\n\n"
+    "- Males and females breed like the Pachycephalosaurus (they never pair with one).\n\n"
+    "Cannot be tamed, but a calf imprints on whoever hatches or feeds it.")
+
+
+# the Utahraptor (batch 1 of the 1.6 animals): its words
+LANG.update({
+    'entity.prehistoricreborn.utahraptor': 'Utahraptor',
+    'item.prehistoricreborn.utahraptor_spawn_egg': 'Utahraptor Spawn Egg',
+    'block.prehistoricreborn.utahraptor_egg': 'Utahraptor Egg',
+    'variant.prehistoricreborn.utahraptor.cedar': 'Cedar',
+    'variant.prehistoricreborn.utahraptor.moab': 'Moab',
+    'variant.prehistoricreborn.utahraptor.prikosis': 'Prikosis',
+    'variant.prehistoricreborn.utahraptor.ostrom': 'Ostrom',
+    'variant.prehistoricreborn.utahraptor.snowfield': 'Snowfield',
+    'jade.prehistoricreborn.utahraptor.colours': 'Colours: %s',
+    'jade.prehistoricreborn.utahraptor.owner': 'Tamed by %s',
+    'jade.prehistoricreborn.utahraptor.friend': 'Imprinted on %s',
+    'jade.prehistoricreborn.utahraptor.saddled': 'Saddled',
+    'jade.prehistoricreborn.utahraptor.staying': 'Staying',
+    'jade.prehistoricreborn.utahraptor.leader': 'Pack leader',
+    'jade.prehistoricreborn.utahraptor.pinning': 'Pinning its prey',
+    'jade.prehistoricreborn.utahraptor.fighting': 'Dominance fight',
+    'jade.prehistoricreborn.utahraptor.display': 'Crest display',
+    'message.prehistoricreborn.utahraptor.imprinted': 'The baby Utahraptor (%s) imprints on you: hand-feed it raw beef to bond with it',
+    'subtitles.prehistoricreborn.utahraptor.ambient': 'Utahraptor chirrs',
+    'subtitles.prehistoricreborn.utahraptor.call': 'Utahraptor barks to its family',
+    'subtitles.prehistoricreborn.utahraptor.roar': 'Utahraptor screeches',
+    'subtitles.prehistoricreborn.utahraptor.threat': 'Utahraptor hisses',
+    'subtitles.prehistoricreborn.utahraptor.attack': 'Utahraptor snaps',
+    'subtitles.prehistoricreborn.utahraptor.pin': 'Utahraptor tears at its prey',
+    'subtitles.prehistoricreborn.utahraptor.hurt': 'Utahraptor hurts',
+    'subtitles.prehistoricreborn.utahraptor.death': 'Utahraptor dies',
+    'subtitles.prehistoricreborn.utahraptor.fight': 'Utahraptors fight',
+    'subtitles.prehistoricreborn.utahraptor.mate_call': 'Utahraptor mate call',
+    'subtitles.prehistoricreborn.utahraptor.breath': 'Utahraptor breathes',
+    'subtitles.prehistoricreborn.utahraptor.chirp': 'Baby Utahraptor chirps',
+    'subtitles.prehistoricreborn.utahraptor.step': 'Heavy footsteps',
+    'subtitles.prehistoricreborn.utahraptor.step_run': 'Heavy footsteps run',
+})
+
+
 LANG.update({
     'entity.prehistoricreborn.leptictidium': 'Leptictidium',
     'item.prehistoricreborn.leptictidium_spawn_egg': 'Leptictidium Spawn Egg',
@@ -4488,8 +4751,8 @@ LANG.update({
     'variant.prehistoricreborn.leptictidium.agouti': 'Agouti',
     'jade.prehistoricreborn.leptictidium.colours': 'Colours: %s',
     'jade.prehistoricreborn.leptictidium.upright': 'Up on its hind legs, watching',
-    'jade.prehistoricreborn.leptictidium.pointing': 'Pointing out something it smelled',
-    'jade.prehistoricreborn.leptictidium.snuffling': 'Snuffling through the leaf litter',
+    'jade.prehistoricreborn.leptictidium.pointing': 'Pointing out a smell',
+    'jade.prehistoricreborn.leptictidium.snuffling': 'Snuffling in the litter',
     'message.prehistoricreborn.leptictidium.sniffed': '%s sniffs out %s to the %s, %s blocks away',
     'message.prehistoricreborn.leptictidium.danger.infested': 'silverfish hiding in the stone',
     'message.prehistoricreborn.leptictidium.danger.tripwire': 'a tripwire',
@@ -4604,15 +4867,14 @@ HANDBOOK['dodo'] = ('Dodo',
     "- It does run from real hunters - the hunting dinosaurs, monsters, wolves, foxes and cats - with an alarm squawk "
     "the whole flock follows; but it is clumsy, and now and then trips over its own feet as it runs.\n\n"
     "- Mad about melons: a melon slice lying about within 20 blocks and the flock rushes it, flapping and honking, and "
-    "squabbles over it; a wild one pecks a melon block to pieces (if mobGriefing is on) and the flock fights for the "
+    "squabbles over it; a wild one pecks a melon block to pieces and the flock fights for the "
     "slices. A tamed one never touches your melon blocks.\n\n"
     "- Always pecking about: fruit, berries and seeds lying on the ground, the berries on a sweet berry bush, the seeds "
     "in the grass. A flock keeps together and roosts at night.\n\n"
     "As a pet (tame it with melon slices, about 1 in 2 - apples and berries, seeds and roots less often):\n\n"
     "- The dodo-tree gardener: near you it picks up the seeds, saplings, carrots and potatoes lying about and plants "
     "them - crops in empty farmland, saplings on open ground - and what it plants sprouts at once (\"gizzard-sown\": the "
-    "old story that the dodo tree, the tambalacoque, could only grow from seeds that had passed through a dodo). Needs "
-    "mobGriefing.\n\n"
+    "old story that the dodo tree, the tambalacoque, could only grow from seeds that had passed through a dodo).\n\n"
     "- Eggs: a tamed female you have fed by hand lays an egg every few minutes while she is well fed.\n\n"
     "- It greets you with a wing-flapping honk, sits, follows or wanders at your word, and two of yours fed melon slices "
     "breed (one big white egg; the chick is yours).")
@@ -4698,7 +4960,7 @@ LANG.update({
     'jade.prehistoricreborn.cearadactylus.stamina': 'Flight stamina: %s%%',
     'jade.prehistoricreborn.cearadactylus.skimming': 'Skimming the water for fish',
     'jade.prehistoricreborn.cearadactylus.perched': 'Perched, watching',
-    'jade.prehistoricreborn.cearadactylus.mobbing': 'Mobbing %s with its colony',
+    'jade.prehistoricreborn.cearadactylus.mobbing': 'Mobbing %s',
     'subtitles.prehistoricreborn.cearadactylus.ambient': 'Cearadactylus croaks',
     'subtitles.prehistoricreborn.cearadactylus.call': 'Cearadactylus calls its colony',
     'subtitles.prehistoricreborn.cearadactylus.threat': 'Cearadactylus screeches a warning',
@@ -4729,7 +4991,7 @@ HANDBOOK['cearadactylus'] = ('Cearadactylus',
     "- Wary of the big hunters: a large meat-eater coming close, or one biting it, and it launches into the air and "
     "gets away. Big eyes: it sees far, further still from on high.\n\n"
     "- Active by day; it rests at night.\n\n"
-    "Cannot be tamed, and it is no mount (the Pteranodon is the one flying mount).")
+    "Cannot be tamed, and it is no mount (the flying mounts: the Pteranodon and the big pterosaurs).")
 for _k in HANDBOOK:
     _t, _x = HANDBOOK[_k]
     if 'snowballs, or let a big animal step in - they back off from it.' in _x:
@@ -4753,8 +5015,8 @@ LANG.update({
     'variant.prehistoricreborn.hyaenodon.brindle': 'Brindle',
     'variant.prehistoricreborn.hyaenodon.tundra': 'Tundra',
     'jade.prehistoricreborn.hyaenodon.coat': 'Coat: %s',
-    'jade.prehistoricreborn.hyaenodon.pack': 'Pack of %s - rank %s in the pecking order',
-    'jade.prehistoricreborn.hyaenodon.mobbing': 'Mobbing a %s off its kill',
+    'jade.prehistoricreborn.hyaenodon.pack': 'Pack of %s, rank %s',
+    'jade.prehistoricreborn.hyaenodon.mobbing': 'Mobbing a %s',
     'subtitles.prehistoricreborn.hyaenodon.ambient': 'Hyaenodon growls',
     'subtitles.prehistoricreborn.hyaenodon.call': 'Hyaenodon whoops',
     'subtitles.prehistoricreborn.hyaenodon.yip': 'Hyaenodons yip',
@@ -4808,11 +5070,11 @@ LANG.update({
     'variant.prehistoricreborn.titanis.display': 'Display morph',
     'jade.prehistoricreborn.titanis.colours': 'Colours: %s',
     'jade.prehistoricreborn.titanis.paired': 'Hunts with a partner',
-    'jade.prehistoricreborn.titanis.flushing': 'Flushing the quarry (its partner waits in ambush)',
-    'jade.prehistoricreborn.titanis.ambushing': 'Waiting in ambush for the quarry its partner drives',
+    'jade.prehistoricreborn.titanis.flushing': 'Flushing quarry to its partner',
+    'jade.prehistoricreborn.titanis.ambushing': 'In ambush for its partner',
     'jade.prehistoricreborn.titanis.lurking': 'Lying in wait in the long grass',
     'jade.prehistoricreborn.titanis.display': 'Crest raised, wings spread',
-    'jade.prehistoricreborn.titanis.slamming': 'Slamming its prey against the ground',
+    'jade.prehistoricreborn.titanis.slamming': 'Slamming its prey',
     'jade.prehistoricreborn.titanis.backing_off': 'Skipping back between flurries',
     'subtitles.prehistoricreborn.titanis.ambient': 'Titanis trills',
     'subtitles.prehistoricreborn.titanis.call': 'Titanis whistles',
@@ -4867,13 +5129,13 @@ LANG.update({
     'variant.prehistoricreborn.deinosuchus.muddy_brown': 'Muddy Brown',
     'variant.prehistoricreborn.deinosuchus.estuarine': 'Estuarine',
     'jade.prehistoricreborn.deinosuchus.hide': 'Hide: %s',
-    'jade.prehistoricreborn.deinosuchus.crocodilian': 'A giant alligatoroid - not a dinosaur',
+    'jade.prehistoricreborn.deinosuchus.crocodilian': 'Alligatoroid, not a dinosaur',
     'jade.prehistoricreborn.deinosuchus.death_roll': 'DEATH ROLL!',
-    'jade.prehistoricreborn.deinosuchus.holding': 'Holding %s in its jaws',
-    'jade.prehistoricreborn.deinosuchus.lurking': 'Lying in wait - only its eyes above the water',
+    'jade.prehistoricreborn.deinosuchus.holding': 'In its jaws: %s',
+    'jade.prehistoricreborn.deinosuchus.lurking': 'Lying in wait, eyes up',
     'jade.prehistoricreborn.deinosuchus.basking': 'Basking, jaws agape',
-    'jade.prehistoricreborn.deinosuchus.bellowing': 'Bellowing - the water dances on its back',
-    'jade.prehistoricreborn.deinosuchus.carrying': 'Carrying a hatchling to the water',
+    'jade.prehistoricreborn.deinosuchus.bellowing': 'Bellowing (water dances)',
+    'jade.prehistoricreborn.deinosuchus.carrying': 'Carrying a hatchling',
     'jade.prehistoricreborn.deinosuchus.nest': 'Guarding her nest mound',
     'subtitles.prehistoricreborn.deinosuchus.ambient': 'Deinosuchus grumbles',
     'subtitles.prehistoricreborn.deinosuchus.call': 'Deinosuchus roars',
@@ -4943,13 +5205,13 @@ LANG.update({
     'variant.prehistoricreborn.postosuchus.shadow': 'Shadow',
     'variant.prehistoricreborn.postosuchus.savage_strike': 'Savage Strike (Jurassic World)',
     'jade.prehistoricreborn.postosuchus.skin': 'Skin: %s',
-    'jade.prehistoricreborn.postosuchus.archosaur': 'A rauisuchian (croc-line archosaur) - not a dinosaur',
+    'jade.prehistoricreborn.postosuchus.archosaur': 'Croc-line, not a dinosaur',
     'jade.prehistoricreborn.postosuchus.marks': 'Territory: %s scent marks',
     'jade.prehistoricreborn.postosuchus.rearing': 'Reared up on its hind legs',
     'jade.prehistoricreborn.postosuchus.fighting': 'Fighting a %s for dominance',
     'jade.prehistoricreborn.postosuchus.gripping': 'Shaking its prey in its jaws',
     'jade.prehistoricreborn.postosuchus.lurking': 'Lying in wait in cover',
-    'jade.prehistoricreborn.postosuchus.parched': 'Parched in the heat - looking for water',
+    'jade.prehistoricreborn.postosuchus.parched': 'Parched: looking for water',
     'jade.prehistoricreborn.postosuchus.dying': 'Dying of thirst and heat',
     'subtitles.prehistoricreborn.postosuchus.ambient': 'Postosuchus growls',
     'subtitles.prehistoricreborn.postosuchus.call': 'Postosuchus roars',
@@ -5009,13 +5271,13 @@ LANG.update({
     'variant.prehistoricreborn.beelzebufo.pacman': 'Pac-Man (orange morph)',
     'variant.prehistoricreborn.beelzebufo.muddy': 'Muddy',
     'jade.prehistoricreborn.beelzebufo.skin': 'Skin: %s',
-    'jade.prehistoricreborn.beelzebufo.amphibian': 'An amphibian (a frog), not a dinosaur',
-    'jade.prehistoricreborn.beelzebufo.tadpole': 'Tadpole (%s%% grown) - lives in the water',
+    'jade.prehistoricreborn.beelzebufo.amphibian': 'A giant frog, not a dinosaur',
+    'jade.prehistoricreborn.beelzebufo.tadpole': 'Tadpole (%s%% grown)',
     'jade.prehistoricreborn.beelzebufo.froglet': 'Froglet (%s%% grown)',
     'jade.prehistoricreborn.beelzebufo.buried': 'Buried in the mud, resting',
-    'jade.prehistoricreborn.beelzebufo.luring': 'Buried in the mud, lying in wait - its toes wriggle',
+    'jade.prehistoricreborn.beelzebufo.luring': 'Buried, luring with its toes',
     'jade.prehistoricreborn.beelzebufo.inflated': 'Puffed up - ready to bite',
-    'jade.prehistoricreborn.beelzebufo.group': '%s together: bold enough for a player',
+    'jade.prehistoricreborn.beelzebufo.group': '%s together: bold',
     'subtitles.prehistoricreborn.beelzebufo.croak': 'Beelzebufo croaks',
     'subtitles.prehistoricreborn.beelzebufo.call': 'Beelzebufo calls',
     'subtitles.prehistoricreborn.beelzebufo.water_call': 'Beelzebufo calls from the water',
@@ -5060,6 +5322,17 @@ HANDBOOK['beelzebufo'] = ('Beelzebufo',
     "must stay in the water (out of it they dry out). They grow legs, lose their tails and climb out as froglets. Spawn "
     "placed on dry land hatches straight into froglets. Feed tadpoles and froglets slime balls to make them grow.\n\n"
     "Cannot be tamed: lab-grown ones are wild too.")
+
+# ---- the animals added from tools/new_species: one file per animal in species/ (exec'd here, in this module)
+import glob as _glob
+for _f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'species', '*.py'))):
+    exec(compile(open(_f).read(), _f, 'exec'), globals())
+
+
+# the guidebook's words (tools/guidebook/text.py: its labels and every animal's page), after every animal is in DINOS
+_gspec = _ilu.spec_from_file_location('guidebook_text', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'guidebook', 'text.py'))
+_gtext = _ilu.module_from_spec(_gspec); _gspec.loader.exec_module(_gtext)
+LANG.update(_gtext.lang(DINOS, INFO))
 
 
 def main():

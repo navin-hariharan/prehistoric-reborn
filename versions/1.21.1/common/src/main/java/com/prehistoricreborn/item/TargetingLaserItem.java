@@ -37,7 +37,8 @@ import java.util.WeakHashMap;
  * watches the red dot while you pick the target. Keep the dot on something (any creature, or a boat, a minecart, an
  * armour stand...): the unit beeps faster as it locks on, and after a second on target it sends the signal - the
  * Indoraptors CHARGE it and attack. They leave the one holding the laser alone while it is in use and while they are
- * on the job (and for a few seconds after) - then they are hunters again.
+ * on the job (and for a few seconds after) - then they are hunters again. The Atrociraptors imprinted on the one aiming
+ * it (Jurassic World Dominion) watch the dot too, and hunt down whatever creature it locks onto (see Atrociraptor).
  */
 public class TargetingLaserItem extends Item {
     private static final double RANGE = 64.0D;
@@ -58,6 +59,7 @@ public class TargetingLaserItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if (!level.isClientSide()) LOCKS.remove(player);       // (a fresh aim: a use that ended without release left its lock)
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
@@ -120,6 +122,15 @@ public class TargetingLaserItem extends Item {
                 raptor.hearLaser(player, seen);
             }
         }
+        // ... and the Atrociraptors that answer this player's laser (Jurassic World Dominion: trained to it)
+        if (lock.ticks < LOCK_TICKS && player.tickCount % 4 == 0) {
+            final Vec3 seen = dot;
+            final Entity marked = target;
+            for (com.prehistoricreborn.entity.Atrociraptor raptor : level.getEntitiesOfClass(com.prehistoricreborn.entity.Atrociraptor.class,
+                    player.getBoundingBox().inflate(com.prehistoricreborn.entity.Atrociraptor.LASER_RANGE), r -> r != marked && r.answersLaserOf(player))) {
+                raptor.hearLaser(player, seen);
+            }
+        }
         int every = target == null ? 20 : lock.ticks < LOCK_TICKS ? Math.max(3, 9 - lock.ticks / 3) : 20;
         if (player.tickCount % every == 0) {
             float pitch = target == null ? 1.0F : lock.ticks >= LOCK_TICKS ? 1.6F : 1.15F + lock.ticks * 0.02F;
@@ -133,6 +144,12 @@ public class TargetingLaserItem extends Item {
                     if (target instanceof LivingEntity le) raptor.designate(le, player);
                     else raptor.designateObject(target, player);
                     answered++;
+                }
+            }
+            if (target instanceof LivingEntity le) {
+                for (com.prehistoricreborn.entity.Atrociraptor raptor : level.getEntitiesOfClass(com.prehistoricreborn.entity.Atrociraptor.class,
+                        player.getBoundingBox().inflate(com.prehistoricreborn.entity.Atrociraptor.LASER_RANGE), r -> r != le)) {
+                    if (raptor.laserMark(le, player)) answered++;
                 }
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.INDO_LASER_BEEP.get(), SoundSource.PLAYERS, 1.0F, 0.7F);

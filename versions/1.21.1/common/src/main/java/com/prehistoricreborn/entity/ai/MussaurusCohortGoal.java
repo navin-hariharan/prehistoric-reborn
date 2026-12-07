@@ -88,7 +88,7 @@ public class MussaurusCohortGoal extends Goal {
         LivingEntity adult = null;                                         // no cohort: keeps near an adult
         double best = 24.0D * 24.0D;
         for (Mussaurus m : this.rex.level().getEntitiesOfClass(Mussaurus.class, this.rex.getBoundingBox().inflate(24.0D),
-                m -> m.isAlive() && !m.isBaby())) {
+                m -> this.rex.isSameSpecies(m) && m.isAlive() && !m.isBaby())) {
             double d = this.rex.distanceToSqr(m);
             if (d < best) {
                 best = d;

@@ -57,7 +57,7 @@ public final class FoodChainCheck {
         d("smilodon", 1.1F, 1.5F); d("herrerasaurus", 1.1F, 2.0F); d("dimetrodon", 1.3F, 1.5F); d("indoraptor", 0.9F, 1.9F);
         d("pteranodon", 1.2F, 1.5F); d("mutadon", 1.1F, 1.9F); d("quetzalcoatlus", 1.6F, 2.6F);
         d("ceratosaurus", 1.5F, 2.9F); d("carnotaurus", 1.6F, 3.0F); d("baryonyx", 1.7F, 3.2F); d("allosaurus", 1.8F, 3.4F);
-        d("suchomimus", 1.9F, 3.5F); d("spinosaurus", 2.4F, 4.6F); d("tyrannosaurus_rex", 2.6F, 4.5F);
+        d("suchomimus", 1.9F, 3.5F); d("spinosaurus", 2.4F, 4.6F); d("tyrannosaurus_rex", 2.6F, 4.5F); d("tarbosaurus", 2.2F, 3.8F);
         d("giganotosaurus", 2.7F, 5.0F); d("triceratops", 2.6F, 3.4F);
         d("spinoraptor", 1.1F, 2.2F); d("raphus_rex", 2.6F, 4.5F);
         d("metriacanthosaurus", 1.7F, 3.2F);
@@ -65,6 +65,7 @@ public final class FoodChainCheck {
         d("rugops", 1.2F, 2.2F);
         d("carcharodontosaurus", 2.5F, 4.6F);
         d("achillobator", 1.0F, 1.8F);
+        d("utahraptor", 1.3F, 2.2F);
         d("coelurus", 0.5F, 1.05F);
         d("guanlong", 0.7F, 1.25F);
         d("majungasaurus", 1.5F, 2.6F);
@@ -87,6 +88,7 @@ public final class FoodChainCheck {
         d("postosuchus", 1.35F, 1.55F);
         d("beelzebufo", 0.8F, 0.55F);
         d("paraceratherium", 2.8F, 5.0F);
+        GenFood.dims();   // the animals added from tools/new_species/specs (generated)
     }
     static final float BABY = 0.3F;
 
@@ -105,6 +107,7 @@ public final class FoodChainCheck {
         Pattern id = Pattern.compile("\"(#?[a-z0-9_.-]+:[a-z0-9_/.-]+)\"");
         try (var files = Files.list(dir)) {
             for (Path p : files.sorted().toList()) {
+                if (Files.isDirectory(p)) continue;   // (advancement/: the advancements' own tags)
                 String name = p.getFileName().toString().replace(".json", "");
                 Set<String> ids = new TreeSet<>();
                 Matcher m = id.matcher(Files.readString(p));

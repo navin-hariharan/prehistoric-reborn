@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:lab/root",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:dna_extractor"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.dna_extractor.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.dna_extractor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:dna_extractor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

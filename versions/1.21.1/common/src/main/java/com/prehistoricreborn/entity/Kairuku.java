@@ -143,7 +143,9 @@ public class Kairuku extends HerbivoreDinosaur {
     /** Ticks until its next ecstatic display (the colony's chorus brings it forward: KairukuGoals.Display). */
     private int displayIn;
     /** Game time it last ate (an adult that ate recently has food for a begging chick). */
-    private long lastMeal = Long.MIN_VALUE;
+    /** When it last ate (game time); NEVER = not lately (a far-negative sentinel that cannot overflow now - lastMeal). */
+    private static final long NEVER = -1_000_000L;
+    private long lastMeal = NEVER;
     // ---- client: the poser's blends
     private float slide, slideO, huddle, huddleO, brood, broodO, leap, leapO, leapPitch, leapPitchO;
 
@@ -406,7 +408,7 @@ public class Kairuku extends HerbivoreDinosaur {
     }
 
     public void gaveFood() {
-        this.lastMeal = Long.MIN_VALUE;
+        this.lastMeal = NEVER;
     }
 
     @Override
@@ -723,7 +725,7 @@ public class Kairuku extends HerbivoreDinosaur {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.contains("KairukuLastMeal")) this.lastMeal = tag.getLong("KairukuLastMeal");
+        if (tag.contains("KairukuLastMeal")) this.lastMeal = Math.max(NEVER, tag.getLong("KairukuLastMeal"));
     }
 
     // =========================================================================== sounds (its own recordings: tools/sound_library/dinosaurs/kairuku)
@@ -770,11 +772,6 @@ public class Kairuku extends HerbivoreDinosaur {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.KAIRU_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 260;
     }
 
     @Override

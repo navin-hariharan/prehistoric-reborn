@@ -1,0 +1,33 @@
+{
+  "parent": "prehistoricreborn:taming/small_pet",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:dodo_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.dodo.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.dodo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:dodo"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "abelisaurus", "class": "Abelisaurus", "const": "ABELISAURUS", "name": "Abelisaurus",
+  "doc": "Abelisaurus comahuensis (the namesake of the abelisaurids: the head-slam combo, rending bites, the armoured skull).",
+  "category": "CREATURE", "size": [1.6, 2.9], "eye_height": 2.6, "tracking": 10,
+  "attributes": "createAbelisaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkAbelisaurusSpawnRules"],
+  "spawn_egg": ["0x967854", "0xA8522E"],
+  "egg_block": {"class": "AbelisaurusEggBlock", "map_color": "TERRACOTTA_BROWN", "sound": "METAL"},
+  "tab": "carnivores",
+  "handbook": {"section": "hunters"},
+  "model": "AbelisaurusModel", "renderer": "AbelisaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:majungasaurus", "minecraft:goat", "minecraft:armadillo"],
+              "why": "its abelisaurid cousin; the goat: the head-butt; the armadillo: the armoured, crusted skull"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "ABELI", "events": ["ambient", "roar", "attack", "threat", "growl", "hurt", "death", "chirp", "step"]},
+  "config": "AbelisaurusConfig",
+  "tags": [],
+  "swim_case": "new Case(\"abeli\", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.AbelisaurusModel<>(com.prehistoricreborn.client.model.AbelisaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"abelisaurus\", \"carnivore\", \"vanilla animals up to horses and llamas\", \"chicken,pig,sheep,cow,horse\", size(\"chicken,pig,sheep,cow,horse\"));",
+  "order": 0
+}

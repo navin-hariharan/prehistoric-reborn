@@ -1,0 +1,1 @@
+echo '--- Lystrosaurus model (quadruped rig on the Dimetrodon frame, stocky + LystrosaurusPoser: the sprawl, the waddle, the den, digging, the tusk gape, groomed) ---' && java -cp out harness.LystroHarness

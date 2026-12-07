@@ -1,0 +1,1 @@
+echo '--- Abelisaurus model (the abelisaurid frame, the crusted hornless skull; the head-slam combo) ---' && java -cp out harness.AbelisaurusHarness && java -cp out harness.AbelisaurusSlipTest

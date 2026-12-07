@@ -1,0 +1,21 @@
+{
+  "id": "monolophosaurus", "class": "Monolophosaurus", "const": "MONOLOPHOSAURUS", "name": "Monolophosaurus",
+  "doc": "Monolophosaurus jiangi (the single-crested lizard: the crest display, the resonating call, pair hunting, lake fishing).",
+  "category": "CREATURE", "size": [1.4, 2.6], "eye_height": 2.4, "tracking": 10,
+  "attributes": "createMonolophosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkMonolophosaurusSpawnRules"],
+  "spawn_egg": ["0x68746A", "0x4678C4"],
+  "egg_block": {"class": "MonolophosaurusEggBlock", "map_color": "TERRACOTTA_CYAN", "sound": "METAL"},
+  "tab": "carnivores",
+  "handbook": {"section": "hunters"},
+  "model": "MonolophosaurusModel", "renderer": "MonolophosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:dilophosaurus", "minecraft:parrot", "minecraft:salmon"],
+              "why": "a crested cousin; the parrot: the bright crest and its calls; the salmon: the lake fisher"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "MONO", "events": ["ambient", "roar", "attack", "threat", "call", "growl", "hurt", "death", "chirp", "step"]},
+  "config": "MonolophosaurusConfig",
+  "tags": [],
+  "swim_case": "new Case(\"mono\", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.MonolophosaurusModel<>(com.prehistoricreborn.client.model.MonolophosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"monolophosaurus\", \"carnivore / piscivore\", \"fish (lake fishing); vanilla animals up to cows\", \"cod,salmon,chicken,pig,sheep,cow\", code(\"Monolophosaurus.java\", \"RiverFishing\", \"fish (lake fishing)\"), size(\"chicken,pig,sheep,cow\"));",
+  "order": 0
+}

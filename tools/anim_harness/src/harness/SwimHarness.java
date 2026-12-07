@@ -50,7 +50,7 @@ public final class SwimHarness {
     public static void main(String[] args) throws Exception {
         Supplier<IndominusRex> plain = IndominusRex::new;
         Supplier<IndominusRex> sauro = SauropodHarness.Stub::new;
-        List<Case> cases = List.of(
+        List<Case> cases0 = List.of(
                 new Case("baryonyx", SwimStyle.THEROPOD, true, plain, () -> new BaryonyxModel<>(BaryonyxModel.createBodyLayer().bakeRoot())),
                 new Case("suchomimus", SwimStyle.THEROPOD, true, plain, () -> new SuchomimusModel<>(SuchomimusModel.createBodyLayer().bakeRoot())),
                 new Case("spinoraptor", SwimStyle.THEROPOD, true, plain, () -> new com.prehistoricreborn.client.model.SpinoraptorModel<>(com.prehistoricreborn.client.model.SpinoraptorModel.createBodyLayer().bakeRoot())),
@@ -66,17 +66,53 @@ public final class SwimHarness {
                 new Case("para", SwimStyle.HADROSAUR, false, plain, () -> new ParasaurolophusModel<>(ParasaurolophusModel.createBodyLayer().bakeRoot())),
                 new Case("cory", SwimStyle.HADROSAUR, false, plain, () -> new CorythosaurusModel<>(CorythosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("edmonto", SwimStyle.HADROSAUR, false, plain, () -> new EdmontosaurusModel<>(EdmontosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("iguano", SwimStyle.HADROSAUR, false, plain, () -> new com.prehistoricreborn.client.model.IguanodonModel<>(com.prehistoricreborn.client.model.IguanodonModel.createBodyLayer().bakeRoot())),
                 new Case("lambeo", SwimStyle.HADROSAUR, false, plain, () -> new LambeosaurusModel<>(LambeosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("maia", SwimStyle.HADROSAUR, false, plain, () -> new com.prehistoricreborn.client.model.MaiasauraModel<>(com.prehistoricreborn.client.model.MaiasauraModel.createBodyLayer().bakeRoot())),
                 new Case("brachio", SwimStyle.SAUROPOD, false, sauro, () -> new BrachiosaurusModel<>(BrachiosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("diplo", SwimStyle.SAUROPOD, false, sauro, () -> new DiplodocusModel<>(DiplodocusModel.createBodyLayer().bakeRoot())),
                 new Case("ankydoc", SwimStyle.SAUROPOD, false, sauro, () -> new AnkydocHarness.Posed(AnkylodocusModel.createBodyLayer().bakeRoot())),
                 new Case("apato", SwimStyle.SAUROPOD, false, sauro, () -> new ApatosaurusModel<>(ApatosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("bronto", SwimStyle.SAUROPOD, false, sauro, () -> new com.prehistoricreborn.client.model.BrontosaurusModel<>(com.prehistoricreborn.client.model.BrontosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("mamen", SwimStyle.SAUROPOD, false, sauro, () -> new MamenchisaurusModel<>(MamenchisaurusModel.createBodyLayer().bakeRoot())),
                 new Case("camara", SwimStyle.SAUROPOD, false, sauro, () -> new CamarasaurusModel<>(CamarasaurusModel.createBodyLayer().bakeRoot())),
                 new Case("niger", SwimStyle.SAUROPOD, false, sauro, () -> new NigersaurusModel<>(NigersaurusModel.createBodyLayer().bakeRoot())),
                 new Case("dread", SwimStyle.SAUROPOD, false, sauro, () -> new DreadnoughtusModel<>(DreadnoughtusModel.createBodyLayer().bakeRoot())),
                 new Case("patago", SwimStyle.SAUROPOD, false, sauro, () -> new PatagoHarness.Posed(com.prehistoricreborn.client.model.PatagotitanModel.createBodyLayer().bakeRoot())),
+                new Case("scorpios", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.ScorpiosRexModel<>(com.prehistoricreborn.client.model.ScorpiosRexModel.createBodyLayer().bakeRoot())),
+                new Case("distortus", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.DistortusRexModel<>(com.prehistoricreborn.client.model.DistortusRexModel.createBodyLayer().bakeRoot())),
+                new Case("vastato", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.VastatosaurusRexModel<>(com.prehistoricreborn.client.model.VastatosaurusRexModel.createBodyLayer().bakeRoot())),
+                new Case("indoraptor", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.IndoraptorModel<>(com.prehistoricreborn.client.model.IndoraptorModel.createBodyLayer().bakeRoot())),
+                new Case("dilo", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.DilophosaurusModel<>(com.prehistoricreborn.client.model.DilophosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("velo", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.VelociraptorModel<>(com.prehistoricreborn.client.model.VelociraptorModel.createBodyLayer().bakeRoot())),
+                new Case("giga", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.GiganotosaurusModel<>(com.prehistoricreborn.client.model.GiganotosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("rugops", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.RugopsModel<>(com.prehistoricreborn.client.model.RugopsModel.createBodyLayer().bakeRoot())),
+                new Case("carchar", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.CarcharodontosaurusModel<>(com.prehistoricreborn.client.model.CarcharodontosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("carno", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.CarnotaurusModel<>(com.prehistoricreborn.client.model.CarnotaurusModel.createBodyLayer().bakeRoot())),
+                new Case("allo", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.AllosaurusModel<>(com.prehistoricreborn.client.model.AllosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("metria", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.MetriacanthosaurusModel<>(com.prehistoricreborn.client.model.MetriacanthosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("herrera", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.HerrerasaurusModel<>(com.prehistoricreborn.client.model.HerrerasaurusModel.createBodyLayer().bakeRoot())),
+                new Case("procera", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.ProceratosaurusModel<>(com.prehistoricreborn.client.model.ProceratosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("majunga", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.MajungasaurusModel<>(com.prehistoricreborn.client.model.MajungasaurusModel.createBodyLayer().bakeRoot())),
+                new Case("coelurus", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.CoelurusModel<>(com.prehistoricreborn.client.model.CoelurusModel.createBodyLayer().bakeRoot())),
+                new Case("alvarez", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.AlvarezsaurusModel<>(com.prehistoricreborn.client.model.AlvarezsaurusModel.createBodyLayer().bakeRoot())),
+                new Case("achillo", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.AchillobatorModel<>(com.prehistoricreborn.client.model.AchillobatorModel.createBodyLayer().bakeRoot())),
+                new Case("utah", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.UtahraptorModel<>(com.prehistoricreborn.client.model.UtahraptorModel.createBodyLayer().bakeRoot())),
+                new Case("titanis", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.TitanisModel<>(com.prehistoricreborn.client.model.TitanisModel.createBodyLayer().bakeRoot())),
+                new Case("tarbo", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.TarbosaurusModel<>(com.prehistoricreborn.client.model.TarbosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("chile", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.ChilesaurusModel<>(com.prehistoricreborn.client.model.ChilesaurusModel.createBodyLayer().bakeRoot())),
+                new Case("mussaurus", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.MussaurusModel<>(com.prehistoricreborn.client.model.MussaurusModel.createBodyLayer().bakeRoot())),
+                new Case("styraco", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.StyracosaurusModel<>(com.prehistoricreborn.client.model.StyracosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("sino", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.SinoceratopsModel<>(com.prehistoricreborn.client.model.SinoceratopsModel.createBodyLayer().bakeRoot())),
+                new Case("chasmo", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.ChasmosaurusModel<>(com.prehistoricreborn.client.model.ChasmosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("deinoth", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.DeinotheriumModel<>(com.prehistoricreborn.client.model.DeinotheriumModel.createBodyLayer().bakeRoot())),
+                new Case("elasmo", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.ElasmotheriumModel<>(com.prehistoricreborn.client.model.ElasmotheriumModel.createBodyLayer().bakeRoot())),
+                new Case("megath", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.MegatheriumModel<>(com.prehistoricreborn.client.model.MegatheriumModel.createBodyLayer().bakeRoot())),
+                new Case("ornitho", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.OrnithomimusModel<>(com.prehistoricreborn.client.model.OrnithomimusModel.createBodyLayer().bakeRoot())),
+                new Case("pachy", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.PachycephalosaurusModel<>(com.prehistoricreborn.client.model.PachycephalosaurusModel.createBodyLayer().bakeRoot())),
+                new Case("stygi", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.StygimolochModel<>(com.prehistoricreborn.client.model.StygimolochModel.createBodyLayer().bakeRoot())),
+                new Case("parac", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.ParaceratheriumModel<>(com.prehistoricreborn.client.model.ParaceratheriumModel.createBodyLayer().bakeRoot())),
+                new Case("theri", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.TherizinosaurusModel<>(com.prehistoricreborn.client.model.TherizinosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("trike", SwimStyle.QUADRUPED, false, plain, () -> new TriceratopsModel<>(TriceratopsModel.createBodyLayer().bakeRoot())),
                 new Case("stego", SwimStyle.QUADRUPED, false, plain, () -> new StegosaurusModel<>(StegosaurusModel.createBodyLayer().bakeRoot())),
                 new Case("proto", SwimStyle.QUADRUPED, false, plain, () -> new ProtoceratopsModel<>(ProtoceratopsModel.createBodyLayer().bakeRoot())),
@@ -89,6 +125,8 @@ public final class SwimHarness {
                 new Case("arsino", SwimStyle.QUADRUPED, false, plain, () -> new ArsinoHarness.Posed(ArsinoitheriumModel.createBodyLayer().bakeRoot())),
                 new Case("deinosuchus", SwimStyle.CROCODILIAN, false, plain, () -> new DeinosuchusHarness.Posed(com.prehistoricreborn.client.model.DeinosuchusModel.createBodyLayer().bakeRoot())),
                 new Case("dimetro", SwimStyle.CROCODILIAN, false, plain, () -> new DimetroHarness.Posed(DimetrodonModel.createBodyLayer().bakeRoot())));
+        List<Case> cases = new java.util.ArrayList<>(cases0);
+        cases.addAll(GenSwimCases.cases(plain));   // the animals added from tools/new_species/specs
         boolean ok = true;
         for (Case c : cases) ok &= run(c);
         System.out.println(ok ? "SWIMMING: NO POPS, ALL VALUES SANE" : "SWIMMING: FAILED");

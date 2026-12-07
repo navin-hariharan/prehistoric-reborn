@@ -205,6 +205,7 @@ public class Ludodactylus extends IndominusRex implements SnatchingFlier {
         // no ambushes from cover: it finds its own food from the air (fishing dives, the snatch)
         this.goalSelector.removeAllGoals(g -> g instanceof IndominusAmbushGoal);
         this.goalSelector.addGoal(0, new FlightSnatchGoal(this));
+        this.goalSelector.addGoal(1, new com.prehistoricreborn.entity.flight.FlierWaryGoal<>(this, 10.0D));   // someone walks up: it takes off
         this.goalSelector.addGoal(1, new LudodactylusFlightGoal(this));
         this.displayGoal = new LudodactylusDisplayGoal(this);
         this.goalSelector.addGoal(3, this.displayGoal);
@@ -865,9 +866,11 @@ public class Ludodactylus extends IndominusRex implements SnatchingFlier {
     private void watchNest() {
         if (this.isBaby() || this.getTarget() != null || !IndominusConfig.ludoNestDefence() || (this.tickCount + this.getId()) % 20 != 0) return;
         if (this.warnTicks > 0) this.warnTicks -= 20;
+        boolean warnedStillHere = false;
         for (Player p : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0D),
                 pl -> pl.isAlive() && !pl.isCreative() && !pl.isSpectator())) {
             if (!this.nearNest(p)) continue;
+            if (p.getUUID().equals(this.warned)) warnedStillHere = true;
             if (this.warned == null || !this.warned.equals(p.getUUID())) {
                 this.warned = p.getUUID();
                 this.warnTicks = 100;
@@ -888,6 +891,7 @@ public class Ludodactylus extends IndominusRex implements SnatchingFlier {
                 return;
             }
         }
+        if (!warnedStillHere) this.warned = null;                       // (they went away: next time, a fresh warning)
     }
 
     /** Within reach of a Ludodactylus clutch or one of its chicks. */
@@ -1182,12 +1186,6 @@ public class Ludodactylus extends IndominusRex implements SnatchingFlier {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.LUDO_DEATH.get();
-    }
-
-    /** A noisy colony animal. */
-    @Override
-    public int getAmbientSoundInterval() {
-        return 220;
     }
 
     @Override

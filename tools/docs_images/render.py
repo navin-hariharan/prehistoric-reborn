@@ -13,6 +13,7 @@ usage (from the repo root; run tools/anim_harness/run.sh first so the pose files
     python tools/docs_images/render.py velociraptor
     python tools/docs_images/render.py spinoraptor        # the Lux skin's glow drawn as in the dark (variants/lux.png)
     python tools/docs_images/render.py achillobator       # the feathered giant raptor (AchillobatorHarness poses)
+    python tools/docs_images/render.py utahraptor         # the biggest raptor (UtahraptorHarness poses: the pin); drawn without its saddle
     python tools/docs_images/render.py baryonyx
     python tools/docs_images/render.py giganotosaurus
     python tools/docs_images/render.py carcharodontosaurus   # the Giganotosaurus' frame made its own (CarchaHarness poses + the frenzy)
@@ -94,6 +95,34 @@ usage (from the repo root; run tools/anim_harness/run.sh first so the pose files
     python tools/docs_images/render.py patagotitan        # the biggest of them all, a titanosaur (same rig + sauropod layer + PatagotitanPoser: PatagoHarness poses)
     python tools/docs_images/render.py dimetrodon         # the sail-backed synapsid, sprawling (quadruped rig + DimetrodonPoser: DimetroHarness poses)
     python tools/docs_images/render.py deinosuchus        # the giant alligatoroid (quadruped rig + DeinosuchusPoser: DeinosuchusHarness poses)
+    python tools/docs_images/render.py moros              # the small long-legged tyrant (the Guanlong's frame; MorosHarness poses); the filament coat only on the Feathered skin
+    python tools/docs_images/render.py megalosaurus       # the Allosaurus' frame made heavier (MegalosaurusHarness poses: the bank lunge, the claw rake)
+    python tools/docs_images/render.py abelisaurus        # the abelisaurid frame (AbelisaurusHarness poses: the head-slam combo)
+    python tools/docs_images/render.py monolophosaurus    # the Allosaurus' frame, the single crest (MonolophosaurusHarness poses)
+    python tools/docs_images/render.py becklespinax       # the Metriacanthosaurus' frame with the tall sail (BecklespinaxHarness poses)
+    python tools/docs_images/render.py atrociraptor       # the Velociraptor's frame, the short deep skull (AtrociraptorHarness poses)
+    python tools/docs_images/render.py pyroraptor         # the Velociraptor's frame feathered (+ PyroraptorPoser: PyroraptorHarness poses)
+    python tools/docs_images/render.py elaphrosaurus      # the Gallimimus' frame; the Plumed skin drawn with its coat (ElaphrosaurusHarness poses)
+    python tools/docs_images/render.py stenonychosaurus   # the Troodon's frame; every skin but the dinosauroid drawn feathered (StenonychosaurusHarness poses)
+    python tools/docs_images/render.py heterodontosaurus  # the Hypsilophodon's frame; the bristled skins drawn with their bristles (HeteroHarness poses)
+    python tools/docs_images/render.py lesothosaurus      # the Hypsilophodon's frame built light (LesothoHarness poses)
+    python tools/docs_images/render.py plateosaurus       # the Mussaurus' frame (+ PlateosaurusPoser: PlateosaurusHarness poses)
+    python tools/docs_images/render.py ouranosaurus       # the hadrosaur rig on the Iguanodon's frame, the sail (OuranosaurusHarness poses)
+    python tools/docs_images/render.py torosaurus         # quadruped rig (+ TorosaurusPoser: ToroHarness poses - the great frill)
+    python tools/docs_images/render.py nasutoceratops     # quadruped rig (NasutoHarness poses)
+    python tools/docs_images/render.py pachyrhinosaurus   # quadruped rig (PachyRhinoHarness poses)
+    python tools/docs_images/render.py aquilops           # quadruped rig, the raven-sized pet (AquilopsHarness poses)
+    python tools/docs_images/render.py kentrosaurus       # quadruped rig (KentroHarness poses)
+    python tools/docs_images/render.py lystrosaurus       # quadruped rig on the Dimetrodon's frame (+ LystrosaurusPoser: LystroHarness poses)
+    python tools/docs_images/render.py nothosaurus        # quadruped rig on the crocodile frame (+ NothosaurusPoser: NothosaurusHarness poses)
+    python tools/docs_images/render.py amargasaurus       # quadruped rig + sauropod layer (+ AmargasaurusPoser: AmargaHarness poses)
+    python tools/docs_images/render.py shunosaurus        # quadruped rig + sauropod layer (+ ShunosaurusPoser: ShunoHarness poses - the club swing)
+    python tools/docs_images/render.py alamosaurus        # quadruped rig + sauropod layer (+ AlamosaurusPoser: AlamoHarness poses)
+    python tools/docs_images/render.py titanosaurus       # quadruped rig + sauropod layer (+ TitanosaurusPoser: TitanoHarness poses)
+    python tools/docs_images/render.py pterodactylus      # the Dimorphodon's rig (+ PterodactylusPoser: PterodactylusHarness poses - the shoulder perch)
+    python tools/docs_images/render.py plesiosaurus       # the swimmer rig (+ PlesiosaurusPoser: PlesiosaurusHarness poses); drawn without its saddle
+    python tools/docs_images/render.py ichthyosaurus      # the swimmer rig (+ IchthyosaurusPoser: IchthyosaurusHarness poses); drawn without its saddle
+    python tools/docs_images/render.py liopleurodon       # the swimmer rig: the Mosasaurus' animation on a pliosaur (LiopleurodonHarness poses)
     python tools/docs_images/render.py lineup             # docs/images/lineup.png, all of them at true relative size
 """
 import os, sys, json
@@ -134,6 +163,9 @@ ALL = {
  'achillobator':      dict(geom='geometry_achillobator', res='4', poses='poses_achillobator.json', variants=['rebirth', 'gobi', 'eagle', 'goshawk'],
                            hero='rebirth', feather=None,
                            acts=[('idle','Idle'),('run','Run'),('feather_display','The feather display'),('pounce_leap','Heavy pounce'),('talon_kick','Talon kick'),('fight_swipe','Dominance fight'),('act_ROAR','Barking to the pack'),('sleep','Sleep')]),
+ 'utahraptor':        dict(geom='geometry_utahraptor', res='4', poses='poses_utahraptor.json', variants=['cedar', 'moab', 'prikosis', 'ostrom', 'snowfield'],
+                           hero='cedar', feather=None, exclude=['saddle'],
+                           acts=[('idle','Idle'),('run','Run'),('feather_display','The crest display'),('pounce_leap','The pounce'),('pin_hold','The pin'),('talon_kick','Talon kick'),('act_ROAR','Barking to the family'),('sleep','Sleep')]),
  'baryonyx':          dict(geom='geometry_baryonyx', res='4', poses='poses_baryonyx.json', variants=['fallen_kingdom', 'riverine', 'sandbar', 'umber'],
                            hero='fallen_kingdom', feather=None,
                            acts=[('idle','Idle'),('run','Run'),('act_ROAR','Calling the pack'),('act_CLAW_SWIPE','Hook-claw swipe'),('jaw_hold','A fish in its jaws'),('swim','Swim'),('act_BITE','Bite'),('sleep','Sleep')]),
@@ -176,7 +208,7 @@ ALL = {
  'pteranodon':        dict(geom='geometry_pteranodon', res='4', poses='poses_ptero.json', variants=['aviary', 'niobrara', 'tern', 'ember'],
                            hero='aviary', feather=None, hero_pose='glide', side_pose='idle', exclude=['saddle'], hero_pitch=0.85,
                            acts=[('idle','Standing on its folded wings'),('knuckle_walk','Walking on all fours'),('takeoff','Take-off'),('fly','Flying'),('glide','Gliding',-0.5,1.0),('dive','The dive'),('act_ROAR','Screech'),('sleep','Sleep')]),
- 'quetzalcoatlus':    dict(geom='geometry_quetzalcoatlus', res='4', poses='poses_quetz.json', variants=['dominion', 'northropi', 'javelina', 'lawsoni'],
+ 'quetzalcoatlus':    dict(geom='geometry_quetzalcoatlus', res='4', exclude=['saddle'], poses='poses_quetz.json', variants=['dominion', 'northropi', 'javelina', 'lawsoni'],
                            hero='dominion', feather=None, hero_pose='glide', side_pose='idle', hero_pitch=0.5,
                            acts=[('idle','Standing tall on its folded wings'),('knuckle_walk','Striding on all fours'),('stalk','Stalking prey on the ground'),('act_POUNCE','The quad launch'),('display','The crest display'),('glide','Soaring'),('dive','The dive at an aircraft'),('act_SWALLOW','Swallowing prey whole')]),
  'dimorphodon':       dict(geom='geometry_dimorphodon', res='4', poses='poses_dimorph.json', variants=['aviary', 'puffin', 'lias', 'canopy'],
@@ -283,6 +315,24 @@ ALL['carcharodontosaurus'] = dict(geom='geometry_carcharodontosaurus', res='4', 
                                   hero='kem_kem', feather=None,
                                   acts=[('idle','Idle'),('run','Run'),('act_ROAR','The challenge roar'),('act_BITE','The shredding bite'),('act_TAIL_WHIP','The tail sweep'),('frenzy_hold','The killing frenzy'),('frenzy_charge','Charging in its frenzy'),('shadowing','Following the blood trail'),('war_cry','The war cry'),('sleep','Sleep')])
 SCALE['achillobator'] = 0.5
+SCALE['utahraptor'] = 0.55
+SCALE['stygimoloch'] = 0.34
+SCALE['iguanodon'] = 0.9
+ALL['iguanodon'] = dict(geom='geometry_iguanodon', res='4', poses='poses_iguano.json', variants=['evolution', 'bernissart', 'wealden', 'crystal_palace', 'isle_of_wight'],
+                        hero='evolution', feather=None,
+                        acts=[('idle','Idle'),('walk_c5','Walk on all fours'),('run_c5','Running on two legs'),('act_STOMP','The thumb-spike stab'),('act_ROAR','Standing together: the bellow'),('feed','Grazing'),('browse_high','Browsing high'),('rest','Lying down')])
+SCALE['tarbosaurus'] = 0.92
+ALL['tarbosaurus'] = dict(geom='geometry_tarbosaurus', res='4', poses='poses_tarbo.json', variants=['nemegt', 'speckles', 'gobi', 'crimson', 'dune', 'juvenile'],
+                          hero='nemegt', feather=True, feathered=['gobi'],
+                          acts=[('idle','Idle'),('run','Run'),('act_ROAR','Roar'),('grip_bite','The locking bite'),('grip_shake1','Shaking what it holds'),('act_STOMP','Stomp'),('swim','Swim'),('sleep','Sleep')])
+SCALE['brontosaurus'] = 1.85
+ALL['brontosaurus'] = dict(geom='geometry_brontosaurus', res='4', poses='poses_bronto.json', variants=['evolution', 'excelsus', 'thunderhead', 'parvus', 'peabody'],
+                           hero='evolution', feather=None,
+                           acts=[('idle','Idle'),('walk_c5','Walk'),('feed_ground','Grazing'),('feed_high','Browsing high'),('rear','Rearing for the thunder stomp'),('slam_right','The neck slam'),('slam_left_windup','Winding up a neck slam'),('act_TAIL_WHIP_sauropod','The whip crack'),('call','The call'),('rest_neck_down','Lying down')])
+ALL['stygimoloch'] = dict(geom='geometry_stygimoloch', res='4', poses='poses_stygi.json', variants=['fallen_kingdom', 'styx', 'dracorex', 'prairie'],
+                          hero='fallen_kingdom', feather=None,
+                          acts=[('idle','Idle'),('run','Run'),('charge','The bowling charge'),('act_HEADBUTT','The spiked ram'),('crown_display','The crown display'),('threat','Warning you off'),('feed','Browsing'),('act_ROAR','Bellow'),('sleep','Sleep'),
+                                ('ram_impact','Ramming its way out'),('ram_dazed','Shaking it off')])
 SCALE['coelurus'] = 0.235
 SCALE['othnielia'] = 0.167
 ALL['othnielia'] = dict(geom='geometry_othnielia', res='4', poses='poses_othnielia.json',
@@ -367,13 +417,13 @@ ALL['zhenyuanopterus'] = dict(geom='geometry_zhenyuanopterus', res='4', poses='p
                                     ('water_launch','The quad launch off the water'),('glide','Gliding'),('carry_beak','Carrying a fish'),('sleep','Sleep')])
 
 SCALE['moganopterus'] = 0.37
-ALL['moganopterus'] = dict(geom='geometry_moganopterus', res='4', poses='poses_mogano.json', variants=['yixian', 'heron', 'gannet', 'ashfall'],
+ALL['moganopterus'] = dict(geom='geometry_moganopterus', res='4', exclude=['saddle'], poses='poses_mogano.json', variants=['yixian', 'heron', 'gannet', 'ashfall'],
                            hero='yixian', feather=None, hero_pose='glide', side_pose='idle', hero_pitch=0.85,
                            acts=[('idle','Standing on its folded wings'),('knuckle_walk','Walking on all fours'),('fish_stance','The fishing stance in the shallows'),
                                  ('fish_strike','The strike'),('fish_hold','A fish in the needle teeth'),('skim','Skim-fishing'),('glide','Soaring'),
                                  ('act_POUNCE','The quad launch'),('gape','The gape'),('sleep','Sleep')])
 SCALE['tropeognathus'] = 0.42
-ALL['tropeognathus'] = dict(geom='geometry_tropeognathus', res='4', poses='poses_tropeo.json', variants=['giant_of_the_skies', 'gannet', 'sooty', 'santana'],
+ALL['tropeognathus'] = dict(geom='geometry_tropeognathus', res='4', exclude=['saddle'], poses='poses_tropeo.json', variants=['giant_of_the_skies', 'gannet', 'sooty', 'santana'],
                             hero='giant_of_the_skies', feather=None, hero_pose='glide', side_pose='idle', hero_pitch=0.6,
                             acts=[('idle','Standing on its folded wings'),('knuckle_walk','Walking on all fours'),('act_POUNCE','The quad launch'),
                                   ('glide','Soaring over the sea'),('skim','Skim-fishing: the chin keel in the water'),('skim_catch','A catch'),
@@ -510,6 +560,153 @@ ALL['beelzebufo'] = dict(geom='geometry_beelzebufo', res='4', poses='poses_beelz
                                ('croak','A croak'),('frog_kick','The frog kick'),('rest','Resting, flat on its belly'),('tadpole_swim','A tadpole'),
                                ('metamorphosis','A froglet: legs out, the tail shrinking'),('baby_idle','A hatchling (tadpole) out of the water')])
 
+# ------------------------------------------------------------------ 1.6.0 batch 2: the 28 animals from tools/new_species
+SCALE['moros'] = 0.31
+ALL['moros'] = dict(geom='geometry_moros', res='4', poses='poses_moros.json', variants=['dominion', 'evolution', 'feathered', 'harbinger', 'mussentuchit', 'juvenile'],
+                    hero='dominion', feather=True, feathered=['feathered'],
+                    acts=[('idle','Idle'),('run','Run'),('sprint','The sprint burst'),('hitrun_bite','Hit-and-run: the slash'),('act_ROAR','Calling the pack'),('stalk','Stalk'),('swim','Swim'),('sleep','Sleep')])
+SCALE['alamosaurus'] = 1.8
+ALL['alamosaurus'] = dict(geom='geometry_alamosaurus', res='4', poses='poses_alamo.json', variants=['evolution', 'ojo_alamo', 'javelina', 'north_horn', 'badlands'],
+                          hero='evolution', feather=None,
+                          acts=[('idle','Idle'),('walk_c5','Walk'),('rumble','The infrasound call'),('act_TAIL_WHIP_sauropod','The tail swipe'),
+                                ('rear','Heaving up for the stomp'),('feed_ground','Grazing'),('feed_high','Browsing'),('call','The bellow'),('rest','Lying down')])
+SCALE['megalosaurus'] = 0.68
+ALL['megalosaurus'] = dict(geom='geometry_megalosaurus', res='4', poses='poses_megalo.json', variants=['stonesfield', 'crystal_palace', 'buckland', 'bathonian', 'wessex'],
+                           hero='stonesfield', feather=False,
+                           acts=[('idle','Idle'),('run','Run'),('stalk','Lying in wait at the water\'s edge'),('bank_lunge','The lunge from the bank'),('claw_rake','Raking claws'),
+                                 ('scavenge_tear','The scavenger'),('act_ROAR','Roar'),('sleep','Sleep')])
+SCALE['abelisaurus'] = 0.7
+ALL['abelisaurus'] = dict(geom='geometry_abelisaurus', res='4', poses='poses_abeli.json', variants=['comahue', 'evolution', 'anacleto', 'ember', 'pampas'],
+                          hero='comahue', feather=None,
+                          acts=[('idle','Idle'),('run','Run'),('combo_slam','The head-slam'),('combo_bite','The bite that follows'),('act_ROAR','Roar'),('act_STOMP','Stomp'),('stalk','Stalk'),('sleep','Sleep')])
+SCALE['monolophosaurus'] = 0.58
+ALL['monolophosaurus'] = dict(geom='geometry_monolophosaurus', res='4', poses='poses_mono.json', variants=['evolution', 'tigerstripe', 'shishugou', 'junggar', 'lakeshore'],
+                              hero='evolution', feather=None,
+                              acts=[('idle','Idle'),('run','Run'),('crest_display','The crest display'),('act_ROAR','The crest call'),('fish_snap','Snapping a fish out of the lake'),
+                                    ('act_BITE','Bite'),('stalk','Stalk'),('sleep','Sleep')])
+SCALE['titanosaurus'] = 1.95
+ALL['titanosaurus'] = dict(geom='geometry_titanosaurus', res='4', poses='poses_titano.json', variants=['ark_titan', 'lameta', 'deccan', 'narmada', 'monsoon'],
+                           hero='ark_titan', feather=None,
+                           acts=[('idle','Idle'),('walk_c5','Walk'),('rumble','The infrasound call'),('act_TAIL_WHIP_sauropod','The tail swipe'),
+                                 ('rear','Heaving up for the stomp'),('feed_ground','Grazing'),('feed_high','Browsing'),('call','The herd call'),('rest','Lying down')])
+SCALE['amargasaurus'] = 0.9
+ALL['amargasaurus'] = dict(geom='geometry_amargasaurus', res='4', poses='poses_amarga.json', variants=['evolution', 'la_amarga', 'spinebacker', 'neuquen', 'alive'],
+                           hero='evolution', feather=None,
+                           acts=[('idle','Idle'),('walk_c5','Walk'),('rattle','The spine rattle'),('thrust','The spine thrust'),('act_TAIL_WHIP_sauropod','The whip crack'),
+                                 ('rear','The tripod: reared up on its tail'),('feed_ground','Grazing low'),('call','The call'),('rest','Lying down')])
+SCALE['shunosaurus'] = 0.95
+ALL['shunosaurus'] = dict(geom='geometry_shunosaurus', res='4', poses='poses_shuno.json', variants=['evolution', 'dashanpu', 'bamboo', 'zigong'],
+                          hero='evolution', feather=None,
+                          acts=[('idle','Idle'),('walk_c5','Walk'),('club_left','The spiked club swing',2.6,0.75),('club_right','Swinging to the other side',-2.6,0.75),
+                                ('rear','Rearing up for the stomp'),('feed_ground','Cropping the undergrowth'),('feed_high','Browsing'),('call','The call'),('rest','Lying down')])
+SCALE['plateosaurus'] = 0.72
+ALL['plateosaurus'] = dict(geom='geometry_plateosaurus', res='4', poses='poses_plateosaurus.json', variants=['new_blood', 'trossingen', 'frick', 'keuper', 'engelhardt'],
+                           hero='new_blood', feather=None, hero_pose='idle', hero_pitch=0.14,
+                           acts=[('idle','Idle'),('walk','Walking on two legs'),('run','Running'),('hatchling_idle','A chick on all fours'),('rear_browse','Rearing up to browse'),
+                                 ('act_CLAW_SWIPE_thumb','The thumb-claw swipe'),('rear_display','The rearing display'),('crop_ground','Cropping plants on the ground'),
+                                 ('act_ROAR_alarm','The alarm call'),('sleep','Sleep')])
+SCALE['becklespinax'] = 0.7
+ALL['becklespinax'] = dict(geom='geometry_becklespinax', res='4', poses='poses_beckle.json', variants=['wealden', 'altispinax', 'sunback', 'battle', 'weald_clay'],
+                           hero='wealden', feather=None,
+                           acts=[('idle','Idle'),('run','Run'),('display','The sail display'),('contest_display','The sail duel'),('contest_shove','The duel: the shove'),
+                                 ('ridge_rest','Basking in the sun'),('act_BITE','Bite'),('act_ROAR','Roar'),('sleep','Sleep')])
+SCALE['torosaurus'] = 1.0
+ALL['torosaurus'] = dict(geom='geometry_torosaurus', res='4', poses='poses_toro.json', variants=['evolution', 'lance', 'javelina', 'elder', 'bison'],
+                         hero='evolution', feather=None,
+                         acts=[('idle','Idle'),('walk_c5','Walk'),('charge','The horn charge'),('frill_display','The great frill display'),('frill_flash','Flashing the frill'),
+                               ('act_HEADBUTT','Gore'),('feed','Grazing'),('rest','Lying down')])
+SCALE['atrociraptor'] = 0.46
+ALL['atrociraptor'] = dict(geom='geometry_atrociraptor', res='4', poses='poses_atrociraptor.json', variants=['ghost', 'panthera', 'red', 'tiger', 'horseshoe'],
+                           hero='ghost', feather=False,
+                           acts=[('idle','Idle'),('run','Run'),('act_POUNCE','The rooftop leap'),('low_stalk','Lying in wait'),('act_ROAR','Barking to the pack'),
+                                 ('act_DOOR_OPEN','Opening a door'),('act_BITE','Bite'),('sleep','Sleep')])
+SCALE['ouranosaurus'] = 0.72
+ALL['ouranosaurus'] = dict(geom='geometry_ouranosaurus', res='4', poses='poses_ourano.json', variants=['camp_cretaceous', 'gadoufaoua', 'elrhaz', 'tenere', 'rebirth'],
+                           hero='camp_cretaceous', feather=None,
+                           acts=[('idle','Idle'),('walk_c5','Walk on all fours'),('run_c5','Running on two legs'),('threat_flared','The sail display'),('sentinel','Standing sentinel'),
+                                 ('act_STOMP','The thumb-spike stab'),('feed','Grazing'),('browse_high','Browsing high'),('rest','Lying down')])
+SCALE['pyroraptor'] = 0.44
+ALL['pyroraptor'] = dict(geom='geometry_pyroraptor', res='4', poses='poses_pyroraptor.json', variants=['dominion', 'provence', 'frostfire', 'cormorant', 'olympus'],
+                         hero='dominion', feather=None,
+                         acts=[('idle','Idle'),('run','Run'),('feather_display','The feather display'),('pounce_leap','The pounce'),('swim','Swimming'),
+                               ('pack_bark','Barking to the pack'),('talon_kick','Talon kick'),('sleep','Sleep')])
+SCALE['pachyrhinosaurus'] = 0.75
+ALL['pachyrhinosaurus'] = dict(geom='geometry_pachyrhinosaurus', res='4', poses='poses_pachyrhino.json', variants=['patchi', 'ice_worlds', 'evolution', 'pipestone', 'prince_creek'],
+                               hero='patchi', feather=None,
+                               acts=[('idle','Idle'),('walk_c5','Walk'),('charge','The boss ram'),('act_HEADBUTT','Boss to boss'),('threat_flared','Frill display'),
+                                     ('act_SCRATCH','Scraping the snow away'),('feed','Grazing'),('act_ROAR','Bellow'),('rest','Lying down')])
+SCALE['heterodontosaurus'] = 0.135
+ALL['heterodontosaurus'] = dict(geom='geometry_heterodontosaurus', res='4', poses='poses_hetero.json', variants=['elliot', 'karoo', 'plumed', 'scaly'],
+                                hero='elliot', feather=True, feathered=['elliot', 'karoo', 'plumed'],
+                                acts=[('idle','Idle'),('run','The zig-zag sprint'),('act_HISS','The tusk display'),('act_BITE','The tusk bite'),('peer','Peering at you'),
+                                      ('feed','Foraging'),('act_SCRATCH','Digging a burrow'),('sleep','Sleep')])
+SCALE['lesothosaurus'] = 0.12
+ALL['lesothosaurus'] = dict(geom='geometry_lesothosaurus', res='4', poses='poses_lesotho.json', variants=['lesotho', 'maloti', 'drought', 'fabrosaurus'],
+                            hero='lesotho', feather=False,
+                            acts=[('idle','Idle'),('run','The sprint'),('alert_listen','The sentinel'),('peer','Peering at you'),('feed','Grazing'),
+                                  ('act_SCRATCH','Digging up roots'),('act_CHIRP','The alarm call'),('sleep','Sleep')])
+SCALE['nasutoceratops'] = 0.6
+ALL['nasutoceratops'] = dict(geom='geometry_nasutoceratops', res='4', poses='poses_nasuto.json', variants=['dominion', 'evolution', 'kaiparowits', 'longhorn', 'grand_staircase'],
+                             hero='dominion', feather=None,
+                             acts=[('idle','Idle'),('walk_c5','Walk'),('charge','The horn charge'),('act_HEADBUTT','The longhorn hook'),('act_SNIFF','The keen nose'),
+                                   ('threat_flared','Frill display'),('feed','Grazing'),('act_ROAR','The alarm snort'),('rest','Lying down')])
+SCALE['aquilops'] = 0.085
+ALL['aquilops'] = dict(geom='geometry_aquilops', res='4', poses='poses_aquilops.json', variants=['evolution', 'cloverly', 'raven', 'fern', 'sagebrush'],
+                       hero='evolution', feather=None,
+                       acts=[('idle','Idle'),('walk_c5','Walk'),('act_BITE','The beak nip'),('threat_flared','Frill display'),('act_SCRATCH','Digging in'),
+                             ('feed','Cropping low plants'),('act_CHIRP','The squawk'),('rest','Lying down')])
+SCALE['stenonychosaurus'] = 0.3
+ALL['stenonychosaurus'] = dict(geom='geometry_stenonychosaurus', res='4', poses='poses_stenonychosaurus.json', variants=['provincial', 'owl', 'badlands', 'raven', 'dinosauroid'],
+                               hero='provincial', feather=True, feathered=['provincial', 'owl', 'badlands', 'raven'],
+                               acts=[('idle','Idle (the wings folded)'),('night_stalk','The night stalk'),('act_POUNCE_leap','The leap'),('mantle','The mantling threat'),
+                                     ('peer','Peering at you'),('brood','Brooding the clutch'),('sprint','The sprint'),('sleep','Sleep')])
+SCALE['elaphrosaurus'] = 0.5
+ALL['elaphrosaurus'] = dict(geom='geometry_elaphrosaurus', res='4', poses='poses_elaphrosaurus.json', variants=['tendaguru', 'cheetah', 'dune', 'plumed'],
+                            hero='tendaguru', feather=True, feathered=['plumed'],
+                            acts=[('idle','Idle'),('run','The sprint'),('peer','Peering at you'),('act_STARTLE','Startled'),('act_BITE','Snatching food'),
+                                  ('feed','Foraging'),('act_CHIRP','The call'),('sleep','Sleep')])
+SCALE['pterodactylus'] = 0.065
+ALL['pterodactylus'] = dict(geom='geometry_pterodactylus', res='4', poses='poses_pterodactylus.json', variants=['solnhofen', 'crested', 'gull', 'tern', 'flapling'],
+                            hero='solnhofen', feather=None, hero_pose='glide', side_pose='idle', hero_pitch=0.85,
+                            acts=[('idle','Standing on its folded wings'),('knuckle_walk','Walking on all fours'),('perch','On your shoulder'),('fly','Flying'),
+                                  ('glide','Gliding',-0.5,1.0),('dive','The fishing dive'),('carry_beak','Bringing you a fish'),('sleep','Sleep')])
+SCALE['kentrosaurus'] = 0.5
+ALL['kentrosaurus'] = dict(geom='geometry_kentrosaurus', res='4', poses='poses_kentro.json', variants=['evolution', 'ark', 'tendaguru', 'savanna', 'ember'],
+                           hero='evolution', feather=None,
+                           acts=[('idle','Idle'),('walk_c5','Walk'),('act_TAIL_WHIP','The tail lash'),('threat_flared','The warning display'),('act_STARTLE','Startled'),
+                                 ('feed','Browsing'),('act_ROAR','Bellow'),('rest','Lying down')])
+SCALE['lystrosaurus'] = 0.2
+ALL['lystrosaurus'] = dict(geom='geometry_lystrosaurus', res='4', poses='poses_lystro.json', variants=['dominion', 'survivor', 'karoo', 'great_dying', 'triassic'],
+                           hero='dominion', feather=None,
+                           acts=[('idle','Idle'),('waddle','The waddle'),('dig','Digging its den'),('den_sleep','Asleep in its den'),('tusk_gape','The tusk gape'),
+                                 ('act_BITE','The clinging bite'),('feed','Grazing'),('petted','Being groomed'),('rest','Lying down')])
+SCALE['liopleurodon'] = 0.8
+ALL['liopleurodon'] = dict(geom='geometry_liopleurodon', res='4', poses='poses_liopleurodon.json', variants=['sea_monsters', 'oxford_clay', 'orca', 'leopard', 'silt'],
+                           hero='sea_monsters', feather=None, hero_pose='cruise', side_pose='cruise',
+                           acts=[('swim','Swimming',-0.5,1.0),('chase','Full speed',-0.5,1.0),('turn_in_place','Turning on the spot',-0.5,1.0),
+                                 ('charge_gape','The charge from the deep',-1.5708,0.05),('strike_grab','The strike from below',-1.5708,0.05),
+                                 ('drag_roll','Twist-feeding: the drag under',-0.5,1.0),('lunge_grab','The beach lunge',-0.5,1.0),
+                                 ('breach_strike','The leap'),('act_BITE','The bite'),('act_YAWN','The gape: the rosette of fangs'),('breathe','The blow at the surface'),
+                                 ('stranded','Stranded on land')])
+SCALE['plesiosaurus'] = 0.62
+ALL['plesiosaurus'] = dict(geom='geometry_plesiosaurus', res='4', poses='poses_plesiosaurus.json', variants=['lyme_regis', 'nessie', 'blue_lias', 'dappled'],
+                           hero='lyme_regis', feather=None, exclude=['saddle'], hero_pose='cruise', side_pose='cruise',
+                           acts=[('swim','Flying under water',-0.5,1.0),('chase','Full speed',-0.5,1.0),('turn_in_place','Turning on the spot',-0.5,1.0),
+                                 ('climb','Climbing',-1.5708,0.05),('act_BITE','The neck strike'),('breathe','Breathing at the surface'),
+                                 ('rest','Resting at the surface'),('stranded','Stranded on land')])
+SCALE['ichthyosaurus'] = 0.62
+ALL['ichthyosaurus'] = dict(geom='geometry_ichthyosaurus', res='4', poses='poses_ichthyosaurus.json', variants=['jet', 'dolphin', 'spotted', 'blue_lias', 'sunset'],
+                            hero='dolphin', feather=None, exclude=['saddle'], hero_pose='cruise', side_pose='cruise',
+                            acts=[('swim','Swimming: the tuna stroke',-0.5,1.0),('chase','Full speed',-0.5,1.0),('breach_rise','The leap'),
+                                  ('turn_in_place','Turning',-0.5,1.0),('dive','Diving deep',-1.5708,0.05),('act_BITE','The snap'),('breathe','At the surface'),
+                                  ('stranded','Stranded on land')])
+SCALE['nothosaurus'] = 0.42
+ALL['nothosaurus'] = dict(geom='geometry_nothosaurus', res='4', poses='poses_nothosaurus.json', variants=['sea_monsters', 'muschelkalk', 'harbour_seal', 'tethys', 'juvenile'],
+                          hero='sea_monsters', feather=None,
+                          acts=[('idle','Idle'),('walk_c5','The sprawling walk'),('crawl_walk','The galumph'),('swim','Swimming'),
+                                ('float','Floating with the neck up',-0.9,0.25),('bask','Hauled out to bask'),('bark','The bark'),
+                                ('carry_walk','Bringing you a fish'),('jaw_hold','The needle-fang grip'),('hiss','The hiss'),('sleep','Sleeping'),('baby_idle','A youngster')])
+
 if SP == 'lineup':
     import subprocess
     from PIL import Image
@@ -521,6 +718,11 @@ if SP == 'lineup':
     order.insert(order.index('herrerasaurus') + 1, 'rugops')
     order.insert(order.index('giganotosaurus'), 'carcharodontosaurus')
     order.insert(order.index('mutadon'), 'achillobator')
+    order.insert(order.index('mutadon'), 'utahraptor')
+    order.insert(order.index('pachycephalosaurus'), 'stygimoloch')
+    order.insert(order.index('edmontosaurus'), 'iguanodon')
+    order.insert(order.index('tyrannosaurus_rex'), 'tarbosaurus')
+    order.insert(order.index('apatosaurus') + 1, 'brontosaurus')
     order.insert(order.index('hypsilophodon') + 1, 'coelurus')
     order.insert(order.index('hypsilophodon') + 1, 'guanlong')
     order.insert(order.index('carnotaurus'), 'majungasaurus')
@@ -556,6 +758,35 @@ if SP == 'lineup':
     order.insert(order.index('gallimimus'), 'arsinoitherium')
     order.insert(order.index('therizinosaurus') + 1, 'paraceratherium')
     order.insert(order.index('velociraptor') + 1, 'titanis')
+    # 1.6.0 batch 2 (tools/new_species)
+    order.insert(order.index('dilophosaurus'), 'moros')
+    order.insert(order.index('allosaurus') + 1, 'megalosaurus')
+    order.insert(order.index('carnotaurus') + 1, 'abelisaurus')
+    order.insert(order.index('ceratosaurus'), 'monolophosaurus')
+    order.insert(order.index('metriacanthosaurus') + 1, 'becklespinax')
+    order.insert(order.index('velociraptor') + 1, 'atrociraptor')
+    order.insert(order.index('velociraptor') + 1, 'pyroraptor')
+    order.insert(order.index('gallimimus'), 'elaphrosaurus')
+    order.insert(order.index('troodon') + 1, 'stenonychosaurus')
+    order.insert(order.index('hypsilophodon'), 'heterodontosaurus')
+    order.insert(order.index('hypsilophodon'), 'lesothosaurus')
+    order.insert(order.index('microceratus') + 1, 'aquilops')
+    order.insert(order.index('protoceratops'), 'lystrosaurus')
+    order.insert(order.index('dimorphodon') + 1, 'pterodactylus')
+    order.insert(order.index('stegosaurus'), 'kentrosaurus')
+    order.insert(order.index('styracosaurus') + 1, 'nasutoceratops')
+    order.insert(order.index('sinoceratops') + 1, 'pachyrhinosaurus')
+    order.insert(order.index('triceratops') + 1, 'torosaurus')
+    order.insert(order.index('iguanodon') + 1, 'ouranosaurus')
+    order.insert(order.index('mussaurus') + 1, 'plateosaurus')
+    order.insert(order.index('nigersaurus') + 1, 'amargasaurus')
+    order.insert(order.index('camarasaurus'), 'shunosaurus')
+    order.insert(order.index('dreadnoughtus'), 'alamosaurus')
+    order.append('titanosaurus')                      # the heaviest build: after the Patagotitan
+    order.insert(order.index('dunkleosteus'), 'nothosaurus')
+    order.insert(order.index('dunkleosteus'), 'plesiosaurus')
+    order.insert(order.index('dunkleosteus'), 'ichthyosaurus')
+    order.insert(order.index('mosasaurus'), 'liopleurodon')
     for sp in order:
         subprocess.check_call([sys.executable, os.path.abspath(__file__), sp, '--lineup'])
     BGc = np.array((214, 216, 220)); crops = []; top = 10 ** 9
@@ -563,7 +794,7 @@ if SP == 'lineup':
         a = np.asarray(Image.open(f'/tmp/lineup_{sp}.png').convert('RGB'))
         m = np.abs(a.astype(np.int16) - BGc).sum(2) > 0; ys, xs = np.where(m); top = min(top, ys.min())
         x0, x1 = xs.min(), xs.max()          # keep only the animal's columns (memory: dozens of 2400 px renders)
-        crops.append((a[:, x0:x1 + 1].copy(), m[:, x0:x1 + 1].copy(), 0, x1 - x0, ys.max()))
+        crops.append((a[:, x0:x1 + 1].copy(), m[:, x0:x1 + 1].copy(), 0, x1 - x0 + 1, ys.max()))   # (the width: x1 - x0 + 1 columns)
     bottom = max(c[4] for c in crops) + 12; gap = 60
     # all at one scale, standing on a common ground line; wrapped into rows (smallest first) so that dozens of
     # animals still read at a useful size. Each row is only as tall as its tallest animal.
@@ -651,6 +882,18 @@ if LINEUP:           # side view at this animal's true in-game size, ground at a
     PX = 5.0 * SCALE[SP]
     render(im, gl, f'/tmp/lineup_{SP}.png', yaw=-1.5708, pitch=0.0, size=2400, only=only_for(CFG['hero']), pose=posed(CFG.get('side_pose')),
            fit=(PX, np.array((1500.0, 900.0)) - np.array([0, 24.0 * PX])))
+    sys.exit(0)
+# --shot=<pose>,<yaw>,<pitch>,<size>,<variant>,<out.png> (repeatable): just these pictures, transparent, cropped (the
+# marketplace gallery: tools/marketplace/make.py). Empty pose / variant: the animal's own hero pose / hero colours.
+SHOTS = [a[len('--shot='):] for a in ARGV if a.startswith('--shot=')]
+if SHOTS:
+    for shot in SHOTS:
+        pose, yaw, pitch, size, variant, out = shot.split(',')
+        variant = variant or CFG['hero']
+        im, gl = tex(variant)
+        render(im, gl, out, yaw=float(yaw), pitch=float(pitch), size=int(size), only=only_for(variant),
+               pose=posed(pose) if pose else posed(CFG.get('hero_pose')))
+        finish(out)
     sys.exit(0)
 POSES_ONLY = '--poses' in ARGV            # only the animation poses (after changing an animal's poses)
 HP, SPOSE = posed(CFG.get('hero_pose')), CFG.get('hero_pose')

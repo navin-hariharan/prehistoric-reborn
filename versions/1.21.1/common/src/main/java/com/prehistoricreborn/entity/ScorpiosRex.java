@@ -566,6 +566,13 @@ public class ScorpiosRex extends IndominusRex {
     }
 
     /** Ambient: mostly its laboured, pug-like breathing; now and then a growl. */
+    /** Its everyday idle sound is mostly its breathing (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.SCORPIOS_BREATH.get();
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
@@ -573,11 +580,6 @@ public class ScorpiosRex extends IndominusRex {
         if (base == null) return this.getTarget() != null && this.random.nextInt(3) == 0 ? ModSounds.SCORPIOS_BREATH.get() : null;
         if (this.isBaby()) return ModSounds.SCORPIOS_CHIRP.get();
         return this.random.nextInt(3) == 0 ? ModSounds.SCORPIOS_AMBIENT.get() : ModSounds.SCORPIOS_BREATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 120;
     }
 
     @Override

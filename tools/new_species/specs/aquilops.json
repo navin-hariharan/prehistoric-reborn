@@ -1,0 +1,21 @@
+{
+  "id": "aquilops", "class": "Aquilops", "const": "AQUILOPS", "name": "Aquilops",
+  "doc": "Aquilops, the raven-sized eagle-beaked early ceratopsian (the Protoceratops' small cousin, a pet): ~0.6 blocks long.",
+  "category": "CREATURE", "size": [0.35, 0.35], "eye_height": 0.25, "tracking": 8,
+  "attributes": "createAquilopsAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkAquilopsSpawnRules"],
+  "spawn_egg": ["0x6E8048", "0xE08A3C"],
+  "egg_block": {"class": "AquilopsEggBlock", "map_color": "SAND", "sound": "SAND"},
+  "tab": "herbivores",
+  "handbook": {"section": "horned", "extra": ["net.minecraft.world.item.Items.FERN"]},
+  "model": "AquilopsModel", "renderer": "AquilopsRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:protoceratops", "minecraft:parrot", "minecraft:rabbit"],
+              "why": "its ceratopsian cousin; the parrot: the hooked beak; the rabbit: a small, quick burrower"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "AQUILOPS", "events": ["ambient", "call", "alarm", "threat", "attack", "hurt", "death", "chick", "dig"]},
+  "config": "AquilopsConfig",
+  "tags": [],
+  "advancement_groups": ["small_pets", "tameable"],
+  "swim_case": "new Case(\"aquilops\", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.AquilopsModel<>(com.prehistoricreborn.client.model.AquilopsModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"aquilops\", \"herbivore\", \"ferns, grass, low tough plants (as its cousin the Protoceratops)\", \"\", code(\"ai/ProtoceratopsGoals.java\", \"Blocks.FERN\", \"ferns\"), code(\"ai/ProtoceratopsGoals.java\", \"Blocks.SHORT_GRASS\", \"grass\"));"
+}

@@ -255,7 +255,7 @@ public class Protoceratops extends SmallPetDinosaur {
     @Override
     public boolean isQuarryFor(IndominusRex predator) {
         if (this.isBaby()) return !predator.isHerbivore() && !(predator instanceof Protoceratops) && dwarfs(predator, this);
-        if (isRaptor(predator)) return false;
+        if (isRaptor(predator) && this.fightsRaptors()) return false;
         return super.isQuarryFor(predator);
     }
 
@@ -276,6 +276,11 @@ public class Protoceratops extends SmallPetDinosaur {
 
     // =========================================================================== raptors
 
+    /** Does it stand up to raptors (the Fighting Dinosaurs)? A smaller cousin built on it runs from them instead. */
+    protected boolean fightsRaptors() {
+        return true;
+    }
+
     /** A raptor: what it fears least and fights hardest (the Fighting Dinosaurs). */
     public static boolean isRaptor(@Nullable Entity e) {
         return e instanceof Velociraptor || e instanceof Microraptor;
@@ -290,7 +295,7 @@ public class Protoceratops extends SmallPetDinosaur {
     /** Raptors and big predators that hunt it make the others run - not this one: it stands and fights a raptor. */
     @Override
     public void flee(Entity from, int ticks) {
-        if (this.hostileRaptor(from) && !this.isBaby() && this.getHealth() > this.getMaxHealth() * 0.25F && from instanceof LivingEntity raptor) {
+        if (this.fightsRaptors() && this.hostileRaptor(from) && !this.isBaby() && this.getHealth() > this.getMaxHealth() * 0.25F && from instanceof LivingEntity raptor) {
             this.provoke(raptor);
             return;
         }
@@ -300,7 +305,7 @@ public class Protoceratops extends SmallPetDinosaur {
     /** What it goes for on sight: a raptor coming for it, its colony, its young (or, tamed, its owner). */
     @Override
     protected boolean extraHuntable(LivingEntity e) {
-        if (!this.hostileRaptor(e) || this.isBaby() || !(e instanceof Mob raptor)) return false;
+        if (!this.fightsRaptors() || !this.hostileRaptor(e) || this.isBaby() || !(e instanceof Mob raptor)) return false;
         LivingEntity t = raptor.getTarget();
         return t == this || t instanceof Protoceratops p && this.sameSide(p) || this.isTame() && this.isOwnedBy(t);
     }
@@ -322,7 +327,7 @@ public class Protoceratops extends SmallPetDinosaur {
     private void watchForTrouble() {
         if (this.isBaby() || this.isSleeping() || this.isSitting()) return;
         LivingEntity owner = this.isTame() ? this.getOwner() : null;
-        if (this.guardCooldown <= 0) {
+        if (this.guardCooldown <= 0 && this.fightsRaptors()) {
             for (Mob raptor : this.level().getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(RAPTOR_WATCH, 4.0D, RAPTOR_WATCH),
                     m -> this.hostileRaptor(m) && m.getTarget() != null)) {
                 LivingEntity t = raptor.getTarget();
@@ -344,7 +349,7 @@ public class Protoceratops extends SmallPetDinosaur {
         }
         if (this.alarmCooldown > 0 || this.tickCount % 20 != 0) return;
         IndominusRex big = this.bigPredatorInSight(14.0D);
-        if (big == null || isRaptor(big) || big instanceof Protoceratops || big.isHerbivore()) return;
+        if (big == null || isRaptor(big) && this.fightsRaptors() || big instanceof Protoceratops || big.isHerbivore()) return;
         if (big.getTarget() != this && this.distanceToSqr(big) > 9.0D * 9.0D) return;
         this.alarmCooldown = 240;
         this.call(true);
@@ -469,7 +474,7 @@ public class Protoceratops extends SmallPetDinosaur {
         if (this.isDeadOrDying()) return;
         if (action == IndominusAction.BITE || action == IndominusAction.HEADBUTT) {
             if (target == null || !target.isAlive() || this.distanceTo(target) > 1.3D + target.getBbWidth()) return;
-            boolean raptor = this.hostileRaptor(target);
+            boolean raptor = this.fightsRaptors() && this.hostileRaptor(target);
             float mul = (action == IndominusAction.HEADBUTT ? 0.8F : 1.0F) * (raptor ? 1.75F : 1.0F);
             this.hurtOne(target, mul, action == IndominusAction.HEADBUTT ? 0.4F : 0.1F);
             if (raptor && action == IndominusAction.BITE && IndominusConfig.protoBeakLock() && !this.isBaby() && this.lockCooldown <= 0
@@ -591,7 +596,7 @@ public class Protoceratops extends SmallPetDinosaur {
         }
         ModLog.info("{} digs up {}", ModLog.who(this), found);
         this.setHeldItem(found);
-        this.playAction(IndominusAction.CHIRP);
+        this.playAction(IndominusAction.CHIRP, true);
         if (this.getOwner() instanceof Player p && (found.is(Items.EMERALD) || found.is(Items.DIAMOND) || found.is(Items.GOLD_INGOT)
                 || found.is(Items.HEART_OF_THE_SEA) || found.is(Items.GOLDEN_APPLE))) {
             p.displayClientMessage(Component.translatable("message.prehistoricreborn.protoceratops.treasure", this.getDisplayName(),
@@ -642,7 +647,7 @@ public class Protoceratops extends SmallPetDinosaur {
     /** Something hurt it: its colony's adults come to help - against a raptor or anything their size - or run from a big predator. */
     @Override
     protected void onHurtBy(LivingEntity attacker) {
-        boolean predator = isBigPredator(attacker) && !isRaptor(attacker);
+        boolean predator = isBigPredator(attacker) && !(isRaptor(attacker) && this.fightsRaptors());
         this.call(predator);
         int joined = 0;
         for (Protoceratops mate : this.packmates(Protoceratops.class, 16.0D)) {
@@ -855,11 +860,6 @@ public class Protoceratops extends SmallPetDinosaur {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.PROTO_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 200;
     }
 
     @Override

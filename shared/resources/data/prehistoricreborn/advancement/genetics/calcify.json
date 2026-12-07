@@ -1,0 +1,28 @@
+{
+  "parent": "prehistoricreborn:genetics/embryo",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:velociraptor_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.calcify.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.calcify.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

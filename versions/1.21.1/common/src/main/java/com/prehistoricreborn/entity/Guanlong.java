@@ -754,11 +754,6 @@ public class Guanlong extends IndominusRex {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 240;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.6F : 1.1F;
     }

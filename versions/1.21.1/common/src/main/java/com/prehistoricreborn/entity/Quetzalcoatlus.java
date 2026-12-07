@@ -11,6 +11,7 @@ import com.prehistoricreborn.entity.flight.SnatchPhase;
 import com.prehistoricreborn.entity.flight.SnatchProfile;
 import com.prehistoricreborn.entity.flight.SnatchingFlier;
 import com.prehistoricreborn.entity.mount.FlyingMount;
+import com.prehistoricreborn.entity.mount.FlyingMount.FlightProfile;
 import com.prehistoricreborn.registry.ModBlocks;
 import com.prehistoricreborn.registry.ModEntities;
 import com.prehistoricreborn.registry.ModSounds;
@@ -85,7 +86,8 @@ import org.jetbrains.annotations.Nullable;
  * </ul>
  * Sexes: males are bigger with a tall crest; females smaller with a low one.
  */
-public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
+public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier, com.prehistoricreborn.entity.mount.TamedFlier,
+        net.minecraft.world.entity.OwnableEntity, net.minecraft.world.entity.PlayerRideableJumping {
 
     public static final String[] VARIANT_NAMES = {"dominion", "northropi", "javelina", "lawsoni"};
     private static final ResourceLocation[] TEXTURES = new ResourceLocation[VARIANT_NAMES.length];
@@ -114,6 +116,12 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     private static final EntityDataAccessor<Byte> DATA_QUETZ = SynchedEntityData.defineId(Quetzalcoatlus.class, EntityDataSerializers.BYTE);
     private static final int F_FLYING = 1, F_GLIDING = 2, F_DIVING = 4, F_FEMALE = 8, F_DISPLAY = 16, F_THERMAL = 32, F_SWALLOW = 64;
     private static final EntityDataAccessor<Byte> DATA_SNATCH = SynchedEntityData.defineId(Quetzalcoatlus.class, EntityDataSerializers.BYTE);
+    /** Tamed (FlierTaming): its owner, and the saddle / sit flags. */
+    private static final EntityDataAccessor<java.util.Optional<java.util.UUID>> DATA_TAME_OWNER =
+            SynchedEntityData.defineId(Quetzalcoatlus.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Float> DATA_STAMINA = SynchedEntityData.defineId(Quetzalcoatlus.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Byte> DATA_TAME_FLAGS = SynchedEntityData.defineId(Quetzalcoatlus.class, EntityDataSerializers.BYTE);
+    private static final FlightProfile RIDDEN = new FlightProfile(0.7D, 1.05D, 2.1D, 0.08D, 0.7D, 3600.0D);
     /** The snatch: everything in the dagger beak - a player, a sheep, a goat, a pig, a calf or even a cow (grip point
      *  measured on the model's carrying pose: QuetzalcoatlusPoser / the anim harness). */
     private static final SnatchProfile SNATCH = new SnatchProfile(1.6F, MALE_SCALE, false, 1.0F,
@@ -180,6 +188,8 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
+        com.prehistoricreborn.entity.mount.FlierTaming.define(builder, DATA_TAME_OWNER, DATA_TAME_FLAGS);
+        builder.define(DATA_STAMINA, 1.0F);
         builder.define(DATA_QUETZ, (byte) 0);
         builder.define(DATA_SNATCH, (byte) 0);
     }
@@ -187,9 +197,11 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        com.prehistoricreborn.entity.mount.FlierPetGoals.addTo(this, this.goalSelector, this.targetSelector);   // (tamed: ridden, sit, follow, defend)
         // no ambushes from cover: it stalks in the open (the shared hunt goal's stalk), or comes down from the sky
         this.goalSelector.removeAllGoals(g -> g instanceof IndominusAmbushGoal);
         this.goalSelector.addGoal(0, new FlightSnatchGoal(this));
+        this.goalSelector.addGoal(1, new com.prehistoricreborn.entity.flight.FlierWaryGoal<>(this, 14.0D));   // someone walks up: it takes off
         this.goalSelector.addGoal(1, new QuetzalcoatlusFlightGoal(this));
         this.displayGoal = new QuetzalcoatlusDisplayGoal(this);
         this.goalSelector.addGoal(5, this.displayGoal);
@@ -246,6 +258,12 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void chooseSpawnVariant(Holder<Biome> biome) {
         this.setVariantId(this.random.nextInt(VARIANT_NAMES.length));
+    }
+
+    /** Its wingbeat (the longest wings that ever flew: slow, deep strokes). */
+    @Override
+    public float wingbeatRate() {
+        return 0.55F;
     }
 
     @Override
@@ -421,12 +439,17 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
         this.resetFallDistance();
     }
 
+    /** Server: the exact stamina; clients get a synced copy in steps of 1 % (a rider's client flies on it). */
     public float getFlightStamina() {
-        return this.stamina;
+        return this.level().isClientSide() ? this.entityData.get(DATA_STAMINA) : this.stamina;
     }
 
     public void setFlightStamina(float stamina) {
         this.stamina = Mth.clamp(stamina, 0.0F, 1.0F);
+        float synced = this.entityData.get(DATA_STAMINA);
+        if (Math.abs(this.stamina - synced) >= 0.01F || this.stamina != synced && (this.stamina == 0.0F || this.stamina == 1.0F)) {
+            this.entityData.set(DATA_STAMINA, this.stamina);
+        }
     }
 
     public void playFlapSound() {
@@ -522,6 +545,7 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
         }
         boolean thermal = this.isRidingThermal();
         if (this.stamina < 0.05F && want.y > 0.0D && !thermal) want = new Vec3(want.x, -0.05D, want.z);   // worn out: down it comes
+        want = com.prehistoricreborn.entity.flight.AirborneHabits.meander(this, want, dist, this.isDiving());   // (a slow weave: no ruler-straight flight)
         Vec3 v = this.getDeltaMovement();
         double steer = this.isDiving() ? 0.22D : 0.07D;                  // (a huge animal: it turns wide)
         v = v.add(want.subtract(v).scale(steer));
@@ -533,7 +557,8 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
             this.yBodyRot = this.getYRot();
             this.yHeadRot = this.getYRot();
         }
-        boolean glide = !this.isDiving() && load < 0.05F && (thermal || v.y < 0.05D && want.y < 0.1D && v.length() > 0.3D);
+        boolean glide = !this.isDiving() && load < 0.05F && (thermal || v.y < 0.05D && want.y < 0.1D && v.length() > 0.3D)
+                && (thermal || !com.prehistoricreborn.entity.flight.AirborneHabits.flapBout(this));                             // (now and then a few strong beats, then on it glides)
         this.setGliding(glide);
         if (!glide && !this.isDiving() && --this.flapSoundIn <= 0) {
             this.playFlapSound();
@@ -546,6 +571,11 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
 
     @Override
     public void travel(Vec3 input) {
+        if (this.taming().travel()) return;                               // its rider flies it
+        if (this.getControllingPassenger() != null && !this.isFlying()) {
+            super.travel(input);                                          // ...or walks it
+            return;
+        }
         if (this.isFlying()) {
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.setDeltaMovement(this.getDeltaMovement().scale(0.97D));
@@ -627,6 +657,8 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
      */
     @Override
     public boolean isHuntable(LivingEntity e) {
+        if (this.taming().spares(e)) return false;                        // its owner, their animals
+        if (this.taming().isTame() && e instanceof Player && e != this.getTarget()) return false;   // (only one it defends against)
         if (e == this || !e.isAlive() || !this.canAttack(e)) return false;
         if (e instanceof Quetzalcoatlus) return false;
         if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return false;
@@ -742,6 +774,7 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
 
     @Override
     public boolean canSnatchNow() {
+        if (this.taming().isTame()) return false;                       // (a tamed one leaves people and pets be)
         return !this.isDisplaying() && this.escapeTicks <= 0 && !this.isSwallowing();
     }
 
@@ -760,7 +793,7 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Nullable
     @Override
     public LivingEntity getCarried() {
-        return this.getFirstPassenger() instanceof LivingEntity le ? le : null;
+        return this.taming().carried();                                   // (its rider isn't prey)
     }
 
     @Override
@@ -784,33 +817,40 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     }
 
     /** Nobody steers it - what it carries least of all. */
+    /** Its saddled owner steers it (FlierTaming); nobody else - what it carries least of all. */
     @Nullable
     @Override
     public LivingEntity getControllingPassenger() {
-        return null;
+        return this.taming().controller();
     }
 
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction callback) {
         if (!this.hasPassenger(passenger)) return;
+        if (this.taming().isRider(passenger)) {
+            this.taming().positionRider(passenger, callback);              // its rider, on its back between the wings
+            return;
+        }
         this.snatch().positionVictim(passenger, callback);                 // hanging from its beak
     }
 
     @Override
     protected void addPassenger(Entity passenger) {
         super.addPassenger(passenger);
-        this.snatch().onVictimAttached(passenger);
+        if (!this.taming().isRider(passenger)) this.snatch().onVictimAttached(passenger);
     }
 
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        if (this.taming().isRider(passenger)) return super.getDismountLocationForPassenger(passenger);
         return this.snatch().dismountSpot(passenger);
     }
 
     /** What it carries hangs from its beak (it doesn't sit). */
+    /** Its rider sits; what it carries hangs. */
     @Override
     public boolean shouldRiderSit() {
-        return false;
+        return this.getCarried() == null;
     }
 
     /** A player in its beak can hit it (to struggle free). */
@@ -822,7 +862,104 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     public void die(DamageSource source) {
         this.snatch().onDeath();                                          // (what it carries falls - a player survives it)
+        this.taming().dropSaddle();
         super.die(source);
+    }
+
+    // =========================================================================== taming and riding (FlierTaming)
+
+    /** (Made on first use: registerGoals runs inside the superclass constructor, before field initialisers.) */
+    private com.prehistoricreborn.entity.mount.FlierTaming taming;
+
+    @Override
+    public com.prehistoricreborn.entity.mount.FlierTaming taming() {
+        if (this.taming == null) {
+            this.taming = new com.prehistoricreborn.entity.mount.FlierTaming(this, DATA_TAME_OWNER, DATA_TAME_FLAGS,
+                    new com.prehistoricreborn.entity.mount.FlierTaming.Settings(this::isFood, IndominusConfig::flymountQuetzTaming,
+                            IndominusConfig::flymountQuetzRiding, 6, 9, 4.6D, 4.45D, 0.42D));
+        }
+        return this.taming;
+    }
+
+    @Nullable
+    @Override
+    public java.util.UUID getOwnerUUID() {
+        return this.taming().ownerUUID();
+    }
+
+    public boolean isTame() {
+        return this.taming().isTame();
+    }
+
+    @Override
+    public FlightProfile flightProfile() {
+        return RIDDEN;
+    }
+
+    @Override
+    public void allowDismount(boolean allow) {
+        this.taming().allowDismount(allow);
+    }
+
+    @Override
+    public boolean dismountAllowed() {
+        return this.taming().dismountAllowed();
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        net.minecraft.world.InteractionResult r = this.taming().interact(player, hand);
+        return r != null ? r : super.mobInteract(player, hand);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!this.taming().handleEntityEvent(id)) super.handleEntityEvent(id);
+    }
+
+    @Override
+    public boolean isAlliedTo(Entity entity) {
+        return this.taming().spares(entity) || super.isAlliedTo(entity);
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        return this.getPassengers().isEmpty();
+    }
+
+    @Override
+    protected void tickRidden(Player player, Vec3 travelVector) {
+        super.tickRidden(player, travelVector);
+        this.taming().flight().steerRotation(player);
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
+        return this.taming().riddenInput(player);
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player player) {
+        return (float) this.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) * (player.isSprinting() ? 1.35F : 1.0F);
+    }
+
+    @Override
+    public void onPlayerJump(int jumpPower) {
+        this.taming().onPlayerJump(jumpPower);
+    }
+
+    @Override
+    public boolean canJump() {
+        return this.taming().canJump();
+    }
+
+    @Override
+    public void handleStartJump(int jumpPower) {
+        this.taming().handleStartJump(jumpPower);
+    }
+
+    @Override
+    public void handleStopJump() {
     }
 
     // =========================================================================== being hurt
@@ -862,6 +999,7 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     public void tick() {
         super.tick();
+        this.taming().tick();
         if (this.level().isClientSide()) {
             this.displayAnimO = this.displayAnim;
             this.displayAnim = Mth.approach(this.displayAnim, this.isDisplaying() ? 1.0F : 0.0F, 0.08F);
@@ -872,6 +1010,7 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (this.taming().serverTick()) return;                         // a rider flies it
         if (this.home == null) this.home = this.blockPosition();
         if (this.strikeCooldown > 0) this.strikeCooldown--;
         if (this.displayCooldown > 0) this.displayCooldown--;
@@ -975,6 +1114,7 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        this.taming().save(tag);
         tag.putBoolean("Flying", this.isFlying());
         tag.putFloat("FlightStamina", this.stamina);
         if (this.home != null) {
@@ -987,6 +1127,7 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        this.taming().load(tag);
         this.setQFlag(F_FEMALE, super.isFemale());
         if (tag.getBoolean("Flying")) {
             this.setQFlag(F_FLYING, true);
@@ -1037,11 +1178,6 @@ public class Quetzalcoatlus extends IndominusRex implements SnatchingFlier {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.QUETZ_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 300;
     }
 
     @Override

@@ -94,6 +94,10 @@ public final class IndominusAnimState {
     public final Smooth dive = new Smooth();
     /** The wings opened out (spread in flight, folded against the arms on the ground). */
     public final Smooth wingSpread = new Smooth();
+    /** In the air: the roll into a turn (rad, + = banking to its right, the right wing down) and the body's pitch with
+     *  the flight path (rad, + = nose up, climbing; - = nose down, coming down). */
+    public final Smooth bank = new Smooth();
+    public final Smooth flyPitch = new Smooth();
     private float flapPhase, flapPhaseO;
     private float climbPhase, climbPhaseO;
     private float lastSpeed;
@@ -240,7 +244,8 @@ public final class IndominusAnimState {
         this.flapPhaseO = this.flapPhase;
         if (this.fly.value > 0.01F) {
             double climb = this.rex.getY() - this.rex.yo;
-            this.flapPhase += (0.42F + (float) Mth.clamp(climb, 0.0D, 0.4D) * 0.6F) * (1.0F - 0.8F * this.glide.value);
+            // (a big wing beats slowly: each species sets its own rate - IndominusRex#wingbeatRate)
+            this.flapPhase += (0.42F + (float) Mth.clamp(climb, 0.0D, 0.4D) * 0.6F) * (1.0F - 0.8F * this.glide.value) * this.rex.wingbeatRate();
             if (this.flapPhase > 6.2831855F * 64.0F) {
                 this.flapPhase -= 6.2831855F * 64.0F;
                 this.flapPhaseO -= 6.2831855F * 64.0F;
@@ -268,6 +273,13 @@ public final class IndominusAnimState {
         if (this.first) this.yawHistory.fill(this.yawUnwrapped);
         this.yawHistory.push(this.yawUnwrapped);
         this.turn.approach(dYaw, 0.35F);
+        // in the air it banks into its turns (the harder the turn, the steeper, up to ~50 degrees) and pitches with its
+        // flight path - nose up climbing, down in a descent (a dive tips it right over: the dive pose does that)
+        boolean airborne = alive && this.rex.isFlying();
+        float climbV = this.first ? 0.0F : (float) (this.rex.getY() - this.rex.yo);
+        if (Math.abs(climbV) > 2.0F) climbV = 0.0F;
+        this.bank.approach(airborne ? Mth.clamp(dYaw * 0.09F, -0.85F, 0.85F) : 0.0F, airborne ? 0.1F : 0.2F);
+        this.flyPitch.approach(airborne ? Mth.clamp((float) Math.atan2(climbV, Math.max(horizontal, 0.05F)) * 0.6F, -0.45F, 0.4F) : 0.0F, 0.1F);
         this.turnStep.approach(Mth.clamp(Math.abs(this.turn.value) / 6.0F, 0.0F, 1.0F) * (1.0F - this.move.value), 0.2F);
 
         // ---------------- gait phase: advance by real distance. The cycle length is exactly the ground a planted foot

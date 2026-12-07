@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:lab/embryonic_machine",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:embryo_calcification_machine"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.embryo_calcification_machine.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.embryo_calcification_machine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:embryo_calcification_machine"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,1 @@
+echo '--- Becklespinax model (the Metriacanthosaurus frame with the tall sail + BecklespinaxPoser: the sail raised in display) ---' && java -cp out harness.BecklespinaxHarness && java -cp out harness.BecklespinaxSlipTest

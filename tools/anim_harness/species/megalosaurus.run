@@ -1,0 +1,1 @@
+echo '--- Megalosaurus model (the Allosaurus frame made heavier: the lunge from the bank, the claw rake) ---' && java -cp out harness.MegalosaurusHarness && java -cp out harness.MegalosaurusSlipTest

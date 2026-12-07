@@ -195,14 +195,14 @@ public class TyrannosaurusRex extends IndominusRex {
     /** Another T. rex is never a rival (they team up); the Indominus always is. */
     @Override
     public boolean isRival(IndominusRex other) {
-        if (other instanceof TyrannosaurusRex) return false;
+        if (this.isSameSpecies(other)) return false;
         return super.isRival(other);
     }
 
     /** Every T. rex is a friend (its roars are familiar, never a stranger to go and fight). */
     @Override
     public boolean isAlly(IndominusRex other) {
-        return other instanceof TyrannosaurusRex && other != this;
+        return this.isSameSpecies(other) && other != this;
     }
 
     /** Going into a fight: the other T. rex around come and join it. */
@@ -220,7 +220,7 @@ public class TyrannosaurusRex extends IndominusRex {
     public boolean hurt(DamageSource source, float amount) {
         boolean result = super.hurt(source, amount);
         if (result && !this.level().isClientSide() && this.isAlive() && source.getEntity() instanceof LivingEntity attacker
-                && attacker != this && !(attacker instanceof TyrannosaurusRex) && this.tickCount - this.lastCallForHelp > 60) {
+                && attacker != this && !this.isSameSpecies(attacker) && this.tickCount - this.lastCallForHelp > 60) {
             this.lastCallForHelp = this.tickCount;
             this.rally(attacker, true);
         }
@@ -233,11 +233,11 @@ public class TyrannosaurusRex extends IndominusRex {
      * a hunt for an animal only if they want it themselves.
      */
     private void rally(LivingEntity enemy, boolean attacked) {
-        if (enemy instanceof TyrannosaurusRex || !enemy.isAlive()) return;
+        if (this.isSameSpecies(enemy) || !enemy.isAlive()) return;
         boolean meal = !attacked && HearingRules.isFoodAnimal(enemy) && !(enemy instanceof IndominusRex);
         int joined = 0;
         for (TyrannosaurusRex ally : this.level().getEntitiesOfClass(TyrannosaurusRex.class, this.getBoundingBox().inflate(TEAM_RANGE),
-                a -> a != this && a.isAlive() && !a.isBaby())) {
+                a -> a != this && this.isSameSpecies(a) && a.isAlive() && !a.isBaby())) {
             if (ally.getTarget() != null || ally.isRetreating() || !ally.canAttack(enemy) || !ally.canReach(enemy)) continue;
             if (meal && !ally.isHuntable(enemy)) continue;
             if (ally.isSleeping()) ally.wakeUp();
@@ -257,7 +257,7 @@ public class TyrannosaurusRex extends IndominusRex {
     @Override
     public boolean packSees(LivingEntity target) {
         for (TyrannosaurusRex ally : this.level().getEntitiesOfClass(TyrannosaurusRex.class, this.getBoundingBox().inflate(TEAM_RANGE),
-                a -> a != this && a.isAlive() && a.getTarget() == target)) {
+                a -> a != this && this.isSameSpecies(a) && a.isAlive() && a.getTarget() == target)) {
             if (ally.isTargetVisible()) return true;
         }
         return false;
@@ -323,12 +323,12 @@ public class TyrannosaurusRex extends IndominusRex {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof TyrannosaurusRex t && t.female != this.female;
+        return this.isSameSpecies(other) && other instanceof TyrannosaurusRex t && t.female != this.female;
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof TyrannosaurusRex t && t.female != this.female;
+        return super.canMate(other) && this.isSameSpecies(other) && other instanceof TyrannosaurusRex t && t.female != this.female;
     }
 
     @Nullable
@@ -379,7 +379,7 @@ public class TyrannosaurusRex extends IndominusRex {
         if (!this.level().isClientSide() && this.isAlive() && !this.isBaby() && this.getTarget() == null
                 && (this.tickCount + this.getId()) % 100 == 0) {
             for (TyrannosaurusRex other : this.level().getEntitiesOfClass(TyrannosaurusRex.class, this.getBoundingBox().inflate(24.0D),
-                    o -> o != this && o.isAlive() && !o.isBaby() && o.getTarget() == null)) {
+                    o -> o != this && this.isSameSpecies(o) && o.isAlive() && !o.isBaby() && o.getTarget() == null)) {
                 if (this.tryCourt(other)) break;
             }
         }
@@ -421,6 +421,13 @@ public class TyrannosaurusRex extends IndominusRex {
     @Override
     protected SoundEvent footstepSound() {
         return ModSounds.TREX_STEP.get();
+    }
+
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.TREX_RUMBLE.get();
     }
 
     @Override

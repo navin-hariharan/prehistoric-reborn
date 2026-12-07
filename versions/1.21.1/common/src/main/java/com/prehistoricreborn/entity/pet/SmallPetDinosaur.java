@@ -318,7 +318,7 @@ public abstract class SmallPetDinosaur extends IndominusRex implements OwnableEn
         drop.setDeltaMovement(Vec3.ZERO);
         drop.setNoPickUpDelay();
         this.level().addFreshEntity(drop);
-        this.playAction(IndominusAction.CHIRP);
+        this.playAction(IndominusAction.CHIRP, true);
         ModLog.debug("{} brings {} {}", ModLog.who(this), owner.getName().getString(), held);
     }
 
@@ -560,7 +560,7 @@ public abstract class SmallPetDinosaur extends IndominusRex implements OwnableEn
         PetMode next = player.isSecondaryUseActive() ? (mode == PetMode.WANDER ? PetMode.FOLLOW : PetMode.WANDER)
                 : (mode == PetMode.SIT ? PetMode.FOLLOW : PetMode.SIT);
         this.setMode(next);
-        this.playAction(IndominusAction.CHIRP);
+        this.playAction(IndominusAction.CHIRP, true);
         player.displayClientMessage(Component.translatable("message.prehistoricreborn.pet." + next.key(), this.getDisplayName()), true);
         ModLog.debug("{} -> {} (owner's order)", ModLog.who(this), next);
         return InteractionResult.SUCCESS;
@@ -985,7 +985,7 @@ public abstract class SmallPetDinosaur extends IndominusRex implements OwnableEn
     public void greetOwner(LivingEntity owner) {
         this.greetCooldown = 200 + this.random.nextInt(100);
         this.getLookControl().setLookAt(owner, 30.0F, 30.0F);
-        this.playAction(IndominusAction.CHIRP);
+        this.playAction(IndominusAction.CHIRP, true);
         if (this.getBehaviourState() == IndominusState.IDLE) this.peerAt(owner, 30 + this.random.nextInt(30));
         ModLog.debug("{} greets its owner {}", ModLog.who(this), owner.getName().getString());
     }

@@ -670,6 +670,10 @@ public class Elasmotherium extends HerbivoreDinosaur implements GroundMount, Pla
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (this.duelPartner != null && (this.tickCount + this.getId()) % 20 == 0
+                && (this.duelPartner.isRemoved() || !this.duelPartner.isAlive() || this.duelPartner.duelPartner != this)) {
+            this.duelPartner = null;                                                  // (the other one is gone: the contest is off)
+        }
         this.riddenWalk().serverTick();
         ElasmotheriumCharge c = this.charge();
         if (c.target() != null || !c.busy()) {

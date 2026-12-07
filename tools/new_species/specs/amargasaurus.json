@@ -1,0 +1,21 @@
+{
+  "id": "amargasaurus", "class": "Amargasaurus", "const": "AMARGASAURUS", "name": "Amargasaurus",
+  "doc": "Amargasaurus, the spiny-necked dicraeosaurid (the Diplodocus' cousin): ~10.7 blocks long, two rows of tall neck spines; the neck and tail have their own hitboxes (entity/sauropod).",
+  "category": "CREATURE", "size": [1.9, 2.8], "eye_height": 2.3, "tracking": 10,
+  "attributes": "createAmargasaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkAmargasaurusSpawnRules"],
+  "spawn_egg": ["0xB09268", "0x2A2420"],
+  "egg_block": {"class": "AmargasaurusEggBlock", "map_color": "TERRACOTTA_ORANGE", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "sauropods", "extra": ["net.minecraft.world.item.Items.FERN"]},
+  "model": "AmargasaurusModel", "renderer": "AmargasaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:diplodocus", "minecraft:pufferfish", "minecraft:goat"],
+              "why": "its diplodocoid cousin; the pufferfish: spines raised against a threat; the goat: a small, sure-footed beast of dry hills that rams back"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "AMARGA", "events": ["ambient", "call", "threat", "attack", "hurt", "death", "calf", "step", "sneeze", "rattle"]},
+  "config": "AmargasaurusConfig",
+  "tags": [],
+  "advancement_groups": ["sauropods"],
+  "swim_case": "new Case(\"amarga\", SwimStyle.SAUROPOD, false, () -> new SauropodHarness.Stub(), () -> new AmargaHarness.Posed(com.prehistoricreborn.client.model.AmargasaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"amargasaurus\", \"herbivore\", \"low plants: ferns, grass, shrubs and low leaves\", \"\", GRAZE);"
+}

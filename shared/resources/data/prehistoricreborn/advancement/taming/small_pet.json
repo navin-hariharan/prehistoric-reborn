@@ -1,0 +1,33 @@
+{
+  "parent": "prehistoricreborn:taming/tame",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:compsognathus_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.small_pet.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.small_pet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "#prehistoricreborn:advancement/small_pets"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "prehistoricreborn:wild/breeding",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:brachiosaurus_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.wild.sauropod_calf.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.wild.sauropod_calf.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "child": {
+          "type": "#prehistoricreborn:advancement/sauropods"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

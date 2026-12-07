@@ -206,32 +206,58 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMenu> {
                 return true;
             }
         }
-        if (this.dragTemperature(mouseX, mouseY)) return true;
+        if (button == 0 && this.menu.getCarried().isEmpty()) {
+            this.draggingSlider = this.sliderAt(mouseX, mouseY);
+            if (this.draggingSlider >= 0) {
+                this.setTemperature(this.draggingSlider, mouseX);
+                return true;
+            }
+        }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        if (this.dragTemperature(mouseX, mouseY)) return true;
+        // only a drag that started on a slider moves it (not an item being dragged across the slots over it)
+        if (this.draggingSlider >= 0) {
+            this.setTemperature(this.draggingSlider, mouseX);
+            return true;
+        }
         return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
-    /** The incubator's sliders: the temperature runs 0-100 across each one. */
-    private boolean dragTemperature(double mouseX, double mouseY) {
-        if (this.menu.kind != MachineKind.INCUBATOR) return false;
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (this.draggingSlider >= 0) {
+            this.draggingSlider = -1;
+            return true;
+        }
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    /** Which of the incubator's sliders is under the mouse (or -1). */
+    private int sliderAt(double mouseX, double mouseY) {
+        if (this.menu.kind != MachineKind.INCUBATOR) return -1;
         for (int i = 0; i < 5; i++) {
             int sx = LabLayouts.EGGS[i][0] + LabLayouts.EGG_SLIDER[0], sy = LabLayouts.EGGS[i][1] + LabLayouts.EGG_SLIDER[1];
             int sw = LabLayouts.EGG_SLIDER[2];
-            if (this.isHovering(sx - 1, sy - 2, sw + 2, LabLayouts.EGG_SLIDER[3] + 4, mouseX, mouseY)) {
-                int temp = (int) Math.round((mouseX - this.leftPos - sx) * 100.0 / (sw - 1));
-                temp = Math.max(0, Math.min(100, temp));
-                if (temp != this.sentTemperature[i]) {
-                    this.sentTemperature[i] = temp;
-                    this.press(1000 + i * 128 + temp);
-                }
-                return true;
-            }
+            if (this.isHovering(sx - 1, sy - 2, sw + 2, LabLayouts.EGG_SLIDER[3] + 4, mouseX, mouseY)) return i;
         }
-        return false;
+        return -1;
     }
+
+    /** The incubator's sliders: the temperature runs 0-100 across each one. */
+    private void setTemperature(int i, double mouseX) {
+        int sx = LabLayouts.EGGS[i][0] + LabLayouts.EGG_SLIDER[0];
+        int sw = LabLayouts.EGG_SLIDER[2];
+        int temp = (int) Math.round((mouseX - this.leftPos - sx) * 100.0 / (sw - 1));
+        temp = Math.max(0, Math.min(100, temp));
+        if (temp != this.sentTemperature[i]) {
+            this.sentTemperature[i] = temp;
+            this.press(1000 + i * 128 + temp);
+        }
+    }
+
+    /** The slider being dragged (-1: none). */
+    private int draggingSlider = -1;
 }

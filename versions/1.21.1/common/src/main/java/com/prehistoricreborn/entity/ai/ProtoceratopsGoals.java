@@ -189,7 +189,7 @@ public final class ProtoceratopsGoals {
                     this.proto.markFound(item);
                 }
                 ModLog.info("{} digs out the suspicious block at {}", ModLog.who(this.proto), b.toShortString());
-                this.proto.playAction(IndominusAction.CHIRP);
+                this.proto.playAction(IndominusAction.CHIRP, true);
                 this.block = null;
             }
         }

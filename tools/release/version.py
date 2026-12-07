@@ -37,7 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROPS = ROOT / "mod.properties"
-BADGE_FILES = [ROOT / "README.md", ROOT / "docs" / "marketplaces.md"]
+BADGE_FILES = [ROOT / "README.md", ROOT / "docs" / "marketplace" / "marketplaces.md"]
 SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$")
 BASE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 LINE = re.compile(r"^mod_version=(.*)$", re.M)

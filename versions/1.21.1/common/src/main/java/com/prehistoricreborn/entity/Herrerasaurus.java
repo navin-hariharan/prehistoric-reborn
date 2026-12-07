@@ -325,6 +325,7 @@ public class Herrerasaurus extends IndominusRex {
         if (action == IndominusAction.BITE) {
             if (ambush) {
                 ModLog.info("{} AMBUSH BITE on {}", ModLog.who(this), ModLog.who(target));
+                target.invulnerableTime = 0;                                 // (the same blow: past the hurt cooldown)
                 this.hurtOne(target, AMBUSH_BITE - 1.0F, 0.2F);
             }
             if (target.isAlive()) this.tryGrip(target);

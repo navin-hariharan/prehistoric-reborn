@@ -364,7 +364,7 @@ public class Pachycephalosaurus extends HerbivoreDinosaur {
     }
 
     /** The dome strikes: unseat a rider (and dent the vehicle), batter a shield aside, hurt and throw. */
-    private void ram(LivingEntity t, float damageMul, float knockback, boolean full) {
+    protected void ram(LivingEntity t, float damageMul, float knockback, boolean full) {
         this.crack(t.position().add(this.position()).scale(0.5D).add(0.0D, this.getBbHeight() * 0.6D, 0.0D), full ? 1.6F : 0.9F);
         Vec3 dir = new Vec3(t.getX() - this.getX(), 0.0D, t.getZ() - this.getZ());
         dir = dir.lengthSqr() < 1.0E-4D ? Vec3.directionFromRotation(0.0F, this.getYRot()) : dir.normalize();
@@ -384,12 +384,17 @@ public class Pachycephalosaurus extends HerbivoreDinosaur {
         }
         this.hurtOne(t, damageMul, knockback);
         if (!t.isAlive() || this.isBaby()) return;
+        this.afterRam(t, full);
         // thrown: off its feet (a player is tossed high - Stiggy flipping the guard)
         double up = full ? (t instanceof Player ? 0.75D : 0.5D) : 0.3D;
         t.push(dir.x * (full ? 0.6D : 0.3D), up, dir.z * (full ? 0.6D : 0.3D));
         t.hurtMarked = true;
         t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, full ? 60 : 30, full ? 2 : 1), this);
         if (full && t instanceof Player) t.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0), this);
+    }
+
+    /** After a ram lands on something still standing (the Stygimoloch's horns rake it). */
+    protected void afterRam(LivingEntity t, boolean full) {
     }
 
     /** Bursting through a door it rammed down onto whoever hid behind it: the full ram. */
@@ -783,12 +788,12 @@ public class Pachycephalosaurus extends HerbivoreDinosaur {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Pachycephalosaurus && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Pachycephalosaurus;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override

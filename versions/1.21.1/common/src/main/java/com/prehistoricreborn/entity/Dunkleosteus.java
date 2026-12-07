@@ -763,11 +763,6 @@ public class Dunkleosteus extends MarineAnimal {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 480;
-    }
-
-    @Override
     protected SoundEvent getHurtSound(DamageSource source) {
         return this.isBaby() ? ModSounds.DUNK_CHIRP.get() : ModSounds.DUNK_HURT.get();
     }

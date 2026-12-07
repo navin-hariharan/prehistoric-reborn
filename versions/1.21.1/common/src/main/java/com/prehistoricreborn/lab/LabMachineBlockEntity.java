@@ -246,6 +246,12 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
         return -1;
     }
 
+    /** The first empty slot (from..to), or -1. */
+    private int emptyIn(int from, int to) {
+        for (int i = from; i <= to; i++) if (this.at(i).isEmpty()) return i;
+        return -1;
+    }
+
     /** Where the extractor's empty test tube goes once the new disc is in slot {@code discSlot}, or -1 if there is no room for both. */
     private int extractorTubeSlot(int discSlot) {
         if (discSlot < 0) return -1;
@@ -266,7 +272,8 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
             case DNA_EXTRACTOR -> {
                 DinoDNA dna = DinoDNA.of(this.at(0));
                 if (dna == null || !this.at(1).is(ModItems.STORAGE_DISC.get()) || DinoDNA.of(this.at(1)) != null) yield IDLE;
-                yield this.extractorTubeSlot(this.outputFor(2, 5, disc(dna.withQuality(50)))) >= 0 ? WORKING : OUTPUT_FULL;
+                // (the disc comes out with a random quality, so only an empty slot is sure to take it)
+                yield this.extractorTubeSlot(this.emptyIn(2, 5)) >= 0 ? WORKING : OUTPUT_FULL;
             }
             case DNA_SEQUENCER -> {
                 DinoDNA sample = DinoDNA.of(this.at(lane * 2));
@@ -331,6 +338,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
                 ItemStack out = disc(dna);
                 int d = this.outputFor(2, 5, out);
                 int t = this.extractorTubeSlot(d);
+                if (d < 0 || t < 0) return;                  // (no room after all: try again next time)
                 this.insert(d, out);
                 this.insert(t, new ItemStack(ModItems.EMPTY_TEST_TUBE.get()));
                 this.take(0);

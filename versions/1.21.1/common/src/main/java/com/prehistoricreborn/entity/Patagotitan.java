@@ -294,7 +294,7 @@ public class Patagotitan extends SauropodDinosaur {
         boolean result = super.hurt(source, amount);
         if (!result || this.level().isClientSide() || !this.isAlive()) return result;
         LivingEntity attacker = source.getEntity() instanceof LivingEntity l && l != this ? l : null;
-        if (attacker == null || attacker instanceof Patagotitan) return result;
+        if (attacker == null || this.isSameSpecies(attacker)) return result;
         if (this.isBaby() && this.calfCryCooldown <= 0) {                        // (its cry: the shared CHIRP)
             this.calfCryCooldown = 40;
             this.callGuardians(attacker);
@@ -308,7 +308,7 @@ public class Patagotitan extends SauropodDinosaur {
         boolean first = true;
         int came = 0;
         for (Patagotitan p : this.level().getEntitiesOfClass(Patagotitan.class, this.getBoundingBox().inflate(64.0D, 24.0D, 64.0D),
-                p -> p != this && p.isAlive() && !p.isBaby())) {
+                p -> p != this && this.isSameSpecies(p) && p.isAlive() && !p.isBaby())) {
             if (p.guardCooldown > 0 && p.getTarget() == attacker) continue;
             p.guardCooldown = 100;
             p.endMigration();
@@ -344,7 +344,7 @@ public class Patagotitan extends SauropodDinosaur {
         if (this.level().isClientSide() || this.isBaby() || this.isDeadOrDying() || !IndominusConfig.patagoInfrasound()) return;
         this.rumbleCooldown = 2400 + this.random.nextInt(3600);
         this.entityData.set(DATA_RUMBLE, this.entityData.get(DATA_RUMBLE) + 1);
-        this.playSound(ModSounds.PATAGO_INFRASOUND.get(), 12.0F, pitch);
+        this.playSound(this.infrasoundSound(), 12.0F, pitch);
         if (this.level() instanceof ServerLevel sl) {
             BlockState ground = this.level().getBlockState(this.blockPosition().below());
             if (!ground.isAir()) {
@@ -366,7 +366,7 @@ public class Patagotitan extends SauropodDinosaur {
             double d = s.distanceTo(this);
             if (d > range) continue;
             int delay = 30 + (int) (d / 4.0D) + this.random.nextInt(30);          // (the sound takes time to travel)
-            if (s instanceof Patagotitan p) {
+            if (s instanceof Patagotitan p && this.isSameSpecies(p)) {
                 if (herd >= 10 || p.rumbleDelay >= 0) continue;
                 herd++;
                 p.rumbleDelay = delay;
@@ -452,7 +452,7 @@ public class Patagotitan extends SauropodDinosaur {
             return;
         }
         List<Patagotitan> herd = this.level().getEntitiesOfClass(Patagotitan.class, this.getBoundingBox().inflate(56.0D, 16.0D, 56.0D),
-                h -> h != this && h.isAlive() && !h.isMigrating() && h.getTarget() == null && !h.isFleeing());
+                h -> h != this && this.isSameSpecies(h) && h.isAlive() && !h.isMigrating() && h.getTarget() == null && !h.isFleeing());
         herd.sort((p, q) -> Double.compare(p.distanceToSqr(this), q.distanceToSqr(this)));
         int adults = 0;
         for (Patagotitan h : herd) if (!h.isBaby()) adults++;
@@ -811,7 +811,7 @@ public class Patagotitan extends SauropodDinosaur {
     // =========================================================================== the tail swipe
 
     private double tailReach() {
-        return (BODY.tailLength() + 2.0D) * this.k();
+        return (this.body().tailLength() + 2.0D) * this.k();
     }
 
     /** Within the sweep of the tail: behind it and to the sides, as far as the tail reaches. */
@@ -825,7 +825,7 @@ public class Patagotitan extends SauropodDinosaur {
         float angle = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
         float diff = Mth.wrapDegrees(angle - this.yBodyRot + 180.0F);
         if (Math.abs(diff) > (dist < 4.0D * this.k() ? 115.0F : 80.0F)) return false;
-        return this.strikeClear(this.along(BODY.tailF(), BODY.tailU()), target);
+        return this.strikeClear(this.along(this.body().tailF(), this.body().tailU()), target);
     }
 
     /** The tail lands: everything it sweeps is sent flying; a big hunter staggers. */
@@ -860,7 +860,7 @@ public class Patagotitan extends SauropodDinosaur {
             }
         }
         if (any && this.level() instanceof ServerLevel sl) {
-            Vec3 c = this.along(BODY.tailF() - BODY.tailLength() * 0.6F, BODY.tailU() * 0.7F);
+            Vec3 c = this.along(this.body().tailF() - this.body().tailLength() * 0.6F, this.body().tailU() * 0.7F);
             SoundEvent whoosh = VanillaSounds.get("entity.player.attack.knockback");
             if (whoosh != null) this.level().playSound(null, c.x, c.y, c.z, whoosh, this.getSoundSource(), 2.5F, 0.45F);
             sl.sendParticles(ParticleTypes.SWEEP_ATTACK, c.x, c.y, c.z, 3, 1.5D, 0.5D, 1.5D, 0.0D);
@@ -879,13 +879,14 @@ public class Patagotitan extends SauropodDinosaur {
         super.thud(strength, aimed);
         if (strength < 1.0F || this.isBaby() || !IndominusConfig.patagoTitanicStomp() || !(this.level() instanceof ServerLevel sl)) return;
         float k = this.k();
-        Vec3 c = this.along(BODY.neckF() * 0.8F, 0.0F);
+        Vec3 c = this.along(this.body().neckF() * 0.8F, 0.0F);
         double radius = 10.0D * k;
         int knocked = 0;
         for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(radius, 2.5D, radius),
                 e -> e != this && e != aimed && e.isAlive() && !(e instanceof Patagotitan))) {
             if (e instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
             if (e instanceof OwnableEntity o && o.getOwnerUUID() != null && e instanceof IndominusRex) continue;
+            if (this.sparedBySplash(e)) continue;                                  // (its friend and their pets)
             if (!e.onGround() && e.getY() > this.getY() + 1.5D) continue;          // (in the air: it doesn't feel it)
             double dx = e.getX() - c.x;
             double dz = e.getZ() - c.z;
@@ -1131,12 +1132,12 @@ public class Patagotitan extends SauropodDinosaur {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Patagotitan && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Patagotitan;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override
@@ -1164,6 +1165,11 @@ public class Patagotitan extends SauropodDinosaur {
     }
 
     // =========================================================================== sounds (the Patagotitan recordings)
+
+    /** The infrasound call (a cousin built on it has its own). */
+    protected SoundEvent infrasoundSound() {
+        return ModSounds.PATAGO_INFRASOUND.get();
+    }
 
     @Override
     protected SoundEvent callSound() {
@@ -1209,17 +1215,24 @@ public class Patagotitan extends SauropodDinosaur {
         return false;
     }
 
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.PATAGO_RUMBLE.get();
+    }
+
+    @Override
+    protected float softAmbientShare() {
+        return 0.5F;
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
         SoundEvent base = super.getAmbientSound();
         if (base == null) return null;
         return this.isBaby() ? ModSounds.PATAGO_CALF.get() : ModSounds.PATAGO_AMBIENT.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 440;
     }
 
     @Override

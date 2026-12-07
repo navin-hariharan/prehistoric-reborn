@@ -1,0 +1,38 @@
+{
+  "parent": "prehistoricreborn:flight/sky_friend",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.flight.take_flight.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.flight.take_flight.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "#prehistoricreborn:advancement/flying_mounts",
+            "flags": {
+              "is_on_ground": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

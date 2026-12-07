@@ -1,0 +1,1 @@
+echo '--- Elaphrosaurus model (the Gallimimus frame: the long low body, long neck, tiny arms) ---' && java -cp out harness.ElaphrosaurusHarness && java -cp out harness.ElaphrosaurusSlipTest

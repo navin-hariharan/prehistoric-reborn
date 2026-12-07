@@ -1,0 +1,20 @@
+{
+  "id": "pachyrhinosaurus", "class": "Pachyrhinosaurus", "const": "PACHYRHINOSAURUS", "name": "Pachyrhinosaurus",
+  "doc": "Pachyrhinosaurus, the thick-nosed ceratopsian of the polar herds (the Styracosaurus' cousin): ~8 blocks, a huge bony boss on its nose instead of a horn.",
+  "category": "CREATURE", "size": [2.0, 2.6], "eye_height": 1.7, "tracking": 10,
+  "attributes": "createPachyrhinosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkPachyrhinosaurusSpawnRules"],
+  "spawn_egg": ["0x7E6C5C", "0xD8D2C4"],
+  "egg_block": {"class": "PachyrhinosaurusEggBlock", "map_color": "TERRACOTTA_LIGHT_GRAY", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "horned", "extra": ["net.minecraft.world.item.Items.WHEAT"]},
+  "model": "PachyrhinosaurusModel", "renderer": "PachyrhinosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:styracosaurus", "minecraft:goat", "minecraft:polar_bear"],
+              "why": "its centrosaurine cousin; the goat: a head that rams; the polar bear: a beast of the snowy north"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "PACHYRHINO", "events": ["ambient", "bellow", "threat", "attack", "hurt", "death", "calf", "shove", "scrape", "step"]},
+  "config": "PachyrhinosaurusConfig",
+  "tags": [],
+  "swim_case": "new Case(\"pachyrhino\", SwimStyle.QUADRUPED, false, plain, () -> new com.prehistoricreborn.client.model.PachyrhinosaurusModel<>(com.prehistoricreborn.client.model.PachyrhinosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"pachyrhinosaurus\", \"herbivore\", \"low shrubs, ferns, grass (scraped out from under the snow), crops, berries\", \"\", GRAZE);"
+}

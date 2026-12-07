@@ -34,7 +34,9 @@ import snownee.jade.api.ui.BoxStyle;
 import snownee.jade.api.ui.IElementHelper;
 
 /**
- * Jade support (optional: this class is only loaded by Jade). What the player sees when looking at:
+ * Jade support (optional: this class is only loaded by Jade). Every animal's lines go through {@link JadeLines}: compact
+ * by default (sex and age, owner, one or two pressing states), everything below with Jade's detail key (Shift); every
+ * row wrapped at {@link JadeLines#WRAP} px (tools/qa/jade_audit.py checks all 125 animals). What it can tell about:
  * <ul>
  *   <li><b>a dinosaur</b> - male / female (or no sex, for the species that lay alone), baby (and how long until it is
  *       grown) or adult, and its inherited genes (size, strength, health, speed); a Velociraptor its colours, who it
@@ -160,13 +162,6 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
         return seconds / 60 + ":" + (seconds % 60 < 10 ? "0" : "") + seconds % 60;
     }
 
-    static Component sexLine(Reproduction reproduction, boolean female) {
-        if (!reproduction.hasSexes()) return key("sex.none").withStyle(ChatFormatting.GRAY);
-        MutableComponent sex = female ? key("sex.female").withStyle(ChatFormatting.LIGHT_PURPLE) : key("sex.male").withStyle(ChatFormatting.AQUA);
-        if (reproduction == Reproduction.SEX_CHANGING) sex.append(key("sex.can_change").withStyle(ChatFormatting.GRAY));
-        return sex;
-    }
-
     // =============================================================================================== dinosaurs
 
     public enum DinosaurProvider implements IEntityComponentProvider, IServerDataProvider<EntityAccessor> {
@@ -177,6 +172,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (!(accessor.getEntity() instanceof IndominusRex rex)) return;
             data.putBoolean("Female", rex.isFemale());
             data.putInt("Age", rex.getAge());
+            rex.jadeServerData(data);   // the animal's own extras (IndominusRex#jadeServerData)
             // the hunt: whom it is after, and whether that one has seen it (stealth: stalking vs full-speed chase)
             net.minecraft.world.entity.LivingEntity quarry = rex.getTarget();
             if (quarry != null && !rex.isHerbivore() && quarry.isAlive()) {
@@ -305,7 +301,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (rex instanceof com.prehistoricreborn.entity.Protoceratops proto && proto.getRaptorsRepelled() > 0) {
                 data.putInt("ProtoRepelled", proto.getRaptorsRepelled());
             }
-            if (rex instanceof com.prehistoricreborn.entity.Hypsilophodon hypsi) {
+            if (rex instanceof com.prehistoricreborn.entity.Hypsilophodon hypsi && rex.getClass() == com.prehistoricreborn.entity.Hypsilophodon.class) {
                 data.putInt("HypsiHerd", hypsi.getHerdSize());
                 if (hypsi.isGuiding()) data.putBoolean("HypsiGuiding", true);
             }
@@ -321,6 +317,9 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (rex instanceof com.prehistoricreborn.entity.Leaellynasaura leael) data.putInt("LeaelClan", leael.getHerdSize());
             if (rex instanceof com.prehistoricreborn.entity.Pteranodon ptero && ptero.getOwner() != null) {
                 data.putString("Owner", ptero.getOwner().getName().getString());
+            }
+            if (rex instanceof com.prehistoricreborn.entity.mount.TamedFlier tf && tf.taming().owner() != null) {
+                data.putString("Owner", tf.taming().owner().getName().getString());
             }
             if (rex instanceof com.prehistoricreborn.entity.Zhenyuanopterus zhen) {
                 data.putInt("ZhenStamina", Math.round(zhen.getFlightStamina() * 100.0F));
@@ -356,6 +355,10 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 else if (barrier != com.prehistoricreborn.entity.anim.PachyRamAnim.NONE) data.putBoolean("RammingDoor", true);
                 else if (pachy.isCharging()) data.putBoolean("Ramming", true);
                 if (!pachy.getGrudgeName().isEmpty()) data.putString("Grudge", pachy.getGrudgeName());
+                if (pachy instanceof com.prehistoricreborn.entity.Stygimoloch stygi) {
+                    if (stygi.isRestless()) data.putBoolean("StygiRestless", true);
+                    else if (stygi.isDisplaying()) data.putBoolean("StygiDisplay", true);
+                }
             }
             if (rex instanceof com.prehistoricreborn.entity.Therizinosaurus theri && theri.getTarget() != null) {
                 data.putBoolean(theri.hasLostTarget() ? "TheriLost" : "TheriFighting", true);
@@ -367,6 +370,12 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (rex instanceof com.prehistoricreborn.entity.Styracosaurus styraco) {
                 if (styraco.calfRing().isHolding()) data.putBoolean("Ring", true);
                 if (styraco.inMixedHerd()) data.putBoolean("StyracoMixed", true);
+            }
+            if (rex instanceof com.prehistoricreborn.entity.Tarbosaurus tarbo && tarbo.isOnTrail()) data.putBoolean("TarboTrail", true);
+            if (rex instanceof com.prehistoricreborn.entity.Iguanodon iguano && iguano.isStandingTogether()) data.putBoolean("IguanoStand", true);
+            if (rex instanceof com.prehistoricreborn.entity.Utahraptor utah) {
+                if (utah.isTame() && utah.getOwner() != null) data.putString("UtahOwner", utah.getOwner().getName().getString());
+                else if (utah.getFriendName() != null) data.putString("UtahFriend", utah.getFriendName());
             }
             if (rex instanceof com.prehistoricreborn.entity.Mammoth mammoth) {
                 if (mammoth.isMourning()) data.putBoolean("MammothMourn", true);
@@ -481,6 +490,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (apato.isStampeding()) data.putBoolean("Stampede", true);
                 if (apato.isMourning()) data.putBoolean("Mourning", true);
                 if (apato.isBadlyWounded()) data.putBoolean("Wounded", true);
+                if (apato instanceof com.prehistoricreborn.entity.Brontosaurus bronto && bronto.isSparring()) data.putBoolean("Sparring", true);
             }
             if (rex instanceof com.prehistoricreborn.entity.herbivore.HadrosaurDinosaur hadro) {
                 if (hadro.isFleeing()) data.putBoolean("Stampede", true);
@@ -505,35 +515,63 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             }
         }
 
+        /**
+         * Client: the sex and age row, then every line the animal has (collected below, in one list) laid out by
+         * {@link JadeLines}: compact by default, the rest with Jade's detail key (Shift).
+         */
         @Override
         public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
             if (!(accessor.getEntity() instanceof IndominusRex rex)) return;
             CompoundTag data = accessor.getServerData();
+            java.util.List<Component> lines = new java.util.ArrayList<>();
+            collect(lines::add, rex, data);
+            JadeLines.emit(tooltip, head(rex, data), lines, accessor.showDetails());
+        }
+
+        /** "♀ Female · Adult", "♂ Male · Baby ⌛4:20", "No sex · Adult". */
+        static MutableComponent head(IndominusRex rex, CompoundTag data) {
             boolean female = data.contains("Female") ? data.getBoolean("Female") : rex.isFemale();
-            tooltip.add(sexLine(rex.reproduction(), female));
+            MutableComponent sex = !rex.reproduction().hasSexes() ? key("sex.none").withStyle(ChatFormatting.GRAY)
+                    : female ? Component.literal("\u2640 ").append(key("sex.female")).withStyle(ChatFormatting.LIGHT_PURPLE)
+                    : Component.literal("\u2642 ").append(key("sex.male")).withStyle(ChatFormatting.AQUA);
+            MutableComponent age;
             if (rex.isBaby()) {
-                int age = data.getInt("Age");                     // negative: ticks until grown up
-                tooltip.add(age < 0 ? key("age.baby_grows", time(-age)).withStyle(ChatFormatting.GREEN)
-                        : key("age.baby").withStyle(ChatFormatting.GREEN));
+                int ticks = data.getInt("Age");                   // negative: ticks until grown up
+                age = (ticks < 0 ? key("age.baby_grows", time(-ticks)) : key("age.baby")).withStyle(ChatFormatting.GREEN);
             } else {
-                tooltip.add(key("age.adult").withStyle(ChatFormatting.GRAY));
+                age = key("age.adult").withStyle(ChatFormatting.GRAY);
+            }
+            return Component.empty().append(sex).append(Component.literal(" \u00b7 ").withStyle(ChatFormatting.DARK_GRAY)).append(age);
+        }
+
+        /** Where {@link #collect} puts the lines (a plain list: {@link JadeLines} decides which show and where). */
+        interface Out {
+            void add(Component line);
+        }
+
+        /** Every line the animal has to say besides its sex and age, in its own order. */
+        static void collect(Out tooltip, IndominusRex rex, CompoundTag data) {
+            if (rex.reproduction() == Reproduction.SEX_CHANGING) tooltip.add(key("sex.can_change").withStyle(ChatFormatting.GRAY));
+            {   // the animal's own lines (IndominusRex#jadeLines: the animals added from tools/new_species)
+                java.util.List<Component> extra = new java.util.ArrayList<>();
+                rex.jadeLines(data, extra);
+                extra.forEach(tooltip::add);
             }
             if (data.contains("HuntQuarry")) {
                 boolean spotted = data.getBoolean("HuntSpotted");
                 String tactic = data.getString("HuntTactic");
-                if (spotted && !tactic.isEmpty()) {
-                    // what it is doing about it: "Hunting Steve (flanking left)"
-                    tooltip.add(key("hunt.tactic", data.getString("HuntQuarry"), key("tactic." + tactic)).withStyle(ChatFormatting.RED));
-                } else {
-                    tooltip.add(key(spotted ? "hunt.spotted" : "hunt.stalking", data.getString("HuntQuarry"))
-                            .withStyle(spotted ? ChatFormatting.RED : ChatFormatting.YELLOW));
-                }
+                // "Chasing Steve" / "Stalking Steve"; with Jade's detail key also what it is doing about it ("Tactic: flanking left")
+                tooltip.add(key(spotted ? "hunt.spotted" : "hunt.stalking", data.getString("HuntQuarry"))
+                        .withStyle(spotted ? ChatFormatting.RED : ChatFormatting.YELLOW));
+                if (spotted && !tactic.isEmpty()) tooltip.add(key("hunt.tactic", key("tactic." + tactic)).withStyle(ChatFormatting.RED));
             } else if (data.contains("HuntSearching")) {
                 tooltip.add(key("hunt.searching", data.getString("HuntSearching")).withStyle(ChatFormatting.GOLD));
             }
             if (rex instanceof com.prehistoricreborn.entity.Velociraptor raptor) {
-                String colours = com.prehistoricreborn.entity.Velociraptor.VARIANT_NAMES[Math.max(0, Math.min(3, raptor.getVariantId()))];
-                tooltip.add(key("raptor.colours", Component.translatable("variant.prehistoricreborn.velociraptor." + colours)).withStyle(ChatFormatting.GRAY));
+                if (rex.getClass() == com.prehistoricreborn.entity.Velociraptor.class) {   // (a raptor built on it: its own colours line)
+                    String colours = com.prehistoricreborn.entity.Velociraptor.VARIANT_NAMES[Math.max(0, Math.min(3, raptor.getVariantId()))];
+                    tooltip.add(key("raptor.colours", Component.translatable("variant.prehistoricreborn.velociraptor." + colours)).withStyle(ChatFormatting.GRAY));
+                }
                 if (data.contains("Trainer")) {
                     tooltip.add(key("raptor.imprinted", data.getString("Trainer")).withStyle(ChatFormatting.GOLD));
                     if (data.getBoolean("Turned")) tooltip.add(key("raptor.turned").withStyle(ChatFormatting.RED));
@@ -570,6 +608,28 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (achillo.isLeader()) tooltip.add(key("achillobator.leader").withStyle(ChatFormatting.GOLD));
                 if (achillo.isFighting()) tooltip.add(key("achillobator.fighting").withStyle(ChatFormatting.YELLOW));
                 else if (achillo.isDisplaying()) tooltip.add(key("achillobator.display").withStyle(ChatFormatting.RED));
+            }
+            if (rex instanceof com.prehistoricreborn.entity.Tarbosaurus tarbo) {
+                String[] names = com.prehistoricreborn.entity.Tarbosaurus.VARIANT_NAMES;
+                String colours = names[Math.max(0, Math.min(names.length - 1, tarbo.getVariantId()))];
+                tooltip.add(key("tarbosaurus.colours", Component.translatable("variant.prehistoricreborn.tarbosaurus." + colours))
+                        .withStyle(ChatFormatting.GRAY));
+                if (tarbo.isGripping()) tooltip.add(key("tarbosaurus.gripping").withStyle(ChatFormatting.RED));
+                else if (data.getBoolean("TarboTrail")) tooltip.add(key("tarbosaurus.trail").withStyle(ChatFormatting.DARK_RED));
+            }
+            if (rex instanceof com.prehistoricreborn.entity.Utahraptor utah) {
+                String[] names = com.prehistoricreborn.entity.Utahraptor.VARIANT_NAMES;
+                String colours = names[Math.max(0, Math.min(names.length - 1, utah.getVariantId()))];
+                tooltip.add(key("utahraptor.colours", Component.translatable("variant.prehistoricreborn.utahraptor." + colours))
+                        .withStyle(ChatFormatting.GRAY));
+                if (data.contains("UtahOwner")) tooltip.add(key("utahraptor.owner", data.getString("UtahOwner")).withStyle(ChatFormatting.GREEN));
+                else if (data.contains("UtahFriend")) tooltip.add(key("utahraptor.friend", data.getString("UtahFriend")).withStyle(ChatFormatting.AQUA));
+                if (utah.isSaddled()) tooltip.add(key("utahraptor.saddled").withStyle(ChatFormatting.GRAY));
+                if (utah.isSitting()) tooltip.add(key("utahraptor.staying").withStyle(ChatFormatting.GRAY));
+                if (utah.isLeader()) tooltip.add(key("utahraptor.leader").withStyle(ChatFormatting.GOLD));
+                if (utah.isPinning()) tooltip.add(key("utahraptor.pinning").withStyle(ChatFormatting.RED));
+                else if (utah.isFighting()) tooltip.add(key("utahraptor.fighting").withStyle(ChatFormatting.YELLOW));
+                else if (utah.isDisplaying()) tooltip.add(key("utahraptor.display").withStyle(ChatFormatting.RED));
             }
             if (rex instanceof com.prehistoricreborn.entity.Spinoraptor spinor) {
                 String[] names = com.prehistoricreborn.entity.Spinoraptor.VARIANT_NAMES;
@@ -704,7 +764,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("ChileBluff")) tooltip.add(key("chilesaurus.bluffing").withStyle(ChatFormatting.GOLD));
                 if (data.getInt("ChileHerd") > 1) tooltip.add(key("chilesaurus.herd", data.getInt("ChileHerd")).withStyle(ChatFormatting.GRAY));
             }
-            if (rex instanceof com.prehistoricreborn.entity.Mussaurus muss) {
+            if (rex instanceof com.prehistoricreborn.entity.Mussaurus muss && rex.getClass() == com.prehistoricreborn.entity.Mussaurus.class) {
                 String colours = com.prehistoricreborn.entity.Mussaurus.VARIANT_NAMES[Math.max(0, Math.min(
                         com.prehistoricreborn.entity.Mussaurus.VARIANT_NAMES.length - 1, muss.getVariantId()))];
                 tooltip.add(key("mussaurus.colours", Component.translatable("variant.prehistoricreborn.mussaurus." + colours))
@@ -717,10 +777,12 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("MussRearing")) tooltip.add(key("mussaurus.rearing").withStyle(ChatFormatting.RED));
             }
             if (rex instanceof com.prehistoricreborn.entity.Troodon troo) {
-                String colours = com.prehistoricreborn.entity.Troodon.VARIANT_NAMES[Math.max(0, Math.min(
-                        com.prehistoricreborn.entity.Troodon.VARIANT_NAMES.length - 1, troo.getVariantId()))];
-                tooltip.add(key("troodon.colours", Component.translatable("variant.prehistoricreborn.troodon." + colours))
-                        .withStyle(ChatFormatting.GRAY));
+                if (rex.getClass() == com.prehistoricreborn.entity.Troodon.class) {   // (an animal built on it: its own colours line)
+                    String colours = com.prehistoricreborn.entity.Troodon.VARIANT_NAMES[Math.max(0, Math.min(
+                            com.prehistoricreborn.entity.Troodon.VARIANT_NAMES.length - 1, troo.getVariantId()))];
+                    tooltip.add(key("troodon.colours", Component.translatable("variant.prehistoricreborn.troodon." + colours))
+                            .withStyle(ChatFormatting.GRAY));
+                }
                 if (troo.isSleeping()) tooltip.add(key("troodon.nocturnal").withStyle(ChatFormatting.DARK_GRAY));
                 if (data.getBoolean("TrooBrooding")) tooltip.add(key("troodon.brooding").withStyle(ChatFormatting.DARK_GREEN));
                 if (data.getBoolean("TrooBackOff")) tooltip.add(key("troodon.backing_off").withStyle(ChatFormatting.YELLOW));
@@ -837,8 +899,10 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (rex instanceof com.prehistoricreborn.entity.Protoceratops proto) {
                 String colours = com.prehistoricreborn.entity.Protoceratops.VARIANT_NAMES[Math.max(0, Math.min(
                         com.prehistoricreborn.entity.Protoceratops.VARIANT_NAMES.length - 1, proto.getVariantId()))];
-                tooltip.add(key("protoceratops.colours", Component.translatable("variant.prehistoricreborn.protoceratops." + colours))
-                        .withStyle(ChatFormatting.GRAY));
+                if (rex.getClass() == com.prehistoricreborn.entity.Protoceratops.class) {   // (an animal built on it: its own colours line)
+                    tooltip.add(key("protoceratops.colours", Component.translatable("variant.prehistoricreborn.protoceratops." + colours))
+                            .withStyle(ChatFormatting.GRAY));
+                }
                 if (!proto.isBaby()) {
                     tooltip.add(key(proto.isFemale() ? "protoceratops.female" : "protoceratops.male").withStyle(ChatFormatting.GRAY));
                 }
@@ -848,7 +912,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                     tooltip.add(key("protoceratops.repelled", data.getInt("ProtoRepelled")).withStyle(ChatFormatting.DARK_GREEN));
                 }
             }
-            if (rex instanceof com.prehistoricreborn.entity.Hypsilophodon hypsi) {
+            if (rex instanceof com.prehistoricreborn.entity.Hypsilophodon hypsi && rex.getClass() == com.prehistoricreborn.entity.Hypsilophodon.class) {
                 String colours = com.prehistoricreborn.entity.Hypsilophodon.VARIANT_NAMES[Math.max(0, Math.min(
                         com.prehistoricreborn.entity.Hypsilophodon.VARIANT_NAMES.length - 1, hypsi.getVariantId()))];
                 tooltip.add(key("hypsilophodon.colours", Component.translatable("variant.prehistoricreborn.hypsilophodon." + colours))
@@ -929,6 +993,17 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                     tooltip.add(key("pteranodon.stamina", Math.round(ptero.getFlightStamina() * 100.0F)).withStyle(ChatFormatting.AQUA));
                 }
             }
+            if (rex instanceof com.prehistoricreborn.entity.mount.TamedFlier tf) {
+                // a tamed big pterosaur (FlierTaming): who tamed it, sitting, saddled, its flight stamina
+                com.prehistoricreborn.entity.mount.FlierTaming t = tf.taming();
+                if (t.isTame()) {
+                    tooltip.add(data.contains("Owner") ? key("pteranodon.tamed", data.getString("Owner")).withStyle(ChatFormatting.GOLD)
+                            : key("pteranodon.tamed_unknown").withStyle(ChatFormatting.GOLD));
+                    if (t.isSitting()) tooltip.add(key("pteranodon.sitting").withStyle(ChatFormatting.GRAY));
+                    tooltip.add(key("pteranodon.stamina", Math.round(tf.getFlightStamina() * 100.0F)).withStyle(ChatFormatting.AQUA));
+                }
+                if (t.isSaddled()) tooltip.add(key("pteranodon.saddled").withStyle(ChatFormatting.YELLOW));
+            }
             if (rex instanceof com.prehistoricreborn.entity.flight.SnatchingFlier flier) {
                 // the snatch (Pteranodon, Quetzalcoatlus, Mutadon, Dimorphodon): what it carries off, or its kill
                 if (flier.getCarried() != null) {
@@ -993,8 +1068,10 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (rex instanceof com.prehistoricreborn.entity.Dimorphodon dimo) {
                 String[] names = com.prehistoricreborn.entity.Dimorphodon.VARIANT_NAMES;
                 String colours = names[Math.max(0, Math.min(names.length - 1, dimo.getVariantId()))];
-                tooltip.add(key("dimorphodon.colours", Component.translatable("variant.prehistoricreborn.dimorphodon." + colours))
-                        .withStyle(ChatFormatting.GRAY));
+                if (rex.getClass() == com.prehistoricreborn.entity.Dimorphodon.class) {   // (an animal built on it: its own colours line)
+                    tooltip.add(key("dimorphodon.colours", Component.translatable("variant.prehistoricreborn.dimorphodon." + colours))
+                            .withStyle(ChatFormatting.GRAY));
+                }
                 if (data.contains("DimoStamina")) tooltip.add(key("dimorphodon.stamina", data.getInt("DimoStamina")).withStyle(ChatFormatting.AQUA));
                 if (data.getBoolean("DimoStunned")) tooltip.add(key("dimorphodon.stunned").withStyle(ChatFormatting.YELLOW));
                 else if (dimo.isClinging()) tooltip.add(key("dimorphodon.clinging").withStyle(ChatFormatting.DARK_GREEN));
@@ -1023,7 +1100,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 else if (data.getBoolean("CearaPerched")) tooltip.add(key("cearadactylus.perched").withStyle(ChatFormatting.DARK_GREEN));
                 if (data.contains("CearaMobbing")) tooltip.add(key("cearadactylus.mobbing", data.getString("CearaMobbing")).withStyle(ChatFormatting.RED));
             }
-            if (rex instanceof com.prehistoricreborn.entity.Triceratops trike) {
+            if (rex instanceof com.prehistoricreborn.entity.Triceratops trike && rex.getClass() == com.prehistoricreborn.entity.Triceratops.class) {
                 String[] names = com.prehistoricreborn.entity.Triceratops.VARIANT_NAMES;
                 String colours = names[Math.max(0, Math.min(names.length - 1, trike.getVariantId()))];
                 tooltip.add(key("triceratops.colours", Component.translatable("variant.prehistoricreborn.triceratops." + colours))
@@ -1037,7 +1114,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                         .withStyle(ChatFormatting.GRAY));
                 if (data.getBoolean("OrniDisplay")) tooltip.add(key("ornithomimus.display").withStyle(ChatFormatting.LIGHT_PURPLE));
                 if (data.getBoolean("Stampede")) tooltip.add(key("ornithomimus.fleeing").withStyle(ChatFormatting.RED));
-            } else if (rex instanceof com.prehistoricreborn.entity.Gallimimus galli) {
+            } else if (rex instanceof com.prehistoricreborn.entity.Gallimimus galli && rex.getClass() == com.prehistoricreborn.entity.Gallimimus.class) {
                 String[] names = com.prehistoricreborn.entity.Gallimimus.VARIANT_NAMES;
                 String colours = names[Math.max(0, Math.min(names.length - 1, galli.getVariantId()))];
                 tooltip.add(key("gallimimus.colours", Component.translatable("variant.prehistoricreborn.gallimimus." + colours))
@@ -1045,10 +1122,14 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("Stampede")) tooltip.add(key("gallimimus.stampede").withStyle(ChatFormatting.RED));
             }
             if (rex instanceof com.prehistoricreborn.entity.Pachycephalosaurus pachy) {
-                String[] names = com.prehistoricreborn.entity.Pachycephalosaurus.VARIANT_NAMES;
+                boolean stygi = pachy instanceof com.prehistoricreborn.entity.Stygimoloch;
+                String species = stygi ? "stygimoloch" : "pachycephalosaurus";
+                String[] names = stygi ? com.prehistoricreborn.entity.Stygimoloch.VARIANT_NAMES : com.prehistoricreborn.entity.Pachycephalosaurus.VARIANT_NAMES;
                 String colours = names[Math.max(0, Math.min(names.length - 1, pachy.getVariantId()))];
-                tooltip.add(key("pachycephalosaurus.colours", Component.translatable("variant.prehistoricreborn.pachycephalosaurus." + colours))
+                tooltip.add(key(species + ".colours", Component.translatable("variant.prehistoricreborn." + species + "." + colours))
                         .withStyle(ChatFormatting.GRAY));
+                if (data.getBoolean("StygiRestless")) tooltip.add(key("stygimoloch.restless").withStyle(ChatFormatting.GOLD));
+                if (data.getBoolean("StygiDisplay")) tooltip.add(key("stygimoloch.display").withStyle(ChatFormatting.RED));
                 if (data.getBoolean("Ramming")) tooltip.add(key("pachycephalosaurus.ramming").withStyle(ChatFormatting.RED));
                 if (data.getBoolean("RammingDoor")) tooltip.add(key("pachycephalosaurus.ramming_door").withStyle(ChatFormatting.RED));
                 if (data.getBoolean("OpeningDoor")) tooltip.add(key("pachycephalosaurus.opening_door").withStyle(ChatFormatting.GOLD));
@@ -1064,7 +1145,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("TheriLost")) tooltip.add(key("therizinosaurus.lost").withStyle(ChatFormatting.YELLOW));
                 else if (data.getBoolean("TheriFighting")) tooltip.add(key("therizinosaurus.fighting").withStyle(ChatFormatting.RED));
             }
-            if (rex instanceof com.prehistoricreborn.entity.Stegosaurus stego) {
+            if (rex instanceof com.prehistoricreborn.entity.Stegosaurus stego && rex.getClass() == com.prehistoricreborn.entity.Stegosaurus.class) {
                 String[] names = com.prehistoricreborn.entity.Stegosaurus.VARIANT_NAMES;
                 String colours = names[Math.max(0, Math.min(names.length - 1, stego.getVariantId()))];
                 tooltip.add(key("stegosaurus.colours", Component.translatable("variant.prehistoricreborn.stegosaurus." + colours))
@@ -1072,7 +1153,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("Flushed")) tooltip.add(key("stegosaurus.flushed").withStyle(ChatFormatting.RED));
                 if (data.getBoolean("Sick")) tooltip.add(key("stegosaurus.sick").withStyle(ChatFormatting.DARK_GREEN));
             }
-            if (rex instanceof com.prehistoricreborn.entity.Styracosaurus styraco) {
+            if (rex instanceof com.prehistoricreborn.entity.Styracosaurus styraco && rex.getClass() == com.prehistoricreborn.entity.Styracosaurus.class) {
                 String[] names = com.prehistoricreborn.entity.Styracosaurus.VARIANT_NAMES;
                 String colours = names[Math.max(0, Math.min(names.length - 1, styraco.getVariantId()))];
                 tooltip.add(key("styracosaurus.colours", Component.translatable("variant.prehistoricreborn.styracosaurus." + colours))
@@ -1117,8 +1198,8 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("ElasmoDig")) tooltip.add(key("elasmotherium.digging").withStyle(ChatFormatting.AQUA));
                 if (data.getBoolean("ElasmoHot")) tooltip.add(key("elasmotherium.overheated").withStyle(ChatFormatting.GOLD));
                 if (data.contains("ElasmoOwner")) {
-                    tooltip.add(key(elasmo.isStaying() ? "elasmotherium.tamed_staying" : "elasmotherium.tamed", data.getString("ElasmoOwner"))
-                            .withStyle(ChatFormatting.GREEN));
+                    tooltip.add(key("elasmotherium.tamed", data.getString("ElasmoOwner")).withStyle(ChatFormatting.GREEN));
+                    if (elasmo.isStaying()) tooltip.add(key("order.staying").withStyle(ChatFormatting.GRAY));
                 } else if (data.contains("ElasmoTrust")) {
                     tooltip.add(key("elasmotherium.trust", data.getString("ElasmoFriend"), data.getInt("ElasmoTrust"),
                             data.getInt("ElasmoTrustNeeded")).withStyle(ChatFormatting.GREEN));
@@ -1247,6 +1328,13 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("VectiCrouched")) tooltip.add(key("vectipelta.crouched").withStyle(ChatFormatting.GOLD));
                 if (data.getBoolean("VectiSwing")) tooltip.add(key("vectipelta.swing").withStyle(ChatFormatting.RED));
             }
+            if (rex instanceof com.prehistoricreborn.entity.Iguanodon iguano && rex.getClass() == com.prehistoricreborn.entity.Iguanodon.class) {
+                String[] names = com.prehistoricreborn.entity.Iguanodon.VARIANT_NAMES;
+                String colours = names[Math.max(0, Math.min(names.length - 1, iguano.getVariantId()))];
+                tooltip.add(key("iguanodon.colours", Component.translatable("variant.prehistoricreborn.iguanodon." + colours))
+                        .withStyle(ChatFormatting.GRAY));
+                if (data.getBoolean("IguanoStand")) tooltip.add(key("iguanodon.standing").withStyle(ChatFormatting.GOLD));
+            }
             if (rex instanceof com.prehistoricreborn.entity.Parasaurolophus para) {
                 String[] names = com.prehistoricreborn.entity.Parasaurolophus.VARIANT_NAMES;
                 String colours = names[Math.max(0, Math.min(names.length - 1, para.getVariantId()))];
@@ -1306,7 +1394,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 tooltip.add(key("brachiosaurus.colours", Component.translatable("variant.prehistoricreborn.brachiosaurus." + colours))
                         .withStyle(ChatFormatting.GRAY));
             }
-            if (rex instanceof com.prehistoricreborn.entity.Diplodocus diplo) {
+            if (rex instanceof com.prehistoricreborn.entity.Diplodocus diplo && rex.getClass() == com.prehistoricreborn.entity.Diplodocus.class) {
                 String colours = com.prehistoricreborn.entity.Diplodocus.VARIANT_NAMES[Math.max(0, Math.min(
                         com.prehistoricreborn.entity.Diplodocus.VARIANT_NAMES.length - 1, diplo.getVariantId()))];
                 tooltip.add(key("diplodocus.colours", Component.translatable("variant.prehistoricreborn.diplodocus." + colours))
@@ -1346,7 +1434,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("FeedingBout")) tooltip.add(key("dreadnoughtus.feeding").withStyle(ChatFormatting.GREEN));
                 if (dread.isDisplaying()) tooltip.add(key("dreadnoughtus.display").withStyle(ChatFormatting.LIGHT_PURPLE));
             }
-            if (rex instanceof com.prehistoricreborn.entity.Patagotitan patago) {
+            if (rex instanceof com.prehistoricreborn.entity.Patagotitan patago && rex.getClass() == com.prehistoricreborn.entity.Patagotitan.class) {
                 String colours = com.prehistoricreborn.entity.Patagotitan.VARIANT_NAMES[Math.max(0, Math.min(
                         com.prehistoricreborn.entity.Patagotitan.VARIANT_NAMES.length - 1, patago.getVariantId()))];
                 tooltip.add(key("patagotitan.colours", Component.translatable("variant.prehistoricreborn.patagotitan." + colours))
@@ -1399,7 +1487,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("DimetroDark")) tooltip.add(key("dimetrodon.lurking_dark").withStyle(ChatFormatting.DARK_PURPLE));
                 if (dimetro.isDisplaying()) tooltip.add(key("dimetrodon.display").withStyle(ChatFormatting.RED));
             }
-            if (rex instanceof com.prehistoricreborn.entity.Camarasaurus camara) {
+            if (rex instanceof com.prehistoricreborn.entity.Camarasaurus camara && rex.getClass() == com.prehistoricreborn.entity.Camarasaurus.class) {
                 String colours = com.prehistoricreborn.entity.Camarasaurus.VARIANT_NAMES[Math.max(0, Math.min(
                         com.prehistoricreborn.entity.Camarasaurus.VARIANT_NAMES.length - 1, camara.getVariantId()))];
                 tooltip.add(key("camarasaurus.colours", Component.translatable("variant.prehistoricreborn.camarasaurus." + colours))
@@ -1408,10 +1496,13 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (data.getBoolean("Hiding")) tooltip.add(key("camarasaurus.hiding").withStyle(ChatFormatting.DARK_GREEN));
             }
             if (rex instanceof com.prehistoricreborn.entity.Apatosaurus apato) {
-                String colours = com.prehistoricreborn.entity.Apatosaurus.VARIANT_NAMES[Math.max(0, Math.min(
-                        com.prehistoricreborn.entity.Apatosaurus.VARIANT_NAMES.length - 1, apato.getVariantId()))];
-                tooltip.add(key("apatosaurus.colours", Component.translatable("variant.prehistoricreborn.apatosaurus." + colours))
+                boolean bronto = apato instanceof com.prehistoricreborn.entity.Brontosaurus;
+                String species = bronto ? "brontosaurus" : "apatosaurus";
+                String[] names = bronto ? com.prehistoricreborn.entity.Brontosaurus.VARIANT_NAMES : com.prehistoricreborn.entity.Apatosaurus.VARIANT_NAMES;
+                String colours = names[Math.max(0, Math.min(names.length - 1, apato.getVariantId()))];
+                tooltip.add(key(species + ".colours", Component.translatable("variant.prehistoricreborn." + species + "." + colours))
                         .withStyle(ChatFormatting.GRAY));
+                if (data.getBoolean("Sparring")) tooltip.add(key("brontosaurus.sparring").withStyle(ChatFormatting.GOLD));
                 if (data.getBoolean("Stampede")) tooltip.add(key("apatosaurus.stampede").withStyle(ChatFormatting.RED));
                 if (data.getBoolean("Mourning")) tooltip.add(key("apatosaurus.mourning").withStyle(ChatFormatting.DARK_AQUA));
                 if (data.getBoolean("Wounded")) tooltip.add(key("apatosaurus.wounded").withStyle(ChatFormatting.GOLD));
@@ -1419,7 +1510,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (rex instanceof com.prehistoricreborn.entity.sauropod.SauropodDinosaur sauropod && sauropod.isRearing()) {
                 tooltip.add(key("sauropod.reared").withStyle(ChatFormatting.YELLOW));
             }
-            if (rex instanceof com.prehistoricreborn.entity.Mosasaurus mosa) {
+            if (rex instanceof com.prehistoricreborn.entity.Mosasaurus mosa && rex.getClass() == com.prehistoricreborn.entity.Mosasaurus.class) {
                 String colours = com.prehistoricreborn.entity.Mosasaurus.VARIANT_NAMES[Math.max(0, Math.min(
                         com.prehistoricreborn.entity.Mosasaurus.VARIANT_NAMES.length - 1, mosa.getVariantId()))];
                 tooltip.add(key("mosasaurus.colours", Component.translatable("variant.prehistoricreborn.mosasaurus." + colours)).withStyle(ChatFormatting.GRAY));
@@ -1451,7 +1542,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
         }
 
         /** A small pet: who tamed it, its orders and what it carries; wild, what it likes to eat (its favourite foods). */
-        private static void petLines(ITooltip tooltip, com.prehistoricreborn.entity.pet.SmallPetDinosaur pet, CompoundTag data) {
+        private static void petLines(Out tooltip, com.prehistoricreborn.entity.pet.SmallPetDinosaur pet, CompoundTag data) {
             if (pet.isTame()) {
                 String owner = data.contains("PetOwner") ? data.getString("PetOwner") : pet.getOwnerName();
                 tooltip.add(key("pet.tamed_by", owner.isEmpty() ? "?" : owner).withStyle(ChatFormatting.GOLD));
@@ -1500,11 +1591,13 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             if (!(state.getBlock() instanceof IndominusEggBlock) || !state.hasProperty(IndominusEggBlock.HATCH)) return;
             int stage = state.getValue(IndominusEggBlock.HATCH);         // 0, 1, 2 cracks; the next step hatches
             int left = 3 - stage;
-            tooltip.add(key("egg.stage", stage, 3).withStyle(ChatFormatting.YELLOW));
-            tooltip.add(key("egg.time", Math.max(1, Math.round(left * TICKS_PER_STAGE / 1200.0F))).withStyle(ChatFormatting.GRAY));
+            // "Cracked 1/3 · Hatches in ~9 min"; with Jade's detail key also what it hatches as
+            JadeLines.addWrapped(tooltip, key("egg.stage", stage, 3).withStyle(ChatFormatting.YELLOW)
+                    .append(Component.literal(" \u00b7 ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(key("egg.time", Math.max(1, Math.round(left * TICKS_PER_STAGE / 1200.0F))).withStyle(ChatFormatting.GRAY)));
             ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
             String path = id.getPath();
-            if (path.endsWith("_egg")) {
+            if (accessor.showDetails() && path.endsWith("_egg")) {
                 Reproduction r = Reproduction.of(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), path.substring(0, path.length() - 4)));
                 tooltip.add((r.hasSexes() ? key("egg.sex_random") : key("sex.none")).withStyle(ChatFormatting.GRAY));
             }
@@ -1587,6 +1680,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                 if (slot < items.length) items[slot] = ItemStack.parseOptional(registries, e);
             }
             IElementHelper h = IElementHelper.get();
+            boolean details = accessor.showDetails();
             // the state
             if (status == LabMachineBlockEntity.WORKING && max > 0) {
                 int longest = 0;
@@ -1594,35 +1688,36 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                     int p = lanes.getCompound(lane).getInt("Progress");
                     if (p > 0) longest = Math.max(longest, max - p);
                 }
-                tooltip.add(Component.translatable("gui.prehistoricreborn.lab.screen.working", time(longest)).withStyle(ChatFormatting.GREEN));
+                JadeLines.addWrapped(tooltip, Component.translatable("gui.prehistoricreborn.lab.screen.working", time(longest)).withStyle(ChatFormatting.GREEN));
             } else if (status >= 0 && status < LabMachineBlockEntity.STATUS_KEYS.length) {
                 ChatFormatting colour = status == LabMachineBlockEntity.IDLE ? ChatFormatting.GRAY
                         : status == LabMachineBlockEntity.PAUSED ? ChatFormatting.GOLD : ChatFormatting.RED;
-                tooltip.add(Component.translatable("gui.prehistoricreborn.lab.status." + LabMachineBlockEntity.STATUS_KEYS[status]).withStyle(colour));
+                JadeLines.addWrapped(tooltip, Component.translatable("gui.prehistoricreborn.lab.status." + LabMachineBlockEntity.STATUS_KEYS[status]).withStyle(colour));
             }
             boolean[] listed = new boolean[items.length];
             if (kind == MachineKind.INCUBATOR) {
-                // each egg: its icon, name, the sex its temperature gives, its progress
+                // each egg on one row: its icon and a bar with the sex its temperature gives, the share done, the time
+                // left (with Jade's detail key, a row with its name above)
                 for (int lane = 0; lane < Math.min(5, lanes.size()); lane++) {
                     ItemStack egg = items[lane];
                     listed[lane] = true;
                     if (egg.isEmpty()) continue;
                     CompoundTag l = lanes.getCompound(lane);
                     int progress = l.getInt("Progress"), temp = l.getInt("Temp");
-                    tooltip.add(h.item(egg, 0.75F));
-                    MutableComponent line = Component.literal((lane + 1) + ". ").append(egg.getHoverName());
                     DinoDNA dna = DinoDNA.of(egg);
                     ResourceLocation species = dna != null ? dna.species() : speciesOfEgg(egg);
                     boolean hatched = egg.is(com.prehistoricreborn.registry.ModItems.HATCHED_EGG.get());
+                    if (details) JadeLines.addWrapped(tooltip, Component.literal((lane + 1) + ". ").append(egg.getHoverName()).withStyle(ChatFormatting.GRAY));
+                    tooltip.add(h.item(egg, 0.75F));
                     if (hatched) {
-                        line.append(key("incubator.ready").withStyle(ChatFormatting.GREEN));
+                        tooltip.append(h.text(key("incubator.ready").withStyle(ChatFormatting.GREEN)));
                     } else {
                         Reproduction r = species != null ? Reproduction.of(species) : Reproduction.SEXUAL;
-                        line.append(" - ").append(r.hasSexes() ? (temp > 50 ? key("sex.male").withStyle(ChatFormatting.AQUA)
-                                : key("sex.female").withStyle(ChatFormatting.LIGHT_PURPLE)) : key("sex.none").withStyle(ChatFormatting.GRAY));
+                        MutableComponent sex = r.hasSexes() ? (temp > 50 ? Component.literal("\u2642 ").withStyle(ChatFormatting.AQUA)
+                                : Component.literal("\u2640 ").withStyle(ChatFormatting.LIGHT_PURPLE)) : Component.empty();
+                        if (max > 0) tooltip.append(bar(h, progress, max, sex));
+                        else tooltip.append(h.text(sex));
                     }
-                    tooltip.append(h.text(line));
-                    if (!hatched && max > 0) tooltip.add(bar(h, progress, max));
                 }
             } else if (kind.lanes > 1) {
                 // the sequencer's lanes: sample and disc, the progress of each
@@ -1634,13 +1729,13 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
                     if (!sample.isEmpty()) tooltip.append(h.item(sample, 0.75F));
                     if (!disc.isEmpty()) tooltip.append(h.item(disc, 0.75F));
                     int progress = lanes.getCompound(lane).getInt("Progress");
-                    if (progress > 0 && max > 0) tooltip.append(bar(h, progress, max));
+                    if (progress > 0 && max > 0) tooltip.append(bar(h, progress, max, Component.empty()));
                 }
             } else if (status == LabMachineBlockEntity.WORKING && max > 0 && !lanes.isEmpty()) {
-                tooltip.add(bar(h, lanes.getCompound(0).getInt("Progress"), max));
+                tooltip.add(bar(h, lanes.getCompound(0).getInt("Progress"), max, Component.empty()));
             }
-            // what else is in it, and what came out
-            row(tooltip, h, items, listed, kind, false, "machine.inputs");
+            // what came out (and, with Jade's detail key, what else is in it)
+            if (details) row(tooltip, h, items, listed, kind, false, "machine.inputs");
             row(tooltip, h, items, listed, kind, true, "machine.outputs");
         }
 
@@ -1655,10 +1750,10 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             }
         }
 
-        /** A progress bar with the share done and the time left. */
-        private static snownee.jade.api.ui.IElement bar(IElementHelper h, int progress, int max) {
+        /** A progress bar with the share done and the time left ("45% · ⌛3:20"), after a short prefix (the egg's sex). */
+        private static snownee.jade.api.ui.IElement bar(IElementHelper h, int progress, int max, MutableComponent prefix) {
             float f = Math.max(0.0F, Math.min(1.0F, progress / (float) max));
-            Component text = key("machine.progress", Math.round(f * 100), time(max - progress));
+            Component text = prefix.append(key("machine.progress", Math.round(f * 100), time(max - progress)).withStyle(ChatFormatting.WHITE));
             return h.progress(f, text, h.progressStyle().color(0xFF3DFFE0, 0xFF0B8F86), BoxStyle.getNestedBox(), true);
         }
 

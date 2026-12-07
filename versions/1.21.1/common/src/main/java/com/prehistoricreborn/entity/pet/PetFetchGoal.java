@@ -112,6 +112,7 @@ public class PetFetchGoal extends Goal {
 
     @Override
     public void tick() {
+        if (!this.canContinueToUse()) return;               // (a background tick can come after the end: no owner, no item)
         this.ticks++;
         Vec3 g = this.goal();
         this.pet.getLookControl().setLookAt(g.x, g.y + 0.3D, g.z, 30.0F, 30.0F);

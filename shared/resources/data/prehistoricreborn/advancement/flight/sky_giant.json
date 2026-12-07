@@ -1,0 +1,38 @@
+{
+  "parent": "prehistoricreborn:flight/take_flight",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:quetzalcoatlus_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.flight.sky_giant.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.flight.sky_giant.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:quetzalcoatlus",
+            "flags": {
+              "is_on_ground": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

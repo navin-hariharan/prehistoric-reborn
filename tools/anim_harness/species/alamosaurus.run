@@ -1,0 +1,1 @@
+echo '--- Alamosaurus model (quadruped rig + sauropod layer + AlamosaurusPoser: the infrasound rumble; feet planted) ---' && java -cp out harness.AlamoHarness

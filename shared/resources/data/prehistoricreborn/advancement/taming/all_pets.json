@@ -1,0 +1,234 @@
+{
+  "parent": "prehistoricreborn:taming/dodo",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:troodon_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.all_pets.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.all_pets.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "oviraptor": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:oviraptor"
+        }
+      }
+    },
+    "compsognathus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:compsognathus"
+        }
+      }
+    },
+    "microraptor": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:microraptor"
+        }
+      }
+    },
+    "microceratus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:microceratus"
+        }
+      }
+    },
+    "dodo": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:dodo"
+        }
+      }
+    },
+    "othnielia": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:othnielia"
+        }
+      }
+    },
+    "protoceratops": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:protoceratops"
+        }
+      }
+    },
+    "troodon": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:troodon"
+        }
+      }
+    },
+    "leaellynasaura": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:leaellynasaura"
+        }
+      }
+    },
+    "hypsilophodon": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:hypsilophodon"
+        }
+      }
+    },
+    "leptictidium": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:leptictidium"
+        }
+      }
+    },
+    "segisaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:segisaurus"
+        }
+      }
+    },
+    "aquilops": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:aquilops"
+        }
+      }
+    },
+    "heterodontosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:heterodontosaurus"
+        }
+      }
+    },
+    "lesothosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:lesothosaurus"
+        }
+      }
+    },
+    "lystrosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:lystrosaurus"
+        }
+      }
+    },
+    "nothosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:nothosaurus"
+        }
+      }
+    },
+    "pterodactylus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:pterodactylus"
+        }
+      }
+    },
+    "stenonychosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "prehistoricreborn:stenonychosaurus"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "oviraptor"
+    ],
+    [
+      "compsognathus"
+    ],
+    [
+      "microraptor"
+    ],
+    [
+      "microceratus"
+    ],
+    [
+      "dodo"
+    ],
+    [
+      "othnielia"
+    ],
+    [
+      "protoceratops"
+    ],
+    [
+      "troodon"
+    ],
+    [
+      "leaellynasaura"
+    ],
+    [
+      "hypsilophodon"
+    ],
+    [
+      "leptictidium"
+    ],
+    [
+      "segisaurus"
+    ],
+    [
+      "aquilops"
+    ],
+    [
+      "heterodontosaurus"
+    ],
+    [
+      "lesothosaurus"
+    ],
+    [
+      "lystrosaurus"
+    ],
+    [
+      "nothosaurus"
+    ],
+    [
+      "pterodactylus"
+    ],
+    [
+      "stenonychosaurus"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

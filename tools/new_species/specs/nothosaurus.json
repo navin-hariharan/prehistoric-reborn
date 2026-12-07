@@ -1,0 +1,22 @@
+{
+  "id": "nothosaurus", "class": "Nothosaurus", "const": "NOTHOSAURUS", "name": "Nothosaurus",
+  "doc": "Nothosaurus: the seal-like Triassic sauropterygian - a tameable shore pet that swims, fishes and basks on the shore.",
+  "category": "CREATURE", "size": [0.7, 0.5], "eye_height": 0.4, "tracking": 10,
+  "attributes": "createNothosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkNothosaurusSpawnRules"],
+  "spawn_egg": ["0x9E845C", "0x5A4630"],
+  "egg_block": {"class": "NothosaurusEggBlock", "map_color": "SAND", "sound": "METAL"},
+  "tab": "prehistoric",
+  "handbook": {"section": "sea", "extra": ["net.minecraft.world.item.Items.COD"]},
+  "model": "NothosaurusModel", "renderer": "NothosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:plesiosaurus", "minecraft:axolotl", "minecraft:fox"],
+              "why": "the plesiosaurs' Triassic cousin; the axolotl at home in the water and on land, the fox that fetches and brings you things"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "NOTHO", "events": ["ambient", "call", "attack", "hurt", "death", "chirp", "step", "step_run"]},
+  "config": "NothosaurusConfig",
+  "tags": [],
+  "advancement_groups": ["small_pets"],
+  "swim_case": "new Case(\"nothosaurus\", SwimStyle.CROCODILIAN, false, plain, () -> new NothosaurusHarness.Posed(com.prehistoricreborn.client.model.NothosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"nothosaurus\", \"piscivore (semi-aquatic)\", \"fish and squid it catches in the water (river fishing), frogs and tadpoles\", \"cod,salmon\", code(\"Nothosaurus.java\", \"RiverFishing\", \"fish\"));",
+  "order": 2
+}

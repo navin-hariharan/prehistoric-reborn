@@ -236,11 +236,16 @@ public class Styracosaurus extends HerbivoreDinosaur implements CalfRing.Holder 
     @Override
     protected void gore(LivingEntity t) {
         super.gore(t);
-        if (t.isAlive() && !this.isBaby() && IndominusConfig.styracoGoreBleeds()) {
+        if (t.isAlive() && !this.isBaby() && this.goreBleeds()) {
             MobEffectInstance old = t.getEffect(ModEffects.LACERATION.delegate());
             int lvl = old == null ? 0 : Math.min(2, old.getAmplifier() + 1);
             t.addEffect(new MobEffectInstance(ModEffects.LACERATION.delegate(), 120 + 40 * lvl, lvl), this);
         }
+    }
+
+    /** Does its gore leave a bleeding wound (a horned cousin built on it may have no horn to gore with)? */
+    protected boolean goreBleeds() {
+        return IndominusConfig.styracoGoreBleeds();
     }
 
     // =========================================================================== the spiked frill (thorns)
@@ -315,7 +320,7 @@ public class Styracosaurus extends HerbivoreDinosaur implements CalfRing.Holder 
     /** While it displays (warning, watching, in the ring): a hunter that isn't starving and isn't too big backs off. */
     private void intimidate() {
         List<Styracosaurus> displaying = this.level().getEntitiesOfClass(Styracosaurus.class, this.getBoundingBox().inflate(16.0D),
-                s -> s.isAlive() && !s.isBaby() && s.getBehaviourState() == IndominusState.THREAT);
+                s -> this.isSameSpecies(s) && s.isAlive() && !s.isBaby() && s.getBehaviourState() == IndominusState.THREAT);
         int n = Math.max(1, displaying.size());
         float bluff = this.getBbWidth() * this.getBbHeight() * Math.min(3.5F, 0.9F + 0.55F * n);
         for (IndominusRex p : this.level().getEntitiesOfClass(IndominusRex.class, this.getBoundingBox().inflate(16.0D),
@@ -434,12 +439,12 @@ public class Styracosaurus extends HerbivoreDinosaur implements CalfRing.Holder 
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Styracosaurus && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Styracosaurus;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override

@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:lab/dna_extractor",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:raptor_clicker"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.raptor_clicker.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.raptor_clicker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:raptor_clicker"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

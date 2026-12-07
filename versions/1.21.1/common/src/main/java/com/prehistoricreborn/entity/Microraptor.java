@@ -999,6 +999,8 @@ public class Microraptor extends SmallPetDinosaur {
         super.readAdditionalSaveData(tag);
         this.setPetFlag(FLAG_GLIDING, tag.getBoolean("Gliding"));
         this.setPetFlag(FLAG_SHOULDER, false);                                            // (never saved on a shoulder)
+        this.setNoGravity(false);                                                         // (nor floating, as it rode there)
+        this.noPhysics = false;
         this.roosting = tag.getBoolean("Roosting");
     }
 
@@ -1056,11 +1058,6 @@ public class Microraptor extends SmallPetDinosaur {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.MICRO_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 160;
     }
 
     @Override

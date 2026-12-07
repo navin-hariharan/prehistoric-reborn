@@ -1114,6 +1114,7 @@ public abstract class MarineAnimal extends IndominusRex implements SwimAnim.Hold
             super.spawnChildFromBreeding(level, mate);
             return;
         }
+        net.minecraft.server.level.ServerPlayer breeder = this.breeder(mate);
         this.setAge(6000);
         mate.setAge(6000);
         this.resetLove();
@@ -1129,6 +1130,7 @@ public abstract class MarineAnimal extends IndominusRex implements SwimAnim.Hold
         if (!baby.ownSexSystem() && baby.reproduction().hasSexes()) baby.setSexFromGenes(level.getRandom().nextBoolean());
         baby.setPersistenceRequired();
         level.addFreshEntityWithPassengers(baby);
+        this.awardBreeding(level, breeder, mate, baby);
         baby.playAction(IndominusAction.CHIRP);
         this.playAction(IndominusAction.NUZZLE);
         ModLog.info("{} GAVE BIRTH to {} (with {})", ModLog.who(this), ModLog.who(baby), ModLog.who(mate));

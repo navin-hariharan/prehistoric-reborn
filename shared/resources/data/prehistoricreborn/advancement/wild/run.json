@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:wild/root",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:tyrannosaurus_rex_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.wild.run.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.wild.run.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "type": "prehistoricreborn:tyrannosaurus_rex"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "prehistoricreborn:mammoth",
+    "prehistoricreborn:elasmotherium",
+    "prehistoricreborn:paraceratherium",
+    "prehistoricreborn:utahraptor"
+  ]
+}

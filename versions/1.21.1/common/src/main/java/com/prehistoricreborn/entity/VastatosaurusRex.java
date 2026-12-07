@@ -743,6 +743,13 @@ public class VastatosaurusRex extends IndominusRex {
         return this.isJuvenile() ? 0.9F : 1.15F;
     }
 
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.VREX_RUMBLE.get();
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {

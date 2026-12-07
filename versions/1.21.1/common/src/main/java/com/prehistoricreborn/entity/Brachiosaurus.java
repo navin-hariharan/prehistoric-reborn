@@ -245,17 +245,24 @@ public class Brachiosaurus extends SauropodDinosaur {
         return false;
     }
 
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.BRACHIO_RUMBLE.get();
+    }
+
+    @Override
+    protected float softAmbientShare() {
+        return 0.5F;
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
         SoundEvent base = super.getAmbientSound();
         if (base == null) return null;
         return this.isBaby() ? ModSounds.BRACHIO_CALF.get() : ModSounds.BRACHIO_AMBIENT.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 400;
     }
 
     @Override

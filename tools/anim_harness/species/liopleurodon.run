@@ -1,0 +1,1 @@
+echo '--- Liopleurodon model (swimmer rig: the Mosasaurus animation on a pliosaur) ---' && java -cp out harness.LiopleurodonHarness

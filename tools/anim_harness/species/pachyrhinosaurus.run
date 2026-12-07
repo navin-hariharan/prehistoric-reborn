@@ -1,0 +1,1 @@
+echo '--- Pachyrhinosaurus model (quadruped rig: the boss ram, the snow scrape; feet planted) ---' && java -cp out harness.PachyRhinoHarness

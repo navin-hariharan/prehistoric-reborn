@@ -189,9 +189,14 @@ public class Velociraptor extends IndominusRex {
 
     @Override
     public String variantName() {
-        String name = VARIANT_NAMES[Mth.clamp(this.getVariantId(), 0, VARIANT_NAMES.length - 1)];
+        String name = this.colourName();
         if (this.trainer != null) name += this.turned ? " (TURNED on " + this.trainerName + ")" : " (imprinted on " + this.trainerName + ")";
         return this.doorTicks > 0 ? name + " (opening a door)" : name;
+    }
+
+    /** Its colour scheme's name (a raptor built on this class has its own). */
+    protected String colourName() {
+        return VARIANT_NAMES[Mth.clamp(this.getVariantId(), 0, VARIANT_NAMES.length - 1)];
     }
 
     @Override
@@ -286,7 +291,7 @@ public class Velociraptor extends IndominusRex {
         }
         if (this.flankTicks > 100 || h < 4.0D || h > 18.0D) return false;
         List<Velociraptor> pack = this.level().getEntitiesOfClass(Velociraptor.class, target.getBoundingBox().inflate(24.0D),
-                r -> r.isAlive() && !r.isBaby() && r.getTarget() == target);
+                r -> r.isAlive() && !r.isBaby() && r.getTarget() == target && this.isSameSpecies(r));
         if (pack.size() < 2) return false;
         pack.sort(Comparator.comparingInt(Velociraptor::getId));
         int index = pack.indexOf(this);
@@ -327,15 +332,16 @@ public class Velociraptor extends IndominusRex {
 
     // =========================================================================== the pack
 
-    /** Every Velociraptor is pack: they never fight each other. */
+    /** Every Velociraptor is pack: they never fight each other (a raptor built on this class: its own kind). */
     @Override
     public boolean isAlly(IndominusRex other) {
-        return other instanceof Velociraptor && other != this;
+        return this.isSameSpecies(other) && other != this;
     }
 
     @Override
     public boolean isRival(IndominusRex other) {
-        if (other instanceof Velociraptor) return false;
+        if (this.isSameSpecies(other)) return false;
+        if (other instanceof Velociraptor r && this.trainer != null && this.trainer.equals(r.trainer)) return false;   // one trainer's raptors
         return super.isRival(other);
     }
 
@@ -346,18 +352,18 @@ public class Velociraptor extends IndominusRex {
         if (this.level().isClientSide() || target == null || target == old || this.answering) return;
         // found something to hunt: the bark - the others come
         if (IndominusConfig.raptorPackCalls() && !this.isBaby() && target != this.lastCalledFor && this.callCooldown <= 0
-                && !(target instanceof Velociraptor)) {
+                && !this.isSameSpecies(target)) {
             this.callPack(target, false);
         }
     }
 
     /** Barks for the pack: every other Velociraptor within {@link #PACK_RANGE} that isn't busy answers and joins the hunt. */
     public void callPack(LivingEntity enemy, boolean attacked) {
-        if (!enemy.isAlive() || enemy instanceof Velociraptor) return;
+        if (!enemy.isAlive() || this.isSameSpecies(enemy)) return;
         boolean meal = !attacked && HearingRules.isFoodAnimal(enemy) && !(enemy instanceof IndominusRex);
         int joined = 0;
         for (Velociraptor mate : this.level().getEntitiesOfClass(Velociraptor.class, this.getBoundingBox().inflate(PACK_RANGE),
-                r -> r != this && r.isAlive() && !r.isBaby())) {
+                r -> r != this && r.isAlive() && !r.isBaby() && this.isSameSpecies(r))) {
             if (mate.getTarget() != null || mate.isRetreating() || !mate.canAttack(enemy) || !mate.canReach(enemy)) continue;
             if (meal && !mate.isHuntable(enemy)) continue;
             if (enemy instanceof Player p && (p.isCreative() || p.isSpectator() || !mate.canHuntPlayer(p))) continue;
@@ -391,15 +397,25 @@ public class Velociraptor extends IndominusRex {
                 this.calling = false;
             }
         } else {
-            this.playSound(ModSounds.RAPTOR_CALL.get(), 2.6F, this.getVoicePitch());
+            this.playSound(this.callSound(), 2.6F, this.getVoicePitch());
         }
+    }
+
+    /** The pack's bark (a raptor built on this class has its own). */
+    protected SoundEvent callSound() {
+        return ModSounds.RAPTOR_CALL.get();
+    }
+
+    /** Playing the ROAR action as the pack's bark (soundFor picks the bark). */
+    protected boolean isCalling() {
+        return this.calling;
     }
 
     /** The pack shares what it sees: another one hunting the same quarry has it in sight - this one knows where it is. */
     @Override
     public boolean packSees(LivingEntity target) {
         for (Velociraptor mate : this.level().getEntitiesOfClass(Velociraptor.class, this.getBoundingBox().inflate(PACK_RANGE),
-                r -> r != this && r.isAlive() && r.getTarget() == target)) {
+                r -> r != this && r.isAlive() && r.getTarget() == target && this.isSameSpecies(r))) {
             if (mate.isTargetVisible()) return true;
         }
         return false;
@@ -413,7 +429,7 @@ public class Velociraptor extends IndominusRex {
                 this.doorTicks = 0;
                 this.doorPos = null;
             }
-            if (source.getEntity() instanceof LivingEntity attacker && attacker != this && !(attacker instanceof Velociraptor)
+            if (source.getEntity() instanceof LivingEntity attacker && attacker != this && !this.isSameSpecies(attacker)
                     && this.callCooldown <= 0 && IndominusConfig.raptorPackCalls()) {
                 this.callPack(attacker, true);
             }
@@ -539,10 +555,21 @@ public class Velociraptor extends IndominusRex {
     public void imprintOn(Player player) {
         this.trainer = player.getUUID();
         this.trainerName = player.getName().getString();
+        com.prehistoricreborn.advancement.ModAdvancements.onImprint(player, true);
         this.setPersistenceRequired();
-        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.prehistoricreborn.raptor.imprinted",
-                net.minecraft.network.chat.Component.translatable("variant.prehistoricreborn.velociraptor." + VARIANT_NAMES[this.getVariantId()])), true);
+        player.displayClientMessage(net.minecraft.network.chat.Component.translatable(this.imprintMessageKey(),
+                net.minecraft.network.chat.Component.translatable(this.colourLangKey())), true);
         ModLog.info("{} IMPRINTS on {}", ModLog.who(this), player.getName().getString());
+    }
+
+    /** The message its trainer sees when it imprints. */
+    protected String imprintMessageKey() {
+        return "message.prehistoricreborn.raptor.imprinted";
+    }
+
+    /** The lang key of its colour scheme's name. */
+    protected String colourLangKey() {
+        return "variant.prehistoricreborn.velociraptor." + this.colourName();
     }
 
     public boolean isImprinted() {
@@ -607,6 +634,17 @@ public class Velociraptor extends IndominusRex {
             this.setTarget(target);
         }
         return true;
+    }
+
+    /** The creature it was sent after, if any. */
+    @Nullable
+    protected LivingEntity orderedTarget() {
+        return this.ordered;
+    }
+
+    /** Forget the creature it was sent after. */
+    protected void clearOrder() {
+        this.ordered = null;
     }
 
     private void calmDown() {
@@ -778,12 +816,12 @@ public class Velociraptor extends IndominusRex {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Velociraptor && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Velociraptor;          // (super checks the sexes)
+        return super.canMate(other) && this.isSameSpecies(other);              // (super checks the sexes)
     }
 
     @Override
@@ -856,11 +894,6 @@ public class Velociraptor extends IndominusRex {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.RAPTOR_DEATH.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 180;
     }
 
     @Override

@@ -203,6 +203,7 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
         // no ambushes from cover: it watches from a perch and drops on its quarry from there (the flight goal)
         this.goalSelector.removeAllGoals(g -> g instanceof IndominusAmbushGoal);
         this.goalSelector.addGoal(0, new FlightSnatchGoal(this));
+        this.goalSelector.addGoal(1, new com.prehistoricreborn.entity.flight.FlierWaryGoal<>(this, 7.0D));   // someone walks up: it takes off
         this.goalSelector.addGoal(1, new DimorphodonFlightGoal(this));
         this.goalSelector.addGoal(2, new DimorphodonClimbGoal(this));
     }
@@ -257,6 +258,12 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
     @Override
     protected void chooseSpawnVariant(Holder<Biome> biome) {
         this.setVariantId(this.random.nextInt(VARIANT_NAMES.length));
+    }
+
+    /** Its wingbeat (short wings: quick, flickering beats). */
+    @Override
+    public float wingbeatRate() {
+        return 1.5F;
     }
 
     @Override
@@ -453,6 +460,11 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
         this.flySpeed = speed;
     }
 
+    /** How hard flying is for it (1: the Dimorphodon's short, frantic flights; a better flier built on it: less). */
+    protected float flightCostScale() {
+        return 1.0F;
+    }
+
     public int groundBelow(double x, double z) {
         return this.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
     }
@@ -491,7 +503,7 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
             this.flapSoundIn = 7 - Math.round(2.0F * load);                 // laden: a frantic flurry
         }
         float cost = (this.inWake ? 0.0003F : glide ? 0.0008F : this.isDiving() ? 0.0008F : 0.0025F) * (1.0F + 0.8F * load);
-        this.stamina = Math.max(0.0F, this.stamina - cost * (float) IndominusConfig.dimorphStaminaCost());
+        this.stamina = Math.max(0.0F, this.stamina - cost * (float) IndominusConfig.dimorphStaminaCost() * this.flightCostScale());
         this.resetFallDistance();
     }
 
@@ -665,7 +677,7 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
         if (this.tickCount - this.flockCountedAt >= 20) {
             this.flockCountedAt = this.tickCount;
             this.flockNear = 1 + this.level().getEntitiesOfClass(Dimorphodon.class, this.getBoundingBox().inflate(16.0D, 8.0D, 16.0D),
-                    d -> d != this && d.isAlive() && !d.isBaby()).size();
+                    d -> d != this && this.isSameSpecies(d) && d.isAlive() && !d.isBaby()).size();
         }
         return IndominusRex.smallHunterMayAttack(p, this.flockNear);
     }
@@ -741,7 +753,7 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
         int joined = 0;
         if (IndominusConfig.dimorphFlockMobbing()) {
             for (Dimorphodon mate : this.level().getEntitiesOfClass(Dimorphodon.class, this.getBoundingBox().inflate(FLOCK_RANGE),
-                    t -> t != this && t.isAlive() && !t.isBaby() && t.getTarget() == null && !t.isStunned())) {
+                    t -> t != this && this.isSameSpecies(t) && t.isAlive() && !t.isBaby() && t.getTarget() == null && !t.isStunned())) {
                 if (enemy instanceof Player p && (p.isCreative() || p.isSpectator() || !IndominusConfig.dimorphAttackPlayers())) continue;
                 if (mate.isSleeping()) mate.wakeUp();
                 mate.angerAt(enemy, 600);
@@ -1257,12 +1269,6 @@ public class Dimorphodon extends IndominusRex implements SnatchingFlier {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.DIMORPH_DEATH.get();
-    }
-
-    /** Very vocal (a colony animal). */
-    @Override
-    public int getAmbientSoundInterval() {
-        return 160;
     }
 
     @Override

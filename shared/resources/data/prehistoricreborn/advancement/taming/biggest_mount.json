@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:taming/saddle_up",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:paraceratherium_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.taming.biggest_mount.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.taming.biggest_mount.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "prehistoricreborn:paraceratherium"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

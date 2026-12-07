@@ -531,7 +531,7 @@ public class Deinotherium extends HerbivoreDinosaur implements CalfRing.Holder {
         if (this.musthCooldown < 0) this.musthCooldown = DAY * IndominusConfig.deinoMusthIntervalDays() / 2 + this.random.nextInt(DAY * 2);
         if (this.isInMusth()) {
             if (--this.musthTicks <= 0) this.endMusth();
-            else if (this.tickCount % 200 == 0 && !this.isActionLocked() && this.getTarget() == null && this.random.nextInt(3) == 0) {
+            else if (this.tickCount % 400 == 0 && !this.isActionLocked() && this.getTarget() == null && this.random.nextInt(3) == 0) {
                 this.playAction(IndominusAction.RUMBLE);          // the musth rumble
             }
             return;

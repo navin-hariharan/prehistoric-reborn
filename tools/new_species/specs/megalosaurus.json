@@ -1,0 +1,21 @@
+{
+  "id": "megalosaurus", "class": "Megalosaurus", "const": "MEGALOSAURUS", "name": "Megalosaurus",
+  "doc": "Megalosaurus bucklandii (the first dinosaur ever named: the river ambush, raking thumb claws, the scavenger).",
+  "category": "CREATURE", "size": [1.7, 3.0], "eye_height": 2.7, "tracking": 10,
+  "attributes": "createMegalosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkMegalosaurusSpawnRules"],
+  "spawn_egg": ["0x84745C", "0x3E3226"],
+  "egg_block": {"class": "MegalosaurusEggBlock", "map_color": "TERRACOTTA_GRAY", "sound": "METAL"},
+  "tab": "carnivores",
+  "handbook": {"section": "hunters"},
+  "model": "MegalosaurusModel", "renderer": "MegalosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:allosaurus", "minecraft:polar_bear", "minecraft:salmon"],
+              "why": "an Allosaurus cousin; the polar bear's heavy build and great raking claws; the salmon: a hunter of the rivers"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "MEGALO", "events": ["ambient", "roar", "attack", "threat", "growl", "hurt", "death", "chirp", "step"]},
+  "config": "MegalosaurusConfig",
+  "tags": [],
+  "swim_case": "new Case(\"megalo\", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.MegalosaurusModel<>(com.prehistoricreborn.client.model.MegalosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"megalosaurus\", \"carnivore / scavenger\", \"vanilla animals up to horses (from ambush at the water); meat lying about\", \"chicken,pig,sheep,cow,horse\", size(\"chicken,pig,sheep,cow,horse\"), code(\"Megalosaurus.java\", \"Items.ROTTEN_FLESH\", \"carrion (dropped meat)\"));",
+  "order": 0
+}

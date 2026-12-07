@@ -422,7 +422,7 @@ public class Apatosaurus extends SauropodDinosaur implements CalfRing.Holder {
         if (stack.isEmpty() && this.isBadlyWounded() && this.getTarget() == null && !this.isRearing()) {
             if (!this.level().isClientSide()) {
                 this.playAction(IndominusAction.NUZZLE);
-                this.playSound(ModSounds.APATO_RUMBLE.get(), 1.6F, 0.8F + this.random.nextFloat() * 0.1F);
+                this.playSound(this.rumbleSound(), 1.6F, 0.8F + this.random.nextFloat() * 0.1F);
                 if (this.level() instanceof ServerLevel sl) {
                     Vec3 h = this.headCenter();
                     sl.sendParticles(ParticleTypes.HEART, h.x, h.y + 0.5D, h.z, 3, 0.4D, 0.3D, 0.4D, 0.0D);
@@ -453,7 +453,7 @@ public class Apatosaurus extends SauropodDinosaur implements CalfRing.Holder {
         this.stampedeFrom = from;
         this.mournTicks = 0;
         if (this.isSleeping()) this.wakeUp();
-        if (!this.isActionLocked()) this.playAction(this.isBaby() ? IndominusAction.CHIRP : IndominusAction.ROAR);
+        if (!this.isActionLocked()) this.playAction(this.isBaby() ? IndominusAction.CHIRP : IndominusAction.ROAR, true);
         for (Apatosaurus a : this.level().getEntitiesOfClass(Apatosaurus.class, this.getBoundingBox().inflate(32.0D),
                 a -> a != this && a.isAlive() && !a.isStampeding())) {
             a.startStampede(from);
@@ -568,12 +568,12 @@ public class Apatosaurus extends SauropodDinosaur implements CalfRing.Holder {
 
     @Override
     protected boolean canPairWith(IndominusRex other) {
-        return other instanceof Apatosaurus && this.oppositeSex(other);
+        return this.isSameSpecies(other) && this.oppositeSex(other);
     }
 
     @Override
     public boolean canMate(Animal other) {
-        return super.canMate(other) && other instanceof Apatosaurus;
+        return super.canMate(other) && this.isSameSpecies(other);
     }
 
     @Override
@@ -605,6 +605,20 @@ public class Apatosaurus extends SauropodDinosaur implements CalfRing.Holder {
     @Override
     protected SoundEvent callSound() {
         return this.isBaby() ? ModSounds.APATO_CALF.get() : ModSounds.APATO_CALL.get();
+    }
+
+    /** The contented rumble (stroked when hurt). */
+    protected SoundEvent rumbleSound() {
+        return ModSounds.APATO_RUMBLE.get();
+    }
+
+    /** The low moan over a dead herd-mate. */
+    protected SoundEvent mournSound() {
+        return ModSounds.APATO_MOURN.get();
+    }
+
+    protected SoundEvent calfSound() {
+        return ModSounds.APATO_CALF.get();
     }
 
     /** It doesn't sneeze (that is the Brachiosaurus). */
@@ -648,6 +662,18 @@ public class Apatosaurus extends SauropodDinosaur implements CalfRing.Holder {
         return false;
     }
 
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.APATO_RUMBLE.get();
+    }
+
+    @Override
+    protected float softAmbientShare() {
+        return 0.5F;
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
@@ -655,11 +681,6 @@ public class Apatosaurus extends SauropodDinosaur implements CalfRing.Holder {
         if (base == null) return null;
         if (this.isMourning()) return null;                                  // (the mourning moans instead)
         return this.isBaby() ? ModSounds.APATO_CALF.get() : ModSounds.APATO_AMBIENT.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 400;
     }
 
     @Override
@@ -803,7 +824,7 @@ public class Apatosaurus extends SauropodDinosaur implements CalfRing.Holder {
             }
             if (--this.moan <= 0) {
                 this.moan = 140 + this.rex.getRandom().nextInt(120);
-                this.rex.playSound(this.rex.isBaby() ? ModSounds.APATO_CALF.get() : ModSounds.APATO_MOURN.get(),
+                this.rex.playSound(this.rex.isBaby() ? this.rex.calfSound() : this.rex.mournSound(),
                         this.rex.isBaby() ? 1.0F : 3.0F, 0.9F + this.rex.getRandom().nextFloat() * 0.15F);
             }
         }

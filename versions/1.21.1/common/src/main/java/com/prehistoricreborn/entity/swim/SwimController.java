@@ -61,7 +61,8 @@ public final class SwimController {
     @Nullable
     public static SwimProfile active(IndominusRex rex) {
         SwimProfile p = rex.swimProfile();
-        return p != null && IndominusConfig.swimRealSwimming() ? p : null;
+        if (p == null || !IndominusConfig.swimRealSwimming()) return null;
+        return p.isGeneric() && !IndominusConfig.swimLandAnimals() ? null : p;
     }
 
     /** Lying in wait on the bottom (the Spinosaurus' and the Ceratosaurus' ambushes own the body meanwhile; the
@@ -82,7 +83,7 @@ public final class SwimController {
      * float depth; standing on the bottom in water shallower than that it is wading.
      */
     public static boolean isSwimming(IndominusRex rex, double fluid, double threshold) {
-        SwimProfile p = rex.swimProfile();
+        SwimProfile p = active(rex);
         if (p == null || paused(rex)) return fluid > threshold * 0.9D;
         double depth = p.floatDepth(rex);
         return fluid > depth * 0.95D || !rex.onGround() && fluid > Math.min(depth * 0.5D, threshold * 0.9D);
@@ -90,7 +91,7 @@ public final class SwimController {
 
     /** How deep the water is at its feet, as a fraction of its float depth (0 dry .. 1 deep enough to swim). */
     public static float depthRatio(IndominusRex rex, double fluid, double threshold) {
-        SwimProfile p = rex.swimProfile();
+        SwimProfile p = active(rex);
         double depth = p != null ? p.floatDepth(rex) : threshold;
         return depth <= 0.0D ? 0.0F : (float) Mth.clamp(fluid / depth, 0.0D, 2.0D);
     }

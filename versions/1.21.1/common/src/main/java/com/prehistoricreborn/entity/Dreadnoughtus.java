@@ -741,17 +741,24 @@ public class Dreadnoughtus extends SauropodDinosaur {
         return false;
     }
 
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.DREAD_RUMBLE.get();
+    }
+
+    @Override
+    protected float softAmbientShare() {
+        return 0.5F;
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
         SoundEvent base = super.getAmbientSound();
         if (base == null) return null;
         return this.isBaby() ? ModSounds.DREAD_CALF.get() : ModSounds.DREAD_AMBIENT.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 420;
     }
 
     @Override

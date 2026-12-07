@@ -1,0 +1,1 @@
+echo '--- Moros model (the small tyrannosauroid frame: long legs; hit-and-run, the sprint burst) ---' && java -cp out harness.MorosHarness && java -cp out harness.MorosSlipTest

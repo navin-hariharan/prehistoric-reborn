@@ -52,8 +52,14 @@ public class HatchedEggItem extends LabItem {
             if (baby instanceof com.prehistoricreborn.entity.Pteranodon ptero && player != null) ptero.imprintOn(player);
             // a herbivore calf imprints on them too (a friend it follows about - see HerbivoreDinosaur)
             if (baby instanceof com.prehistoricreborn.entity.herbivore.HerbivoreDinosaur calf && player != null) calf.imprintOn(player);
+            // the Utahraptor chick and the big pterosaurs bond with them too (as from a nest egg)
+            if (baby instanceof com.prehistoricreborn.entity.Utahraptor utah && player != null) utah.imprintOn(player);
+            if (baby instanceof com.prehistoricreborn.entity.mount.TamedFlier flier && player != null) flier.taming().imprintOn(player);
+            if (baby instanceof com.prehistoricreborn.entity.Pterodactylus ptero && player != null) ptero.imprintOn(player);   // (the shoulder pet)
+            if (baby instanceof com.prehistoricreborn.entity.mount.SeaMount sea && player != null) sea.seaTaming().imprintOn(player);   // (the sea mounts)
         }
         server.addFreshEntity(entity);
+        if (player != null) com.prehistoricreborn.advancement.ModAdvancements.onHatched(player, dna.species());
         if (player == null || !player.getAbilities().instabuild) stack.shrink(1);
         return InteractionResult.CONSUME;
     }

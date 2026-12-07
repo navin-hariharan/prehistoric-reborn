@@ -1,0 +1,1 @@
+echo '--- Plateosaurus model (the Mussaurus frame + PlateosaurusPoser: the hatchling on all fours, rising onto two legs; rearing to browse, pulling branches; the rearing display, the thumb claw) ---' && java -cp out harness.PlateosaurusHarness && java -cp out harness.PlateosaurusSlipTest

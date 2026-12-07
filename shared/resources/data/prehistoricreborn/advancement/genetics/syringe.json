@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:genetics/root",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:dna_extraction_syringe"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.syringe.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.syringe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:dna_extraction_syringe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

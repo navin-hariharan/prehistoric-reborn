@@ -56,6 +56,13 @@ public class IndominusEggBlock extends Block {
         return true;
     }
 
+    /** Broken, trampled or replaced before it hatched: the parents' genes kept for it are let go. */
+    @Override
+    protected void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && level instanceof ServerLevel sl) com.prehistoricreborn.genetics.NestGenes.get(sl).take(pos);
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (random.nextInt(4) != 0) return;
@@ -69,10 +76,10 @@ public class IndominusEggBlock extends Block {
         }
         SoundEvent hatchSound = VanillaSounds.get(VanillaSounds.TURTLE_EGG_HATCH);
         if (hatchSound != null) level.playSound(null, pos, hatchSound, SoundSource.BLOCKS, 0.8F, 0.8F + random.nextFloat() * 0.2F);
+        com.prehistoricreborn.genetics.DinosaurGenes[] parents = com.prehistoricreborn.genetics.NestGenes.get(level).take(pos);
         level.removeBlock(pos, false);
         level.levelEvent(2001, pos, Block.getId(state));
         int count = this.hatchlingCount(random);
-        com.prehistoricreborn.genetics.DinosaurGenes[] parents = com.prehistoricreborn.genetics.NestGenes.get(level).take(pos);
         for (int i = 0; i < count; i++) {
             IndominusRex baby = this.createHatchling(level);
             if (baby == null) continue;

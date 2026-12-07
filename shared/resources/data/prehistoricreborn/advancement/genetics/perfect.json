@@ -1,0 +1,31 @@
+{
+  "parent": "prehistoricreborn:genetics/combine",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:dna"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.perfect.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.perfect.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

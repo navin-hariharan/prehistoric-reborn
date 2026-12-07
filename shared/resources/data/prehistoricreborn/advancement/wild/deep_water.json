@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:wild/run",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:mosasaurus_egg"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.wild.deep_water.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.wild.deep_water.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "type": "#prehistoricreborn:advancement/sea_monsters"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

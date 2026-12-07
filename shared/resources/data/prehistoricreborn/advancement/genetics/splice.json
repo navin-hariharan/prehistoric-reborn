@@ -1,0 +1,28 @@
+{
+  "parent": "prehistoricreborn:genetics/extract",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:dna_nucleotides"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.genetics.splice.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.genetics.splice.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

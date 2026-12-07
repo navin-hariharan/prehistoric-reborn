@@ -32,6 +32,9 @@ public class IndominusSpotGoal extends Goal {
     private final IndominusRex rex;
     private final Map<LivingEntity, Float> meter = new WeakHashMap<>();
     private int scan;
+    /** What it is peering at (between looks round it keeps its eyes on it). */
+    @org.jetbrains.annotations.Nullable
+    private LivingEntity watching;
     private int suspicionCooldown;
 
     public IndominusSpotGoal(IndominusRex rex) {
@@ -54,6 +57,7 @@ public class IndominusSpotGoal extends Goal {
     @Override
     public void stop() {
         this.meter.clear();
+        this.watching = null;
     }
 
     @Override
@@ -64,13 +68,18 @@ public class IndominusSpotGoal extends Goal {
     @Override
     public void tick() {
         if (this.suspicionCooldown > 0) this.suspicionCooldown--;
-        if (++this.scan % 2 != 0) return;
+        // a look round every 4 ticks (staggered between animals); the meter moves twice as far per look, as it did every 2
+        if ((++this.scan + this.rex.getId()) % 4 != 0) {
+            if (this.watching != null && this.watching.isAlive()) this.rex.getLookControl().setLookAt(this.watching, 20.0F, 20.0F);
+            return;
+        }
+        this.watching = null;
 
         // drain everything a little; what is still in view is topped up below
         Iterator<Map.Entry<LivingEntity, Float>> it = this.meter.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<LivingEntity, Float> e = it.next();
-            float v = e.getValue() - 0.03F;
+            float v = e.getValue() - 0.06F;
             if (v <= 0.0F || !e.getKey().isAlive()) {
                 it.remove();
             } else {
@@ -93,7 +102,7 @@ public class IndominusSpotGoal extends Goal {
                     || candidate == this.rex.getGrudge()) {
                 gain *= 4.0F;                                       // ... and so is the enemy that drove it off
             }
-            float value = Math.min(1.0F, this.meter.getOrDefault(candidate, 0.0F) + 0.03F + gain);
+            float value = Math.min(1.0F, this.meter.getOrDefault(candidate, 0.0F) + 0.06F + 2.0F * gain);
             this.meter.put(candidate, value);
             if (ModLog.tracing()) ModLog.debugThrottled(this.rex, "meter-" + candidate.getId(), 20, "{} sees {} - detection {}", ModLog.who(this.rex),
                     ModLog.who(candidate), ModLog.num(value, 2));
@@ -109,6 +118,7 @@ public class IndominusSpotGoal extends Goal {
             }
         }
         if (suspect != null) {
+            this.watching = suspect;
             this.rex.getLookControl().setLookAt(suspect, 20.0F, 20.0F);
             if (suspicion > SUSPICIOUS && this.suspicionCooldown <= 0) {
                 this.rex.onGlimpse(suspect.position());           // "something moved over there" -> go and look

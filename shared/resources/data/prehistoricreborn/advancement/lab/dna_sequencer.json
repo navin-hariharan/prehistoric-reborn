@@ -1,0 +1,35 @@
+{
+  "parent": "prehistoricreborn:lab/dna_extractor",
+  "display": {
+    "icon": {
+      "id": "prehistoricreborn:dna_sequencer"
+    },
+    "title": {
+      "translate": "advancements.prehistoricreborn.lab.dna_sequencer.title"
+    },
+    "description": {
+      "translate": "advancements.prehistoricreborn.lab.dna_sequencer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "prehistoricreborn:dna_sequencer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -2153,8 +2153,17 @@ public class HypsilophodonModel<T extends IndominusRex> extends HierarchicalMode
         float glide = a.glide.get(pt);
         float dive = IndominusAnimState.smooth(a.dive.get(pt));
         float flap = fly * (1.0F - glide) * (1.0F - dive);
+        // the stroke: a quick, powerful downstroke and a slower recovery (the phase is warped: it races through the
+        // downstroke), the wingtips trailing the arm and folding in a little at the wrist as the wing comes up
         float ph = a.flapPhase(pt);
-        float beat = Mth.sin(ph);
+        float warped = ph - 0.45F * Mth.sin(ph);
+        float beat = Mth.sin(warped);
+        float rising = Math.max(0.0F, Mth.cos(warped));
+        // gliding, the wings are never dead still: they flex and ride the air in slow swells
+        float sway = glide * fly * (1.0F - dive);
+        float gust = 0.6F * Mth.sin(age * 0.07F) + 0.4F * Mth.sin(age * 0.173F + 1.3F);
+        float bank = a.bank.get(pt) * fly;
+        float pitch = a.flyPitch.get(pt) * fly * (1.0F - dive);
         // streamlined: neck reaching forward, head level, the tail straight out behind as a rudder
         this.body.xRot -= 0.06F * fly;
         this.neck1.xRot += 0.45F * fly;
@@ -2162,7 +2171,14 @@ public class HypsilophodonModel<T extends IndominusRex> extends HierarchicalMode
         this.head.xRot -= 0.35F * fly;
         for (ModelPart t : this.tail) t.xRot *= 1.0F - 0.6F * fly;
         this.tail1.xRot -= 0.08F * fly;
-        this.hips.y += Mth.cos(ph) * 1.2F * flap;                  // the body rises and falls with each beat
+        this.hips.y += Mth.cos(warped) * 1.2F * flap + gust * 0.4F * sway;   // the body rises and falls with each beat
+        // banking into a turn (the head held level against the roll, the tail a rudder) and pitching with the flight path
+        this.hips.zRot -= bank;
+        this.neck1.zRot += 0.25F * bank;
+        this.head.zRot += 0.35F * bank;
+        this.hips.xRot -= pitch;
+        this.head.xRot += 0.5F * pitch;
+        if (this.tail.length > 0) this.tail[0].yRot += 0.3F * bank;
         // legs: tucked up and back in flight - thrown forward, claws first, in the dive
         float tuck = fly * (1.0F - dive);
         float strike = fly * dive;
@@ -2183,14 +2199,15 @@ public class HypsilophodonModel<T extends IndominusRex> extends HierarchicalMode
             ModelPart ua = i == 0 ? this.leftUpperArm : this.rightUpperArm;
             ModelPart fa = i == 0 ? this.leftForearm : this.rightForearm;
             ModelPart hd = i == 0 ? this.leftHand : this.rightHand;
-            ua.zRot += -side * ((1.45F - 0.75F * dive) * fly + beat * 0.7F * flap + 0.1F * glide * fly);
+            ua.zRot += -side * ((1.45F - 0.75F * dive) * fly + beat * 0.7F * flap + 0.1F * glide * fly + 0.06F * gust * sway
+                    + 0.12F * bank * side);                                  // (in a bank the outer wing rides a little higher)
             ua.xRot += (-0.15F + 0.95F * dive) * fly;
             fa.xRot += 1.15F * fly * (1.0F - 0.5F * dive);
-            fa.zRot += -side * Mth.sin(ph - 0.7F) * 0.3F * flap;
+            fa.zRot += -side * (Mth.sin(warped - 0.7F) * 0.3F + 0.12F * rising) * flap;
             hd.xRot -= 0.5F * fly;
-            hd.zRot += -side * Mth.sin(ph - 1.2F) * 0.25F * flap;
+            hd.zRot += -side * (Mth.sin(warped - 1.2F) * 0.25F + 0.2F * rising) * flap - side * 0.05F * gust * sway;
         }
-        for (ModelPart f : this.wingPrimaries) f.xRot += -Mth.sin(ph - 1.4F) * 0.1F * flap + 0.35F * dive * fly;
+        for (ModelPart f : this.wingPrimaries) f.xRot += -Mth.sin(warped - 1.4F) * 0.1F * flap + 0.35F * dive * fly;
         if (this.pterosaur()) {
             // a pterosaur (Pteranodon): on the ground it stands on its folded wings - body pitched up, neck raised, each
             // arm reaching down to the knuckles, the wing finger folded back along it. In the air the arm takes the

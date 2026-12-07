@@ -81,7 +81,8 @@ public class OviraptorEggGoal extends Goal {
         if (this.findDroppedEgg()) return true;
         if (this.ovi.isBaby()) return false;
         if (this.chickenCooldown <= 0 && this.findChicken()) return true;
-        return !this.ovi.isTame() && this.raidCooldown <= 0 && IndominusConfig.oviRaidNests() && this.findNestToRaid();
+        return !this.ovi.isTame() && this.raidCooldown <= 0 && IndominusConfig.oviRaidNests()
+                && this.ovi.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING) && this.findNestToRaid();
     }
 
     // ------------------------------------------------------------------- finding

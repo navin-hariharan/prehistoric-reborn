@@ -63,7 +63,7 @@ jobs:
 
       - name: Check that scripts are executable
         run: |
-          for f in build.sh versions/*/gradlew tools/anim_harness/run.sh; do
+          for f in build.sh neoforge-build.sh fabric-build.sh forge-build.sh versions/*/gradlew tools/anim_harness/run.sh; do
             [ "$(git ls-files -s "$f" | cut -c1-6)" = "100755" ] || echo "::warning file=$f::$f lost its executable bit in git. Fix: git update-index --chmod=+x $f"
           done
 

@@ -816,11 +816,6 @@ public class Othnielia extends SmallPetDinosaur {
     }
 
     @Override
-    public int getAmbientSoundInterval() {
-        return 180;
-    }
-
-    @Override
     protected float getSoundVolume() {
         return this.isBaby() ? 0.45F : 0.8F;
     }

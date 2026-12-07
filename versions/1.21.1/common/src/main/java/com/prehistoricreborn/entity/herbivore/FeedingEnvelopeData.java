@@ -31,6 +31,10 @@ final class FeedingEnvelopeData {
                 new float[] {0.50F, 16.89F, 33.77F, 50.66F, 67.55F, 84.43F, 101.32F, 118.21F, 135.10F, 151.98F, 168.87F, 185.76F, 202.64F},
                 new float[] {69.91F, 82.01F, 94.11F, 98.14F, 98.14F, 94.11F, 77.97F, 49.74F, Float.NaN, Float.NaN, Float.NaN, Float.NaN, Float.NaN},
                 new float[] {86.04F, 98.14F, 106.20F, 106.20F, 106.20F, 102.17F, 94.11F, 82.01F, Float.NaN, Float.NaN, Float.NaN, Float.NaN, Float.NaN}));
+        m.put("brontosaurus", new FeedingEnvelope(
+                new float[] {0.50F, 12.08F, 24.16F, 36.24F, 48.33F, 60.41F, 72.49F, 84.57F, 96.65F, 108.73F, 120.82F, 132.90F, 144.98F},
+                new float[] {83.05F, 87.84F, 92.63F, 97.42F, 97.42F, 97.42F, 92.63F, 78.26F, 68.67F, 59.09F, Float.NaN, Float.NaN, Float.NaN},
+                new float[] {92.63F, 102.21F, 107.00F, 107.00F, 107.00F, 107.00F, 107.00F, 97.42F, 87.84F, 78.26F, Float.NaN, Float.NaN, Float.NaN}));
         m.put("camarasaurus", new FeedingEnvelope(
                 new float[] {0.50F, 12.04F, 24.08F, 36.12F, 48.15F, 60.19F, 72.23F, 84.27F, 96.31F, 108.35F, 120.39F, 132.42F, 144.46F},
                 new float[] {50.00F, 60.46F, 70.93F, 74.41F, 74.41F, 70.93F, 63.95F, 50.00F, 46.51F, Float.NaN, Float.NaN, Float.NaN, Float.NaN},
@@ -79,6 +83,10 @@ final class FeedingEnvelopeData {
                 new float[] {0.50F, 10.51F, 21.01F, 31.52F, 42.02F, 52.53F, 63.04F, 73.54F, 84.05F, 94.56F, 105.06F, 115.57F, 126.07F},
                 new float[] {33.14F, 38.51F, 41.20F, 46.57F, 49.26F, 46.57F, 43.88F, 38.51F, 30.45F, Float.NaN, Float.NaN, Float.NaN, Float.NaN},
                 new float[] {38.51F, 49.26F, 54.63F, 57.32F, 60.00F, 60.00F, 57.32F, 51.94F, 46.57F, Float.NaN, Float.NaN, Float.NaN, Float.NaN}));
+        m.put("iguanodon", new FeedingEnvelope(
+                new float[] {0.50F, 11.26F, 22.52F, 33.77F, 45.03F, 56.29F, 67.55F, 78.81F, 90.06F, 101.32F, 112.58F, 123.84F, 135.10F},
+                new float[] {56.78F, 56.78F, 61.04F, 69.56F, 69.56F, 73.82F, 69.56F, 65.30F, 61.04F, 56.78F, 48.27F, Float.NaN, Float.NaN},
+                new float[] {73.82F, 82.34F, 90.86F, 90.86F, 95.11F, 90.86F, 90.86F, 86.60F, 82.34F, 78.08F, 65.30F, Float.NaN, Float.NaN}));
         m.put("lambeosaurus", new FeedingEnvelope(
                 new float[] {0.50F, 11.46F, 22.93F, 34.39F, 45.86F, 57.32F, 68.79F, 80.25F, 91.72F, 103.18F, 114.65F, 126.11F, 137.58F},
                 new float[] {46.79F, 58.18F, 58.18F, 58.18F, 61.97F, 65.76F, 61.97F, 54.38F, 50.59F, 46.79F, Float.NaN, Float.NaN, Float.NaN},
@@ -147,6 +155,10 @@ final class FeedingEnvelopeData {
                 new float[] {0.50F, 2.07F, 4.13F, 6.20F, 8.27F, 10.34F, 12.40F, 14.47F, 16.54F, 18.61F, 20.67F, 22.74F, 24.81F},
                 new float[] {40.29F, 43.11F, 45.92F, 48.73F, 51.54F, 51.54F, 54.35F, 57.16F, 59.97F, 62.78F, Float.NaN, Float.NaN, Float.NaN},
                 new float[] {51.54F, 51.54F, 54.35F, 54.35F, 57.16F, 59.97F, 59.97F, 62.78F, 62.78F, 65.60F, Float.NaN, Float.NaN, Float.NaN}));
+        m.put("stygimoloch", new FeedingEnvelope(
+                new float[] {0.50F, 9.76F, 19.51F, 29.27F, 39.02F, 48.78F, 58.53F, 68.29F, 78.05F, 87.80F, 97.56F, 107.31F, 117.07F},
+                new float[] {36.81F, 39.80F, 45.77F, 48.75F, 51.73F, 54.72F, 51.73F, 48.75F, 42.78F, 36.81F, Float.NaN, Float.NaN, Float.NaN},
+                new float[] {48.75F, 54.72F, 57.70F, 60.69F, 63.67F, 63.67F, 63.67F, 60.69F, 54.72F, 45.77F, Float.NaN, Float.NaN, Float.NaN}));
         m.put("styracosaurus", new FeedingEnvelope(
                 new float[] {0.50F, 4.54F, 9.09F, 13.63F, 18.17F, 22.72F, 27.26F, 31.81F, 36.35F, 40.89F, 45.44F, 49.98F, 54.52F},
                 new float[] {51.72F, 59.48F, 63.36F, 71.11F, 74.99F, 74.99F, 78.87F, 78.87F, Float.NaN, Float.NaN, Float.NaN, Float.NaN, Float.NaN},

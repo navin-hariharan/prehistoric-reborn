@@ -365,7 +365,7 @@ public class Mamenchisaurus extends SauropodDinosaur {
         this.entityData.set(DATA_STAMPEDE, true);
         if (this.isSleeping()) this.wakeUp();
         if (this.getTarget() != null) this.setTarget(null);           // it runs rather than fights
-        if (!this.isActionLocked()) this.playAction(this.isBaby() ? IndominusAction.CHIRP : IndominusAction.ROAR);
+        if (!this.isActionLocked()) this.playAction(this.isBaby() ? IndominusAction.CHIRP : IndominusAction.ROAR, true);
         for (Mamenchisaurus m : this.level().getEntitiesOfClass(Mamenchisaurus.class, this.getBoundingBox().inflate(32.0D),
                 m -> m != this && m.isAlive() && m.stampedeTicks <= 0)) {
             m.startStampede(from);
@@ -972,17 +972,24 @@ public class Mamenchisaurus extends SauropodDinosaur {
         return false;
     }
 
+    /** Its everyday idle sound is mostly a low rumble (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.MAMEN_RUMBLE.get();
+    }
+
+    @Override
+    protected float softAmbientShare() {
+        return 0.5F;
+    }
+
     @Override
     @Nullable
     protected SoundEvent getAmbientSound() {
         SoundEvent base = super.getAmbientSound();
         if (base == null) return null;
         return this.isBaby() ? ModSounds.MAMEN_CALF.get() : ModSounds.MAMEN_AMBIENT.get();
-    }
-
-    @Override
-    public int getAmbientSoundInterval() {
-        return 400;
     }
 
     @Override

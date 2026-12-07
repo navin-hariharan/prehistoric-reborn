@@ -86,6 +86,8 @@ public final class FlightSnatch {
     private int overWaterTicks;
     @Nullable
     private Vec3 killSpot;
+    /** The kill was a player: what lies there is their dropped belongings, not the carcass's meat - it leaves them. */
+    private boolean playerKill;
     private int feedTicks;
     private int feedLength;
     private boolean releasing;
@@ -308,6 +310,7 @@ public final class FlightSnatch {
         this.mob.getNavigation().stop();
         this.quarry = null;
         this.killSpot = null;
+        this.playerKill = false;
         this.cooldown = rest + this.mob.getRandom().nextInt(rest / 2 + 1);
         this.setPhase(SnatchPhase.NONE);
     }
@@ -579,6 +582,7 @@ public final class FlightSnatch {
         }
         if (q.isDeadOrDying()) {
             this.killSpot = new Vec3(q.getX(), this.flier.groundBelow(q.getX(), q.getZ()), q.getZ());   // (where it lies)
+            this.playerKill = q instanceof Player;
             ModLog.info("{}'s prey {} died in the fall - it comes down to feed", ModLog.who(m), ModLog.who(q));
             this.setPhase(SnatchPhase.DESCEND);
             return;
@@ -675,6 +679,7 @@ public final class FlightSnatch {
         }
         if (q.isDeadOrDying()) {
             this.killSpot = q.position();
+            this.playerKill = q instanceof Player;
             this.phaseTicks = 0;
             return;
         }
@@ -744,11 +749,11 @@ public final class FlightSnatch {
                 this.playVanilla(VanillaSounds.EAT, 0.9F, 0.6F);
             } else {
                 this.playVanilla(VanillaSounds.EAT, 1.0F, 0.85F + m.getRandom().nextFloat() * 0.3F);
-                this.tearMeat(spot);
+                if (!this.playerKill) this.tearMeat(spot);
             }
         }
         if (this.feedTicks >= this.feedLength) {
-            this.eatAllMeat(spot);
+            if (!this.playerKill) this.eatAllMeat(spot);
             m.onAteCarcass();
             this.playVanilla(VanillaSounds.BURP, 0.6F, 0.7F);
             this.feedLength = 0;
@@ -870,6 +875,7 @@ public final class FlightSnatch {
 
     /** Called when the prey is added as a passenger on either side: start easing it in from where it was. */
     public void onVictimAttached(Entity v) {
+        if (v instanceof net.minecraft.world.entity.player.Player) com.prehistoricreborn.advancement.ModAdvancements.onSnatched(v);
         Vec3 spot = this.victimSpot(v, this.beakGrip(v));
         Vec3 from = v.position().subtract(spot);
         this.attachFrom = from.lengthSqr() < 36.0D ? from : Vec3.ZERO;

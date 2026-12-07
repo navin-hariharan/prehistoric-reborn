@@ -110,6 +110,7 @@ public class Therizinosaurus extends HerbivoreDinosaur {
     // ---- what it perceives (movement and sound): entity id -> (last position sampled, last tick it moved / was heard)
     private final Map<Integer, Vec3> lastPos = new HashMap<>();
     private final Map<Integer, Long> lastMoved = new HashMap<>();
+    private final Map<Integer, Long> lastSampled = new HashMap<>();
     private final Map<Integer, Long> lastHeard = new HashMap<>();
     /** Where it last perceived its target (the fight goal goes there when it loses it). */
     @Nullable
@@ -291,9 +292,12 @@ public class Therizinosaurus extends HerbivoreDinosaur {
     /** Records where a creature is; if it has moved since the last look, it is "moving" (seen) for a while. */
     private void sample(Entity e) {
         long now = this.level().getGameTime();
+        Long at = this.lastSampled.get(e.getId());
+        if (at != null && now - at < 10L && this.lastPos.containsKey(e.getId())) return;   // (one look per half second:
+        this.lastSampled.put(e.getId(), now);                                    //  a slow creep still adds up)
         Vec3 p = e.position();
         Vec3 old = this.lastPos.put(e.getId(), p);
-        if (old == null || old.distanceToSqr(p) > 0.15D * 0.15D) this.lastMoved.put(e.getId(), now);
+        if (old == null || old.distanceToSqr(p) > 0.3D * 0.3D) this.lastMoved.put(e.getId(), now);
     }
 
     /** Has it seen this creature move recently (or heard it)? Anything it has never looked at counts as moving. */
@@ -508,6 +512,7 @@ public class Therizinosaurus extends HerbivoreDinosaur {
         if (this.tickCount % 200 == 0) {
             long now = this.level().getGameTime();
             this.lastMoved.values().removeIf(v -> now - v > 1200L);
+            this.lastSampled.values().removeIf(v -> now - v > 1200L);
             this.lastHeard.values().removeIf(v -> now - v > 1200L);
             this.lastPos.keySet().removeIf(id -> !this.lastMoved.containsKey(id) && !this.lastHeard.containsKey(id)
                     && this.level().getEntity(id) == null);

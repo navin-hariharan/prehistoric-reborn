@@ -1,0 +1,1 @@
+echo '--- Pterodactylus model (the Dimorphodon rig: the long low skull and crest, the long neck, the stub tail + PterodactylusPoser: the snatch, the shoulder perch) ---' && java -cp out harness.PterodactylusHarness && java -cp out harness.PterodactylusSlipTest

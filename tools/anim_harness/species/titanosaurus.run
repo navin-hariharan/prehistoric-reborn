@@ -1,0 +1,1 @@
+echo '--- Titanosaurus model (quadruped rig + sauropod layer + TitanosaurusPoser: the infrasound rumble; feet planted) ---' && java -cp out harness.TitanoHarness

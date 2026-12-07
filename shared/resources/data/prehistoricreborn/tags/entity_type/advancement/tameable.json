@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "prehistoricreborn:oviraptor",
+    "prehistoricreborn:compsognathus",
+    "prehistoricreborn:microraptor",
+    "prehistoricreborn:microceratus",
+    "prehistoricreborn:dodo",
+    "prehistoricreborn:othnielia",
+    "prehistoricreborn:protoceratops",
+    "prehistoricreborn:troodon",
+    "prehistoricreborn:leaellynasaura",
+    "prehistoricreborn:hypsilophodon",
+    "prehistoricreborn:leptictidium",
+    "prehistoricreborn:segisaurus",
+    "prehistoricreborn:mammoth",
+    "prehistoricreborn:elasmotherium",
+    "prehistoricreborn:paraceratherium",
+    "prehistoricreborn:utahraptor",
+    "prehistoricreborn:pteranodon",
+    "prehistoricreborn:quetzalcoatlus",
+    "prehistoricreborn:tropeognathus",
+    "prehistoricreborn:moganopterus",
+    "prehistoricreborn:aquilops",
+    "prehistoricreborn:heterodontosaurus",
+    "prehistoricreborn:ichthyosaurus",
+    "prehistoricreborn:lesothosaurus",
+    "prehistoricreborn:lystrosaurus",
+    "prehistoricreborn:plesiosaurus",
+    "prehistoricreborn:pterodactylus",
+    "prehistoricreborn:stenonychosaurus"
+  ]
+}

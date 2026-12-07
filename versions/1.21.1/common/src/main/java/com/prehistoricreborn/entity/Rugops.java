@@ -726,8 +726,13 @@ public class Rugops extends IndominusRex {
         this.tickScent();
         this.tickSteal();
         this.tickSizeUp();
-        // its own kind at a carcass: a growl to keep its place
-        if (this.getBehaviourState() == IndominusState.FEED && this.tickCount % 60 == 0 && this.random.nextInt(3) == 0) {
+        this.tickCarcassRival();
+    }
+
+    /** Its own kind at the carcass with it: a growl now and then to keep its place (alone it eats quietly). */
+    private void tickCarcassRival() {
+        if (this.getBehaviourState() == IndominusState.FEED && this.tickCount % 100 == 0 && this.random.nextInt(3) == 0
+                && !this.level().getEntitiesOfClass(Rugops.class, this.getBoundingBox().inflate(6.0D), r -> r != this && r.isAlive()).isEmpty()) {
             this.playSound(ModSounds.RUGOPS_GROWL.get(), 1.2F, this.getVoicePitch());
         }
     }
@@ -837,6 +842,13 @@ public class Rugops extends IndominusRex {
             case SNIFF -> 0.8F;
             default -> super.volumeFor(action);
         };
+    }
+
+    /** Its everyday idle sound is mostly a low growl (VoiceGate): the full call only now and then. */
+    @Override
+    @Nullable
+    protected SoundEvent softAmbientSound() {
+        return ModSounds.RUGOPS_GROWL.get();
     }
 
     @Override

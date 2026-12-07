@@ -913,15 +913,17 @@ public class Beelzebufo extends IndominusRex {
         }
         boolean time = this.level().isNight() || this.level().isRaining();
         if (!time || !(this.isInWater() || this.waterNear(this.blockPosition(), 4)) || this.random.nextInt(20) != 0) return;
-        this.callCooldown = 400 + this.random.nextInt(600);
+        this.callCooldown = 1200 + this.random.nextInt(1200);
         if (!this.isActionLocked()) this.playAction(IndominusAction.ROAR);
+        int answers = 0;
         ModLog.info("{} CALLS - the chorus answers", ModLog.who(this));
         for (Beelzebufo b : this.level().getEntitiesOfClass(Beelzebufo.class, this.getBoundingBox().inflate(CALL_RANGE, 16.0D, CALL_RANGE),
                 b -> b != this && b.isAlive() && !b.isBaby())) {
             if (!b.isFemale()) {
-                if (b.answerIn <= 0 && b.callCooldown < 200) {
+                if (b.answerIn <= 0 && b.callCooldown < 200 && answers < 3) {       // a few answer, not the whole pond
+                    answers++;
                     b.answerIn = 20 + this.random.nextInt(70);
-                    b.callCooldown = 300 + this.random.nextInt(300);
+                    b.callCooldown = 900 + this.random.nextInt(600);
                 }
             } else if (b.getTarget() == null && !b.isBuried() && b.getAge() == 0 && b.distanceTo(this) > 3.0D && b.distanceTo(this) < 32.0D
                     && b.getNavigation().isDone()) {
@@ -1201,9 +1203,10 @@ public class Beelzebufo extends IndominusRex {
         return base == null ? null : ModSounds.BEELZ_CROAK.get();
     }
 
+    /** The frogs' chorus: wet nights are when they are heard (VoiceGate's interval divided by this). */
     @Override
-    public int getAmbientSoundInterval() {
-        return this.level().isNight() || this.level().isRaining() ? 200 : 480;
+    public float chattiness() {
+        return this.level().isNight() || this.level().isRaining() ? 1.6F : 0.7F;
     }
 
     @Override

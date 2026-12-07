@@ -1,0 +1,21 @@
+{
+  "id": "atrociraptor", "class": "Atrociraptor", "const": "ATROCIRAPTOR", "name": "Atrociraptor",
+  "doc": "Atrociraptor, the short-snouted 'savage robber' of Alberta (the Velociraptor's cousin) and Jurassic World Dominion's laser-trained attack raptors: hunts whatever its trainer's laser marks.",
+  "category": "CREATURE", "size": [0.75, 1.5], "eye_height": 1.35, "tracking": 10,
+  "attributes": "createAtrociraptorAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkAtrociraptorSpawnRules"],
+  "spawn_egg": ["0xC47834", "0x1E1814"],
+  "egg_block": {"class": "AtrociraptorEggBlock", "map_color": "TERRACOTTA_ORANGE", "sound": "METAL"},
+  "tab": "carnivores",
+  "handbook": {"section": "hunters", "extra": ["ModItems.TARGETING_LASER.get()"]},
+  "model": "AtrociraptorModel", "renderer": "AtrociraptorRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:velociraptor", "minecraft:wolf", "minecraft:ocelot"],
+              "why": "its dromaeosaur cousin; the wolf: a pack animal trained to hunt what its master sends it after; the ocelot: the leaping cat that lies in wait and pounces"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "ATRO", "events": ["ambient", "call", "roar", "attack", "hiss", "screech", "hurt", "death", "step", "step_run"]},
+  "config": "AtrociraptorConfig",
+  "tags": [],
+  "advancement_groups": ["raptors"],
+  "swim_case": "new Case(\"atro\", SwimStyle.THEROPOD, false, plain, () -> new com.prehistoricreborn.client.model.AtrociraptorModel<>(com.prehistoricreborn.client.model.AtrociraptorModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"atrociraptor\", \"carnivore\", \"chickens, rabbits, foxes, pigs, sheep, goats, wolves, turtles - and whatever its trainer's laser marks\", \"chicken,rabbit,pig,sheep\", size(\"chicken,rabbit,pig,sheep,goat\"));"
+}

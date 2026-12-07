@@ -1,0 +1,21 @@
+{
+  "id": "alamosaurus", "class": "Alamosaurus", "const": "ALAMOSAURUS", "name": "Alamosaurus",
+  "doc": "Alamosaurus, the last North American titanosaur (the Patagotitan's cousin): ~26 blocks long, osteoderm-armoured back; the neck and tail have their own hitboxes (entity/sauropod). Tracked from far off.",
+  "category": "CREATURE", "size": [4.2, 6.5], "eye_height": 6.0, "tracking": 16,
+  "attributes": "createAlamosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkAlamosaurusSpawnRules"],
+  "spawn_egg": ["0x7C7E82", "0xC8BCA0"],
+  "egg_block": {"class": "AlamosaurusEggBlock", "map_color": "TERRACOTTA_WHITE", "sound": "METAL"},
+  "tab": "herbivores",
+  "handbook": {"section": "sauropods", "extra": ["net.minecraft.world.item.Items.DEAD_BUSH"]},
+  "model": "AlamosaurusModel", "renderer": "AlamosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:patagotitan", "minecraft:armadillo", "minecraft:camel"],
+              "why": "its titanosaur cousin; the armadillo: a back of bony scutes; the camel: a giant of the hot, dry badlands"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "ALAMO", "events": ["ambient", "call", "threat", "bellow", "attack", "hurt", "death", "calf", "step", "sneeze", "infrasound", "armour"]},
+  "config": "AlamosaurusConfig",
+  "tags": [],
+  "advancement_groups": ["sauropods"],
+  "swim_case": "new Case(\"alamo\", SwimStyle.SAUROPOD, false, () -> new SauropodHarness.Stub(), () -> new com.prehistoricreborn.client.model.AlamosaurusModel<>(com.prehistoricreborn.client.model.AlamosaurusModel.createBodyLayer().bakeRoot()))",
+  "food": "a(\"alamosaurus\", \"herbivore\", \"the tree tops, tall plants, grass and ferns\", \"\", GRAZE);"
+}

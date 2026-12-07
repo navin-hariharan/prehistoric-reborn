@@ -1682,6 +1682,261 @@ NEW_EVENTS.update({
     'entity.achillobator.step': 20, 'entity.achillobator.step_run': 24,
 })
 
+# Utahraptor (no recordings of its own): its voice is made from its nearest relative's in the library - the
+# Achillobator's - played lower and heavier for an animal half again its size, with the Velociraptor's barks pitched
+# far down for the family's pack calls:
+#  ambient   - Achillobator living 1-5 a little lower (0.88-0.92), a touch darker (low-pass 6 kHz)
+#  call      - the pack bark: Velociraptor barks 1-3 pitched far down (0.72-0.76), fuller (low-pass, a short echo), and
+#              Achillobator bark 2 lower
+#  roar      - the Achillobator's two attack screeches and living 2 much lower (0.7-0.74), low-passed, a sub-octave layer
+#  threat    - the hiss: attack 2 and living 3 lower (0.86) high-passed with a slower, heavier feather rattle (tremolo)
+#  attack    - the attack screeches cut to their onset, a little lower (0.9)
+#  pin       - tearing at pinned prey: the scuffle's first bout and attack 1 played low (0.78-0.8), growling (tremolo)
+#  hurt, death, mate_call, fight - the Achillobator's, lower (0.84-0.9); the mate call with an echo (it carries)
+#  chirp     - a hatchling: living 4 and bark 3 high (1.55-1.6), high-passed
+#  breath    - living 1 and 5 very low (0.55-0.58), low-passed at 600 Hz and softened
+LIGHT_STEPS['utahraptor'] = 1.15         # ~500 kg on short, thick feet: heavier than the Achillobator's
+_UT = 'achillobator'
+_VR = 'velociraptor'
+VOICE.update({
+    **{('utahraptor', f'ambient{i}'): (dino(_UT, f'living_{i}'), [0.9, 0.88, 0.92, 0.9, 0.89][i - 1], 'lowpass=f=6000')
+       for i in range(1, 6)},
+    ('utahraptor', 'call1'): (dino(_VR, 'bark_1'), 0.74, 'lowpass=f=4500,aecho=0.8:0.4:70:0.2'),
+    ('utahraptor', 'call2'): (dino(_VR, 'bark_2'), 0.72, 'lowpass=f=4500,aecho=0.8:0.4:70:0.2'),
+    ('utahraptor', 'call3'): (dino(_VR, 'bark_3'), 0.76, 'lowpass=f=4500,aecho=0.8:0.4:70:0.2'),
+    ('utahraptor', 'call4'): (dino(_UT, 'bark_2'), 0.84, 'lowpass=f=5000'),
+    ('utahraptor', 'roar1'): (dino(_UT, 'attack_1'), 0.72, 'lowpass=f=4200,aecho=0.8:0.5:50:0.25'),
+    ('utahraptor', 'roar2'): (dino(_UT, 'attack_2'), 0.7, 'lowpass=f=4200,aecho=0.8:0.5:50:0.25'),
+    ('utahraptor', 'roar3'): (dino(_UT, 'living_2'), 0.74, 'lowpass=f=4200,aecho=0.8:0.5:80:0.25'),
+    ('utahraptor', 'threat1'): (dino(_UT, 'attack_2'), 0.86, 'highpass=f=700,tremolo=f=10:d=0.5'),
+    ('utahraptor', 'threat2'): (dino(_UT, 'living_3'), 0.86, 'highpass=f=700,tremolo=f=11:d=0.45'),
+    ('utahraptor', 'attack1'): (dino(_UT, 'attack_1'), 0.9, 'atrim=0:0.9'),
+    ('utahraptor', 'attack2'): (dino(_UT, 'attack_2'), 0.9, 'atrim=0:0.9'),
+    ('utahraptor', 'attack3'): (dino(_VR, 'attack_2'), 0.78, 'atrim=0:0.8,lowpass=f=5000'),
+    ('utahraptor', 'pin1'): (dino(_UT, 'fight'), 0.8, 'atrim=0:2.2,asetpts=PTS-STARTPTS,tremolo=f=7:d=0.35'),
+    ('utahraptor', 'pin2'): (dino(_UT, 'attack_1'), 0.78, 'tremolo=f=8:d=0.4,lowpass=f=4500'),
+    **{('utahraptor', f'hurt{i}'): (dino(_UT, f'hurt_{i}'), 0.88, '') for i in range(1, 4)},
+    ('utahraptor', 'death1'): (dino(_UT, 'death'), 0.86, ''),
+    ('utahraptor', 'mate_call1'): (dino(_UT, 'mate_call'), 0.86, 'aecho=0.8:0.5:120:0.3'),
+    ('utahraptor', 'fight1'): (dino(_UT, 'fight'), 0.88, 'atrim=0:2.6,asetpts=PTS-STARTPTS'),
+    ('utahraptor', 'fight2'): (dino(_UT, 'fight'), 0.88, 'atrim=2.6:5.3,asetpts=PTS-STARTPTS'),
+    ('utahraptor', 'fight3'): (dino(_UT, 'fight'), 0.88, 'atrim=5.3:8.0,asetpts=PTS-STARTPTS'),
+    ('utahraptor', 'chirp1'): (dino(_UT, 'living_4'), 1.55, 'highpass=f=250'),
+    ('utahraptor', 'chirp2'): (dino(_UT, 'bark_3'), 1.6, 'highpass=f=250'),
+    ('utahraptor', 'breath1'): (dino(_UT, 'living_1'), 0.55, 'lowpass=f=600,volume=0.6'),
+    ('utahraptor', 'breath2'): (dino(_UT, 'living_5'), 0.58, 'lowpass=f=600,volume=0.6'),
+})
+EVENTS.update({
+    'entity.utahraptor.ambient': [f'utahraptor/ambient{i}' for i in range(1, 6)],
+    'entity.utahraptor.call': [f'utahraptor/call{i}' for i in range(1, 5)],
+    'entity.utahraptor.roar': ['utahraptor/roar1', 'utahraptor/roar2', 'utahraptor/roar3'],
+    'entity.utahraptor.threat': ['utahraptor/threat1', 'utahraptor/threat2'],
+    'entity.utahraptor.attack': ['utahraptor/attack1', 'utahraptor/attack2', 'utahraptor/attack3'],
+    'entity.utahraptor.pin': ['utahraptor/pin1', 'utahraptor/pin2'],
+    'entity.utahraptor.hurt': ['utahraptor/hurt1', 'utahraptor/hurt2', 'utahraptor/hurt3'],
+    'entity.utahraptor.death': ['utahraptor/death1', ('utahraptor/death1', 0.94)],
+    'entity.utahraptor.fight': ['utahraptor/fight1', 'utahraptor/fight2', 'utahraptor/fight3'],
+    'entity.utahraptor.mate_call': ['utahraptor/mate_call1', ('utahraptor/mate_call1', 0.96)],
+    'entity.utahraptor.chirp': ['utahraptor/chirp1', 'utahraptor/chirp2'],
+    'entity.utahraptor.breath': ['utahraptor/breath1', 'utahraptor/breath2'],
+})
+NEW_EVENTS.update({
+    'entity.utahraptor.ambient': 32, 'entity.utahraptor.call': 80, 'entity.utahraptor.roar': 112,
+    'entity.utahraptor.threat': 40, 'entity.utahraptor.attack': 32, 'entity.utahraptor.pin': 32,
+    'entity.utahraptor.hurt': 40, 'entity.utahraptor.death': 56, 'entity.utahraptor.fight': 48,
+    'entity.utahraptor.mate_call': 112, 'entity.utahraptor.chirp': 16, 'entity.utahraptor.breath': 12,
+    'entity.utahraptor.step': 24, 'entity.utahraptor.step_run': 28,
+})
+
+# Stygimoloch (no recordings of its own): made from its nearest relative's - the Pachycephalosaurus' (living x2, calling
+# x2, threat x2, hurt, death) - played higher for an animal a third its weight, with its own display:
+#  ambient - the two calls a little higher (1.12-1.18), one darkened;  call - the two contact calls higher, one with an echo
+#  threat  - the two threat calls higher (1.12)
+#  display - its crown display: the threat calls higher still (1.2-1.25) through a fast tremolo - a rattling snort
+#  attack  - the threat calls' onsets, high (1.25-1.3): the grunt of the ram (the dome's crack: the Pachycephalosaurus' ram)
+#  hurt, death - higher (1.12-1.25);  calf - a calf's bleat: the calls much higher (1.8-1.9), high-passed
+LIGHT_STEPS['stygimoloch'] = 1.5          # ~80 kg on quick legs: light, quick footfalls
+_SG = 'pachycephalosaurus'
+VOICE.update({
+    ('stygimoloch', 'ambient1'): (dino(_SG, 'living_1'), 1.15, ''),
+    ('stygimoloch', 'ambient2'): (dino(_SG, 'living_2'), 1.18, ''),
+    ('stygimoloch', 'ambient3'): (dino(_SG, 'living_1'), 1.12, 'lowpass=f=3500'),
+    ('stygimoloch', 'call1'): (dino(_SG, 'calling_1'), 1.12, ''),
+    ('stygimoloch', 'call2'): (dino(_SG, 'calling_2'), 1.14, ''),
+    ('stygimoloch', 'call3'): (dino(_SG, 'calling_2'), 1.08, 'aecho=0.8:0.5:90:0.25'),
+    ('stygimoloch', 'threat1'): (dino(_SG, 'threat_1'), 1.12, ''),
+    ('stygimoloch', 'threat2'): (dino(_SG, 'threat_2'), 1.12, ''),
+    ('stygimoloch', 'display1'): (dino(_SG, 'threat_1'), 1.2, 'tremolo=f=9:d=0.55'),
+    ('stygimoloch', 'display2'): (dino(_SG, 'threat_2'), 1.25, 'tremolo=f=10:d=0.5'),
+    ('stygimoloch', 'attack1'): (dino(_SG, 'threat_1'), 1.25, 'atrim=0:0.6'),
+    ('stygimoloch', 'attack2'): (dino(_SG, 'threat_2'), 1.3, 'atrim=0:0.6'),
+    ('stygimoloch', 'hurt1'): (dino(_SG, 'hurt_1'), 1.15, ''),
+    ('stygimoloch', 'hurt2'): (dino(_SG, 'hurt_1'), 1.25, ''),
+    ('stygimoloch', 'death1'): (dino(_SG, 'death_1'), 1.12, ''),
+    ('stygimoloch', 'calf1'): (dino(_SG, 'living_1'), 1.8, 'highpass=f=240'),
+    ('stygimoloch', 'calf2'): (dino(_SG, 'living_2'), 1.9, 'highpass=f=240'),
+})
+EVENTS.update({
+    'entity.stygimoloch.ambient': ['stygimoloch/ambient1', 'stygimoloch/ambient2', 'stygimoloch/ambient3'],
+    'entity.stygimoloch.call': ['stygimoloch/call1', 'stygimoloch/call2', 'stygimoloch/call3'],
+    'entity.stygimoloch.threat': ['stygimoloch/threat1', 'stygimoloch/threat2', ('stygimoloch/threat1', 1.06)],
+    'entity.stygimoloch.display': ['stygimoloch/display1', 'stygimoloch/display2'],
+    'entity.stygimoloch.attack': ['stygimoloch/attack1', 'stygimoloch/attack2'],
+    'entity.stygimoloch.hurt': ['stygimoloch/hurt1', 'stygimoloch/hurt2'],
+    'entity.stygimoloch.death': ['stygimoloch/death1', ('stygimoloch/death1', 0.95)],
+    'entity.stygimoloch.calf': ['stygimoloch/calf1', 'stygimoloch/calf2'],
+})
+NEW_EVENTS.update({
+    'entity.stygimoloch.ambient': 24, 'entity.stygimoloch.call': 48, 'entity.stygimoloch.threat': 32,
+    'entity.stygimoloch.display': 32, 'entity.stygimoloch.attack': 24, 'entity.stygimoloch.hurt': 32,
+    'entity.stygimoloch.death': 40, 'entity.stygimoloch.calf': 16, 'entity.stygimoloch.step': 16,
+    'entity.stygimoloch.step_run': 20,
+})
+
+# Brontosaurus (no recordings of its own): made from its closest cousin's - the Apatosaurus' (living x5, mate call, threat,
+# hurt x3, death) - a little higher (the longer, slimmer neck: 1.04-1.1), with its own:
+#  thunder - the "thunder lizard": the rear-up stomp's boom - the library's heaviest stomps far down (0.42-0.48) with an
+#            echo rolling after them, like thunder;  infrasound - its long-range herd rumble: the calls far down (0.5), only
+#            the lowest of it left (lowpass 300), a long echo;  spar - the neck slam's grunt: the threat call's onset, low
+HEAVY_STEPS['brontosaurus'] = 0.72         # ~15 t: deep, ground-shaking footfalls (a little lighter than the Apatosaurus)
+_BR = 'apatosaurus'
+VOICE.update({
+    **{('brontosaurus', f'ambient{i}'): (dino(_BR, f'living_{i}'), 1.06, '') for i in range(1, 6)},
+    ('brontosaurus', 'call1'): (dino(_BR, 'mate_call'), 1.06, ''),
+    ('brontosaurus', 'call2'): (dino(_BR, 'mate_call'), 0.98, 'aecho=0.8:0.6:220:0.3'),
+    ('brontosaurus', 'call3'): (dino(_BR, 'living_2'), 0.94, ''),
+    ('brontosaurus', 'rumble1'): (dino(_BR, 'living_1'), 0.74, 'lowpass=f=900'),
+    ('brontosaurus', 'rumble2'): (dino(_BR, 'living_4'), 0.72, 'lowpass=f=900'),
+    ('brontosaurus', 'mourn1'): (dino(_BR, 'living_3'), 0.66, 'lowpass=f=700'),
+    ('brontosaurus', 'mourn2'): (dino(_BR, 'mate_call'), 0.7, 'lowpass=f=700'),
+    ('brontosaurus', 'threat1'): (dino(_BR, 'threat'), 1.06, ''),
+    ('brontosaurus', 'threat2'): (dino(_BR, 'threat'), 0.96, 'lowpass=f=2400'),
+    ('brontosaurus', 'attack1'): (dino(_BR, 'hurt_1'), 0.9, ''),
+    ('brontosaurus', 'attack2'): (dino(_BR, 'threat'), 1.1, 'atrim=0:1.2'),
+    ('brontosaurus', 'spar1'): (dino(_BR, 'threat'), 0.82, 'atrim=0:0.9,lowpass=f=1800'),
+    ('brontosaurus', 'spar2'): (dino(_BR, 'hurt_2'), 0.8, 'lowpass=f=1800'),
+    **{('brontosaurus', f'hurt{i}'): (dino(_BR, f'hurt_{i}'), 1.06, '') for i in range(1, 4)},
+    ('brontosaurus', 'death1'): (dino(_BR, 'death'), 1.05, ''),
+    ('brontosaurus', 'calf1'): (dino(_BR, 'living_1'), 1.85, 'highpass=f=220'),
+    ('brontosaurus', 'calf2'): (dino(_BR, 'living_5'), 1.9, 'highpass=f=220'),
+    ('brontosaurus', 'thunder1'): (lib('footsteps/stomp_1.ogg'), 0.45, 'aecho=0.8:0.7:400|900:0.5|0.3,lowpass=f=1200'),
+    ('brontosaurus', 'thunder2'): (lib('footsteps/stomp_3.ogg'), 0.42, 'aecho=0.8:0.7:350|800:0.5|0.3,lowpass=f=1100'),
+    ('brontosaurus', 'infrasound1'): (dino(_BR, 'mate_call'), 0.5, 'lowpass=f=300,aecho=0.8:0.6:500:0.35'),
+    ('brontosaurus', 'infrasound2'): (dino(_BR, 'living_2'), 0.48, 'lowpass=f=300,aecho=0.8:0.6:450:0.35'),
+})
+EVENTS.update({
+    'entity.brontosaurus.ambient': [f'brontosaurus/ambient{i}' for i in range(1, 6)],
+    'entity.brontosaurus.call': ['brontosaurus/call1', 'brontosaurus/call2', 'brontosaurus/call3'],
+    'entity.brontosaurus.rumble': ['brontosaurus/rumble1', 'brontosaurus/rumble2'],
+    'entity.brontosaurus.mourn': ['brontosaurus/mourn1', 'brontosaurus/mourn2'],
+    'entity.brontosaurus.threat': ['brontosaurus/threat1', 'brontosaurus/threat2'],
+    'entity.brontosaurus.attack': ['brontosaurus/attack1', 'brontosaurus/attack2'],
+    'entity.brontosaurus.spar': ['brontosaurus/spar1', 'brontosaurus/spar2'],
+    'entity.brontosaurus.hurt': [f'brontosaurus/hurt{i}' for i in range(1, 4)],
+    'entity.brontosaurus.death': ['brontosaurus/death1', ('brontosaurus/death1', 0.94)],
+    'entity.brontosaurus.calf': ['brontosaurus/calf1', 'brontosaurus/calf2'],
+    'entity.brontosaurus.thunder': ['brontosaurus/thunder1', 'brontosaurus/thunder2'],
+    'entity.brontosaurus.infrasound': ['brontosaurus/infrasound1', 'brontosaurus/infrasound2'],
+})
+NEW_EVENTS.update({
+    'entity.brontosaurus.ambient': 64, 'entity.brontosaurus.call': 160, 'entity.brontosaurus.rumble': 32,
+    'entity.brontosaurus.mourn': 64, 'entity.brontosaurus.threat': 64, 'entity.brontosaurus.attack': 40,
+    'entity.brontosaurus.spar': 48, 'entity.brontosaurus.hurt': 48, 'entity.brontosaurus.death': 80,
+    'entity.brontosaurus.calf': 16, 'entity.brontosaurus.step': 48, 'entity.brontosaurus.thunder': 128,
+    'entity.brontosaurus.infrasound': 256,
+})
+
+# Tarbosaurus (no recordings of its own): made from its closest cousin's - the T. rex's (living x6, roar x3, breath, hurt
+# x2, death x2) - a little higher and drier for an animal two-thirds the weight (1.06-1.14), with its own:
+#  sniff - the scent tracker: the breath, high (1.35) and high-passed, in short snorts;  grip - the locked bite's
+#  growl through clenched teeth: the attack growls low-passed, a little lower (0.95)
+HEAVY_STEPS['tarbosaurus'] = 1.0           # ~5 t: heavy, a little lighter than the T. rex
+_TB = 'tyrannosaurus'
+VOICE.update({
+    **{('tarbosaurus', f'ambient{i}'): (dino(_TB, f'living_{i}'), 1.1, '') for i in range(1, 4)},
+    ('tarbosaurus', 'roar1'): (dino(_TB, 'roar_1'), 1.08, ''),
+    ('tarbosaurus', 'roar2'): (dino(_TB, 'roar_2'), 1.1, ''),
+    ('tarbosaurus', 'roar3'): (dino(_TB, 'roar_3'), 1.12, 'highpass=f=90'),
+    ('tarbosaurus', 'attack1'): (dino(_TB, 'living_6'), 1.12, ''),
+    ('tarbosaurus', 'attack2'): (dino(_TB, 'living_5'), 1.1, ''),
+    ('tarbosaurus', 'snarl1'): (dino(_TB, 'hurt_2'), 1.14, ''),
+    ('tarbosaurus', 'snarl2'): (dino(_TB, 'living_4'), 1.12, 'atrim=0:1.4'),
+    ('tarbosaurus', 'rumble1'): (dino(_TB, 'breath_1'), 0.9, 'lowpass=f=900'),
+    ('tarbosaurus', 'rumble2'): (dino(_TB, 'living_2'), 0.86, 'lowpass=f=900'),
+    ('tarbosaurus', 'hurt1'): (dino(_TB, 'hurt_1'), 1.08, ''),
+    ('tarbosaurus', 'hurt2'): (dino(_TB, 'hurt_2'), 1.1, ''),
+    ('tarbosaurus', 'death1'): (dino(_TB, 'death_1'), 1.06, ''),
+    ('tarbosaurus', 'death2'): (dino(_TB, 'death_2'), 1.08, ''),
+    ('tarbosaurus', 'chirp1'): (dino(_TB, 'living_1'), 1.9, 'highpass=f=260'),
+    ('tarbosaurus', 'chirp2'): (dino(_TB, 'living_3'), 2.0, 'highpass=f=260'),
+    ('tarbosaurus', 'sniff1'): (dino(_TB, 'breath_1'), 1.35, 'highpass=f=500,atrim=0:0.7'),
+    ('tarbosaurus', 'sniff2'): (dino(_TB, 'breath_1'), 1.5, 'highpass=f=600,atrim=0.2:0.8'),
+    ('tarbosaurus', 'grip1'): (dino(_TB, 'living_6'), 0.95, 'lowpass=f=1400'),
+    ('tarbosaurus', 'grip2'): (dino(_TB, 'living_5'), 0.92, 'lowpass=f=1400'),
+})
+EVENTS.update({
+    'entity.tarbosaurus.ambient': [f'tarbosaurus/ambient{i}' for i in range(1, 4)],
+    'entity.tarbosaurus.roar': ['tarbosaurus/roar1', 'tarbosaurus/roar2', 'tarbosaurus/roar3'],
+    'entity.tarbosaurus.attack': ['tarbosaurus/attack1', 'tarbosaurus/attack2'],
+    'entity.tarbosaurus.snarl': ['tarbosaurus/snarl1', 'tarbosaurus/snarl2'],
+    'entity.tarbosaurus.rumble': ['tarbosaurus/rumble1', 'tarbosaurus/rumble2'],
+    'entity.tarbosaurus.hurt': ['tarbosaurus/hurt1', 'tarbosaurus/hurt2'],
+    'entity.tarbosaurus.death': ['tarbosaurus/death1', 'tarbosaurus/death2'],
+    'entity.tarbosaurus.chirp': ['tarbosaurus/chirp1', 'tarbosaurus/chirp2'],
+    'entity.tarbosaurus.sniff': ['tarbosaurus/sniff1', 'tarbosaurus/sniff2'],
+    'entity.tarbosaurus.grip': ['tarbosaurus/grip1', 'tarbosaurus/grip2'],
+})
+NEW_EVENTS.update({
+    'entity.tarbosaurus.ambient': 48, 'entity.tarbosaurus.roar': 128, 'entity.tarbosaurus.attack': 32,
+    'entity.tarbosaurus.snarl': 40, 'entity.tarbosaurus.rumble': 32, 'entity.tarbosaurus.hurt': 40,
+    'entity.tarbosaurus.death': 64, 'entity.tarbosaurus.chirp': 16, 'entity.tarbosaurus.sniff': 16,
+    'entity.tarbosaurus.grip': 24, 'entity.tarbosaurus.step': 40,
+})
+
+# Iguanodon (no recordings of its own): a crestless iguanodont, so the crestless duck-bill's voice - the Edmontosaurus'
+# recordings (living x4, calling, threat, hurt x2, death x3) - a little lower and drier (no resonating crest: low-passed),
+# with the Maiasaura's for variety, and its own:
+#  stand - the herd's "stand together" bellow: the threat calls low (0.86-0.9) with an echo, as a line of animals;
+#  stab - the grunt of the thumb-spike stab: a hurt cry's onset, short and low
+HEAVY_STEPS['iguanodon'] = 1.02            # ~3.5 t, on all fours or two legs
+_IG, _IM = 'edmontosaurus', 'maiasaura'
+VOICE.update({
+    **{('iguanodon', f'ambient{i}'): (dino(_IG, f'living_{i}'), 0.94, 'lowpass=f=3200') for i in (1, 2, 3, 4)},
+    ('iguanodon', 'ambient5'): (dino(_IM, 'living_2'), 0.9, 'lowpass=f=3000'),
+    ('iguanodon', 'call1'): (dino(_IG, 'calling'), 0.93, 'lowpass=f=3000'),
+    ('iguanodon', 'call2'): (dino(_IM, 'calling'), 0.9, 'lowpass=f=3000'),
+    ('iguanodon', 'alarm1'): (dino(_IG, 'threat'), 0.95, ''),
+    ('iguanodon', 'alarm2'): (dino(_IM, 'threat'), 0.92, ''),
+    ('iguanodon', 'stand1'): (dino(_IG, 'threat'), 0.86, 'aecho=0.8:0.7:120|260:0.35|0.25'),
+    ('iguanodon', 'stand2'): (dino(_IM, 'threat'), 0.9, 'aecho=0.8:0.7:140|300:0.35|0.25'),
+    ('iguanodon', 'attack1'): (dino(_IG, 'hurt_1'), 0.9, 'atrim=0:0.8'),
+    ('iguanodon', 'stab1'): (dino(_IM, 'hurt_1'), 0.85, 'atrim=0:0.6,lowpass=f=2400'),
+    ('iguanodon', 'stab2'): (dino(_IG, 'hurt_2'), 0.88, 'atrim=0:0.6,lowpass=f=2400'),
+    ('iguanodon', 'hurt1'): (dino(_IG, 'hurt_1'), 0.94, ''),
+    ('iguanodon', 'hurt2'): (dino(_IG, 'hurt_2'), 0.95, ''),
+    ('iguanodon', 'death1'): (dino(_IG, 'death_1'), 0.94, ''),
+    ('iguanodon', 'death2'): (dino(_IG, 'death_2'), 0.94, ''),
+    ('iguanodon', 'calf1'): (dino(_IG, 'living_1'), 1.7, 'highpass=f=240'),
+    ('iguanodon', 'calf2'): (dino(_IM, 'living_3'), 1.75, 'highpass=f=240'),
+})
+EVENTS.update({
+    'entity.iguanodon.ambient': [f'iguanodon/ambient{i}' for i in range(1, 6)],
+    'entity.iguanodon.call': ['iguanodon/call1', 'iguanodon/call2'],
+    'entity.iguanodon.alarm': ['iguanodon/alarm1', 'iguanodon/alarm2'],
+    'entity.iguanodon.stand': ['iguanodon/stand1', 'iguanodon/stand2'],
+    'entity.iguanodon.attack': ['iguanodon/attack1', ('iguanodon/attack1', 1.08)],
+    'entity.iguanodon.stab': ['iguanodon/stab1', 'iguanodon/stab2'],
+    'entity.iguanodon.hurt': ['iguanodon/hurt1', 'iguanodon/hurt2'],
+    'entity.iguanodon.death': ['iguanodon/death1', 'iguanodon/death2'],
+    'entity.iguanodon.calf': ['iguanodon/calf1', 'iguanodon/calf2'],
+})
+NEW_EVENTS.update({
+    'entity.iguanodon.ambient': 32, 'entity.iguanodon.call': 96, 'entity.iguanodon.alarm': 128,
+    'entity.iguanodon.stand': 64, 'entity.iguanodon.attack': 24, 'entity.iguanodon.stab': 24,
+    'entity.iguanodon.hurt': 32, 'entity.iguanodon.death': 48, 'entity.iguanodon.calf': 16,
+    'entity.iguanodon.step': 32,
+})
+
 # Coelurus: the library's coelurus folder has death x2, hurt x2, living x3 and a threat hiss (none of them shared with
 # another animal). Everything else is derived from those recordings only:
 #  ambient - the three calls (living 1-3), whole
@@ -3219,7 +3474,7 @@ NEW_EVENTS.update({
 })
 
 for sp in HEAVY_STEPS:
-    EVENTS[f'entity.{sp}.step'] = [f'{sp}/step{i}' for i in range(1, 5)]
+    EVENTS[f'entity.{sp}.step'] = [f'{sp}/step{i}' for i in range(1, 9)]   # (8 since 1.6: tools/sound_tools/footsteps.py)
 for sp in LIGHT_STEPS:
     EVENTS[f'entity.{sp}.step'] = [f'{sp}/step{i}' for i in range(1, 9)]
     EVENTS[f'entity.{sp}.step_run'] = [f'{sp}/run{i}' for i in range(1, 9)]
@@ -3545,21 +3800,22 @@ NEW_EVENTS.update({
 
 ONLY = set()   # species folders to build (command line); empty = all
 
+# ---- the animals added from tools/new_species: one file per animal in species/ (exec'd here, in this module)
+import glob as _glob
+for _f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'species', '*.py'))):
+    exec(compile(open(_f).read(), _f, 'exec'), globals())
+
+
 
 def wanted(species):
     return not ONLY or species in ONLY
 
 
 def steps(only=None):
-    for sp, p in HEAVY_STEPS.items():
-        if not wanted(sp):
-            continue
-        if only and sp != only:
-            continue
-        for i, src in enumerate(STOMPS, 1):
-            x = trim(decode(src, p, 'highpass=f=30'), pre=0.0)
-            x = shape(x, 0.95, 0.7) * np.exp(-np.arange(min(len(x), int(0.95 * SR))) / (0.35 * SR))
-            encode(level(fade(x, fin=0.002, fout=0.02)), os.path.join(SOUNDS, sp, f'step{i}.ogg'))
+    heavy = [sp for sp in HEAVY_STEPS if wanted(sp) and (not only or sp == only)]
+    if heavy:
+        import footsteps                     # the heavy footfalls (8 + the far layer): tools/sound_tools/footsteps.py
+        footsteps.sounds_json(*footsteps.build(set(heavy)))
     for sp, p in LIGHT_STEPS.items():
         if not wanted(sp):
             continue

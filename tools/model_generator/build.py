@@ -8,7 +8,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import texscale   # the shipped skins: painted at RES texels per unit, saved at texscale.SHIP_RES (2)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 G = importlib.import_module(os.environ.get("PR_GEOM", "geometry"))
+# The animals added from tools/new_species: a geometry may borrow a relative's paint recipe (RECIPE = "geometry_<relative>":
+# every per-species switch below then treats it as that relative) and bring its own skins (SKINS, see the __main__ block).
+GEOM_NAME = G.__name__
+if getattr(G, "RECIPE", None):
+    G.__name__ = G.RECIPE
 TREX = G.__name__ == "geometry_trex"
+TARBO = G.__name__ == "geometry_tarbosaurus"   # T. rex's Asian cousin: the T. rex recipe, its own schemes
+TREX = TREX or TARBO
 SCORP = G.__name__ == "geometry_scorpios"
 DIST = G.__name__ == "geometry_distortus"
 VREX = G.__name__ == "geometry_vrex"
@@ -51,22 +58,28 @@ CHASMO = G.__name__ == "geometry_chasmosaurus"   # quadruped rig; the long fenes
 #                                                    flush overlay (<variant>_flush.png: chasmo_flush, faded in by the renderer)
 CERATOPSID = CERATOPSID or CHASMO
 PACHY = G.__name__ == "geometry_pachycephalosaurus"   # biped rig (the Gallimimus' frame); its dome & knobs: pachy_skin()
+STYGI = G.__name__ == "geometry_stygimoloch"   # the Pachycephalosaurus' frame and painter (pachy_skin: dome, knobs, beak,
+#                                                knobbly scales) + its crown of horns (root to tip: pachy_skin's horns)
+PACHY = PACHY or STYGI
 THERI = G.__name__ == "geometry_therizinosaurus"   # the Gallimimus' biped frame; every skin wears the shaggy feather coat
 HYPSI = G.__name__ == "geometry_hypsilophodon"   # the Gallimimus' biped frame, small; beak painted like the Gallimimus'
 STEGO = G.__name__ == "geometry_stegosaurus"     # quadruped rig; its plates also get a flush overlay (<variant>_flush.png)
 PARA = G.__name__ == "geometry_parasaurolophus"   # the first on the shared hadrosaur rig (hadrosaur_rig.py)
 CORY = G.__name__ == "geometry_corythosaurus"     # hadrosaur rig; the helmet crest + its breeding-display overlay (<variant>_display.png)
 EDMONTO = G.__name__ == "geometry_edmontosaurus"  # hadrosaur rig; the male's fleshy comb (painted like the helmet) + its display
+IGUANO = G.__name__ == "geometry_iguanodon"      # hadrosaur rig, no crest: the narrow beak (hadrosaur_skin), the thumb spikes (claw)
 #                                                    overlay (<variant>_display.png) and the healed tail-bite scars (scars.png)
 LAMBEO = G.__name__ == "geometry_lambeosaurus"   # hadrosaur rig; the hatchet crest (blade crest1 painted like the helmet, spur crest2)
 MAIA = G.__name__ == "geometry_maiasaura"   # hadrosaur rig; the solid brow crest (painted like the helmet) + maia_skin (the pale head)
-HADRO = PARA or CORY or EDMONTO or LAMBEO or MAIA  # hadrosaur rig species: their crests / bills are painted by hadrosaur_skin()
+HADRO = PARA or CORY or EDMONTO or LAMBEO or MAIA or IGUANO  # hadrosaur rig species: their crests / bills are painted by hadrosaur_skin()
 QUAD = hasattr(G, "RIG")         # built on the shared quadruped rig (quadruped_rig.py, QuadrupedModel.java.tpl)
 MOSA = G.__name__ == "geometry_mosasaurus"      # the swimmer rig (see geometry_mosasaurus.py)
 DUNK = G.__name__ == "geometry_dunkleosteus"    # the swimmer rig, a fish: bony armour ("plate") and blades painted by dunk_skin()
 LIVY = G.__name__ == "geometry_livyatan"        # the swimmer rig, a whale: smooth, wrinkled, scarred mammal hide by livyatan_skin()
 BRACHIO = G.__name__ == "geometry_brachiosaurus"   # the first sauropod (quadruped rig + the sauropod layer)
 APATO = G.__name__ == "geometry_apatosaurus"     # sauropod (Brachiosaurus recipe); apato_skin(): thin stripes, the whip tail
+BRONTO = G.__name__ == "geometry_brontosaurus"   # the Apatosaurus' cousin: its skin recipe (apato_skin) and its own schemes
+APATO = APATO or BRONTO
 DIPLO = G.__name__ == "geometry_diplodocus"       # sauropod (quadruped rig + the sauropod layer); painted by brachio_skin + diplo_skin
 MAMEN = G.__name__ == "geometry_mamenchisaurus"   # sauropod (quadruped rig + the sauropod layer); brachio_skin + diplo_skin + mamen_skin
 CAMARA = G.__name__ == "geometry_camarasaurus"   # sauropod (Brachiosaurus recipe, boxy); brachio_skin + diplo_skin
@@ -120,6 +133,9 @@ RUGOPS = G.__name__ == "geometry_rugops"   # the abelisaurid frame: the wrinkled
 ACHILLO = G.__name__ == "geometry_achillobator"   # the Velociraptor's frame built robust (painted like it: RAPTOR, for the bare face,
 #                                                 shins and feet) + the feather coat, the arm and tail fans: microraptor_skin()
 RAPTOR = RAPTOR or ACHILLO
+UTAH = G.__name__ == "geometry_utahraptor"   # the Achillobator's recipe on its own, larger frame (painted like it: RAPTOR's bare
+#                                             skin + microraptor_skin's plumage); its own colour schemes: UTAH_VARIANTS
+RAPTOR = RAPTOR or UTAH
 COEL = G.__name__ == "geometry_coelurus"   # the compy's frame, long-legged; the filament coat (microraptor_skin) + coelurus_skin
 COMPY = COMPY or COEL                          #   (the hood, the eye-stripe, the tail rings); the scaly film skin has no coat
 GUANLONG = G.__name__ == "geometry_guanlong"   # small crested tyrannosauroid: the fuzz coat, bare face & feet, the holed crest
@@ -622,6 +638,32 @@ SCORPIOS_VARIANTS = {
 }
 if TREX:
     VARIANTS = TREX_VARIANTS
+# Tarbosaurus: one look from the screen (Speckles, 2012: rust-brown flecked with pale speckles) and natural schemes;
+# as the T. rex's, the last two are sex-specific coats (male / female) and every hatchling wears the juvenile coat.
+TARBO_VARIANTS = {
+    "nemegt":    dict(base=(124, 98, 70), stripe=(58, 42, 30), belly=(190, 168, 128), accent=(100, 78, 54),
+                      claw0=(24, 20, 16), claw1=(92, 80, 64), ring=(46, 34, 24), iris=((236, 184, 70), (160, 92, 22)),
+                      stripe_amt=0.75, blotch_amt=0.6, eye_glow=110),
+    "speckles":  dict(base=(132, 76, 50), stripe=(70, 38, 26), belly=(198, 160, 120), accent=(112, 62, 40),
+                      claw0=(24, 18, 14), claw1=(96, 76, 58), ring=(52, 30, 20), iris=((240, 176, 60), (166, 82, 16)),
+                      stripe_amt=0.45, blotch_amt=0.5, spots=True, eye_glow=110),
+    "gobi":      dict(base=(150, 128, 98), stripe=(86, 70, 52), belly=(206, 190, 160), accent=(128, 108, 80),
+                      claw0=(28, 24, 20), claw1=(104, 92, 74), ring=(62, 50, 36), iris=((230, 190, 90), (150, 100, 30)),
+                      stripe_amt=0.6, blotch_amt=0.5, feather=((168, 144, 110), (84, 68, 50)), eye_glow=110),
+    "crimson":   dict(base=(84, 62, 48), stripe=(110, 34, 26), belly=(150, 122, 94), accent=(66, 48, 36),
+                      claw0=(16, 14, 12), claw1=(76, 66, 54), ring=(30, 20, 14), iris=((250, 160, 48), (170, 70, 12)),
+                      stripe_amt=0.9, blotch_amt=0.5, scars=True, eye_glow=110),
+    "dune":      dict(base=(184, 150, 106), stripe=(116, 86, 56), belly=(222, 202, 164), accent=(158, 126, 88),
+                      claw0=(32, 28, 22), claw1=(116, 102, 80), ring=(90, 66, 42), iris=((244, 196, 80), (164, 98, 24)),
+                      stripe_amt=0.55, blotch_amt=0.45, eye_glow=110),
+    "juvenile":  dict(base=(176, 130, 92), stripe=(96, 64, 42), belly=(220, 196, 160), accent=(82, 56, 36),
+                      claw0=(40, 34, 26), claw1=(130, 114, 90), ring=(72, 50, 32), iris=((248, 206, 92), (170, 104, 30)),
+                      stripe_amt=0.35, blotch_amt=0.95, spots=True, eye_glow=110),
+}
+for _v in TARBO_VARIANTS.values():
+    _v.setdefault("spike_l", _v["base"]); _v.setdefault("spike_d", _v["stripe"])
+if TARBO:
+    VARIANTS = TARBO_VARIANTS
 if SCORP:
     VARIANTS = SCORPIOS_VARIANTS
 # Distortus rex (as in the film and the reference sheet): olive-khaki, deeply wrinkled hide with dark tiger stripes
@@ -1497,6 +1539,44 @@ PACHY_VARIANTS = {
 }
 if PACHY:
     VARIANTS = PACHY_VARIANTS
+
+# Stygimoloch (the "horned devil", Hell Creek): the Pachycephalosaurus' recipe + horns = (root, tip) for its crown of
+# spikes. "fallen_kingdom" - Stiggy of Jurassic World: Fallen Kingdom (warm grey-brown, dark slate bands, a tan dome,
+# ivory horns darkening at the root); "styx" - the river of the underworld: charcoal with ember-red bands, a smoky dome
+# and blood-red horn tips; "dracorex" - a nod to the flat-headed Dracorex hogwartsia (maybe the same animal, younger):
+# moss green and gold, a jade dome, bronze horns; "prairie" - the grassland: straw and sage, a cream dome, bone horns.
+STYGI_VARIANTS = {
+    "fallen_kingdom": dict(base=(118, 102, 84), stripe=(58, 62, 72), belly=(204, 190, 162), accent=(98, 86, 70),
+                           spike_l=(232, 222, 196), spike_d=(96, 82, 64), claw0=(34, 28, 24), claw1=(112, 98, 84),
+                           ring=(50, 40, 32), iris=((230, 176, 60), (156, 96, 22)), stripe_amt=0.75, blotch_amt=0.4,
+                           dorsal_stripes=True, eye_glow=70, back=(92, 80, 66), back_amt=0.45,
+                           dome=((152, 132, 104), (212, 196, 164)), dome_spots=(100, 80, 60),
+                           knob=((140, 120, 96), (214, 200, 174)), beak=((120, 106, 90), (74, 64, 56)), scute=(146, 128, 104),
+                           horns=((104, 88, 68), (240, 232, 210))),
+    "styx": dict(base=(58, 54, 54), stripe=(138, 44, 30), belly=(140, 122, 112), accent=(48, 44, 44),
+                 spike_l=(196, 90, 70), spike_d=(40, 36, 36), claw0=(24, 20, 20), claw1=(90, 80, 76),
+                 ring=(30, 26, 26), iris=((250, 110, 40), (180, 40, 16)), stripe_amt=0.7, blotch_amt=0.3,
+                 dorsal_stripes=True, eye_glow=90, back=(44, 40, 40), back_amt=0.5,
+                 dome=((70, 64, 62), (132, 122, 116)), dome_spots=(40, 36, 36),
+                 knob=((72, 64, 62), (150, 80, 64)), beak=((70, 62, 58), (40, 36, 34)), scute=(80, 66, 62),
+                 horns=((52, 46, 46), (196, 46, 34))),
+    "dracorex": dict(base=(92, 108, 66), stripe=(52, 64, 38), belly=(206, 196, 140), accent=(78, 92, 56),
+                     spike_l=(210, 178, 98), spike_d=(70, 64, 40), claw0=(34, 32, 24), claw1=(112, 104, 80),
+                     ring=(52, 58, 36), iris=((236, 196, 56), (160, 120, 18)), stripe_amt=0.6, blotch_amt=0.45,
+                     dorsal_stripes=True, eye_glow=70, back=(74, 88, 52), back_amt=0.45,
+                     dome=((92, 132, 104), (176, 208, 168)), dome_spots=(64, 90, 70),
+                     knob=((150, 120, 64), (222, 196, 120)), beak=((110, 104, 80), (66, 62, 46)), scute=(120, 132, 80),
+                     horns=((120, 90, 46), (226, 190, 110))),
+    "prairie": dict(base=(160, 148, 108), stripe=(104, 112, 80), belly=(224, 214, 178), accent=(140, 128, 92),
+                    spike_l=(232, 224, 200), spike_d=(110, 100, 74), claw0=(38, 34, 28), claw1=(124, 114, 92),
+                    ring=(70, 64, 46), iris=((226, 180, 70), (150, 100, 30)), stripe_amt=0.5, blotch_amt=0.55,
+                    dorsal_stripes=True, eye_glow=70, back=(132, 122, 88), back_amt=0.4,
+                    dome=((196, 184, 150), (238, 230, 206)),
+                    knob=((170, 156, 120), (236, 228, 204)), beak=((130, 120, 96), (80, 72, 58)), scute=(170, 158, 120),
+                    horns=((150, 136, 108), (244, 240, 226))),
+}
+if STYGI:
+    VARIANTS = STYGI_VARIANTS
 # Microceratus: "jurassic_world" - the film look (Jurassic World / Fallen Kingdom's little ceratopsians: slate-blue with a
 # yellow underbelly, dark spots over the body and small dark stripes down the back, a mustard-yellow frill) - and three
 # schemes: "ember" (the film's other look - Jurassic World's clones came in more than one colour: a red-and-yellow head
@@ -2657,6 +2737,38 @@ EDMONTO_VARIANTS = {
 }
 if EDMONTO:
     VARIANTS = EDMONTO_VARIANTS
+# Iguanodon: the park-game look (Jurassic World Evolution 2: olive-green with pale yellow bands) and natural / classic
+# schemes. beak = (dark, worn edge); the thumb spikes take the claw colours.
+IGUANO_VARIANTS = {
+    "evolution": dict(base=(110, 124, 76), stripe=(60, 70, 40), belly=(214, 206, 160), accent=(140, 150, 92),
+                      spike_l=(150, 156, 110), spike_d=(56, 62, 40), claw0=(60, 54, 44), claw1=(210, 200, 172),
+                      ring=(54, 60, 36), iris=((214, 172, 60), (140, 96, 20)), stripe_amt=0.75, blotch_amt=0.45,
+                      dorsal_stripes=True, eye_glow=60, scute=(132, 140, 92), wrinkles=True, wrinkle_amt=0.16,
+                      back=(82, 94, 54), back_amt=0.55, flank_stripes=((214, 200, 110), 0.5, 0.8),
+                      beak=((50, 46, 38), (140, 130, 108))),
+    "bernissart": dict(base=(104, 108, 100), stripe=(56, 58, 54), belly=(204, 200, 186), accent=(130, 130, 120),
+                       spike_l=(150, 150, 140), spike_d=(52, 52, 50), claw0=(44, 42, 40), claw1=(196, 190, 176),
+                       ring=(50, 50, 48), iris=((210, 160, 64), (136, 86, 22)), stripe_amt=0.5, blotch_amt=0.7,
+                       eye_glow=60, scute=(140, 140, 130), wrinkles=True, wrinkle_amt=0.2, back=(70, 74, 70), back_amt=0.65,
+                       beak=((38, 36, 34), (122, 116, 106))),
+    "wealden": dict(base=(140, 108, 74), stripe=(80, 56, 36), belly=(220, 198, 160), accent=(168, 132, 92),
+                    spike_l=(180, 150, 112), spike_d=(76, 52, 34), claw0=(50, 40, 32), claw1=(214, 196, 166),
+                    ring=(76, 54, 36), iris=((222, 168, 66), (150, 92, 22)), stripe_amt=0.55, blotch_amt=0.8,
+                    eye_glow=60, scute=(162, 126, 90), wrinkles=True, wrinkle_amt=0.18, back=(104, 76, 50), back_amt=0.55,
+                    saddles=0.45, beak=((56, 44, 36), (140, 120, 98))),
+    "crystal_palace": dict(base=(74, 112, 66), stripe=(44, 72, 40), belly=(176, 190, 140), accent=(92, 132, 78),
+                           spike_l=(120, 150, 100), spike_d=(40, 62, 36), claw0=(40, 40, 32), claw1=(190, 190, 160),
+                           ring=(40, 60, 34), iris=((200, 170, 70), (120, 92, 26)), stripe_amt=0.3, blotch_amt=0.6,
+                           eye_glow=60, scute=(96, 130, 80), wrinkles=True, wrinkle_amt=0.26, back=(54, 86, 48), back_amt=0.6,
+                           beak=((42, 46, 36), (128, 132, 110))),
+    "isle_of_wight": dict(base=(176, 156, 118), stripe=(110, 88, 60), belly=(232, 222, 196), accent=(196, 176, 136),
+                          spike_l=(204, 186, 150), spike_d=(104, 84, 58), claw0=(56, 48, 40), claw1=(220, 208, 182),
+                          ring=(104, 84, 58), iris=((218, 170, 74), (146, 96, 28)), stripe_amt=0.6, blotch_amt=0.55,
+                          dorsal_stripes=True, eye_glow=60, scute=(190, 168, 128), wrinkles=True, wrinkle_amt=0.16,
+                          back=(140, 112, 76), back_amt=0.5, beak=((64, 54, 44), (156, 140, 116))),
+}
+if IGUANO:
+    VARIANTS = IGUANO_VARIANTS
 # Lambeosaurus: the film / game look (Isla Sorna - Jurassic World Alive's: tan, dark brown markings, a pale underside,
 # an orange crest) and three natural schemes. crest_shape "hatchet": the blade (crest1) is painted like the
 # Corythosaurus' helmet (crest = (base, pattern, rim), crest_style streaks / rim / bars), the spur (crest2) runs from
@@ -2834,6 +2946,42 @@ APATO_VARIANTS = {
 }
 if APATO:
     VARIANTS = APATO_VARIANTS
+# Brontosaurus: the 2015 "thunder lizard" - one look from the games (Jurassic World Evolution 2's warm brown with rust
+# stripes) and four natural / classic schemes (the keys as APATO_VARIANTS).
+BRONTO_VARIANTS = {
+    # Evolution (the park games): warm brown, rust-orange upright stripes down the neck and flanks, a cream belly
+    "evolution": dict(base=(128, 96, 70), stripe=(90, 62, 42), belly=(214, 196, 162), accent=(112, 82, 58),
+                      back=(84, 60, 44), back_amt=0.65, spike_l=(186, 156, 120), spike_d=(80, 56, 38), claw0=(40, 32, 26),
+                      claw1=(122, 104, 84), ring=(84, 58, 40), iris=((222, 168, 70), (146, 92, 24)), stripe_amt=0.3,
+                      blotch_amt=0.5, eye_glow=50, scute=(150, 116, 86), wrinkles=True, wrinkle_amt=0.26,
+                      flank_stripes=((176, 96, 48), 0.6, 0.85), neck_bands=0.3, whip=0.45),
+    # Excelsus (Como Bluff, Wyoming - the type specimen): dusty grey-tan, darker saddles over the back
+    "excelsus": dict(base=(146, 136, 114), stripe=(100, 92, 76), belly=(210, 202, 180), accent=(128, 120, 100),
+                     spike_l=(184, 176, 156), spike_d=(84, 78, 64), claw0=(42, 38, 32), claw1=(126, 118, 102),
+                     ring=(88, 82, 68), iris=((196, 160, 80), (120, 88, 30)), stripe_amt=0.45, blotch_amt=0.55,
+                     dorsal_stripes=True, eye_glow=50, scute=(160, 150, 128), wrinkles=True, wrinkle_amt=0.24,
+                     saddles=0.5, whip=0.5),
+    # Thunderhead: storm-slate with pale streaks down the flanks like lightning, and a dark whip
+    "thunderhead": dict(base=(92, 98, 108), stripe=(62, 66, 76), belly=(176, 180, 186), accent=(80, 86, 96),
+                        back=(56, 60, 70), back_amt=0.8, spike_l=(150, 156, 166), spike_d=(50, 54, 62), claw0=(34, 34, 36),
+                        claw1=(108, 110, 114), ring=(52, 56, 64), iris=((140, 200, 230), (40, 100, 160)), stripe_amt=0.2,
+                        blotch_amt=0.4, eye_glow=55, scute=(112, 118, 128), wrinkles=True, wrinkle_amt=0.3,
+                        flank_stripes=((214, 218, 222), 0.5, 1.1), whip=0.65),
+    # Parvus (the smaller Brontosaurus parvus): sandy ochre, mottled, a pale throat
+    "parvus": dict(base=(176, 144, 96), stripe=(124, 98, 62), belly=(228, 212, 176), accent=(156, 126, 84),
+                   back=(132, 104, 68), back_amt=0.55, spike_l=(206, 184, 146), spike_d=(104, 80, 52), claw0=(46, 38, 30),
+                   claw1=(132, 116, 94), ring=(110, 86, 56), iris=((210, 150, 60), (130, 80, 20)), stripe_amt=0.3,
+                   blotch_amt=0.75, eye_glow=50, scute=(186, 156, 110), wrinkles=True, wrinkle_amt=0.22, neck_bands=0.2,
+                   whip=0.4),
+    # Peabody (the classic museum restoration of 1905: the swamp-dwelling "thunder lizard"): deep olive-green, dark back
+    "peabody": dict(base=(84, 100, 70), stripe=(56, 70, 46), belly=(164, 170, 128), accent=(74, 90, 62),
+                    back=(50, 62, 42), back_amt=0.8, spike_l=(140, 152, 116), spike_d=(48, 58, 40), claw0=(34, 34, 28),
+                    claw1=(106, 108, 88), ring=(48, 58, 40), iris=((190, 168, 70), (112, 92, 26)), stripe_amt=0.25,
+                    blotch_amt=0.7, eye_glow=50, scute=(102, 116, 84), wrinkles=True, wrinkle_amt=0.32, saddles=0.35,
+                    whip=0.35),
+}
+if BRONTO:
+    VARIANTS = BRONTO_VARIANTS
 # Mamenchisaurus: one look from the screen (The Lost World: the herd in the hunters' roundup on Isla Sorna) and three
 # natural schemes. As the Diplodocus (diplo_skin): saddles / dapple / tail_tip; neck_bands as the Brachiosaurus';
 # mamen_skin(): streaks = (colour, strength) - thin pale upright streaks down the neck and flanks (light through
@@ -3554,6 +3702,70 @@ ACHILLO_VARIANTS = {
 }
 if ACHILLO:
     VARIANTS = ACHILLO_VARIANTS
+
+# Utahraptor (Early Cretaceous Utah): the Achillobator's recipe - the raptor's bare skin (the face, the scaly shins and
+# feet) under microraptor_skin's plumage (coat, breast, bars / streaks, cape over the crown / nape / back, the flight
+# fans). "cedar" - the Cedar Mountain badlands: tawny rust, barred dark brown, a cream breast, an amber eye; "moab" -
+# the red-rock canyons: brick red under a black mantle, white-tipped flight feathers, a yellow eye; "prikosis" - the
+# survival-game raptor's look: grey-green with a burnt-orange crest and fans; "ostrom" - slate blue-grey, a white breast,
+# black-barred fans and a red eye (for John Ostrom, who showed raptors were bird-like); "snowfield" - a pale winter
+# coat, ash-grey bars, a dark eye-mask.
+UTAH_VARIANTS = {
+    "cedar": dict(base=(156, 104, 64), stripe=(66, 42, 26), belly=(230, 204, 166), accent=(130, 84, 50),
+                  spike_l=(214, 180, 136), spike_d=(64, 42, 26), claw0=(24, 20, 18), claw1=(140, 124, 104),
+                  ring=(50, 34, 22), iris=((250, 176, 52), (176, 92, 18)), stripe_amt=0.6, blotch_amt=0.4,
+                  dorsal_stripes=True, eye_glow=120,
+                  gold=((92, 62, 38), (120, 82, 50), (66, 44, 28)), band_width=0.9,
+                  coat=((112, 64, 34), (160, 102, 56), (196, 142, 88), (226, 190, 140)),
+                  breast=((236, 216, 180), (168, 120, 78)), bars=((70, 44, 26), 0.55),
+                  feather=((170, 112, 62), (84, 52, 30)),
+                  flight=((78, 50, 30), (150, 102, 62), (224, 196, 150)),
+                  face=((162, 118, 82), (188, 146, 106), (96, 66, 44))),
+    "moab": dict(base=(150, 62, 44), stripe=(56, 24, 18), belly=(222, 170, 140), accent=(120, 48, 34),
+                 spike_l=(200, 140, 110), spike_d=(48, 22, 18), claw0=(22, 18, 18), claw1=(140, 118, 104),
+                 ring=(40, 20, 16), iris=((246, 220, 70), (190, 140, 20)), stripe_amt=0.4, blotch_amt=0.35,
+                 dorsal_stripes=True, eye_glow=125,
+                 gold=((78, 32, 22), (104, 44, 30), (52, 22, 16)), band_width=0.9,
+                 coat=((112, 36, 24), (158, 58, 36), (192, 92, 60), (226, 150, 116)),
+                 breast=((230, 184, 156), (160, 84, 60)), streaks=((78, 28, 18), 0.3),
+                 cape=((24, 20, 22), 0.9),
+                 feather=((168, 64, 40), (90, 32, 22)),
+                 flight=((40, 30, 30), (120, 46, 32), (244, 236, 226)),
+                 face=((164, 98, 78), (190, 128, 104), (96, 48, 36))),
+    "prikosis": dict(base=(108, 118, 92), stripe=(46, 54, 40), belly=(206, 204, 176), accent=(90, 100, 76),
+                     spike_l=(186, 190, 160), spike_d=(46, 52, 38), claw0=(22, 22, 20), claw1=(120, 118, 104),
+                     ring=(36, 40, 30), iris=((236, 120, 40), (170, 60, 14)), stripe_amt=0.65, blotch_amt=0.45,
+                     dorsal_stripes=True, eye_glow=125,
+                     gold=((60, 68, 50), (80, 90, 66), (42, 48, 36)), band_width=0.9,
+                     coat=((64, 76, 54), (98, 112, 82), (136, 148, 112), (182, 188, 154)),
+                     breast=((222, 218, 188), (128, 132, 102)), bars=((48, 56, 40), 0.5),
+                     cape=((206, 98, 36), 0.7, ("head", "neck")),
+                     feather=((112, 122, 90), (56, 64, 46)),
+                     flight=((196, 84, 30), (226, 124, 50), (250, 196, 130)),
+                     face=((140, 144, 116), (166, 170, 140), (80, 86, 66))),
+    "ostrom": dict(base=(100, 112, 126), stripe=(46, 52, 62), belly=(222, 224, 222), accent=(84, 94, 108),
+                   spike_l=(186, 192, 198), spike_d=(44, 50, 60), claw0=(18, 18, 22), claw1=(104, 106, 112),
+                   ring=(34, 38, 46), iris=((230, 66, 46), (150, 24, 18)), stripe_amt=0.5, blotch_amt=0.3,
+                   dorsal_stripes=True, eye_glow=130,
+                   gold=((52, 58, 70), (70, 78, 92), (36, 40, 50)), band_width=0.9,
+                   coat=((52, 62, 78), (82, 96, 116), (122, 136, 154), (176, 186, 198)),
+                   breast=((236, 238, 236), (130, 140, 152)), streaks=((60, 68, 82), 0.3),
+                   feather=((96, 110, 128), (48, 56, 68)),
+                   flight=((28, 30, 36), (96, 108, 124), (230, 232, 234)), bars=((24, 26, 30), 0.45),
+                   face=((140, 148, 156), (170, 176, 184), (80, 88, 98))),
+    "snowfield": dict(base=(196, 196, 190), stripe=(110, 112, 112), belly=(240, 240, 236), accent=(170, 170, 166),
+                      spike_l=(226, 226, 222), spike_d=(108, 110, 112), claw0=(26, 24, 24), claw1=(150, 146, 140),
+                      ring=(52, 50, 50), iris=((160, 196, 230), (70, 110, 160)), stripe_amt=0.45, blotch_amt=0.25,
+                      dorsal_stripes=True, eye_glow=135,
+                      gold=((150, 150, 146), (176, 176, 172), (120, 120, 118)), band_width=0.9,
+                      coat=((150, 150, 148), (190, 190, 186), (218, 218, 214), (244, 244, 240)),
+                      breast=((248, 248, 244), (176, 176, 172)), bars=((130, 132, 134), 0.45),
+                      feather=((214, 214, 210), (140, 140, 138)),
+                      flight=((120, 122, 124), (196, 196, 192), (250, 250, 248)),
+                      face=((60, 58, 58), (120, 118, 116), (40, 38, 38))),
+}
+if UTAH:
+    VARIANTS = UTAH_VARIANTS
 
 # Guanlong (the "crowned dragon", Late Jurassic Xinjiang): a coat of simple filaments painted over the hide (the pattern
 # below it), the bare scaly face (face) and feet (legs), filament tufts (feather: root, tip), the crest (crest: top,
@@ -4937,6 +5149,9 @@ MOUNT_SADDLES = {
                                    weave=((150, 44, 36), (220, 210, 186)), strap=(58, 38, 26), buckle=(176, 168, 150)),
     "geometry_paraceratherium": dict(leather=(150, 100, 58), stitch=(226, 206, 166), blanket=(140, 46, 34),
                                      weave=((206, 148, 64), (50, 56, 96)), strap=(84, 54, 32), buckle=(186, 152, 82)),
+    # the Utahraptor's: dark brown leather on a spotted hide blanket (ochre with sienna and bone bands), iron buckles
+    "geometry_utahraptor": dict(leather=(84, 52, 34), stitch=(214, 190, 146), blanket=(176, 132, 82),
+                                weave=((128, 64, 36), (228, 214, 186)), strap=(52, 34, 24), buckle=(150, 146, 140)),
 }
 
 
@@ -4944,7 +5159,7 @@ def mount_saddle(T, F, V, col):
     """A ground mount's riding saddle (the mammoth's recipe, in its own colours: MOUNT_SADDLES): tooled leather with
     darker rims and pale stitching on the seats, pad and cantle; the wide, thin slabs of the blanket in woven cloth with
     bands along their long edges; dark straps; metal buckles."""
-    S = MOUNT_SADDLES[G.__name__]
+    S = getattr(G, "SADDLE", None) or MOUNT_SADDLES[G.__name__]   # (a tools/new_species geometry may bring its own SADDLE colours)
     Mt = lambda m: T["mat"] == MATS.index(m)
     sd = Mt("saddle")
     if sd.any():
@@ -6749,6 +6964,11 @@ def pachy_skin(T, F, V, col, shade, edge):
     sc = Mt("scute")
     if sc.any():
         col[sc] = mix(col[sc] * 0.85, C(V["scute"]) * (0.9 + 0.15 * F["ID"][sc])[:, None], sstep(0.3, 1.0, T["g"][sc]) * 0.5)
+    if V.get("horns"):                                                     # the Stygimoloch's crown: dark root, pale worn tip
+        hn = Mt("spike") & np.isin(T["part"], [i for nm, i in PART_INDEX.items() if nm.startswith("horn")])
+        if hn.any():
+            h0, h1 = (C(c) for c in V["horns"])
+            col[hn] = mix(h0, h1, sstep(0.05, 0.95, T["g"][hn])) * (0.88 + 0.12 * F["ID"][hn])[:, None] * (0.9 + 0.1 * edge[hn])[:, None]
     return col
 
 def microceratus_skin(T, F, V, col, shade, edge):
@@ -7697,10 +7917,16 @@ def paint(T, F, V):
     side = ey & np.isin(T["face"], [FACES.index("west"), FACES.index("east")])
     s, t = T["s"], T["t"]
     ex = (s - 1.625) / 1.45; eyv = (t - 1.375) / 1.25
+    EP = getattr(G, "EYE_PAINT", None)     # (an eye bigger than the usual 3.25 x 2.75 face: its size, the iris fills it)
+    if EP:
+        ed, eh = EP["face"]
+        ex = (s - ed / 2) / (ed / 2 - 0.5); eyv = (t - eh / 2) / (eh / 2 - 0.5)   # (a dark rim: no glow bleeding off the face)
     r = np.sqrt(ex ** 2 + eyv ** 2)
     i0, i1 = C(V["iris"][0]), C(V["iris"][1])
     iris = mix(i0, i1, np.clip(r, 0, 1)) * (0.85 + 0.25 * (0.5 + 0.5 * np.sin(np.arctan2(eyv, ex) * 18)))[:, None]
     pupil = (np.abs(ex) < 0.14 + 0.1 * (1 - np.abs(eyv))) & (np.abs(eyv) < 0.85)
+    if EP and EP.get("pupil") == "round":
+        pupil = r < 0.45
     if DUNK:     # a fish's eye: a big round pupil
         pupil = r < 0.5
     if HYAENO:   # a hyaenodont's eye: a round pupil (no cat's slit)
@@ -7728,7 +7954,7 @@ def paint(T, F, V):
 
     if MICRO:
         col = microraptor_skin(T, F, V, col)
-    if ACHILLO:
+    if ACHILLO or UTAH:
         col = microraptor_skin(T, F, V, col)
     if COEL:
         col = coelurus_skin(T, F, V, col)
@@ -7775,7 +8001,7 @@ def paint(T, F, V):
         col = livyatan_skin(T, F, V, col)
     if MAMMO:
         col, glow = mammoth_details(T, F, V, col, glow)
-    if ELASMO or PARACER:     # the riding saddle (hidden by the renderer unless saddled)
+    if ELASMO or PARACER or UTAH or getattr(G, "SADDLE", None):     # the riding saddle (hidden by the renderer unless saddled)
         col = mount_saddle(T, F, V, col)
     if DEINO:
         col = deino_skin(T, F, V, col)
@@ -8400,6 +8626,14 @@ def render(tex, glow, path, yaw=-0.7, pitch=0.18, size=1400, pose=None, only=Non
 # ------------------------------------------------------------------ main
 if __name__ == "__main__":
     report()
+    if getattr(G, "SKINS", None):   # its own skins: name -> a full scheme dict, or ("<relative's skin>", {overrides})
+        _base = VARIANTS
+        VARIANTS = {}
+        for _k, _v in G.SKINS.items():
+            if isinstance(_v, tuple):
+                _d = dict(_base[_v[0]]); _d.update(_v[1]); VARIANTS[_k] = _d
+            else:
+                VARIANTS[_k] = dict(_v)
     only = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] else list(VARIANTS)
     t0 = time.time()
     T = gen_texels(); print("texels:", len(T["W"]))

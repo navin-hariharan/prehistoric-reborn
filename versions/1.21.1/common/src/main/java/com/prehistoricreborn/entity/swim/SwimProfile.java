@@ -56,7 +56,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     public enum Dive { NONE, PREY, FREE }
 
     /** Which speed multiplier of the [swimming] config section applies. */
-    public enum Group { SPINOSAURUS, FISH_EATERS, HADROSAURS, SAUROPODS, OTHERS }
+    public enum Group { SPINOSAURUS, FISH_EATERS, HADROSAURS, SAUROPODS, OTHERS, LAND }
 
     // ------------------------------------------------------------------------------------------- the swimmers
     // Spinosaurus: semi-aquatic, the tail a fin (Ibrahim et al. 2020) - in the water it is faster than on land.
@@ -76,6 +76,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     public static final SwimProfile EDMONTOSAURUS = PARASAUROLOPHUS.withWaterline(51.0F);
     public static final SwimProfile LAMBEOSAURUS = PARASAUROLOPHUS.withWaterline(54.0F);
     public static final SwimProfile MAIASAURA = PARASAUROLOPHUS.withWaterline(52.0F);
+    public static final SwimProfile IGUANODON = PARASAUROLOPHUS.withWaterline(50.0F);
     // the sauropods: buoyant (air-filled bones), floating; fore-limb "punting" swim tracks.
     // (they float high: the back well out of the water)
     public static final SwimProfile BRACHIOSAURUS = new SwimProfile(SwimStyle.SAUROPOD, 0.5F, 0.55F, 51.0F, Dive.NONE, 2.0F, 80, Group.SAUROPODS);
@@ -83,6 +84,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     // (the armour is heavy: it floats lower than the Diplodocus it is built on)
     public static final SwimProfile ANKYLODOCUS = BRACHIOSAURUS.withWaterline(40.0F);
     public static final SwimProfile APATOSAURUS = BRACHIOSAURUS.withWaterline(46.0F);
+    public static final SwimProfile BRONTOSAURUS = BRACHIOSAURUS.withWaterline(48.0F);   // (the shoulders a little higher)
     public static final SwimProfile MAMENCHISAURUS = BRACHIOSAURUS.withWaterline(37.0F);
     public static final SwimProfile CAMARASAURUS = BRACHIOSAURUS.withWaterline(44.0F);
     public static final SwimProfile NIGERSAURUS = BRACHIOSAURUS.withWaterline(31.0F);
@@ -117,6 +119,19 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
     // water like a duck, paddling with its little feet, the belly awash, and fishes from there.
     public static final SwimProfile ZHENYUANOPTERUS = new SwimProfile(SwimStyle.FLIER, 0.8F, 0.8F, 46.0F, Dive.NONE, 0.0F, 1200, Group.FISH_EATERS);
 
+    // ------------------------------------------------------------------------------------------- everyone else
+    // Nearly every land animal can swim when it has to (all large living reptiles and mammals do): the rest paddle across
+    // rivers and lakes the way their body plan does, slower than they move on land, and get out again as soon as they
+    // have nothing more to do there. They float with the water at about the top of the hips (a NEGATIVE waterline is a
+    // fraction of the hitbox height, worked out per animal: see #waterlineBlocks), cross water readily (path-finding
+    // cost 2 instead of vanilla's 8: no long detour round a stream) and never dive.
+    private static final float GENERIC_WATERLINE = -0.55F;
+    public static final SwimProfile GENERIC_THEROPOD = new SwimProfile(SwimStyle.THEROPOD, 0.5F, 0.55F, GENERIC_WATERLINE, Dive.NONE, 2.0F, 40, Group.LAND);
+    public static final SwimProfile GENERIC_QUADRUPED = new SwimProfile(SwimStyle.QUADRUPED, 0.45F, 0.55F, -0.6F, Dive.NONE, 2.0F, 40, Group.LAND);
+    public static final SwimProfile GENERIC_HADROSAUR = new SwimProfile(SwimStyle.HADROSAUR, 0.6F, 0.6F, GENERIC_WATERLINE, Dive.NONE, 2.0F, 60, Group.LAND);
+    public static final SwimProfile GENERIC_SAUROPOD = new SwimProfile(SwimStyle.SAUROPOD, 0.45F, 0.55F, -0.42F, Dive.NONE, 2.0F, 60, Group.LAND);
+    public static final SwimProfile GENERIC_CAT = new SwimProfile(SwimStyle.CAT, 0.5F, 0.5F, -0.6F, Dive.NONE, 2.0F, 40, Group.LAND);
+
     /** The same swimmer floating at another waterline (a species of the same body plan, built differently). */
     public SwimProfile withWaterline(float px) {
         return new SwimProfile(this.style, this.speed, this.wade, px, this.dive, this.waterMalus, this.linger, this.group);
@@ -134,6 +149,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
         if (rex instanceof TyrannosaurusRex) return TYRANNOSAURUS;
         if (rex instanceof RaphusRex) return TYRANNOSAURUS;           // (the T. rex's body: it swims like one - ARK's DodoRex "swims quickly")
         if (rex instanceof Parasaurolophus) return PARASAUROLOPHUS;
+        if (rex instanceof com.prehistoricreborn.entity.Iguanodon) return IGUANODON;
         if (rex instanceof Corythosaurus) return CORYTHOSAURUS;
         if (rex instanceof Edmontosaurus) return EDMONTOSAURUS;
         if (rex instanceof Lambeosaurus) return LAMBEOSAURUS;
@@ -141,6 +157,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
         if (rex instanceof Brachiosaurus) return BRACHIOSAURUS;
         if (rex instanceof Diplodocus) return DIPLODOCUS;
         if (rex instanceof Ankylodocus) return ANKYLODOCUS;
+        if (rex instanceof com.prehistoricreborn.entity.Brontosaurus) return BRONTOSAURUS;
         if (rex instanceof Apatosaurus) return APATOSAURUS;
         if (rex instanceof Mamenchisaurus) return MAMENCHISAURUS;
         if (rex instanceof Camarasaurus) return CAMARASAURUS;
@@ -148,6 +165,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
         if (rex instanceof Dreadnoughtus) return DREADNOUGHTUS;
         if (rex instanceof com.prehistoricreborn.entity.Patagotitan) return PATAGOTITAN;
         if (rex instanceof Dimetrodon) return DIMETRODON;
+        if (rex instanceof com.prehistoricreborn.entity.Pyroraptor) return com.prehistoricreborn.entity.Pyroraptor.SWIM;   // the diving raptor (Dominion: under the ice)
         if (rex instanceof com.prehistoricreborn.entity.Beelzebufo) return BEELZEBUFO;
         if (rex instanceof Smilodon) return SMILODON;
         if (rex instanceof com.prehistoricreborn.entity.Hyaenodon) return HYAENODON;
@@ -156,13 +174,33 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
         if (rex instanceof com.prehistoricreborn.entity.Arsinoitherium) return ARSINOITHERIUM;
         if (rex instanceof com.prehistoricreborn.entity.Deinosuchus) return DEINOSUCHUS;
         if (rex instanceof com.prehistoricreborn.entity.Kairuku) return com.prehistoricreborn.entity.Kairuku.SWIM;   // the giant penguin: flies under water
-        return null;
+        return generic(rex);
+    }
+
+    /** Everyone else on land: the generic swimmer of its body plan (none for the sea animals and the fliers). */
+    @Nullable
+    private static SwimProfile generic(IndominusRex rex) {
+        if (rex instanceof com.prehistoricreborn.entity.marine.MarineAnimal) return null;   // (they live in the water: their own swimming)
+        SwimStyle style = baseStyle(rex);
+        return switch (style) {
+            case FLIER, SPINOSAUR, CROCODILIAN -> null;                     // (fliers fly over the water; the others have their own)
+            case HADROSAUR -> GENERIC_HADROSAUR;
+            case SAUROPOD -> GENERIC_SAUROPOD;
+            case QUADRUPED -> GENERIC_QUADRUPED;
+            case CAT -> GENERIC_CAT;
+            case THEROPOD -> GENERIC_THEROPOD;
+        };
     }
 
     /** The stroke pattern of any animal (the ones without a profile paddle the way their body plan does). */
     public static SwimStyle styleOf(IndominusRex rex) {
         SwimProfile p = of(rex);
         if (p != null) return p.style();
+        return baseStyle(rex);
+    }
+
+    /** The stroke pattern of its body plan, by its family. */
+    private static SwimStyle baseStyle(IndominusRex rex) {
         if (rex instanceof Pteranodon || rex instanceof Quetzalcoatlus || rex instanceof Dimorphodon || rex instanceof Mutadon) {
             return SwimStyle.FLIER;
         }
@@ -183,13 +221,24 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
      */
     public double floatDepth(IndominusRex rex) {
         double eye = rex.getEyeHeight();
-        return Math.max(0.0D, Math.min(this.waterlinePx / 16.0D * rex.modelScale(), eye - 0.12D - 0.05D * eye));
+        return Math.max(0.0D, Math.min(this.waterlineBlocks(rex), eye - 0.12D - 0.05D * eye));
+    }
+
+    /** The waterline, in blocks above its feet: its own (model pixels x model scale), or for the generic swimmers a
+     *  fraction of its hitbox height (a negative waterlinePx). */
+    public double waterlineBlocks(IndominusRex rex) {
+        return this.waterlinePx < 0.0F ? -this.waterlinePx * rex.getBbHeight() : this.waterlinePx / 16.0D * rex.modelScale();
     }
 
     /** How far (model pixels) the model is drawn sunk into the water while swimming, below where the body floats. */
     public float sinkPx(IndominusRex rex) {
         double scale = rex.modelScale();
-        return scale <= 0.0D ? 0.0F : (float) Math.max(0.0D, this.waterlinePx - this.floatDepth(rex) * 16.0D / scale);
+        return scale <= 0.0D ? 0.0F : (float) Math.max(0.0D, (this.waterlineBlocks(rex) - this.floatDepth(rex)) * 16.0D / scale);
+    }
+
+    /** One of the generic swimmers (not a real swimmer of its own). */
+    public boolean isGeneric() {
+        return this.waterlinePx < 0.0F;
     }
 
     /** The config's speed multiplier for its group. */
@@ -200,6 +249,7 @@ public record SwimProfile(SwimStyle style, float speed, float wade, float waterl
             case HADROSAURS -> IndominusConfig.swimHadrosaurSpeed();
             case SAUROPODS -> IndominusConfig.swimSauropodSpeed();
             case OTHERS -> IndominusConfig.swimOtherSpeed();
+            case LAND -> IndominusConfig.swimLandAnimalSpeed();
         };
     }
 

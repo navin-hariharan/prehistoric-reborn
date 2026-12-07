@@ -1,0 +1,20 @@
+{
+  "id": "stenonychosaurus", "class": "Stenonychosaurus", "const": "STENONYCHOSAURUS", "name": "Stenonychosaurus",
+  "doc": "Stenonychosaurus, the big-brained, big-eyed troodontid of Alberta (the Troodon's cousin, a tameable small pet): clever hands, mimicry, the lure; the 'dinosauroid' easter egg.",
+  "category": "CREATURE", "size": [0.6, 1.25], "eye_height": 1.15, "tracking": 10,
+  "attributes": "createStenonychosaurusAttributes",
+  "spawn": ["ON_GROUND", "MOTION_BLOCKING_NO_LEAVES", "checkStenonychosaurusSpawnRules"],
+  "spawn_egg": ["0x96603C", "0xE8D2A8"],
+  "egg_block": {"class": "StenonychosaurusEggBlock", "map_color": "TERRACOTTA_BROWN", "sound": "METAL"},
+  "tab": "carnivores",
+  "handbook": {"section": "small", "extra": ["net.minecraft.world.item.Items.LEVER", "net.minecraft.world.item.Items.RABBIT"]},
+  "model": "StenonychosaurusModel", "renderer": "StenonychosaurusRenderer",
+  "formula": {"tier": "STAGE_2", "parents": ["prehistoricreborn:troodon", "minecraft:parrot", "minecraft:fox"],
+              "why": "its troodontid cousin (the same bones, long lumped together); the parrot: the clever bird that mimics what it hears; the fox: the sly night hunter with sharp eyes"},
+  "reproduction": "SEXUAL",
+  "sounds": {"prefix": "STENO", "events": ["ambient", "call", "alarm", "click", "threat", "attack", "hurt", "death", "chirp", "step", "step_run"]},
+  "config": "StenonychosaurusConfig",
+  "tags": [],
+  "advancement_groups": ["small_pets", "tameable"],
+  "food": "a(\"stenonychosaurus\", \"carnivore (omnivore by hand)\", \"chickens, rabbits, frogs, silverfish, endermites (and what it lures with their own calls)\", \"chicken,rabbit\", size(\"chicken,rabbit,frog\"), code(\"Troodon.java\", \"e instanceof Silverfish\", \"silverfish\"));"
+}
