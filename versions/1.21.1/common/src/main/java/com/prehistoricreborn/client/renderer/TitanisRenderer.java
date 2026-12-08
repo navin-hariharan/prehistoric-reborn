@@ -94,7 +94,7 @@ public class TitanisRenderer extends MobRenderer<Titanis, TitanisModel<Titanis>>
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Titanis.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

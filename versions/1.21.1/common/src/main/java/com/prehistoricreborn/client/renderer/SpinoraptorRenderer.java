@@ -111,7 +111,7 @@ public class SpinoraptorRenderer extends MobRenderer<Spinoraptor, SpinoraptorMod
             int light = entity.isLux() ? LightTexture.FULL_BRIGHT : packedLight;
             int color = entity.isLux() ? FastColor.ARGB32.color(255, alpha, alpha, alpha) : FastColor.ARGB32.color(alpha, 255, 255, 255);
             VertexConsumer consumer = buffer.getBuffer(type);
-            this.getParentModel().renderToBuffer(poseStack, consumer, light, overlay, color);
+            this.getParentModel().draw(poseStack, consumer, light, overlay, color);
         }
     }
 
@@ -137,7 +137,7 @@ public class SpinoraptorRenderer extends MobRenderer<Spinoraptor, SpinoraptorMod
             }
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Spinoraptor.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color);
+            this.getParentModel().draw(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color);
             this.getParentModel().setGlowPass(false);
         }
     }

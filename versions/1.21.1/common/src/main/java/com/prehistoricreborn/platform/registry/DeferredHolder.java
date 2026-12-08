@@ -123,7 +123,11 @@ public class DeferredHolder<R, T extends R> implements Supplier<T> {
 
     public boolean is(Holder<R> other) {
         this.bind(false);
+        //#if MC >= 12005
         return this.holder != null && this.holder.is(other);
+        //#else
+        //$$ return this.holder != null && (this.holder == other || other.unwrapKey().map(this.holder::is).orElse(false));
+        //#endif
     }
 
     public Stream<TagKey<R>> tags() {

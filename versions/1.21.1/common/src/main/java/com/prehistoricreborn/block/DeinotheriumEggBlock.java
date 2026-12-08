@@ -18,16 +18,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * hide; a lab-made one a random hide - the red dust likelier in the heat, the pale hide in the cold.
  */
 public class DeinotheriumEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<DeinotheriumEggBlock> CODEC = simpleCodec(DeinotheriumEggBlock::new);
+    //#endif
 
     public DeinotheriumEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<DeinotheriumEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

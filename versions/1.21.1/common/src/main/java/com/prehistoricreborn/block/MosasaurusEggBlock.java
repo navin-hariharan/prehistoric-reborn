@@ -15,16 +15,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * others - the hatchling comes out in the water, or, on a beach, flops down to it.
  */
 public class MosasaurusEggBlock extends AquaticEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MosasaurusEggBlock> CODEC = simpleCodec(MosasaurusEggBlock::new);
+    //#endif
 
     public MosasaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MosasaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

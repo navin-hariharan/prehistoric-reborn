@@ -8,7 +8,8 @@
 #  - Versions: mod_version in mod.properties is the base (1.5.0). alpha -> 1.5.0-alpha.N, beta -> 1.5.0-beta.N
 #    (N counts per channel from the existing git tags), release -> 1.5.0. Once 1.5.0 is released the next one is
 #    1.5.1-alpha.1 / 1.5.1-beta.1 / 1.5.1. See tools/release/version.py.
-#  - Jars: prehistoricreborn-mc<minecraft>-<version>-<loader>.jar; CurseForge files: mc1.21.1-1.5.0-beta.3-neoforge.
+#  - Jars: prehistoricreborn-<version>+mc<minecraft versions>-<loader>.jar (one per loader per Minecraft version group);
+#    CurseForge / Modrinth files: 1.5.0-beta.3+mc1.21.2-1.21.3-neoforge, uploaded with every Minecraft version of the group.
 #
 # One-time setup (see docs/RELEASING.md): repository secret CURSEFORGE_TOKEN (variable CURSEFORGE_ID, default 1848867), optional MODRINTH_ID + MODRINTH_TOKEN.
 name: Release
@@ -52,11 +53,17 @@ jobs:
         with:
           fetch-depth: 0   # all tags: the next alpha / beta number is counted from them
 
-      - name: Set up Java (21 for Minecraft 1.21.x, 25 for 26.x)
+      - name: Free disk space (every version's build and test servers need ~20 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          df -h /
+
+      - name: Set up Java (17 / 21 for Minecraft 1.20.1 - 1.21.x, 25 for 26.x)
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: |
+            17
             25
             21
           cache: gradle
@@ -109,6 +116,7 @@ jobs:
       - name: Build every loader and Minecraft version
         run: |
           chmod +x build.sh tools/release/build_with_retry.sh
+          export JOBS=2   # two Minecraft versions at once (a 4-core, 16 GB runner)
           tools/release/build_with_retry.sh   # = ./build.sh, retried on download errors (429); every versions/<minecraft version>/ build, then all jars in build/release/
           ls -l build/release
 
@@ -122,6 +130,12 @@ jobs:
         run: |
           python3 -m py_compile tools/release/version.py tools/release/changelog.py tools/release/publish.py
           python3 tools/release/test_release.py
+
+      - name: Smoke-test every jar on a dedicated server
+        run: |
+          # nothing is published unless every jar loads and runs on its server (tools/multiversion/smoke_test.py)
+          python3 tools/multiversion/smoke_test.py --manifest build/release/manifest.json --jobs 3
+          for f in /tmp/smoke-*.out; do echo "::group::$f"; cat "$f"; echo "::endgroup::"; done
 
       - name: Upload the jars
         uses: actions/upload-artifact@v7

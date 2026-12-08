@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Nigersaurus egg: a small, round sauropod egg, sandy white with rust-brown flecks (laid in a nest near a river); it cracks and hatches like the others. */
 public class NigersaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<NigersaurusEggBlock> CODEC = simpleCodec(NigersaurusEggBlock::new);
+    //#endif
 
     public NigersaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<NigersaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

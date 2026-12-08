@@ -16,12 +16,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(CreativeModeInventoryScreen.class)
 public abstract class CreativeModeInventoryScreenMixin {
+    //#if MC >= 260100
+    //$$ @Inject(method = "extractBackground", at = @At("TAIL"))
+    //$$ private void prehistoricreborn$panel(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    //$$     CreativeTabSections.renderBackground((AbstractContainerScreen<?>) (Object) this, graphics);
+    //$$ }
+    //$$
+    //$$ @Inject(method = "extractLabels", at = @At("TAIL"))
+    //#else
     @Inject(method = "renderBg", at = @At("TAIL"))
     private void prehistoricreborn$panel(GuiGraphics graphics, float partialTick, int mouseX, int mouseY, CallbackInfo ci) {
         CreativeTabSections.renderBackground((AbstractContainerScreen<?>) (Object) this, graphics);
     }
 
     @Inject(method = "renderLabels", at = @At("TAIL"))
+    //#endif
     private void prehistoricreborn$banners(GuiGraphics graphics, int mouseX, int mouseY, CallbackInfo ci) {
         CreativeTabSections.renderForeground((AbstractContainerScreen<?>) (Object) this, graphics, mouseX, mouseY);
     }

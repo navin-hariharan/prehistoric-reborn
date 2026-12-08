@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Metriacanthosaurus egg: a big, pale buff shell blotched with rust-brown; it cracks and hatches like the others. */
 public class MetriacanthosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MetriacanthosaurusEggBlock> CODEC = simpleCodec(MetriacanthosaurusEggBlock::new);
+    //#endif
 
     public MetriacanthosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MetriacanthosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

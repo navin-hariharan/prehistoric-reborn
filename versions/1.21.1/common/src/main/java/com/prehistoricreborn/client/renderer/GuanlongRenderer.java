@@ -103,7 +103,7 @@ public class GuanlongRenderer extends MobRenderer<Guanlong, GuanlongModel<Guanlo
             int alpha = Mth.clamp((int) (flush * 240.0F), 0, 255);
             int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
             VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucentCull(Guanlong.flushFor(entity.getVariantId())));
-            this.getParentModel().renderToBuffer(poseStack, consumer, packedLight, overlay, FastColor.ARGB32.color(alpha, 255, 255, 255));
+            this.getParentModel().draw(poseStack, consumer, packedLight, overlay, FastColor.ARGB32.color(alpha, 255, 255, 255));
         }
     }
 
@@ -119,7 +119,7 @@ public class GuanlongRenderer extends MobRenderer<Guanlong, GuanlongModel<Guanlo
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Guanlong.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

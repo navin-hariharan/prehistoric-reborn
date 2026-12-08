@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Sinoceratops egg: a round, chalky shell, pale cream mottled with olive green; it cracks and hatches like the others. */
 public class SinoceratopsEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<SinoceratopsEggBlock> CODEC = simpleCodec(SinoceratopsEggBlock::new);
+    //#endif
 
     public SinoceratopsEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<SinoceratopsEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

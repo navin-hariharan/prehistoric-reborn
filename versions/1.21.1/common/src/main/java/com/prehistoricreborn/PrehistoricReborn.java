@@ -73,7 +73,11 @@ public final class PrehistoricReborn {
         // (the registry classes are loaded here, so their DeferredRegisters exist before the loader registers them)
         ModSounds.SOUND_EVENTS.getNamespace();
         ModEffects.MOB_EFFECTS.getNamespace();
+        //#if MC >= 12005
         com.prehistoricreborn.registry.ModDataComponents.COMPONENTS.getNamespace();
+        //#else
+        //$$ com.prehistoricreborn.platform.version.LegacyAttributes.ATTRIBUTES.getNamespace();
+        //#endif
         ModBlocks.BLOCKS.getNamespace();
         ModEntities.ENTITY_TYPES.getNamespace();
         ModItems.ITEMS.getNamespace();
@@ -951,137 +955,9 @@ public final class PrehistoricReborn {
         // <<< new-species:spawn_placements
     }
 
-    /** One spawn egg: the colour is picked by the biome it is used in (see IndominusVariant#forBiome). */
+    /** The mod's items that also go in vanilla tabs (the lab eggs, two tools). The spawn eggs are only in the mod's own tabs. */
     public static void addCreative(ResourceKey<CreativeModeTab> tab, Consumer<ItemLike> event) {
-        if (tab == CreativeModeTabs.SPAWN_EGGS) {
-            event.accept(ModItems.INDOMINUS_REX_SPAWN_EGG.get());
-            event.accept(ModItems.TYRANNOSAURUS_REX_SPAWN_EGG.get());
-            event.accept(ModItems.TARBOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.SCORPIOS_REX_SPAWN_EGG.get());
-            event.accept(ModItems.DISTORTUS_REX_SPAWN_EGG.get());
-            event.accept(ModItems.VASTATOSAURUS_REX_SPAWN_EGG.get());
-            event.accept(ModItems.INDORAPTOR_SPAWN_EGG.get());
-            event.accept(ModItems.DILOPHOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MUTADON_SPAWN_EGG.get());
-            event.accept(ModItems.SPINORAPTOR_SPAWN_EGG.get());
-            event.accept(ModItems.GUANLONG_SPAWN_EGG.get());
-            event.accept(ModItems.RAPHUS_REX_SPAWN_EGG.get());
-            event.accept(ModItems.RUGOPS_SPAWN_EGG.get());
-            event.accept(ModItems.OVIRAPTOR_SPAWN_EGG.get());
-            event.accept(ModItems.VELOCIRAPTOR_SPAWN_EGG.get());
-            event.accept(ModItems.ACHILLOBATOR_SPAWN_EGG.get());
-            event.accept(ModItems.UTAHRAPTOR_SPAWN_EGG.get());
-            event.accept(ModItems.TITANIS_SPAWN_EGG.get());
-            event.accept(ModItems.BARYONYX_SPAWN_EGG.get());
-            event.accept(ModItems.GIGANOTOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.CARCHARODONTOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.SPINOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.CARNOTAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.ALLOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.METRIACANTHOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.CERATOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.HERRERASAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.PROCERATOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MAJUNGASAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.SMILODON_SPAWN_EGG.get());
-            event.accept(ModItems.HYAENODON_SPAWN_EGG.get());
-            event.accept(ModItems.SUCHOMIMUS_SPAWN_EGG.get());
-            event.accept(ModItems.COMPSOGNATHUS_SPAWN_EGG.get());
-            event.accept(ModItems.COELURUS_SPAWN_EGG.get());
-            event.accept(ModItems.SEGISAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.TROODON_SPAWN_EGG.get());
-            event.accept(ModItems.TROPEOGNATHUS_SPAWN_EGG.get());
-            event.accept(ModItems.ALVAREZSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MICRORAPTOR_SPAWN_EGG.get());
-            event.accept(ModItems.PROTOCERATOPS_SPAWN_EGG.get());
-            event.accept(ModItems.HYPSILOPHODON_SPAWN_EGG.get());
-            event.accept(ModItems.OTHNIELIA_SPAWN_EGG.get());
-            event.accept(ModItems.LEAELLYNASAURA_SPAWN_EGG.get());
-            event.accept(ModItems.LEPTICTIDIUM_SPAWN_EGG.get());
-            event.accept(ModItems.DODO_SPAWN_EGG.get());
-            event.accept(ModItems.MICROCERATUS_SPAWN_EGG.get());
-            event.accept(ModItems.PTERANODON_SPAWN_EGG.get());
-            event.accept(ModItems.QUETZALCOATLUS_SPAWN_EGG.get());
-            event.accept(ModItems.DIMORPHODON_SPAWN_EGG.get());
-            event.accept(ModItems.ZHENYUANOPTERUS_SPAWN_EGG.get());
-            event.accept(ModItems.MOGANOPTERUS_SPAWN_EGG.get());
-            event.accept(ModItems.LUDODACTYLUS_SPAWN_EGG.get());
-            event.accept(ModItems.CEARADACTYLUS_SPAWN_EGG.get());
-            event.accept(ModItems.TRICERATOPS_SPAWN_EGG.get());
-            event.accept(ModItems.STYRACOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.SINOCERATOPS_SPAWN_EGG.get());
-            event.accept(ModItems.CHASMOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MAMMOTH_SPAWN_EGG.get());
-            event.accept(ModItems.DEINOTHERIUM_SPAWN_EGG.get());
-            event.accept(ModItems.ELASMOTHERIUM_SPAWN_EGG.get());
-            event.accept(ModItems.ARSINOITHERIUM_SPAWN_EGG.get());
-            event.accept(ModItems.MEGATHERIUM_SPAWN_EGG.get());
-            event.accept(ModItems.GALLIMIMUS_SPAWN_EGG.get());
-            event.accept(ModItems.KAIRUKU_SPAWN_EGG.get());
-            event.accept(ModItems.ORNITHOMIMUS_SPAWN_EGG.get());
-            event.accept(ModItems.PACHYCEPHALOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.STYGIMOLOCH_SPAWN_EGG.get());
-            event.accept(ModItems.STEGOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.ANKYLOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.VECTIPELTA_SPAWN_EGG.get());
-            event.accept(ModItems.PARACERATHERIUM_SPAWN_EGG.get());
-            event.accept(ModItems.PARASAUROLOPHUS_SPAWN_EGG.get());
-            event.accept(ModItems.IGUANODON_SPAWN_EGG.get());
-            event.accept(ModItems.CORYTHOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.EDMONTOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.LAMBEOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MAIASAURA_SPAWN_EGG.get());
-            event.accept(ModItems.MOSASAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.DUNKLEOSTEUS_SPAWN_EGG.get());
-            event.accept(ModItems.LIVYATAN_SPAWN_EGG.get());
-            event.accept(ModItems.BRACHIOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.DIPLODOCUS_SPAWN_EGG.get());
-            event.accept(ModItems.ANKYLODOCUS_SPAWN_EGG.get());
-            event.accept(ModItems.MAMENCHISAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.APATOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.BRONTOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.CAMARASAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.NIGERSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.DREADNOUGHTUS_SPAWN_EGG.get());
-            event.accept(ModItems.PATAGOTITAN_SPAWN_EGG.get());
-            event.accept(ModItems.DIMETRODON_SPAWN_EGG.get());
-            event.accept(ModItems.DEINOSUCHUS_SPAWN_EGG.get());
-            event.accept(ModItems.POSTOSUCHUS_SPAWN_EGG.get());
-            event.accept(ModItems.BEELZEBUFO_SPAWN_EGG.get());
-            event.accept(ModItems.THERIZINOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.CHILESAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MUSSAURUS_SPAWN_EGG.get());
-            // >>> new-species:creative_spawn_eggs (generated by tools/new_species/apply.py from tools/new_species/specs - do not edit)
-            event.accept(ModItems.ABELISAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.ALAMOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.AMARGASAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.AQUILOPS_SPAWN_EGG.get());
-            event.accept(ModItems.ATROCIRAPTOR_SPAWN_EGG.get());
-            event.accept(ModItems.BECKLESPINAX_SPAWN_EGG.get());
-            event.accept(ModItems.ELAPHROSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.ICHTHYOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.KENTROSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MEGALOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MONOLOPHOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.MOROS_SPAWN_EGG.get());
-            event.accept(ModItems.NASUTOCERATOPS_SPAWN_EGG.get());
-            event.accept(ModItems.OURANOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.PACHYRHINOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.PLATEOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.PLESIOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.PTERODACTYLUS_SPAWN_EGG.get());
-            event.accept(ModItems.PYRORAPTOR_SPAWN_EGG.get());
-            event.accept(ModItems.SHUNOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.STENONYCHOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.TITANOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.TOROSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.HETERODONTOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.LESOTHOSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.LIOPLEURODON_SPAWN_EGG.get());
-            event.accept(ModItems.LYSTROSAURUS_SPAWN_EGG.get());
-            event.accept(ModItems.NOTHOSAURUS_SPAWN_EGG.get());
-            // <<< new-species:creative_spawn_eggs
-        } else if (tab == CreativeModeTabs.NATURAL_BLOCKS) {
+        if (tab == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModItems.INDOMINUS_REX_EGG.get());
             event.accept(ModItems.TYRANNOSAURUS_REX_EGG.get());
             event.accept(ModItems.TARBOSAURUS_EGG.get());

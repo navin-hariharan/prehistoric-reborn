@@ -12,7 +12,11 @@ public final class ModBlockEntities {
 
     /** Shared by every genetics-lab machine (the block's MachineKind decides what it does). */
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LabMachineBlockEntity>> LAB_MACHINE = BLOCK_ENTITIES.register("lab_machine",
+            //#if MC >= 12102
+            //$$ () -> new BlockEntityType<>(LabMachineBlockEntity::new, java.util.Set.of(ModBlocks.labMachineBlocks())));
+            //#else
             () -> BlockEntityType.Builder.of(LabMachineBlockEntity::new, ModBlocks.labMachineBlocks()).build(null));
+            //#endif
 
     private ModBlockEntities() {}
 }

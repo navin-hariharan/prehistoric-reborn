@@ -19,16 +19,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * The calf imprints on a player close by when it climbs out: the first step to taming it (Paraceratherium#bond).
  */
 public class ParaceratheriumEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ParaceratheriumEggBlock> CODEC = simpleCodec(ParaceratheriumEggBlock::new);
+    //#endif
 
     public ParaceratheriumEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ParaceratheriumEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

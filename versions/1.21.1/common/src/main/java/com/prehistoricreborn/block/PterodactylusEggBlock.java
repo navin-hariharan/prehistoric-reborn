@@ -11,16 +11,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Pterodactylus clutch: two soft, leathery, pale eggs on a scrape of limestone grit; they split open and hatch like the others. */
 public class PterodactylusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<PterodactylusEggBlock> CODEC = simpleCodec(PterodactylusEggBlock::new);
+    //#endif
 
     public PterodactylusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<PterodactylusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

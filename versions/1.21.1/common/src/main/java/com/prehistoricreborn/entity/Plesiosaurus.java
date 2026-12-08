@@ -455,7 +455,7 @@ public class Plesiosaurus extends SeaMountAnimal {
             baby.markVariantDecided();
             baby.setClan(this.getClan());
             // the young of tamed parents belong to their owner
-            if (this.isTame() && this.seaTaming().owner() instanceof Player owner) baby.seaTaming().tame(owner);
+            if (this.isTame() && this.seaTaming().owner() != null) baby.seaTaming().tame(this.seaTaming().owner());
         }
         return baby;
     }

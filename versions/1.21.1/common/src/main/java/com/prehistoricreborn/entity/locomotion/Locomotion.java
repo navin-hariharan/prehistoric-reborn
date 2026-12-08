@@ -415,7 +415,10 @@ public final class Locomotion {
 
     private void tickStuck() {
         PathNavigation nav = this.rex.getNavigation();
-        boolean moving = (nav.isInProgress() || this.rex.getMoveControl().hasWanted()) && this.rex.onGround() && !this.rex.isActionLocked();
+        // (in the water too: a swimmer that has stalled against something on its way - the edge of the shallows, a bank -
+        // floated there for good, its route never given up)
+        boolean moving = (nav.isInProgress() || this.rex.getMoveControl().hasWanted()) && (this.rex.onGround() || this.rex.isInWater())
+                && !this.rex.isActionLocked();
         double s = this.rex.getSpeed();
         double speed = 2.2D * s * s;                                    // blocks per tick at that speed (see IndominusRex)
         if (!moving || !(nav instanceof DinoNavigation)) {

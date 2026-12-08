@@ -159,9 +159,16 @@ public class TargetingLaserItem extends Item {
     }
 
     @Override
+    //#if MC >= 12102
+    //$$ public boolean releaseUsing(ItemStack stack, Level level, LivingEntity user, int timeLeft) {
+    //$$     if (!level.isClientSide() && user instanceof Player player) LOCKS.remove(player);   // (LOCKS is the server thread's)
+    //$$     return true;
+    //$$ }
+    //#else
     public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int timeLeft) {
         if (!level.isClientSide() && user instanceof Player player) LOCKS.remove(player);   // (LOCKS is the server thread's)
     }
+    //#endif
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {

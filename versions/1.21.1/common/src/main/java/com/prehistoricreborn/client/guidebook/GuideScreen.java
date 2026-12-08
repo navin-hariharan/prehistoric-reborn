@@ -144,10 +144,12 @@ public class GuideScreen extends Screen {
         return false;
     }
 
+    //#if MC >= 12002
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         this.renderTransparentBackground(g);
     }
+    //#endif
 
     private void layoutCanvas() {
         float s = Math.min((this.width - 4) / (float) W, (this.height - 4) / (float) H);
@@ -476,7 +478,7 @@ public class GuideScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+        if (button != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(mouseX, mouseY, button);
         float x = (float) ((mouseX - this.ox) / this.scale), y = (float) ((mouseY - this.oy) / this.scale);
         if (this.popup) {
             this.popup = false;
@@ -493,37 +495,41 @@ public class GuideScreen extends Screen {
     }
 
     @Override
+    //#if MC >= 12002
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    //#else
+    //$$ public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
+    //#endif
         if (!this.popup && scrollY != 0) this.turn(scrollY > 0 ? -1 : 1);
         return true;
     }
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        if (key == 256 && this.popup) {             // Esc: the picture first
+        if (key == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && this.popup) {             // Esc: the picture first
             this.popup = false;
             return true;
         }
         if (this.view == View.SEARCH) {
-            if (key == 259 && !this.query.isEmpty()) {
+            if (key == com.mojang.blaze3d.platform.InputConstants.KEY_BACKSPACE && !this.query.isEmpty()) {
                 this.query = this.query.substring(0, this.query.length() - 1);
                 return true;
             }
-            if (key == 257 || key == 335) {          // Enter: the first result
+            if (key == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN || key == com.mojang.blaze3d.platform.InputConstants.KEY_NUMPADENTER) {          // Enter: the first result
                 List<String> res = this.searchResults();
                 if (!res.isEmpty()) this.openAnimal(res.get(0), "profile");
                 return true;
             }
         }
-        if (key == 263 || key == 266) {
+        if (key == com.mojang.blaze3d.platform.InputConstants.KEY_LEFT || key == com.mojang.blaze3d.platform.InputConstants.KEY_PAGEUP) {
             this.turn(-1);
             return true;
         }
-        if (key == 262 || key == 267) {
+        if (key == com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT || key == com.mojang.blaze3d.platform.InputConstants.KEY_PAGEDOWN) {
             this.turn(1);
             return true;
         }
-        if (key == 259 || key == 268) {
+        if (key == com.mojang.blaze3d.platform.InputConstants.KEY_BACKSPACE || key == com.mojang.blaze3d.platform.InputConstants.KEY_HOME) {
             this.up();
             return true;
         }

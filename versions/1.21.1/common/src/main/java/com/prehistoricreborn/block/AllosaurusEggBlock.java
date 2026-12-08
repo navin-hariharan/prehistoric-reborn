@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Allosaurus egg: a big, chalky off-white shell speckled with brown; it cracks and hatches like the others. */
 public class AllosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<AllosaurusEggBlock> CODEC = simpleCodec(AllosaurusEggBlock::new);
+    //#endif
 
     public AllosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<AllosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

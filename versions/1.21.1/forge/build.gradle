@@ -17,6 +17,8 @@ minecraft {
     runs {
         client {
             workingDirectory file('runs/client')
+            // -PquickPlay=<world>: straight into that singleplayer world (tools/multiversion/client_check.py)
+            if (findProperty('quickPlay')) args '--quickPlaySingleplayer', findProperty('quickPlay').toString()
             ideaModule "${rootProject.name}.${project.name}.main"
             taskName 'Client'
             mods {

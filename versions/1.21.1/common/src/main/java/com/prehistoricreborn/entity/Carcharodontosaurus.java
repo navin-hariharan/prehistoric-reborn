@@ -386,10 +386,17 @@ public class Carcharodontosaurus extends IndominusRex {
     }
 
     @Override
+    //#if MC >= 260200
+    //$$ public void knockback(double strength, double x, double z, net.minecraft.world.damagesource.DamageSource source, float damage, boolean fromEffect) {
+    //$$     if (this.isFrenzied()) return;
+    //$$     super.knockback(strength, x, z, source, damage, fromEffect);
+    //$$ }
+    //#else
     public void knockback(double strength, double x, double z) {
         if (this.isFrenzied()) return;
         super.knockback(strength, x, z);
     }
+    //#endif
 
     /** Fed on a kill: blood-lust makes a meal go further. */
     @Override

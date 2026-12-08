@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Lambeosaurus egg: a big round, pale buff shell streaked dark brown; it cracks and hatches like the others. */
 public class LambeosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<LambeosaurusEggBlock> CODEC = simpleCodec(LambeosaurusEggBlock::new);
+    //#endif
 
     public LambeosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<LambeosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

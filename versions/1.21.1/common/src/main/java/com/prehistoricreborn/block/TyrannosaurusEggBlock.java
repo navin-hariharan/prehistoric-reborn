@@ -15,16 +15,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * random sex, with the coat inherited from its parents (or picked for the biome if a player placed the egg).
  */
 public class TyrannosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<TyrannosaurusEggBlock> CODEC = simpleCodec(TyrannosaurusEggBlock::new);
+    //#endif
 
     public TyrannosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<TyrannosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

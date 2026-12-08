@@ -19,16 +19,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * coat. The calf imprints on a player close by when it comes out (it follows them, like any of the plant-eaters' young).
  */
 public class MegatheriumEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MegatheriumEggBlock> CODEC = simpleCodec(MegatheriumEggBlock::new);
+    //#endif
 
     public MegatheriumEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MegatheriumEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

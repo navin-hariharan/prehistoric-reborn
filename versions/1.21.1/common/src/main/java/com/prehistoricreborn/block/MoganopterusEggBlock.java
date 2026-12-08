@@ -11,16 +11,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Moganopterus egg: a pliable, leathery pterosaur egg, buff speckled with grey, laid in the colony by the water; it cracks and hatches like the others. */
 public class MoganopterusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MoganopterusEggBlock> CODEC = simpleCodec(MoganopterusEggBlock::new);
+    //#endif
 
     public MoganopterusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MoganopterusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

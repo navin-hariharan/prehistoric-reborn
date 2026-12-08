@@ -46,7 +46,12 @@ public class IndominusHearing implements GameEventListener {
     }
 
     @Override
+    //#if MC >= 12005
     public boolean handleGameEvent(ServerLevel level, Holder<GameEvent> event, GameEvent.Context context, Vec3 pos) {
+    //#else
+    //$$ public boolean handleGameEvent(ServerLevel level, GameEvent gameEvent, GameEvent.Context context, Vec3 pos) {
+    //$$     Ev event = new Ev(gameEvent);
+    //#endif
         if (this.rex.isRemoved() || !this.rex.isAlive() || this.rex.isNoAi()) return false;
         Entity src = context.sourceEntity();
         if (src == this.rex) return false;
@@ -68,6 +73,19 @@ public class IndominusHearing implements GameEventListener {
     }
 
     private record Heard(float volume, SoundKind kind) {}
+
+    //#if MC < 12005
+    //$$ /** The old (not yet holder) game event with the Holder methods used here. */
+    //$$ private record Ev(GameEvent g) {
+    //$$     boolean is(GameEvent other) {
+    //$$         return this.g == other;
+    //$$     }
+    //$$
+    //$$     boolean is(net.minecraft.tags.TagKey<GameEvent> tag) {
+    //$$         return this.g.is(tag);
+    //$$     }
+    //$$ }
+    //#endif
 
     @Nullable
     private static Heard classify(Holder<GameEvent> e, @Nullable Entity src) {

@@ -133,8 +133,13 @@ public final class CreativeTabSections {
 
     /** Where the GUI's top-left corner is in the current pose (the events differ in whether it is translated there). */
     private static int[] origin(GuiGraphics g, CreativeModeInventoryScreen screen) {
+        //#if MC >= 12106
+        //$$ return new int[]{Math.round(access.guiLeft(screen) - com.prehistoricreborn.client.version.Gfx.originX(g)),
+        //$$         Math.round(access.guiTop(screen) - com.prehistoricreborn.client.version.Gfx.originY(g))};
+        //#else
         Matrix4f m = g.pose().last().pose();
         return new int[]{Math.round(access.guiLeft(screen) - m.m30()), Math.round(access.guiTop(screen) - m.m31())};
+        //#endif
     }
 
     // ------------------------------------------------------------------------------------------ the panel
@@ -212,7 +217,7 @@ public final class CreativeTabSections {
         if (slot == null || !ModCreativeTabs.isMarker(slot.getItem())) return false;
         // markers are never picked up: the click is cancelled
         Section section = ModCreativeTabs.sectionOf(slot.getItem());
-        if (section == null || button != 0) return true;
+        if (section == null || button != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return true;
         ModCreativeTabs.toggle(section);
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
         refresh(screen);

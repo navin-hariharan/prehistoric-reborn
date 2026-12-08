@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Spinoraptor egg: a slate-grey lab shell with burnt-orange speckles; it cracks and hatches like the others. */
 public class SpinoraptorEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<SpinoraptorEggBlock> CODEC = simpleCodec(SpinoraptorEggBlock::new);
+    //#endif
 
     public SpinoraptorEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<SpinoraptorEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

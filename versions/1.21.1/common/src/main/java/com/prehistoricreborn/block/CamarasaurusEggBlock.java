@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Camarasaurus egg: a big, round sauropod egg, chalky buff-white speckled with brown; it cracks and hatches like the others. */
 public class CamarasaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<CamarasaurusEggBlock> CODEC = simpleCodec(CamarasaurusEggBlock::new);
+    //#endif
 
     public CamarasaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<CamarasaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

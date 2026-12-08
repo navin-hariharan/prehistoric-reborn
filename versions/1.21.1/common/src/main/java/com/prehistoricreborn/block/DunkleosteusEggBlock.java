@@ -15,16 +15,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * the fry hatch straight into it (hatched on a beach, they flop down to the water - they are fish).
  */
 public class DunkleosteusEggBlock extends AquaticEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<DunkleosteusEggBlock> CODEC = simpleCodec(DunkleosteusEggBlock::new);
+    //#endif
 
     public DunkleosteusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<DunkleosteusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

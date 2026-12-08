@@ -16,16 +16,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * first step to taming it (see Utahraptor).
  */
 public class UtahraptorEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<UtahraptorEggBlock> CODEC = simpleCodec(UtahraptorEggBlock::new);
+    //#endif
 
     public UtahraptorEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<UtahraptorEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

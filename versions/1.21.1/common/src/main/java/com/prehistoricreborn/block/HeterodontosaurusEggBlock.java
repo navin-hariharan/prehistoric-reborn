@@ -21,17 +21,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * chicks of a tamed pair belong to their owner.
  */
 public class HeterodontosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<HeterodontosaurusEggBlock> CODEC = simpleCodec(HeterodontosaurusEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 6.0D, 13.0D);
 
     public HeterodontosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<HeterodontosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

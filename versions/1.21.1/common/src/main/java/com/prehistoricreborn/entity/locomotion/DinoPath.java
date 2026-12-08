@@ -13,7 +13,14 @@ import java.util.List;
  * (walk, stride, leap, drop, swim) and the exact floor height. Node coordinates are the body footprint's min corner,
  * which is what vanilla's Path#getEntityPosAtNode expects (it adds half the footprint: the body's centre).
  */
+//#if MC >= 12109
+//$$ public class DinoPath {
+//$$     // 1.21.9 made Path final: a DinoPath wraps the vanilla Path it plans and is found again from it (lookup)
+//$$     private static final java.util.Map<Path, DinoPath> BY_PATH = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+//$$     private final Path path;
+//#else
 public class DinoPath extends Path {
+//#endif
     private final byte[] how;
     private final double[] floor;
     private final int[] cellX, cellZ;
@@ -22,7 +29,12 @@ public class DinoPath extends Path {
     public final int window;
 
     private DinoPath(List<Node> nodes, BlockPos target, boolean reached, byte[] how, double[] floor, int[] cellX, int[] cellZ, int[] plants, int window) {
+        //#if MC >= 12109
+        //$$ this.path = new Path(nodes, target, reached);
+        //$$ BY_PATH.put(this.path, this);
+        //#else
         super(nodes, target, reached);
+        //#endif
         this.how = how;
         this.floor = floor;
         this.cellX = cellX;
@@ -107,4 +119,25 @@ public class DinoPath extends Path {
     public boolean isSpecial(int i) {
         return this.how[i] != GroundPlanner.WALK;
     }
+
+    //#if MC >= 12109
+    //$$ /** The DinoPath a vanilla path was made for, or null. */
+    //$$ @org.jetbrains.annotations.Nullable
+    //$$ public static DinoPath lookup(@org.jetbrains.annotations.Nullable Path path) {
+    //$$     return path == null ? null : BY_PATH.get(path);
+    //$$ }
+    //$$
+    //$$ /** The vanilla path (null for null). */
+    //$$ @org.jetbrains.annotations.Nullable
+    //$$ public static Path path(@org.jetbrains.annotations.Nullable DinoPath dp) {
+    //$$     return dp == null ? null : dp.path;
+    //$$ }
+    //$$
+    //$$ public int getNodeCount() { return this.path.getNodeCount(); }
+    //$$ public Node getNode(int i) { return this.path.getNode(i); }
+    //$$ public int getNextNodeIndex() { return this.path.getNextNodeIndex(); }
+    //$$ public void setNextNodeIndex(int i) { this.path.setNextNodeIndex(i); }
+    //$$ public boolean isDone() { return this.path.isDone(); }
+    //$$ public boolean canReach() { return this.path.canReach(); }
+    //#endif
 }

@@ -539,7 +539,12 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
     }
 
     @Override
+    //#if MC >= 12005
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //#else
+    //$$ public CompoundTag getUpdateTag() {
+    //$$     HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : null;
+    //#endif
         CompoundTag tag = new CompoundTag();
         tag.putBoolean(CLIENT_VIEW, true);
         tag.putInt("Display", this.computeDisplay());
@@ -549,7 +554,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
         for (int i = 0; i < this.items.getSlots(); i++) {
             ItemStack s = this.at(i);
             if (s.isEmpty()) continue;
-            CompoundTag e = (CompoundTag) s.save(registries, new CompoundTag());
+            CompoundTag e = com.prehistoricreborn.platform.version.VersionCompat.saveItem(s, registries);
             e.putByte("Slot", (byte) i);
             list.add(e);
         }
@@ -575,7 +580,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
         for (int k = 0; k < list.size(); k++) {
             CompoundTag e = list.getCompound(k);
             int slot = e.getByte("Slot") & 255;
-            if (slot < this.shown.length) this.shown[slot] = ItemStack.parseOptional(registries, e);
+            if (slot < this.shown.length) this.shown[slot] = com.prehistoricreborn.platform.version.VersionCompat.loadItem(registries, e);
         }
     }
 
@@ -630,11 +635,36 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
         return new LabMenu(containerId, inventory, this);
     }
 
+    //#if MC >= 12105
+    //$$ /** 1.21.5: the block's onRemove is gone; the block entity drops what it holds when the machine is broken. */
+    //$$ @Override
+    //$$ public void preRemoveSideEffects(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+    //$$     this.dropContents();
+    //$$     super.preRemoveSideEffects(pos, state);
+    //$$ }
+    //$$
+    //#endif
     // ================================================================================================ persistence
 
     @Override
+    //#if MC >= 12106
+    //$$ protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+    //$$     super.saveAdditional(output);
+    //$$     CompoundTag tag = new CompoundTag();
+    //$$     this.saveTag(tag, this.level != null ? this.level.registryAccess() : null);
+    //$$     com.prehistoricreborn.platform.version.NbtCompat.store(output, tag);
+    //$$ }
+    //$$
+    //$$ /** 1.21.1's save (into a CompoundTag), stored flat by saveAdditional. */
+    //$$ private void saveTag(CompoundTag tag, HolderLookup.Provider registries) {
+    //#elseif MC >= 12005
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+    //#else
+    //$$ protected void saveAdditional(CompoundTag tag) {
+    //$$     super.saveAdditional(tag);
+    //$$     HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : null;
+    //#endif
         tag.put("Items", this.items.serializeNBT(registries));
         tag.putIntArray("Progress", this.progress);
         tag.putIntArray("Temperature", this.temperature);
@@ -642,8 +672,21 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
     }
 
     @Override
+    //#if MC >= 12106
+    //$$ protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+    //$$     super.loadAdditional(input);
+    //$$     this.loadTag(com.prehistoricreborn.platform.version.NbtCompat.read(input), input.lookup());
+    //$$ }
+    //$$
+    //$$ private void loadTag(CompoundTag tag, HolderLookup.Provider registries) {
+    //#elseif MC >= 12005
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+    //#else
+    //$$ public void load(CompoundTag tag) {
+    //$$     super.load(tag);
+    //$$     HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : null;
+    //#endif
         if (tag.getBoolean(CLIENT_VIEW)) {                            // the client's view (getUpdateTag), not save data
             this.readClientView(tag, registries);
             return;

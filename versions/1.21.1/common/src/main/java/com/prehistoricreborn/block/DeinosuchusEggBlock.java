@@ -14,16 +14,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * by the rotting plants of the nest mound; it cracks and hatches like the others.
  */
 public class DeinosuchusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<DeinosuchusEggBlock> CODEC = simpleCodec(DeinosuchusEggBlock::new);
+    //#endif
 
     public DeinosuchusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<DeinosuchusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

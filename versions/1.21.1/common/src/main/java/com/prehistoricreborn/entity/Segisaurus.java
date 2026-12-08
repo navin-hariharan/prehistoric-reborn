@@ -129,8 +129,12 @@ public class Segisaurus extends SmallPetDinosaur {
     }
 
     /** What it digs up from the desert sand (data/prehistoricreborn/loot_table/gameplay/segisaurus_dig.json). */
+    //#if MC >= 12005
     public static final ResourceKey<LootTable> DIG_LOOT = ResourceKey.create(Registries.LOOT_TABLE,
             ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, "gameplay/segisaurus_dig"));
+    //#else
+    //$$ public static final ResourceLocation DIG_LOOT = ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, "gameplay/segisaurus_dig");
+    //#endif
 
     /**
      * Feeding preferences: small prey whole (raw rabbit, chicken) tames it best (1 in 3) and gets a tamed pair breeding;
@@ -455,7 +459,13 @@ public class Segisaurus extends SmallPetDinosaur {
         this.digTicks = 50;
         LootParams params = new LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, this.position())
                 .withParameter(LootContextParams.THIS_ENTITY, owner).withLuck(owner.getLuck()).create(LootContextParamSets.GIFT);
-        List<ItemStack> loot = server.getServer().reloadableRegistries().getLootTable(DIG_LOOT).getRandomItems(params);
+        List<ItemStack> loot = server.getServer()
+                //#if MC >= 12005
+                .reloadableRegistries().getLootTable(DIG_LOOT)
+                //#else
+                //$$ .getLootData().getLootTable(DIG_LOOT)
+                //#endif
+                .getRandomItems(params);
         this.pendingFind = loot.isEmpty() ? ItemStack.EMPTY : loot.get(0);
         ModLog.info("{} digs in the sand for {}: {}", ModLog.who(this), owner.getName().getString(), this.pendingFind);
     }

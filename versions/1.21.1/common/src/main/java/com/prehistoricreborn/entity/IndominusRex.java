@@ -157,7 +157,15 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     private static final EntityDataAccessor<Byte> DATA_STATE = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> DATA_FLAGS = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Float> DATA_ALERT = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.FLOAT);
+    //#if MC >= 12109
+    //$$ // 1.21.9 dropped the compound tag data serializer: the tag is server-side data (saved), and the personality in it
+    //$$ // (boldness, curiosity: body language, head tilts, Jade) goes to the client as two floats
+    //$$ private CompoundTag entityDataTag = new CompoundTag();
+    //$$ private static final EntityDataAccessor<Float> DATA_BOLDNESS = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.FLOAT);
+    //$$ private static final EntityDataAccessor<Float> DATA_CURIOSITY = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.FLOAT);
+    //#else
     private static final EntityDataAccessor<CompoundTag> DATA_PROPERTIES = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.COMPOUND_TAG);
+    //#endif
     /** Leap phase for the animation (Locomotion.Phase#sync: 0 none, 1 crouch, 2 airborne, 3 landing, 4 a stride). */
     private static final EntityDataAccessor<Byte> DATA_LEAP = SynchedEntityData.defineId(IndominusRex.class, EntityDataSerializers.BYTE);
     /** The sex (isFemale) for the client: renderers, models and the Jade tooltip read it there (the field is server-side). */
@@ -274,6 +282,9 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     private int glanceTicks;
     /** Ticks spent swimming (feet off the bottom in deep water); drives IndominusLeaveWaterGoal. */
     private int swimTicks;
+    /** Ticks spent standing about in water over its knees with nothing to do (the shallows of a river, a pond): it
+     *  heads for the bank too (IndominusLeaveWaterGoal) - it used to stand there for good. */
+    private int wadeIdleTicks;
     @Nullable
     private LivingEntity ignoredTarget;
     private int ignoreUntil;
@@ -341,7 +352,7 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     public IndominusRex(EntityType<? extends IndominusRex> type, Level level) {
         super(type, level);
         // reserve consecutive entity ids for the parts (same scheme as EnderDragon)
-        this.setId(PartEntityBase.reserveIds(this.parts.length + 1) + 1);
+        this.setId(PartEntityBase.reserveIds(level, this.parts.length + 1) + 1);
         this.xpReward = 120;
         this.setPathfindingMalus(PathType.LEAVES, 0.0F);   // pushes through foliage (leaves are broken in aiStep)
         this.hearing = new DynamicGameEventListener<>(new IndominusHearing(this));
@@ -349,7 +360,12 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
+        return
+                //#if MC >= 12005
+                Mob.createMobAttributes()
+                //#else
+                //$$ com.prehistoricreborn.platform.version.LegacyAttributes.addAll(Mob.createMobAttributes())
+                //#endif
                 .add(Attributes.MAX_HEALTH, 150.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.32D)
                 .add(Attributes.ATTACK_DAMAGE, 14.0D)
@@ -824,7 +840,12 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
         builder.define(DATA_STATE, (byte) IndominusState.IDLE.ordinal());
         builder.define(DATA_FLAGS, (byte) 0);
         builder.define(DATA_ALERT, 0.0F);
+        //#if MC >= 12109
+        //$$ builder.define(DATA_BOLDNESS, 0.5F);
+        //$$ builder.define(DATA_CURIOSITY, 0.5F);
+        //#else
         builder.define(DATA_PROPERTIES, new CompoundTag());
+        //#endif
         builder.define(DATA_LEAP, (byte) 0);
         builder.define(DATA_FEMALE, false);
     }
@@ -1052,10 +1073,61 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     }
 
     /** Hatchlings get a hitbox matching their much smaller model (vanilla babies are half size). */
+    //#if MC >= 12005
     @Override
+    //#endif
     public float getAgeScale() {
         return this.isBaby() ? BABY_SCALE : 1.0F;
     }
+
+    //#if MC < 12005
+    //$$ // ---- Minecraft before 1.20.5: what vanilla later does for every LivingEntity (the SCALE / STEP_HEIGHT /
+    //$$ // SAFE_FALL_DISTANCE / FALL_DAMAGE_MULTIPLIER attributes, EntityType.Builder#eyeHeight, getDefaultDimensions)
+    //$$ /** The SCALE attribute (1.20.5+: LivingEntity#getScale); the age part is getAgeScale(). */
+    //$$ @Override
+    //$$ public float getScale() {
+    //$$     return (float) com.prehistoricreborn.platform.version.LegacyAttributes.value(this, com.prehistoricreborn.platform.version.LegacyAttributes.SCALE);
+    //$$ }
+    //$$
+    //$$ /** The hitbox before the SCALE attribute: the type's size at this age (1.20.5+: LivingEntity#getDefaultDimensions). */
+    //$$ public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+    //$$     return this.getType().getDimensions().scale(this.getAgeScale());
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+    //$$     return this.getDefaultDimensions(pose).scale(this.getScale());
+    //$$ }
+    //$$
+    //$$ /** The eye height ModEntities gives the type (EntityType.Builder#eyeHeight from 1.20.5), scaled with the hitbox. */
+    //$$ @Override
+    //$$ protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions dimensions) {
+    //$$     float eye = com.prehistoricreborn.platform.version.EntityTypeBuilder.eyeHeight(this.getType());
+    //$$     float h = this.getType().getDimensions().height;
+    //$$     return eye >= 0.0F && h > 0.0F ? eye * dimensions.height / h : dimensions.height * 0.85F;
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ public float maxUpStep() {
+    //$$     return (float) com.prehistoricreborn.platform.version.LegacyAttributes.value(this, com.prehistoricreborn.platform.version.LegacyAttributes.STEP_HEIGHT);
+    //$$ }
+    //$$
+    //$$ /** 1.20.5+: every living entity jumps by its JUMP_STRENGTH attribute (the agile ones have more). */
+    //$$ @Override
+    //$$ protected float getJumpPower() {
+    //$$     net.minecraft.world.entity.ai.attributes.AttributeInstance jump = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH);
+    //$$     return jump != null ? (float) jump.getValue() * this.getBlockJumpFactor() : super.getJumpPower();
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected int calculateFallDamage(float fallDistance, float damageMultiplier) {
+    //$$     net.minecraft.world.effect.MobEffectInstance jump = this.getEffect(net.minecraft.world.effect.MobEffects.JUMP);
+    //$$     float safe = (float) com.prehistoricreborn.platform.version.LegacyAttributes.value(this, com.prehistoricreborn.platform.version.LegacyAttributes.SAFE_FALL_DISTANCE)
+    //$$             + (jump == null ? 0.0F : jump.getAmplifier() + 1.0F);
+    //$$     float mult = (float) com.prehistoricreborn.platform.version.LegacyAttributes.value(this, com.prehistoricreborn.platform.version.LegacyAttributes.FALL_DAMAGE_MULTIPLIER);
+    //$$     return net.minecraft.util.Mth.ceil((fallDistance - safe) * damageMultiplier * mult);
+    //$$ }
+    //#endif
 
     // =========================================================================== animation / actions
 
@@ -1465,7 +1537,11 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
     public float footstepWeight() {
         if (this.isBaby()) return 0.2F;
         net.minecraft.world.entity.EntityDimensions d = this.getType().getDimensions();
+        //#if MC >= 12005
         return d.width() * d.width() * d.height();
+        //#else
+        //$$ return d.width * d.width * d.height;
+        //#endif
     }
 
     /** Hatchling footfall loudness (1 = the default; a species with quiet, vanilla-style steps turns it down). */
@@ -1997,6 +2073,11 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
 
     public int swimTicks() {
         return this.swimTicks;
+    }
+
+    /** Ticks standing idle in the shallows (see wadeIdleTicks). */
+    public int wadeIdleTicks() {
+        return this.wadeIdleTicks;
     }
 
     /** Is this a dry spot to stand on (no water at the feet or under them)? */
@@ -2637,12 +2718,28 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
 
     @Override
     public CompoundTag getEntityDataTag() {
+        //#if MC >= 12109
+        //$$ if (this.level().isClientSide()) {          // (the client has the personality only)
+        //$$     CompoundTag t = new CompoundTag();
+        //$$     t.putFloat(PROP_BOLDNESS, this.entityData.get(DATA_BOLDNESS));
+        //$$     t.putFloat(PROP_CURIOSITY, this.entityData.get(DATA_CURIOSITY));
+        //$$     return t;
+        //$$ }
+        //$$ return this.entityDataTag;
+        //#else
         return this.entityData.get(DATA_PROPERTIES);
+        //#endif
     }
 
     @Override
     public void setEntityDataTag(CompoundTag nbt) {
+        //#if MC >= 12109
+        //$$ this.entityDataTag = nbt.copy();
+        //$$ if (nbt.contains(PROP_BOLDNESS)) this.entityData.set(DATA_BOLDNESS, nbt.getFloatOr(PROP_BOLDNESS, 0.5F));
+        //$$ if (nbt.contains(PROP_CURIOSITY)) this.entityData.set(DATA_CURIOSITY, nbt.getFloatOr(PROP_CURIOSITY, 0.5F));
+        //#else
         this.entityData.set(DATA_PROPERTIES, nbt.copy());
+        //#endif
     }
 
     /** 0 = timid (startles easily, prefers threat displays), 1 = bold. Synced; shapes behaviour and body language. */
@@ -2746,6 +2843,19 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
         if (this.killSpot != null && --this.killSpotTicks <= 0) this.killSpot = null;   // scavengers got it
         if (this.glanceTicks > 0) this.glanceTicks--;
         this.swimTicks = this.isSwimmingDeep() ? this.swimTicks + 1 : 0;
+        boolean wading = this.swimTicks == 0 && this.isInWater() && this.getFluidHeight(FluidTags.WATER) > Math.min(0.5D, this.getBbHeight() * 0.25D);
+        this.wadeIdleTicks = wading && this.getTarget() == null && this.getNavigation().isDone() && !this.isActionLocked()
+                ? this.wadeIdleTicks + 1 : 0;
+        if (this.isInWater() && ModLog.tracing()) {
+            ModLog.debugThrottled(this, "inwater", 100, "{} in water: fluid {} swim {} wadeIdle {} nav {} wanted {} zza {} ground {} target {} locked {} hcol {} vcol {} boxY {} haul {} yaw {} want {} next {}",
+                    ModLog.who(this), String.format("%.2f", this.getFluidHeight(FluidTags.WATER)), this.swimTicks, this.wadeIdleTicks,
+                    this.getNavigation().isInProgress(), this.getMoveControl().hasWanted(), String.format("%.2f", this.zza), this.onGround(),
+                    this.getTarget() != null, this.isActionLocked(), this.horizontalCollision, this.verticalCollision,
+                    String.format("%.2f", this.getBoundingBox().minY - this.getY()), this.swimState().haulActive(),
+                    String.format("%.0f", this.getYRot()),
+                    String.format("%.1f,%.1f,%.1f", this.getMoveControl().getWantedX(), this.getMoveControl().getWantedY(), this.getMoveControl().getWantedZ()),
+                    this.getNavigation().getPath() == null || this.getNavigation().getPath().isDone() ? "-" : this.getNavigation().getPath().getNextNodePos().toShortString());
+        }
         SwimController.serverTick(this);
 
         // ---- slow natural healing; much faster resting in shelter. Starving animals don't heal.

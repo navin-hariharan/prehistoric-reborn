@@ -1,0 +1,13 @@
+// Minecraft 1.20.1: a version group's build (its own Gradle build and wrapper). The sources are the master's
+// (versions/1.21.1), preprocessed for 1.20.1 - see tools/multiversion/gradle/group.gradle and docs/MULTILOADER.md.
+plugins {
+    id 'base'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.149' apply false
+    id 'fabric-loom' version '1.10-SNAPSHOT' apply false
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+apply from: file('../../tools/multiversion/gradle/group.gradle')

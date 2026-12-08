@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Chilesaurus egg: medium-sized and elongate, pale buff speckled with brown (a herd of many laid near one another); it cracks and hatches like the others. */
 public class ChilesaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ChilesaurusEggBlock> CODEC = simpleCodec(ChilesaurusEggBlock::new);
+    //#endif
 
     public ChilesaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ChilesaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

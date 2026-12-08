@@ -89,7 +89,7 @@ public class LeptictidiumRenderer extends MobRenderer<Leptictidium, Leptictidium
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Leptictidium.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

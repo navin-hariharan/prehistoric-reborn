@@ -336,7 +336,11 @@ public class DinoNavigation extends GroundPathNavigation {
 
     private boolean near(DinoPath dp, int i, Vec3 pos, double reach) {
         double dx = dp.cx(i) - pos.x, dz = dp.cz(i) - pos.z;
-        return dx * dx + dz * dz <= reach * reach && Math.abs(dp.floor(i) - pos.y) < 1.6D;
+        if (dx * dx + dz * dz > reach * reach) return false;
+        double dy = dp.floor(i) - pos.y;
+        // in the water, a node at the surface right above it is reached too: a tall animal standing on the bottom of deep
+        // water (its feet 2 - 3 blocks under the swimming line) circled its first node for good
+        return Math.abs(dy) < 1.6D || dy > 0.0D && this.mob.isInWater() && dy < this.mob.getBbHeight() + 1.0D;
     }
 
     /** Called by Locomotion when a path leap is over. */

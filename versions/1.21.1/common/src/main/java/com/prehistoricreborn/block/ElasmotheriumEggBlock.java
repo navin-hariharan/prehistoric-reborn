@@ -18,16 +18,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * that parent's coat; a lab-made one a random coat - the Frosted coat likelier in the cold.
  */
 public class ElasmotheriumEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ElasmotheriumEggBlock> CODEC = simpleCodec(ElasmotheriumEggBlock::new);
+    //#endif
 
     public ElasmotheriumEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ElasmotheriumEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

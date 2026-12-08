@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Pteranodon egg: a pale chalky shell speckled with grey-brown; it cracks and hatches like the others. */
 public class PteranodonEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<PteranodonEggBlock> CODEC = simpleCodec(PteranodonEggBlock::new);
+    //#endif
 
     public PteranodonEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<PteranodonEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

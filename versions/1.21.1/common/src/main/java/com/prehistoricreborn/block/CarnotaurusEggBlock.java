@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Carnotaurus egg: a big, rough, sandy-cream shell with rust-brown blotches; it cracks and hatches like the others. */
 public class CarnotaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<CarnotaurusEggBlock> CODEC = simpleCodec(CarnotaurusEggBlock::new);
+    //#endif
 
     public CarnotaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<CarnotaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

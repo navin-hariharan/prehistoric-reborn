@@ -117,6 +117,8 @@ public final class GroundPlanner {
         double floor, standFloor;
         byte how;
         boolean swim;
+        /** Wading on the bottom: the water's top (NaN: not in water). */
+        double waterTop = Double.NaN;
         int plants;
         /** Cost of standing here (squeeze, clearance, plants, water, danger). */
         double cost;
@@ -310,6 +312,8 @@ public final class GroundPlanner {
         final int y;
         final double floor;
         final boolean swim, wade;
+        /** Wading: the top of the water column it stands in (NaN otherwise). */
+        double waterTop = Double.NaN;
 
         Stand(int y, double floor, boolean swim, boolean wade) {
             this.y = y;
@@ -361,13 +365,31 @@ public final class GroundPlanner {
                 while (d < 16 && Terrain.has(t.kind(x, y - d, z), Terrain.WATER)) d++;
                 int bed = y - d + 1;
                 double f = floorAt(t, x, bed, z);
-                if (!Double.isNaN(f) && (y + 1 - f) <= c.g.wadeDepth + EPS && f >= ref - down - EPS) return new Stand(bed, f, false, true);
+                if (!Double.isNaN(f) && (y + 1 - f) <= c.g.wadeDepth + EPS && f >= ref - down - EPS) {
+                    Stand w = new Stand(bed, f, false, true);
+                    w.waterTop = y + 1.0D;
+                    return w;
+                }
                 if (c.g.swimCost < 0.0D) return null;
                 return new Stand(y, y + 0.5D, true, false);
             }
             double f = floorAt(t, x, y, z);
             if (!Double.isNaN(f)) {
-                if (f <= ref + up + EPS && f >= ref - down - EPS) return new Stand(y, f, false, false);
+                if (f <= ref + up + EPS && f >= ref - down - EPS) {
+                    if (!Terrain.has(k, Terrain.WATER)) return new Stand(y, f, false, false);
+                    // the bottom of water whose surface is above the cells looked at (a tall animal wading in deep water):
+                    // still wading - or, too deep for it, swimming at the surface. (Taken for dry ground, the bottom of a
+                    // pond gave a big wading animal no way up the bank: it only had its step height.)
+                    int s = y;
+                    while (s - y < 16 && Terrain.has(t.kind(x, s + 1, z), Terrain.WATER)) s++;
+                    if (s + 1 - f <= c.g.wadeDepth + EPS) {
+                        Stand w = new Stand(y, f, false, true);
+                        w.waterTop = s + 1.0D;
+                        return w;
+                    }
+                    if (c.g.swimCost < 0.0D) return null;
+                    return new Stand(s, s + 0.5D, true, false);
+                }
             }
             if (Terrain.has(k, Terrain.COLLIDE) && !Terrain.has(k, Terrain.PLANT) && y < top) {
                 // a solid block: nothing below it is reachable from here (unless it was the slab we stand in: handled)
@@ -453,6 +475,7 @@ public final class GroundPlanner {
         n.floor = s.floor;
         n.standFloor = s.floor;
         n.swim = s.swim;
+        n.waterTop = s.waterTop;
         c.nodes.put(key, n);
         if (!place(c, n, s.wade)) {
             n.cost = -1.0D;
@@ -550,7 +573,7 @@ public final class GroundPlanner {
             boolean diag = d >= 4;
             if (diag && (!level[dx > 0 ? 0 : 1] || !level[dz > 0 ? 2 : 3])) {
                 // no cutting a corner past a trunk / a wall / a hole; a diagonal leap may still clear it
-                if (!n.swim) tryJumps(c, n, dx, dz, true, out);
+                if (!n.swim && Double.isNaN(n.waterTop)) tryJumps(c, n, dx, dz, true, out);
                 continue;
             }
             int nx = n.x + dx, nz = n.z + dz;
@@ -558,7 +581,10 @@ public final class GroundPlanner {
             // from the water: out onto a bank up to SWIM_EXIT_UP above the swimming line (SwimController hauls a swimmer up a
             // ledge ~1.6 blocks above the water, vanilla's swim-jump a 1-block lip) - with only its step height, most animals
             // had no way out of a river whose banks stand a block above the water and swam about in it after their prey
-            Stand s = n.swim ? findStand(c, nx, nz, n.floor, SWIM_EXIT_UP, 1.2D) : findStand(c, nx, nz, n.floor, g.stepUp, g.safeDrop);
+            // wading on the bottom of shallow water, the same: a bank up to SWIM_EXIT_UP - 0.5 above the water's top (a river's
+            // shallows against a bank a block above the water: two above its feet - it was stuck there, standing in the water)
+            double up = n.swim ? SWIM_EXIT_UP : Double.isNaN(n.waterTop) ? g.stepUp : Math.max(g.stepUp, n.waterTop + SWIM_EXIT_UP - 0.5D - n.floor);
+            Stand s = n.swim ? findStand(c, nx, nz, n.floor, SWIM_EXIT_UP, 1.2D) : findStand(c, nx, nz, n.floor, up, g.safeDrop);
             N m = null;
             byte how = WALK;
             if (s != null) {
@@ -594,7 +620,8 @@ public final class GroundPlanner {
             boolean plain = m != null && how == WALK;
             if (!diag) level[dx > 0 ? 0 : dx < 0 ? 1 : dz > 0 ? 2 : 3] = plain;
             // no plain step that way (a hole, a ravine, a drop, water, a ledge too high): a stride or a leap?
-            if (!plain && !n.swim) tryJumps(c, n, dx, dz, diag, out);
+            // (not from the water: wading, it can't spring - an animal in the shallows tried the same leap over and over)
+            if (!plain && !n.swim && Double.isNaN(n.waterTop)) tryJumps(c, n, dx, dz, diag, out);
         }
     }
 

@@ -27,10 +27,11 @@ FAKE = [("neoforge", "NeoForge"), ("fabric", "Fabric"), ("forge", "Forge")]
 def fake_manifest(folder: Path, full: str, mc: str = "1.21.1") -> Path:
     entries = []
     for loader, display in FAKE:
-        jar = folder / publish.expected_name(mc, full, loader)
+        e = {"loader": loader, "mc": mc, "java": "21", "game_versions": [mc], "display_loader": display}
+        jar = folder / publish.expected_name(e, full)
         jar.write_bytes(b"PK\x05\x06" + b"\0" * 18)   # an empty zip
-        entries.append({"file": str(jar), "loader": loader, "mc": mc, "java": "21", "game_versions": [mc],
-                        "display_loader": display})
+        e["file"] = str(jar)
+        entries.append(e)
     m = folder / "manifest.json"
     m.write_text(json.dumps(entries, indent=2), encoding="utf-8")
     return m

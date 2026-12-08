@@ -11,16 +11,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Dimorphodon clutch: two soft, leathery eggs on a gritty cliff-ledge scrape; they split open and hatch like the others. */
 public class DimorphodonEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<DimorphodonEggBlock> CODEC = simpleCodec(DimorphodonEggBlock::new);
+    //#endif
 
     public DimorphodonEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<DimorphodonEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

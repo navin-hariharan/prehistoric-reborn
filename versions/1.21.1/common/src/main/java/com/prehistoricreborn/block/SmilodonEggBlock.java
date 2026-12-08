@@ -17,16 +17,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * in the cold.
  */
 public class SmilodonEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<SmilodonEggBlock> CODEC = simpleCodec(SmilodonEggBlock::new);
+    //#endif
 
     public SmilodonEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<SmilodonEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

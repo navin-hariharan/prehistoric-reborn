@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Stegosaurus egg: an oval, leathery-looking cream shell speckled brown; it cracks and hatches like the others. */
 public class StegosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<StegosaurusEggBlock> CODEC = simpleCodec(StegosaurusEggBlock::new);
+    //#endif
 
     public StegosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<StegosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

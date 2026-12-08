@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Ouranosaurus egg: a round, sand-coloured shell blotched rust (laid in the warm sand of the Niger delta plains); it cracks and hatches like the others. */
 public class OuranosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<OuranosaurusEggBlock> CODEC = simpleCodec(OuranosaurusEggBlock::new);
+    //#endif
 
     public OuranosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<OuranosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

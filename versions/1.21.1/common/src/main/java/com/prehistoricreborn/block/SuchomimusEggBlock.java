@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Suchomimus egg: a pale, sandy shell mottled olive-brown, like a river-bank stone; it cracks and hatches like the others. */
 public class SuchomimusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<SuchomimusEggBlock> CODEC = simpleCodec(SuchomimusEggBlock::new);
+    //#endif
 
     public SuchomimusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<SuchomimusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

@@ -1,0 +1,43 @@
+// Forge 1.20.1 (47.x): the preprocessed common code + forge glue. ModDevGradle Legacy: compiled with Mojang's names,
+// the jar reobfuscated to SRG (what Forge 1.20.1 runs with) by reobfJar.
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+apply from: rootProject.file('../../tools/multiversion/gradle/loader.gradle')
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+    parchment {
+        mappingsVersion = parchment_mappings_version
+        minecraftVersion = parchment_minecraft_version
+    }
+    accessTransformers.from(new File(project.ext.preprocessedDir, 'resources/META-INF/accesstransformer.cfg').absolutePath)
+    runs {
+        client {
+            client()
+            // -PquickPlay=<world>: straight into that singleplayer world (client checks)
+            if (findProperty('quickPlay')) programArguments.addAll('--quickPlaySingleplayer', findProperty('quickPlay').toString())
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    modCompileOnly "maven.modrinth:jade:${jade_version}"
+}
+
+ext.releaseJarTask = 'reobfJar'
+tasks.named('reobfJar') {
+    archiveFileName = releaseJarName
+}

@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Mamenchisaurus egg: a round sauropod egg, pale sandy cream speckled with rust-brown, laid among the bamboo; it cracks and hatches like the others. */
 public class MamenchisaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MamenchisaurusEggBlock> CODEC = simpleCodec(MamenchisaurusEggBlock::new);
+    //#endif
 
     public MamenchisaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MamenchisaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

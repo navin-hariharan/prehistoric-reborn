@@ -16,7 +16,11 @@ import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+//#if MC >= 12003
 import net.minecraft.core.dispenser.BlockSource;
+//#else
+//$$ import net.minecraft.core.BlockSource;
+//#endif
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
@@ -42,7 +46,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class PrehistoricRebornFabric implements ModInitializer {
     /** The order the registries are filled in (what is made later may need what was made earlier: items need entity types). */
     private static final List<ResourceKey<? extends Registry<?>>> ORDER = List.of(Registries.SOUND_EVENT, Registries.MOB_EFFECT,
-            Registries.DATA_COMPONENT_TYPE, Registries.BLOCK, Registries.ENTITY_TYPE, Registries.ITEM, Registries.BLOCK_ENTITY_TYPE,
+            //#if MC >= 12005
+            Registries.DATA_COMPONENT_TYPE,
+            //#else
+            //$$ Registries.ATTRIBUTE,
+            //#endif
+            Registries.BLOCK, Registries.ENTITY_TYPE, Registries.ITEM, Registries.BLOCK_ENTITY_TYPE,
             Registries.MENU, Registries.CREATIVE_MODE_TAB);
 
     @Override
@@ -62,7 +71,7 @@ public final class PrehistoricRebornFabric implements ModInitializer {
                 SpawnPlacements.register((EntityType) type, placement, heightmap, (SpawnPlacements.SpawnPredicate) predicate);
             }
         });
-        for (ResourceKey<CreativeModeTab> tab : List.of(CreativeModeTabs.SPAWN_EGGS, CreativeModeTabs.TOOLS_AND_UTILITIES, CreativeModeTabs.NATURAL_BLOCKS)) {
+        for (ResourceKey<CreativeModeTab> tab : List.of(CreativeModeTabs.TOOLS_AND_UTILITIES, CreativeModeTabs.NATURAL_BLOCKS)) {
             ItemGroupEvents.modifyEntriesEvent(tab).register(entries -> PrehistoricReborn.addCreative(tab, entries::accept));
         }
         registerSpawnEggDispensing();
@@ -103,15 +112,27 @@ public final class PrehistoricRebornFabric implements ModInitializer {
         DefaultDispenseItemBehavior spawn = new DefaultDispenseItemBehavior() {
             @Override
             protected ItemStack execute(BlockSource source, ItemStack stack) {
+                //#if MC >= 12003
                 Direction direction = source.state().getValue(DispenserBlock.FACING);
+                net.minecraft.server.level.ServerLevel level = source.level();
+                net.minecraft.core.BlockPos pos = source.pos();
+                //#else
+                //$$ Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
+                //$$ net.minecraft.server.level.ServerLevel level = source.getLevel();
+                //$$ net.minecraft.core.BlockPos pos = source.getPos();
+                //#endif
+                //#if MC >= 12005
                 EntityType<?> type = ((SpawnEggItem) stack.getItem()).getType(stack);
+                //#else
+                //$$ EntityType<?> type = ((SpawnEggItem) stack.getItem()).getType(stack.getTag());
+                //#endif
                 try {
-                    type.spawn(source.level(), stack, null, source.pos().relative(direction), MobSpawnType.DISPENSER, direction != Direction.UP, false);
+                    type.spawn(level, stack, null, pos.relative(direction), MobSpawnType.DISPENSER, direction != Direction.UP, false);
                 } catch (Exception e) {
                     return ItemStack.EMPTY;
                 }
                 stack.shrink(1);
-                source.level().gameEvent(null, GameEvent.ENTITY_PLACE, source.pos());
+                level.gameEvent(null, GameEvent.ENTITY_PLACE, pos);
                 return stack;
             }
         };

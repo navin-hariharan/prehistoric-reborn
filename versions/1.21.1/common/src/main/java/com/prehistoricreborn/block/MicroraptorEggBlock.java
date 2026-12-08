@@ -20,17 +20,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * hatchlings take a parent's colours, and the chicks of a tamed pair belong to their owner.
  */
 public class MicroraptorEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MicroraptorEggBlock> CODEC = simpleCodec(MicroraptorEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 4.0D, 12.0D);
 
     public MicroraptorEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MicroraptorEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Aquilops: its own model on the shared quadruped rig, raven-sized (the Protoceratops' frame made slender: the hooked
@@ -32,16 +33,18 @@ public class AquilopsRenderer extends MobRenderer<Aquilops, AquilopsModel<Aquilo
     public void render(Aquilops entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         this.shadowRadius = entity.isBaby() ? 0.1F : SHADOW * (1.0F - 0.8F * entity.burrowAmount(partialTick));
         this.model.setDistant(RenderDetail.distant(this.entityRenderDispatcher, entity));
-        float sink = entity.burrowAmount(partialTick);
-        if (sink <= 0.0F) {
-            super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
-            return;
-        }
-        // dug in: sunk into the ground until only the beak and the frill show
-        poseStack.pushPose();
-        poseStack.translate(0.0D, -sink * entity.getBbHeight() * 0.7D, 0.0D);
         super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
-        poseStack.popPose();
+    }
+
+    /**
+     * Dug in: sunk into the ground until only the beak and the frill show - an offset the renderer dispatcher applies
+     * (from 1.21.2 the render() above only sets the model up - see PrMobRenderer).
+     */
+    @Override
+    public Vec3 getRenderOffset(Aquilops entity, float partialTick) {
+        float sink = entity.burrowAmount(partialTick);
+        if (sink <= 0.0F) return super.getRenderOffset(entity, partialTick);
+        return new Vec3(0.0D, -sink * entity.getBbHeight() * 0.7D, 0.0D);
     }
 
     @Override
@@ -95,7 +98,7 @@ public class AquilopsRenderer extends MobRenderer<Aquilops, AquilopsModel<Aquilo
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Aquilops.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

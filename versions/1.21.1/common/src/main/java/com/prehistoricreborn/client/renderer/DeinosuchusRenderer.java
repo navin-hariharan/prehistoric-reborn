@@ -54,8 +54,13 @@ public class DeinosuchusRenderer extends MobRenderer<Deinosuchus, DeinosuchusMod
 
     /** The death roll: the body spun about its long axis, round the middle of the trunk. */
     @Override
+    //#if MC >= 12005
     protected void setupRotations(Deinosuchus entity, PoseStack poseStack, float bob, float yBodyRot, float partialTick, float scale) {
         super.setupRotations(entity, poseStack, bob, yBodyRot, partialTick, scale);
+    //#else
+    //$$ protected void setupRotations(Deinosuchus entity, PoseStack poseStack, float bob, float yBodyRot, float partialTick) {
+    //$$     super.setupRotations(entity, poseStack, bob, yBodyRot, partialTick);
+    //#endif
         float angle = Mth.lerp(partialTick, entity.rollAngleO, entity.rollAngle);
         if (Math.abs(Mth.wrapDegrees(angle * Mth.RAD_TO_DEG)) < 0.5F && entity.rollAnim <= 0.0F) return;
         float axis = 12.0F / 16.0F * entity.modelScale();      // the trunk's middle, ~12 model units up (the SCALE attribute is already applied)
@@ -107,7 +112,7 @@ public class DeinosuchusRenderer extends MobRenderer<Deinosuchus, DeinosuchusMod
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Deinosuchus.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

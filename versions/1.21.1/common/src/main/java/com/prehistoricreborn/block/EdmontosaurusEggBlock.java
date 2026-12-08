@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Edmontosaurus egg: a big, round, pebbly shell, olive-grey speckled dark brown (the hadrosaur nests of Alberta and Montana); it cracks and hatches like the others. */
 public class EdmontosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<EdmontosaurusEggBlock> CODEC = simpleCodec(EdmontosaurusEggBlock::new);
+    //#endif
 
     public EdmontosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<EdmontosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

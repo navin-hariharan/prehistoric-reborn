@@ -11,16 +11,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Carcharodontosaurus egg: a big, warm sand-coloured shell speckled and streaked with rust-brown; it cracks and hatches like the others. */
 public class CarcharodontosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<CarcharodontosaurusEggBlock> CODEC = simpleCodec(CarcharodontosaurusEggBlock::new);
+    //#endif
 
     public CarcharodontosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<CarcharodontosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

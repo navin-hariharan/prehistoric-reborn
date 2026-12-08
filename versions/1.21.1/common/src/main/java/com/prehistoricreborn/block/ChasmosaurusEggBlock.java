@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Chasmosaurus egg: a round, chalky shell, warm cream blotched rust-brown; it cracks and hatches like the others. */
 public class ChasmosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ChasmosaurusEggBlock> CODEC = simpleCodec(ChasmosaurusEggBlock::new);
+    //#endif
 
     public ChasmosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ChasmosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

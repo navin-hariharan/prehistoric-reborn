@@ -11,16 +11,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Quetzalcoatlus egg: a big, pliable, leathery pterosaur egg, pale and blotched; it cracks and hatches like the others. */
 public class QuetzalcoatlusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<QuetzalcoatlusEggBlock> CODEC = simpleCodec(QuetzalcoatlusEggBlock::new);
+    //#endif
 
     public QuetzalcoatlusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<QuetzalcoatlusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

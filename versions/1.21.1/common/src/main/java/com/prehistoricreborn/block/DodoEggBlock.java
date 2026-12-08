@@ -21,17 +21,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * belongs to their owner.
  */
 public class DodoEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<DodoEggBlock> CODEC = simpleCodec(DodoEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 7.0D, 14.0D);
 
     public DodoEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<DodoEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

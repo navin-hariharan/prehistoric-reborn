@@ -187,8 +187,8 @@ public final class JadeLines {
     }
 
     private static int rgb(ChatFormatting f) {
-        Integer c = f.getColor();
-        return c == null ? -1 : c;
+        net.minecraft.network.chat.TextColor c = net.minecraft.network.chat.TextColor.fromLegacyFormat(f);
+        return c == null ? -1 : c.getValue();
     }
 
     private static Component sep() {

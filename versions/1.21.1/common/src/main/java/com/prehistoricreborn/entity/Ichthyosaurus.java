@@ -408,7 +408,7 @@ public class Ichthyosaurus extends SeaMountAnimal {
             baby.setVariantId(colours);
             baby.markVariantDecided();
             baby.setClan(this.getClan());
-            if (this.isTame() && this.seaTaming().owner() instanceof Player owner) baby.seaTaming().tame(owner);
+            if (this.isTame() && this.seaTaming().owner() != null) baby.seaTaming().tame(this.seaTaming().owner());
         }
         return baby;
     }

@@ -341,6 +341,33 @@ public final class NavTest {
             }
         }
 
+        System.out.println("--- out of the shallows onto a bank (wading: the bank two blocks above its feet) ---");
+        {
+            // a shallow river (water 1 deep) whose banks stand a block above the water: an animal standing in it has the bank
+            // two blocks above its feet - more than its step; it stood in the water against the bank for good
+            World w = new World(64);
+            w.dig(10, 19, -300, 300, 2, Terrain.WATER);          // water at 62 only, its bottom at 62; the banks' top at 64
+            for (Gait g : new Gait[] {trex(), allo(), trike(), raptor(), smilodon()}) {
+                GroundPlanner.Result r = GroundPlanner.plan(w, g, opts(false), 15.5D, 62.0D, 0.5D, 26, w.ground, 0);
+                check(r != null && r.reached && count(r.steps, GroundPlanner.LEAP) == 0, "a wading animal climbs out onto the bank, no leap from the water ("
+                        + g.build + " " + g.width + "): " + describe(r));
+            }
+        }
+
+        System.out.println("--- out of a pond, wading on the bottom (3 deep, the shallows along its banks, the banks a block above) ---");
+        {
+            World w = new World(64);
+            w.dig(10, 21, -6, 5, 2, Terrain.WATER);              // the pond: 1 deep along the banks (bottom 62)...
+            w.dig(12, 19, -4, 3, 4, Terrain.WATER);              // ...3 deep in the middle (bottom 60); the banks' top at 64
+            Gait tall = Gait.builder(Gait.Build.STRIDER, 2.6D, 6.0D).stepUp(1.5D).safeDrop(4).build();   // wades in it
+            for (Gait g : new Gait[] {tall, trex(), trike(), allo()}) {
+                double y = g.wadeDepth >= 3.0D ? 60.0D : 62.9D;
+                GroundPlanner.Result r = GroundPlanner.plan(w, g, opts(false), 16.0D, y, 0.0D, 27, w.ground, 0);
+                check(r != null && r.reached, "out of the pond onto the bank (" + g.build + " " + g.width + ", wades "
+                        + String.format("%.1f", g.wadeDepth) + "): " + describe(r));
+            }
+        }
+
         System.out.println("--- a doorway-wide gap in a wall ---");
         {
             World w = new World(64);

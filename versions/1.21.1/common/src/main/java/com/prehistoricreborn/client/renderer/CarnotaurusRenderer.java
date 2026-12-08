@@ -77,7 +77,7 @@ public class CarnotaurusRenderer extends MobRenderer<Carnotaurus, CarnotaurusMod
             if (model.camouflageAmount() <= 0.0F || entity.isInvisible()) return;
             int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
             model.setCamoPass(true);
-            model.renderToBuffer(poseStack, buffer.getBuffer(RenderType.entityTranslucentCull(CAMO_TEXTURE)), packedLight, overlay, -1);
+            model.draw(poseStack, buffer.getBuffer(RenderType.entityTranslucentCull(CAMO_TEXTURE)), packedLight, overlay, -1);
             model.setCamoPass(false);
         }
     }
@@ -96,7 +96,7 @@ public class CarnotaurusRenderer extends MobRenderer<Carnotaurus, CarnotaurusMod
             if (entity.isInvisible() || this.getParentModel().camouflageAmount() > 0.6F) return;   // (hidden: no eye-shine either)
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Carnotaurus.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

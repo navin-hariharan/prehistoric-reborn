@@ -18,6 +18,7 @@ public final class ModelPart {
         return p;
     }
     public boolean hasChild(String n) { return children.containsKey(n); }
+    public void render(com.mojang.blaze3d.vertex.PoseStack poseStack, com.mojang.blaze3d.vertex.VertexConsumer buffer, int light, int overlay, int color) {}
     public void loadPose(PartPose p) { x = p.x; y = p.y; z = p.z; xRot = p.xRot; yRot = p.yRot; zRot = p.zRot; xScale = yScale = zScale = 1; }
     public void resetPose() { loadPose(initial); }
     public PartPose getInitialPose() { return initial; }

@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Achillobator egg: an elongated rust-brown shell with dark blotches (a dromaeosaur's); it cracks and hatches like the others. */
 public class AchillobatorEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<AchillobatorEggBlock> CODEC = simpleCodec(AchillobatorEggBlock::new);
+    //#endif
 
     public AchillobatorEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<AchillobatorEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

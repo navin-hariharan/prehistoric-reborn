@@ -1,3 +1,4 @@
+//#if MC >= 12005
 package com.prehistoricreborn.registry;
 
 import com.prehistoricreborn.PrehistoricReborn;
@@ -18,3 +19,4 @@ public final class ModDataComponents {
 
     private ModDataComponents() {}
 }
+//#endif

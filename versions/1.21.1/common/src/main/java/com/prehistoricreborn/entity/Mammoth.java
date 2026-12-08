@@ -1061,7 +1061,7 @@ public class Mammoth extends HerbivoreDinosaur implements CalfRing.Holder, Groun
         tag.putBoolean("Saddled", this.isSaddled());
         tag.putBoolean("Sitting", this.isSitting());
         tag.putFloat("RideStamina", this.getRideStamina());
-        if (!this.carried.isEmpty()) tag.put("Carried", this.carried.save(this.registryAccess()));
+        if (!this.carried.isEmpty()) tag.put("Carried", com.prehistoricreborn.platform.version.VersionCompat.saveItem(this.carried, this.registryAccess()));
         this.riddenWalk().save(tag);
     }
 
@@ -1073,7 +1073,7 @@ public class Mammoth extends HerbivoreDinosaur implements CalfRing.Holder, Groun
         this.setSaddled(tag.getBoolean("Saddled"));
         this.setFlag(F_SITTING, tag.getBoolean("Sitting"));
         if (tag.contains("RideStamina")) this.setRideStamina(tag.getFloat("RideStamina"));
-        this.carried = tag.contains("Carried") ? ItemStack.parseOptional(this.registryAccess(), tag.getCompound("Carried")) : ItemStack.EMPTY;
+        this.carried = tag.contains("Carried") ? com.prehistoricreborn.platform.version.VersionCompat.loadItem(this.registryAccess(), tag.getCompound("Carried")) : ItemStack.EMPTY;
         this.setFlag(F_HOLDING, !this.carried.isEmpty());
         this.riddenWalk().load(tag);
     }

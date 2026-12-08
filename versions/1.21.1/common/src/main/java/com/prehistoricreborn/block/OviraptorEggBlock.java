@@ -22,17 +22,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * the parents brooding this nest is somebody's pet, the chicks belong to that owner too.
  */
 public class OviraptorEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<OviraptorEggBlock> CODEC = simpleCodec(OviraptorEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 6.0D, 15.0D);
 
     public OviraptorEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<OviraptorEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

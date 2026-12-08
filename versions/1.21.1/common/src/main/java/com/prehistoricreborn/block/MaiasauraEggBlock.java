@@ -22,16 +22,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * colony on them.
  */
 public class MaiasauraEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MaiasauraEggBlock> CODEC = simpleCodec(MaiasauraEggBlock::new);
+    //#endif
 
     public MaiasauraEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MaiasauraEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {
@@ -77,8 +81,15 @@ public class MaiasauraEggBlock extends IndominusEggBlock {
 
     /** Breaking an egg of the colony: the grown Maiasaura near go for whoever did it. */
     @Override
+    //#if MC >= 12003
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (level instanceof ServerLevel sl) Maiasaura.colonyAlarm(sl, pos, player);
         return super.playerWillDestroy(level, pos, state, player);
     }
+    //#else
+    //$$ public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    //$$     if (level instanceof ServerLevel sl) Maiasaura.colonyAlarm(sl, pos, player);
+    //$$     super.playerWillDestroy(level, pos, state, player);
+    //$$ }
+    //#endif
 }

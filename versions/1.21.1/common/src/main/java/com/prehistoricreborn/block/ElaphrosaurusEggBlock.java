@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Elaphrosaurus eggs: smooth, oval, sand-coloured shells with faint grey blotches; they crack and hatch like the others. */
 public class ElaphrosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ElaphrosaurusEggBlock> CODEC = simpleCodec(ElaphrosaurusEggBlock::new);
+    //#endif
 
     public ElaphrosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ElaphrosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

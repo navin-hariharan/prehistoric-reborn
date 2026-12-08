@@ -15,16 +15,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * It cracks and "hatches" like the others - the calf comes out in the water, or, on a beach, flops down to it.
  */
 public class LivyatanEggBlock extends AquaticEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<LivyatanEggBlock> CODEC = simpleCodec(LivyatanEggBlock::new);
+    //#endif
 
     public LivyatanEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<LivyatanEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

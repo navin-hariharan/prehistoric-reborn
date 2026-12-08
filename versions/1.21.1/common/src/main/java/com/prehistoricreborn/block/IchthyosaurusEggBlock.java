@@ -16,16 +16,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * imprinted, tamed).
  */
 public class IchthyosaurusEggBlock extends AquaticEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<IchthyosaurusEggBlock> CODEC = simpleCodec(IchthyosaurusEggBlock::new);
+    //#endif
 
     public IchthyosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<IchthyosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

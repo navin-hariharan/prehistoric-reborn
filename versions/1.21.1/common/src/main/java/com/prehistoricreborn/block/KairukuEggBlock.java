@@ -22,17 +22,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * sooner; it cracks and hatches like the others.
  */
 public class KairukuEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<KairukuEggBlock> CODEC = simpleCodec(KairukuEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(3.5D, 0.0D, 3.5D, 12.5D, 6.0D, 12.5D);
 
     public KairukuEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<KairukuEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

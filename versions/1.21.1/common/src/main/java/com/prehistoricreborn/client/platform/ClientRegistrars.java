@@ -31,7 +31,12 @@ public final class ClientRegistrars {
     public interface Renderers {
         <T extends Entity> void registerEntityRenderer(EntityType<? extends T> type, EntityRendererProvider<T> provider);
 
+        //#if MC >= 12109
+        //$$ <T extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void registerBlockEntityRenderer(
+        //$$         BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider);
+        //#else
         <T extends BlockEntity> void registerBlockEntityRenderer(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T> provider);
+        //#endif
     }
 
     public interface MenuScreens {

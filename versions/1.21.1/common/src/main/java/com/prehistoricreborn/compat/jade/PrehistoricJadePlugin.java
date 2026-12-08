@@ -31,7 +31,9 @@ import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.BoxStyle;
+//#if MC < 260100
 import snownee.jade.api.ui.IElementHelper;
+//#endif
 
 /**
  * Jade support (optional: this class is only loaded by Jade). Every animal's lines go through {@link JadeLines}: compact
@@ -1612,6 +1614,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
     // =============================================================================================== machines
 
     /** Hides Jade's generic item list for the lab machines (their own tooltip shows the slots, labelled). */
+    //#if MC >= 12005
     public enum NoItemStorage implements snownee.jade.api.view.IServerExtensionProvider<ItemStack> {
         INSTANCE;
 
@@ -1619,6 +1622,17 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
         public java.util.List<snownee.jade.api.view.ViewGroup<ItemStack>> getGroups(snownee.jade.api.Accessor<?> accessor) {
             return java.util.List.of();
         }
+    //#else
+    //$$ // (Jade 11: providers are typed by what they read, the lab machine)
+    //$$ public enum NoItemStorage implements snownee.jade.api.view.IServerExtensionProvider<LabMachineBlockEntity, ItemStack> {
+    //$$     INSTANCE;
+    //$$
+    //$$     @Override
+    //$$     public java.util.List<snownee.jade.api.view.ViewGroup<ItemStack>> getGroups(net.minecraft.server.level.ServerPlayer player,
+    //$$             net.minecraft.server.level.ServerLevel level, LabMachineBlockEntity target, boolean showDetails) {
+    //$$         return java.util.List.of();
+    //$$     }
+    //#endif
 
         @Override
         public ResourceLocation getUid() {
@@ -1651,7 +1665,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             for (int i = 0; i < be.items().getSlots(); i++) {
                 ItemStack s = be.items().getStackInSlot(i);
                 if (s.isEmpty()) continue;
-                CompoundTag e = (CompoundTag) s.save(registries, new CompoundTag());
+                CompoundTag e = com.prehistoricreborn.platform.version.VersionCompat.saveItem(s, registries);
                 e.putByte("Slot", (byte) i);
                 items.add(e);
             }
@@ -1677,7 +1691,7 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
             for (int k = 0; k < list.size(); k++) {
                 CompoundTag e = list.getCompound(k);
                 int slot = e.getByte("Slot") & 255;
-                if (slot < items.length) items[slot] = ItemStack.parseOptional(registries, e);
+                if (slot < items.length) items[slot] = com.prehistoricreborn.platform.version.VersionCompat.loadItem(registries, e);
             }
             IElementHelper h = IElementHelper.get();
             boolean details = accessor.showDetails();
@@ -1751,11 +1765,51 @@ public class PrehistoricJadePlugin implements IWailaPlugin {
         }
 
         /** A progress bar with the share done and the time left ("45% · ⌛3:20"), after a short prefix (the egg's sex). */
+        //#if MC >= 260100
+        //$$ /** Jade 26 (Minecraft 26.x) has no element helper any more (JadeUI): the bits of it this plugin uses. */
+        //$$ private static final class IElementHelper {
+        //$$     private static final IElementHelper INSTANCE = new IElementHelper();
+        //$$
+        //$$     static IElementHelper get() {
+        //$$         return INSTANCE;
+        //$$     }
+        //$$
+        //$$     // (returning the plain layout element: the server loads this provider's class, which must not need Jade's client types)
+        //$$     net.minecraft.client.gui.layouts.LayoutElement text(Component text) {   // side-ok: an interface return type is never loaded by the verifier (Jade's Element class would be: it crashed the server)
+        //$$         return snownee.jade.api.ui.JadeUI.text(text);
+        //$$     }
+        //$$
+        //$$     net.minecraft.client.gui.layouts.LayoutElement item(ItemStack stack, float scale) {   // side-ok: as text()
+        //$$         return snownee.jade.api.ui.JadeUI.item(stack, scale);
+        //$$     }
+        //$$
+        //$$     /** A progress bar: one part (the lab's teal) in a nested box. (Here, not in the provider: turning Jade's element
+        //$$      *  into the layout element made the verifier load that client-only interface with the provider on a server.) */
+        //$$     net.minecraft.client.gui.layouts.LayoutElement progress(float f, Component text) {   // side-ok: as text()
+        //$$         return snownee.jade.api.ui.JadeUI.progress(new snownee.jade.api.view.ProgressView(snownee.jade.api.view.ProgressView.Part.of(f, 0xFF3DFFE0),
+        //$$                 text, snownee.jade.api.ui.JadeUI.progressStyle(), BoxStyle.nestedBox()));
+        //$$     }
+        //$$ }
+        //$$
+        //$$ /** Jade 26: the bar is a progress view (one part, the lab's teal) in a nested box. */
+        //$$ private static net.minecraft.client.gui.layouts.LayoutElement bar(IElementHelper h, int progress, int max, MutableComponent prefix) {   // side-ok: as text()
+        //$$     float f = Math.max(0.0F, Math.min(1.0F, progress / (float) max));
+        //$$     Component text = prefix.append(key("machine.progress", Math.round(f * 100), time(max - progress)).withStyle(ChatFormatting.WHITE));
+        //$$     return h.progress(f, text);
+        //$$ }
+        //#else
         private static snownee.jade.api.ui.IElement bar(IElementHelper h, int progress, int max, MutableComponent prefix) {
             float f = Math.max(0.0F, Math.min(1.0F, progress / (float) max));
             Component text = prefix.append(key("machine.progress", Math.round(f * 100), time(max - progress)).withStyle(ChatFormatting.WHITE));
-            return h.progress(f, text, h.progressStyle().color(0xFF3DFFE0, 0xFF0B8F86), BoxStyle.getNestedBox(), true);
+            return h.progress(f, text, h.progressStyle().color(0xFF3DFFE0, 0xFF0B8F86), 
+                    //#if MC >= 12005
+                    BoxStyle.getNestedBox(),
+                    //#else
+                    //$$ BoxStyle.DEFAULT,
+                    //#endif
+                    true);
         }
+        //#endif
 
         /** A nest egg (a dinosaur egg block item): its species from its id ("..._egg"). */
         private static ResourceLocation speciesOfEgg(ItemStack egg) {

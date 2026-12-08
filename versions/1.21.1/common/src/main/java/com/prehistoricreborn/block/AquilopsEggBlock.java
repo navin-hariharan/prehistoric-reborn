@@ -22,17 +22,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * the young of a tamed pair belong to their owner.
  */
 public class AquilopsEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<AquilopsEggBlock> CODEC = simpleCodec(AquilopsEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 6.0D, 14.0D);
 
     public AquilopsEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<AquilopsEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

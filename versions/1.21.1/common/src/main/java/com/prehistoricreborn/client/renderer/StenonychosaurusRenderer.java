@@ -95,7 +95,7 @@ public class StenonychosaurusRenderer extends MobRenderer<Stenonychosaurus, Sten
             int v = Mth.clamp((int) (k * 255.0F), 0, 255);
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Stenonychosaurus.glowFor(entity.skin())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(255, v, v, v));
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(255, v, v, v));
             this.getParentModel().setGlowPass(false);
         }
     }

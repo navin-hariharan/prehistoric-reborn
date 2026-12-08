@@ -28,7 +28,7 @@ public abstract class PartEntityBase<T extends Entity> extends Entity {
      * Reserves {@code count} entity ids in a row and returns the first: a multipart animal takes its id with its parts'
      * ids right after it (parts are id+1, id+2...), like the ender dragon (MC-158205). Same as Entity.ENTITY_COUNTER.getAndAdd.
      */
-    public static int reserveIds(int count) {
+    public static int reserveIds(net.minecraft.world.level.Level level, int count) {
         throw new UnsupportedOperationException("common stub: the loader module provides PartEntityBase");
     }
 }

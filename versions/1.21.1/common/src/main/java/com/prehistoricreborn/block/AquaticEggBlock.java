@@ -46,7 +46,7 @@ public abstract class AquaticEggBlock extends IndominusEggBlock implements Simpl
 
     /** Laid by a parent (set straight into the water, not placed by a player): it keeps the water it was laid in. */
     @Override
-    protected void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+    public void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (!level.isClientSide() && !state.getValue(WATERLOGGED) && oldState.getFluidState().getType() == Fluids.WATER) {
             level.setBlock(pos, state.setValue(WATERLOGGED, true), 3);
@@ -54,14 +54,22 @@ public abstract class AquaticEggBlock extends IndominusEggBlock implements Simpl
     }
 
     @Override
-    protected FluidState getFluidState(BlockState state) {
+    public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos,
+    //#if MC >= 12102
+    //$$ protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks,
+    //$$                                  BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
+    //$$     if (state.getValue(WATERLOGGED)) ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+    //$$     return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighbor, random);
+    //$$ }
+    //#else
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos,
                                      BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         return super.updateShape(state, direction, neighbor, level, pos, neighborPos);
     }
+    //#endif
 }

@@ -150,7 +150,7 @@ public abstract class SauropodDinosaur extends HerbivoreDinosaur implements Saur
             this.tailParts[i] = new SauropodPart(this, "tail_extra" + i, w, w, 0.75F);
         }
         // more consecutive entity ids for the extra parts (the base ones took id+1..id+5)
-        this.setId(PartEntityBase.reserveIds(super.partEntities().length + this.neckParts.length + this.tailParts.length + 1) + 1);
+        this.setId(PartEntityBase.reserveIds(level, super.partEntities().length + this.neckParts.length + this.tailParts.length + 1) + 1);
         this.placeParts(0.0F, 0.0F);
     }
 
@@ -488,7 +488,9 @@ public abstract class SauropodDinosaur extends HerbivoreDinosaur implements Saur
     }
 
     /** The whole animal, neck and tail included: so its head is drawn even when the body is off-screen. */
+    //#if MC < 12102
     @Override
+    //#endif
     public AABB getBoundingBoxForCulling() {
         SauropodBody b = this.body();
         float s = this.ageFactor() * this.getScale();

@@ -16,16 +16,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * nesting ground it keeps to while it walks on all fours).
  */
 public class MussaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MussaurusEggBlock> CODEC = simpleCodec(MussaurusEggBlock::new);
+    //#endif
 
     public MussaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MussaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

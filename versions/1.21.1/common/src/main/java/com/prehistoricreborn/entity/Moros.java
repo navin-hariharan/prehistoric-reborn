@@ -370,7 +370,11 @@ public class Moros extends TyrannosaurusRex {
     }
 
     private static boolean rideable(Entity v) {
+        //#if MC >= 12102
+        //$$ return (v instanceof Boat || v instanceof AbstractMinecart m && m.isRideable())
+        //#else
         return (v instanceof Boat || v instanceof AbstractMinecart m && m.getMinecartType() == AbstractMinecart.Type.RIDEABLE)
+        //#endif
                 && v.isAlive() && v.getPassengers().isEmpty();
     }
 

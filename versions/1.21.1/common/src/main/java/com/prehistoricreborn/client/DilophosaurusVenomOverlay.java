@@ -4,7 +4,9 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.prehistoricreborn.PrehistoricReborn;
 import com.prehistoricreborn.effect.DilophosaurusVenomEffect;
 import com.prehistoricreborn.registry.ModEffects;
+//#if MC >= 12100
 import net.minecraft.client.DeltaTracker;
+//#endif
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -32,13 +34,20 @@ public final class DilophosaurusVenomOverlay {
     /** The HUD layer's id (each loader adds {@link #render} to the HUD: above the camera overlays where it can). */
     public static final ResourceLocation LAYER_ID = ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, "dilophosaurus_venom");
 
+    //#if MC >= 12100
     public static void render(GuiGraphics g, DeltaTracker delta) {
+        render(g, delta.getGameTimeDeltaPartialTick(false));
+    }
+    //#endif
+
+    /** The splat, partialTick: the frame's partial tick (game time). */
+    public static void render(GuiGraphics g, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.options.hideGui || !PrehistoricClientConfig.diloScreenSplat()) return;
         MobEffectInstance venom = player.getEffect(ModEffects.DILOPHOSAURUS_VENOM.delegate());
         if (venom == null) return;
-        float pt = delta.getGameTimeDeltaPartialTick(false);
+        float pt = partialTick;
         float remaining = Math.max(0.0F, venom.getDuration() - pt);
         float total = DilophosaurusVenomEffect.DURATION;
         float age = Mth.clamp(total - remaining, 0.0F, total);           // ticks since it hit

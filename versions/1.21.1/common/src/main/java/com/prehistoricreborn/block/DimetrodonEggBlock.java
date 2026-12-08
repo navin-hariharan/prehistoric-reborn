@@ -11,16 +11,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Dimetrodon egg: a leathery, rust-red shell mottled darker - an egg of the Permian red beds; it cracks and hatches like the others. */
 public class DimetrodonEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<DimetrodonEggBlock> CODEC = simpleCodec(DimetrodonEggBlock::new);
+    //#endif
 
     public DimetrodonEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<DimetrodonEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

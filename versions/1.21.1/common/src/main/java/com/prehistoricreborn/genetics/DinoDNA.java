@@ -2,12 +2,16 @@ package com.prehistoricreborn.genetics;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+//#if MC >= 12005
 import com.prehistoricreborn.registry.ModDataComponents;
+//#endif
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+//#if MC >= 12005
 import net.minecraft.network.codec.StreamCodec;
+//#endif
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -37,6 +41,7 @@ public record DinoDNA(ResourceLocation species, int quality, String code, int se
             Codec.INT.optionalFieldOf("sex", SEX_UNKNOWN).forGetter(DinoDNA::sex)
     ).apply(i, DinoDNA::new));
 
+    //#if MC >= 12005
     public static final StreamCodec<FriendlyByteBuf, DinoDNA> STREAM_CODEC = StreamCodec.of(
             (buf, d) -> {
                 buf.writeResourceLocation(d.species);
@@ -45,6 +50,7 @@ public record DinoDNA(ResourceLocation species, int quality, String code, int se
                 buf.writeVarInt(d.sex);
             },
             buf -> new DinoDNA(buf.readResourceLocation(), buf.readVarInt() - 1, buf.readUtf(), buf.readVarInt()));
+    //#endif
 
     // ------------------------------------------------------------------------------------------------ making
 
@@ -76,11 +82,27 @@ public record DinoDNA(ResourceLocation species, int quality, String code, int se
 
     @Nullable
     public static DinoDNA of(ItemStack stack) {
+        //#if MC >= 12005
         return stack.isEmpty() ? null : stack.get(ModDataComponents.DNA.get());
+        //#else
+        //$$ // before item data components (1.20.5): the same data in the stack's NBT
+        //$$ net.minecraft.nbt.CompoundTag tag = stack.getTag();
+        //$$ if (stack.isEmpty() || tag == null || !tag.contains(NBT_KEY)) return null;
+        //$$ return CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get(NBT_KEY)).result().orElse(null);
+        //#endif
     }
 
+    //#if MC < 12005
+    //$$ /** Where the DNA is kept in an item's NBT before data components (1.20.5: the prehistoricreborn:dna component). */
+    //$$ public static final String NBT_KEY = "prehistoricreborn:dna";
+    //#endif
+
     public static ItemStack put(ItemStack stack, DinoDNA dna) {
+        //#if MC >= 12005
         stack.set(ModDataComponents.DNA.get(), dna);
+        //#else
+        //$$ CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, dna).result().ifPresent(t -> stack.getOrCreateTag().put(NBT_KEY, t));
+        //#endif
         return stack;
     }
 

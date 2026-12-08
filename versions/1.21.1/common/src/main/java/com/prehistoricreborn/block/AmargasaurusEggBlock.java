@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Amargasaurus egg: a small round sauropod egg, warm sand-grey speckled rust-red, laid in a clutch at the forest edge (as its cousin the Diplodocus'); it cracks and hatches like the others. */
 public class AmargasaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<AmargasaurusEggBlock> CODEC = simpleCodec(AmargasaurusEggBlock::new);
+    //#endif
 
     public AmargasaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<AmargasaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

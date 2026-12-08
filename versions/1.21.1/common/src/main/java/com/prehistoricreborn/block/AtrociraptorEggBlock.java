@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Atrociraptor egg: an ochre-buff shell speckled with rust; it cracks and hatches like the Velociraptor's. */
 public class AtrociraptorEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<AtrociraptorEggBlock> CODEC = simpleCodec(AtrociraptorEggBlock::new);
+    //#endif
 
     public AtrociraptorEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<AtrociraptorEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

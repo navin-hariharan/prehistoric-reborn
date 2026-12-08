@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Ornithomimus eggs: a clutch of long, pale cream shells speckled with brown, half sunk in a scrape of riverbank sand; they crack and hatch like the others. */
 public class OrnithomimusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<OrnithomimusEggBlock> CODEC = simpleCodec(OrnithomimusEggBlock::new);
+    //#endif
 
     public OrnithomimusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<OrnithomimusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

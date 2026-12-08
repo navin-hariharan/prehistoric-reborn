@@ -39,7 +39,7 @@ public class IndominusCamoLayer extends RenderLayer<IndominusRex, IndominusRexMo
         if (model.camouflageAmount() <= 0.0F || entity.isInvisible()) return;     // value set by the renderer this frame
         int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
         model.setCamoPass(true);
-        model.renderToBuffer(poseStack, buffer.getBuffer(RenderType.entityTranslucentCull(CAMO_TEXTURE)), packedLight, overlay, -1);
+        model.draw(poseStack, buffer.getBuffer(RenderType.entityTranslucentCull(CAMO_TEXTURE)), packedLight, overlay, -1);
         model.setCamoPass(false);
     }
 }

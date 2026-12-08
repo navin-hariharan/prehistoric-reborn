@@ -24,7 +24,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Indominus egg: cracks in 3 stages on random ticks (~15 min) and hatches a baby of the stored colour variant. */
 public class IndominusEggBlock extends Block {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<IndominusEggBlock> CODEC = simpleCodec(IndominusEggBlock::new);
+    //#endif
     public static final IntegerProperty HATCH = BlockStateProperties.HATCH;
     /** 0-7 = colour inherited from the parents; 8 = not decided yet (placed by a player): chosen by biome at hatching. */
     public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, 8);
@@ -36,10 +38,12 @@ public class IndominusEggBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(HATCH, 0).setValue(VARIANT, VARIANT_BY_BIOME));
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<? extends IndominusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -58,10 +62,17 @@ public class IndominusEggBlock extends Block {
 
     /** Broken, trampled or replaced before it hatched: the parents' genes kept for it are let go. */
     @Override
-    protected void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    //#if MC >= 12105
+    //$$ protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+    //$$     com.prehistoricreborn.genetics.NestGenes.get(level).take(pos);      // (1.21.5: only called when the block is gone)
+    //$$     super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+    //$$ }
+    //#else
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level instanceof ServerLevel sl) com.prehistoricreborn.genetics.NestGenes.get(sl).take(pos);
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
+    //#endif
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {

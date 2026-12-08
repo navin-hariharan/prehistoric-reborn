@@ -15,6 +15,21 @@ workflow writes the notes from the commit messages instead.
 
 ## [Unreleased]
 
+### Added
+- **Minecraft 26.3** for NeoForge, Fabric and Forge: every animal, the genetics lab (machines, menus and their
+  animated models, also in the inventory), eggs, items, advancements, the handbook and guidebook, the creative tab
+  with its sections, the venom splat and the sauropods' camera shake - the same mod as on 1.21.1, from the same
+  source. Known differences on 26.3: the spawn eggs have their own drawn textures (26.x has no tinted spawn egg
+  template; made from each animal's two egg colours); Jade has no Forge build for 26.3 yet (Jade is optional); on NeoForge / Forge pipes reach the lab machines through the
+  loaders' new item APIs with the same slot rules as hoppers.
+
+- **Minecraft 1.20.1** (Forge 47.2+ and Fabric with Fabric API): every animal, the genetics lab, eggs, items,
+  advancements, the handbook and guidebook, Jade and JEI support - the same mod as on 1.21.1, from the same source.
+  On 1.20.1 a DNA item keeps its DNA in the item's NBT (1.20.5+: an item component), and mace / armadillo references
+  fall back to their nearest 1.20.1 equivalents. More Minecraft versions follow, one jar per loader for each group of compatible versions.
+- The jars are now named `prehistoricreborn-<version>+mc<Minecraft versions>-<loader>.jar`, e.g.
+  `prehistoricreborn-3.0.0+mc1.20.1-forge.jar` or `...+mc1.21.2-1.21.3-neoforge.jar` for a jar that runs on both.
+
 ### Changed
 
 - **A much smaller download.** The textures (most of the jar) are stored as 256-colour palettes where that is
@@ -34,6 +49,32 @@ workflow writes the notes from the commit messages instead.
 
 ### Fixed
 
+- **Vanilla animals run from the dinosaurs properly** (every version; their own speed is untouched - they flee at their
+  own walking speed with vanilla's panic multipliers). Before, a cow or a horse walked right up to a Velociraptor (it
+  only feared what was big enough to eat it), a stalking hunter could creep up to the touch, and the rest of a herd
+  grazed on while one of them was taken. Now an animal also moves out of the way of any wild meat-eater bigger than
+  itself that comes within ~7 blocks; prey notices a stalker within ~5 blocks or the moment it charges, and flees a
+  hunter from up to 16 blocks (was 12); and when one bolts, the others of its kind within 10 blocks run too, seen the
+  hunter or not (goats, camels and the other brain-driven animals as well).
+- **Animals no longer get stuck at the edge of a river or a pond.** Almost every land animal stopped where the water
+  meets a bank a block above it - the usual river - swimming or standing in the shallows against it for good. Vanilla
+  lifts a mob out of the water only over a lip about half a block above its feet, the mod's own "haul out onto the
+  bank" was for the strong swimmers only, an animal standing in the shallows never counted as swimming (so it never
+  set off for the bank), a floating animal can't even step onto the edge of the shallows, and nothing noticed one
+  that had stalled in the water on its way somewhere. Now every animal swimming or wading into a bank it can climb
+  (up to about 1.6 blocks above the water) heaves itself up it until it stands on top, a big one straight onto the
+  bank behind a strip of shallows too narrow to stand on; one standing about in the shallows heads for the bank after
+  three seconds; the path planner knows a wading animal can climb out too (and never plans a leap from the water);
+  an animal stalled in the water is noticed and tries another way; and a tall animal standing on the bottom of deep
+  water no longer circles on the spot (its route's first point, at the surface above it, never counted as reached). In a test pond with banks a block above the
+  water, 107 - 108 of the 109 land animals are out within a minute, most in 5 - 15 seconds, on 1.20.1, 1.21.1 and 26.3 (the
+  rest: giant sauropods in a pond barely bigger than they are, still on their way out); before, almost none.
+- **The spawn eggs are only in Prehistoric Reborn's own creative tab** (its sections), no longer in vanilla's Spawn
+  Eggs tab too - on every Minecraft version.
+- **Minecraft 26.3: every animal's personality reaches the client again** - its boldness and curiosity (body
+  language, head tilts, Jade) were server-side only on 26.x, so every animal looked equally bold.
+- **Minecraft 26.3: Jade shows a lab machine's progress as a bar** again (it was text), as on 1.21.1.
+- **Minecraft 1.20.1: the creative tab has its panel background** as on the newer versions.
 - **Hunters no longer get stuck in water chasing their prey.** The path planner only let an animal climb out of deep
   water as high as its step height, so most of them (raptors, ceratopsians, the Smilodon...) found no way up a river
   bank standing a block above the water - the usual river - and swam about at the end of the path, still locked on to
@@ -41,6 +82,26 @@ workflow writes the notes from the commit messages instead.
   can haul itself up (about 1.6 blocks above the water), wide animals slide off a bank into deep water, a hunter whose
   path runs out in the water swims straight for its prey and climbs out, it gives the chase up after 10 seconds
   without gaining on it (and swims for the shore), and the shore it picks is one it can climb.
+
+### Build
+
+- **`./pc-check.sh`: the whole check on your own PC with all its cores.** It builds every Minecraft version and loader
+  (several versions at once when there is memory for it - `JOBS=n ./build.sh` does that too), smoke-tests every jar
+  on its own dedicated server (several at once, `smoke_test.py --jobs n`), runs the water test on every version, and
+  writes `build/pc-check/REPORT.md` with every log. Under WSL it works on WSL's own disk (Gradle on /mnt/c is several
+  times slower) and copies the jars and the report back.
+- GitHub workflows: the runners get ~20 GB of disk freed first; two Minecraft versions build at once; Java 17 is
+  installed too (1.20.1's server) and every Java setup-java installs is used instead of being downloaded again
+  (`JAVA_HOME_<n>_X64` in build.sh and the smoke test); the smoke test runs three servers at once; **Release no longer
+  publishes anything that fails the smoke test**; Build also runs the water test (reported, not blocking). The
+  download-retry wrapper reads the per-version logs of a parallel build.
+- Minecraft 26.3 Fabric: the mixin config no longer names a refmap (26.x is not remapped: Fabric warned it could not be
+  read).
+- `build.sh` (and the per-loader scripts) picks the Java each Minecraft version's build needs (Java 25 for 26.x, 21
+  for the others): `JAVA_HOME` / `java` if it matches, `JAVA_<n>_HOME`, an installed JDK, or a Temurin JDK it downloads
+  once into `~/.cache/prehistoricreborn/jdks/` - 26.x built on Java 21 failed with "requires at least JVM runtime
+  version 25". Running `./gradlew` in `versions/26.3` yourself works from any Java 17+ too: its
+  `gradle/gradle-daemon-jvm.properties` has Gradle run the build on Java 25, downloading it if needed.
 
 ## [3.0.0] - 2026-12-07
 

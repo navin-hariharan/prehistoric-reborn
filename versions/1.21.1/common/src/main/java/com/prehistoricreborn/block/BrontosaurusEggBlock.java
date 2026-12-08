@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Brontosaurus egg: a big, round, rough-shelled sauropod egg, warm buff blotched with brown; it cracks and hatches like the others. */
 public class BrontosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<BrontosaurusEggBlock> CODEC = simpleCodec(BrontosaurusEggBlock::new);
+    //#endif
 
     public BrontosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<BrontosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

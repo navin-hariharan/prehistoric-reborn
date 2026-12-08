@@ -32,9 +32,13 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMenu> {
     private final int[] sentTemperature = {-1, -1, -1, -1, -1};
 
     public LabMachineScreen(LabMenu menu, Inventory inventory, Component title) {
+        //#if MC >= 260100
+        //$$ super(menu, inventory, title, LabLayouts.WIDTH, LabLayouts.HEIGHT);
+        //#else
         super(menu, inventory, title);
         this.imageWidth = LabLayouts.WIDTH;
         this.imageHeight = LabLayouts.HEIGHT;
+        //#endif
         this.inventoryLabelY = LabLayouts.LABEL_Y;
         this.titleLabelY = LabLayouts.TITLE_Y;
     }
@@ -206,7 +210,7 @@ public class LabMachineScreen extends AbstractContainerScreen<LabMenu> {
                 return true;
             }
         }
-        if (button == 0 && this.menu.getCarried().isEmpty()) {
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && this.menu.getCarried().isEmpty()) {
             this.draggingSlider = this.sliderAt(mouseX, mouseY);
             if (this.draggingSlider >= 0) {
                 this.setTemperature(this.draggingSlider, mouseX);

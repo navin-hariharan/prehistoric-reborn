@@ -17,16 +17,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * calf.
  */
 public class AlamosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<AlamosaurusEggBlock> CODEC = simpleCodec(AlamosaurusEggBlock::new);
+    //#endif
 
     public AlamosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<AlamosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     /** A slow egg: only every other random tick counts toward hatching. */
     @Override

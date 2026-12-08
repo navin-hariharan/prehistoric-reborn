@@ -68,8 +68,7 @@ edit(f'{J}/registry/ModCreativeTabs.java', tabs)
 def main_class(s):
     s = end_of_method(s, 'public static void registerAttributes(', 'attributes')
     s = end_of_method(s, 'public static void registerSpawnPlacements(', 'spawn_placements')
-    s = before(s, '        } else if (tab == CreativeModeTabs.NATURAL_BLOCKS) {', 'creative_spawn_eggs', '            ')
-    i = s.index('} else if (tab == CreativeModeTabs.NATURAL_BLOCKS) {')
+    i = s.index('if (tab == CreativeModeTabs.NATURAL_BLOCKS) {')
     j = s.index('        } else if', i + 10)
     if 'new-species:creative_eggs ' not in s:
         s = s[:j] + block('creative_eggs', '            ') + s[j:]

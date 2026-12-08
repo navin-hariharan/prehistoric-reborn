@@ -33,6 +33,7 @@ public final class LabClientEvents {
         return java.util.Arrays.stream(MachineKind.values()).map(com.prehistoricreborn.registry.ModItems::machine).toArray(net.minecraft.world.item.Item[]::new);
     }
 
+    //#if MC < 12104
     private static LabMachineRenderer.ItemRenderer itemRenderer;
 
     /** The machines' item renderer, made on first use (the game's renderers exist by then). */
@@ -40,6 +41,7 @@ public final class LabClientEvents {
         if (itemRenderer == null) itemRenderer = new LabMachineRenderer.ItemRenderer();
         return itemRenderer;
     }
+    //#endif
 
     /** The DNA of anything carrying it (samples, discs, DNA, syringes, eggs, hatched eggs): the DNA tooltip. */
     private static void onTooltip(ItemStack stack, Item.TooltipContext context, TooltipFlag flag, List<Component> tooltip) {

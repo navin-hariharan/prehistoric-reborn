@@ -18,7 +18,11 @@ public abstract class AbstractContainerScreenMixin {
     @Nullable
     protected Slot hoveredSlot;
 
+    //#if MC >= 260100
+    //$$ @Inject(method = "extractTooltip", at = @At("HEAD"), cancellable = true)
+    //#else
     @Inject(method = "renderTooltip", at = @At("HEAD"), cancellable = true)
+    //#endif
     private void prehistoricreborn$noMarkerTooltip(GuiGraphics graphics, int x, int y, CallbackInfo ci) {
         if (this.hoveredSlot != null && this.hoveredSlot.hasItem() && CreativeTabSections.hideTooltip(this.hoveredSlot.getItem())) ci.cancel();
     }

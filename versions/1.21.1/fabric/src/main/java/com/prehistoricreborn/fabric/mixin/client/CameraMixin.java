@@ -20,14 +20,37 @@ public abstract class CameraMixin {
     @Shadow
     protected abstract void setRotation(float yRot, float xRot);
 
+    //#if MC >= 260100
+    //$$ @Shadow
+    //$$ public abstract float xRot();
+    //$$
+    //$$ @Shadow
+    //$$ public abstract float yRot();
+    //$$
+    //$$ private float getXRot() {
+    //$$     return this.xRot();
+    //$$ }
+    //$$
+    //$$ private float getYRot() {
+    //$$     return this.yRot();
+    //$$ }
+    //#else
     @Shadow
     public abstract float getXRot();
 
     @Shadow
     public abstract float getYRot();
+    //#endif
 
+    //#if MC >= 260100
+    //$$ // (26.x: Camera#setup became update(DeltaTracker); the angles are set in alignWithEntity, before the view
+    //$$ // matrices and the culling frustum are made - exact version unsure)
+    //$$ @Inject(method = "alignWithEntity", at = @At("TAIL"))
+    //$$ private void prehistoricreborn$shake(float partialTick, CallbackInfo ci) {
+    //#else
     @Inject(method = "setup", at = @At("TAIL"))
     private void prehistoricreborn$shake(BlockGetter level, Entity entity, boolean detached, boolean mirrored, float partialTick, CallbackInfo ci) {
+    //#endif
         float[] angles = {0.0F, 0.0F, 0.0F};
         if (SauropodThudShake.addShake(partialTick, angles)) {
             this.setRotation(this.getYRot() + angles[1], this.getXRot() + angles[0]);

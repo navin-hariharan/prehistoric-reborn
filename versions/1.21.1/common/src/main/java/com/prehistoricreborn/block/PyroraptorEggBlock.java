@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Pyroraptor egg: a cream shell washed rose-pink and freckled red-brown; it cracks and hatches like the Velociraptor's. */
 public class PyroraptorEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<PyroraptorEggBlock> CODEC = simpleCodec(PyroraptorEggBlock::new);
+    //#endif
 
     public PyroraptorEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<PyroraptorEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

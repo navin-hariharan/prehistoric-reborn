@@ -1,5 +1,5 @@
 # Builds the mod on pull requests and on every branch except main (main is built by release.yml): every loader and
-# Minecraft version in build/release/manifest.json. The jars (named prehistoricreborn-mc<mc>-<version>-dev-<loader>.jar)
+# Minecraft version group in build/release/manifest.json. The jars (named prehistoricreborn-<version>-dev+mc<mc>-<loader>.jar)
 # stay downloadable on the run's page for 14 days. Nothing is published from here.
 name: Build
 
@@ -23,11 +23,17 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      - name: Set up Java (21 for Minecraft 1.21.x, 25 for 26.x)
+      - name: Free disk space (every version's build and test servers need ~20 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          df -h /
+
+      - name: Set up Java (17 / 21 for Minecraft 1.20.1 - 1.21.x, 25 for 26.x)
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: |
+            17
             25
             21
           cache: gradle
@@ -45,9 +51,18 @@ jobs:
           done
           exit $bad
 
+      - name: Check the multi-version sources
+        run: |
+          # the master (versions/1.21.1) must be in its 1.21.1 state with every //#if block balanced; the preprocessor's tests
+          python3 tools/multiversion/preprocess.py --check versions/1.21.1
+          python3 tools/multiversion/test_preprocess.py
+          # each version group's preprocessed code: client / server sides, metadata (as check_sides.py on the master)
+          python3 tools/multiversion/check_group.py
+
       - name: Build every loader and Minecraft version
         run: |
           chmod +x build.sh tools/release/build_with_retry.sh
+          export JOBS=2   # two Minecraft versions at once (a 4-core, 16 GB runner)
           tools/release/build_with_retry.sh   # = ./build.sh, retried on download errors (429); every versions/<minecraft version>/ build, then all jars in build/release/
           ls -l build/release
 
@@ -72,3 +87,28 @@ jobs:
           path: build/release/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Smoke-test every jar on a dedicated server
+        run: |
+          # each loader's server for each Minecraft version: every block, item and animal of the mod, an explosion,
+          # /reload; fails on errors in the log (tools/multiversion/smoke_test.py; servers cached between steps only)
+          python3 tools/multiversion/smoke_test.py --manifest build/release/manifest.json --jobs 3
+          for f in /tmp/smoke-*.out; do echo "::group::$f"; cat "$f"; echo "::endgroup::"; done
+
+      - name: Water test - every land animal out of a pond (each Minecraft version, Fabric)
+        continue-on-error: true   # (a giant now and then still on its way out after a minute: reported, not blocking)
+        run: |
+          # tools/qa/water_exit_test.py: the banks a block above the water, a shallow strip along them; 60 s per animal
+          port=25700; pids=()
+          for jar in build/release/*-fabric.jar; do
+            g=$(basename "$jar" | sed 's/.*+mc\(.*\)-fabric\.jar/\1/')
+            python3 tools/qa/water_exit_test.py --jar "$jar" --loader fabric --group "$g" --port $port > "water-$g.log" 2>&1 &
+            pids+=($!); port=$((port + 1))
+          done
+          rc=0
+          for p in "${pids[@]}"; do wait "$p" || rc=1; done
+          for f in water-*.log; do
+            echo "### ${f%.log}" >> "$GITHUB_STEP_SUMMARY"
+            grep -h "out:\|STUCK\|stayed" "$f" | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit $rc

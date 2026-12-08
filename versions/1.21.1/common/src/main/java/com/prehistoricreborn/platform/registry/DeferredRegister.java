@@ -91,7 +91,12 @@ public class DeferredRegister<T> {
         if (this.registered) return;
         this.registered = true;
         for (Map.Entry<DeferredHolder<T, ? extends T>, Supplier<? extends T>> e : this.entries.entrySet()) {
-            sink.accept(e.getKey().getId(), e.getValue().get());
+            com.prehistoricreborn.platform.version.VersionCompat.REGISTERING.set(e.getKey().getId());   // (block / item ids, 1.21.2+)
+            try {
+                sink.accept(e.getKey().getId(), e.getValue().get());
+            } finally {
+                com.prehistoricreborn.platform.version.VersionCompat.REGISTERING.remove();
+            }
         }
     }
 

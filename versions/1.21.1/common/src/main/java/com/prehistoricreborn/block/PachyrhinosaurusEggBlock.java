@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Pachyrhinosaurus egg: a round, chalky, pale grey-blue shell mottled slate; it cracks and hatches like the others. */
 public class PachyrhinosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<PachyrhinosaurusEggBlock> CODEC = simpleCodec(PachyrhinosaurusEggBlock::new);
+    //#endif
 
     public PachyrhinosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<PachyrhinosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

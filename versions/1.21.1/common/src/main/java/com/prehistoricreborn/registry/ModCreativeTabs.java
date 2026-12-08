@@ -2,7 +2,6 @@ package com.prehistoricreborn.registry;
 
 import com.prehistoricreborn.PrehistoricReborn;
 import com.prehistoricreborn.platform.Services;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -10,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.ItemLike;
 import com.prehistoricreborn.platform.registry.DeferredHolder;
 import com.prehistoricreborn.platform.registry.DeferredRegister;
@@ -274,7 +272,11 @@ public final class ModCreativeTabs {
                 CreativeModeTab.Builder builder = Services.PLATFORM.creativeTabBuilder()
                         .title(Component.translatable("itemGroup." + PrehistoricReborn.MODID))
                         .icon(() -> new ItemStack(ModItems.LOGO.get()))
+                        //#if MC >= 12005
                         .backgroundTexture(ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, "textures/gui/creative/tab_background.png"))
+                        //#else
+                        //$$ .backgroundSuffix(PrehistoricReborn.MODID + ".png")   // (minecraft:textures/gui/container/creative_inventory/tab_prehistoricreborn.png: resources.py)
+                        //#endif
                         .hideTitle()                                          // (the title is engraved on the panel's plaque)
                         .displayItems((parameters, output) -> fill(output));
                 Services.PLATFORM.tabsBefore(builder, CreativeModeTabs.SPAWN_EGGS);   // right after the spawn eggs (NeoForge / Forge)
@@ -305,8 +307,8 @@ public final class ModCreativeTabs {
         tag.putString("section", section.key);
         tag.putInt("segment", segment);
         tag.putInt("count", count);
-        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
-        stack.set(DataComponents.CUSTOM_NAME, section.title());
+        com.prehistoricreborn.platform.version.VersionCompat.setCustomData(stack, tag);
+        com.prehistoricreborn.platform.version.VersionCompat.setCustomName(stack, section.title());
         return stack;
     }
 
@@ -314,7 +316,7 @@ public final class ModCreativeTabs {
         ItemStack stack = new ItemStack(ModItems.SECTION_SPACER.get());
         CompoundTag tag = new CompoundTag();
         tag.putInt("spacer", index);
-        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        com.prehistoricreborn.platform.version.VersionCompat.setCustomData(stack, tag);
         return stack;
     }
 
@@ -322,18 +324,18 @@ public final class ModCreativeTabs {
     @Nullable
     public static Section sectionOf(ItemStack stack) {
         if (!stack.is(ModItems.SECTION_HEADER.get())) return null;
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? null : Section.byKey(data.copyTag().getString("section"));
+        CompoundTag data = com.prehistoricreborn.platform.version.VersionCompat.customData(stack);
+        return data == null ? null : Section.byKey(data.getString("section"));
     }
 
     public static int segmentOf(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? -1 : data.copyTag().getInt("segment");
+        CompoundTag data = com.prehistoricreborn.platform.version.VersionCompat.customData(stack);
+        return data == null ? -1 : data.getInt("segment");
     }
 
     public static int countOf(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? 0 : data.copyTag().getInt("count");
+        CompoundTag data = com.prehistoricreborn.platform.version.VersionCompat.customData(stack);
+        return data == null ? 0 : data.getInt("count");
     }
 
     public static boolean isMarker(ItemStack stack) {

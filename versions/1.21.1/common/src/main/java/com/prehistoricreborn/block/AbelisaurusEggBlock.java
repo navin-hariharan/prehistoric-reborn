@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Abelisaurus egg: a big, rough, dun shell crusted with darker pits; it cracks and hatches like the others. */
 public class AbelisaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<AbelisaurusEggBlock> CODEC = simpleCodec(AbelisaurusEggBlock::new);
+    //#endif
 
     public AbelisaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<AbelisaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

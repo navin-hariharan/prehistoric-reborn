@@ -60,7 +60,9 @@ from collections import deque
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 # the Minecraft version checked: versions/<MC>/ (its common/ and loader modules); env PR_MC (default 1.21.1)
 MC = os.environ.get('PR_MC', '1.21.1')
-VROOT = os.path.join(ROOT, 'versions', MC)
+# PR_VROOT: check another tree laid out like versions/<mc>/ (tools/multiversion/check_group.py: a version group's
+# preprocessed sources)
+VROOT = os.environ.get('PR_VROOT') or os.path.join(ROOT, 'versions', MC)
 SRC = os.path.join(VROOT, 'common', 'src', 'main', 'java')
 SHARED = os.path.join(ROOT, 'shared', 'resources')
 MODS_TOML = os.path.join(VROOT, 'neoforge', 'src', 'main', 'templates', 'META-INF', 'neoforge.mods.toml')
@@ -473,7 +475,11 @@ def analyze(files, extra_entries, errors, warns, infos):
             if t in by_fqn:
                 d.setdefault(t, line)
             if not f.client:
-                if is_client_name(name + '.'):
+                # "// side-ok: <why>" on the line: a deliberate, explained exception (e.g. an INTERFACE as a return type:
+                # the verifier treats interfaces as Object, so the server never loads it)
+                raw_lines = f.raw.split('\n')                   # (f.body has the comments stripped)
+                side_ok = '// side-ok:' in raw_lines[line - 1] if 0 < line <= len(raw_lines) else False
+                if is_client_name(name + '.') and not side_ok:
                     errors.append(f'{f.shown}:{line}: common class names client-only {name}')
                 for p, allowed in OPTIONAL.items():
                     if name.startswith(p) and not f.rel.startswith(allowed):
@@ -641,8 +647,11 @@ def main():
         errors.append(f'no pack.mcmeta (versions/{MC}/common/src/main/resources or shared/resources): Forge would load no assets / data')
     else:
         try:
-            fmt = json.load(open(found[0], encoding='utf-8'))['pack']['pack_format']
-            if not isinstance(fmt, int):
+            pack = json.load(open(found[0], encoding='utf-8'))['pack']
+            if 'min_format' in pack:              # 1.21.9+: min_format / max_format ([major, minor] or a number)
+                if not all(isinstance(pack.get(k), (int, list)) for k in ('min_format', 'max_format')):
+                    errors.append(f'{os.path.relpath(found[0], ROOT)}: min_format / max_format must be numbers or [major, minor]')
+            elif not isinstance(pack['pack_format'], int):
                 errors.append(f'{os.path.relpath(found[0], ROOT)}: pack_format is not a number')
         except (ValueError, KeyError) as e:
             errors.append(f'{os.path.relpath(found[0], ROOT)}: not a valid pack.mcmeta ({e})')

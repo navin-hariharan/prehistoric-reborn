@@ -8,8 +8,8 @@ import com.prehistoricreborn.entity.anim.IndominusAnimState;
 import com.prehistoricreborn.entity.marine.MarinePhase;
 import com.prehistoricreborn.entity.marine.SwimAnim;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.prehistoricreborn.client.version.PrModel;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -53,7 +53,7 @@ import java.util.Map;
  * 10 face         blinks, eyes shut asleep / dead, nostrils flare
  * </pre>
  */
-public class LiopleurodonModel<T extends IndominusRex> extends HierarchicalModel<T> {
+public class LiopleurodonModel<T extends IndominusRex> extends PrModel<T> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, "liopleurodon"), "main");
@@ -164,6 +164,7 @@ public class LiopleurodonModel<T extends IndominusRex> extends HierarchicalModel
     }
 
     public LiopleurodonModel(ModelPart root) {
+        super(root);
         this.rootPart = root;
         this.body = root.getChild("root").getChild("body");
         this.ribcage = root.getChild("root").getChild("body").getChild("ribcage");
@@ -228,10 +229,12 @@ public class LiopleurodonModel<T extends IndominusRex> extends HierarchicalModel
         return java.util.Arrays.stream(all).filter(p -> !keep.contains(p)).toArray(ModelPart[]::new);
     }
 
+    //#if MC < 12102
     @Override
     public ModelPart root() {
         return this.rootPart;
     }
+    //#endif
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();
@@ -425,20 +428,40 @@ public class LiopleurodonModel<T extends IndominusRex> extends HierarchicalModel
         this.distant = distant;
     }
 
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
+    /** Draws the model (the glow pass only the glowing parts, far off without the teeth...): the layers call this. */
+    public void draw(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
         ModelPart[] skip = this.glowPass ? this.unlitParts : this.distant ? this.teeth : null;
         if (skip == null || skip.length == 0) {
-            super.renderToBuffer(poseStack, buffer, packedLight, packedOverlay, color);
+            this.rootPart.render(poseStack, buffer, packedLight, packedOverlay, color);
             return;
         }
         for (ModelPart p : skip) p.skipDraw = true;
         try {
-            super.renderToBuffer(poseStack, buffer, packedLight, packedOverlay, color);
+            this.rootPart.render(poseStack, buffer, packedLight, packedOverlay, color);
         } finally {
             for (ModelPart p : skip) p.skipDraw = false;
         }
     }
+
+    //#if MC < 12102
+    @Override
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
+        this.draw(poseStack, buffer, packedLight, packedOverlay, color);
+    }
+    //#else
+    //$$ /** Minecraft 1.21.2+: the switches the renderer set this frame, kept in the render state (the model is shared). */
+    //$$ @Override
+    //$$ public void saveState(com.prehistoricreborn.client.version.PrRenderState state) {
+    //$$     state.distant = this.distant;
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected void loadState(com.prehistoricreborn.client.version.PrRenderState state) {
+    //$$     this.distant = state.distant;
+    //$$     this.glowPass = false;
+    //$$     for (ModelPart p : this.teeth) p.skipDraw = state.distant;      // (vanilla draws the model: not through draw())
+    //$$ }
+    //#endif
 
     private static void scale(ModelPart p, float s) {
         p.xScale *= s;

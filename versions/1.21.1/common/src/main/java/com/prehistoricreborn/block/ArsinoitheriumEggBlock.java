@@ -18,16 +18,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * a birth. A pod a parent left holds that parent's colouring; a lab-made one one of the four at random.
  */
 public class ArsinoitheriumEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ArsinoitheriumEggBlock> CODEC = simpleCodec(ArsinoitheriumEggBlock::new);
+    //#endif
 
     public ArsinoitheriumEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ArsinoitheriumEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Guanlong egg: a long, pale shell blotched with rust and slate (a parent's colours hatch from it); it cracks and hatches like the others. */
 public class GuanlongEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<GuanlongEggBlock> CODEC = simpleCodec(GuanlongEggBlock::new);
+    //#endif
 
     public GuanlongEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<GuanlongEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

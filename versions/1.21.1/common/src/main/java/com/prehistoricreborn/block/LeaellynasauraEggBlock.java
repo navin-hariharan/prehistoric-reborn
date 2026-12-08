@@ -21,17 +21,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * a tamed pair belong to their owner.
  */
 public class LeaellynasauraEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<LeaellynasauraEggBlock> CODEC = simpleCodec(LeaellynasauraEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 5.0D, 12.0D);
 
     public LeaellynasauraEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<LeaellynasauraEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

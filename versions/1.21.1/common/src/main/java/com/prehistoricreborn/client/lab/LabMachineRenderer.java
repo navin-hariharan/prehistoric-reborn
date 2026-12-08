@@ -1,8 +1,12 @@
 package com.prehistoricreborn.client.lab;
 
+//#if MC < 12111
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+//#endif
 import com.mojang.blaze3d.vertex.PoseStack;
+//#if MC < 12111
 import com.mojang.blaze3d.vertex.VertexFormat;
+//#endif
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.prehistoricreborn.PrehistoricReborn;
@@ -10,10 +14,14 @@ import com.prehistoricreborn.lab.LabMachineBlock;
 import com.prehistoricreborn.lab.LabMachineBlockEntity;
 import com.prehistoricreborn.lab.MachineKind;
 import net.minecraft.client.Minecraft;
+//#if MC < 12104
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+//#endif
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+//#if MC < 12111
 import net.minecraft.client.renderer.RenderStateShard;
+//#endif
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -54,7 +62,36 @@ import java.util.function.Supplier;
  * </ul>
  * The same models draw the machines in the inventory ({@link ItemRenderer}).
  */
+//#if MC >= 12109
+//$$ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEntity, LabMachineRenderer.State> {
+//$$     /** 1.21.9: block entities render from a state; the machine draws from the block entity itself (as on 1.21.1). */
+//$$     public static final class State extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState {
+//$$         LabMachineBlockEntity be;
+//$$         float partialTick;
+//$$     }
+//$$
+//$$     @Override
+//$$     public State createRenderState() {
+//$$         return new State();
+//$$     }
+//$$
+//$$     @Override
+//$$     public void extractRenderState(LabMachineBlockEntity be, State state, float partialTick, net.minecraft.world.phys.Vec3 camera,
+//$$                                    @org.jetbrains.annotations.Nullable net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay crumbling) {
+//$$         BlockEntityRenderer.super.extractRenderState(be, state, partialTick, camera, crumbling);
+//$$         state.be = be;
+//$$         state.partialTick = partialTick;
+//$$     }
+//$$
+//$$     @Override
+//$$     public void submit(State state, PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector collector,
+//$$                        net.minecraft.client.renderer.state.level.CameraRenderState camera) {
+//$$         if (state.be != null) this.render(state.be, state.partialTick, pose, new com.prehistoricreborn.client.version.Buffers(collector),
+//$$                 state.lightCoords, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+//$$     }
+//#else
 public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEntity> {
+//#endif
 
     /** A model variant: its model, texture and glow texture. */
     public record Spec(Supplier<LabModel> model, ResourceLocation texture, ResourceLocation glow) {}
@@ -81,13 +118,18 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
      * still show behind the panes, and the panes never hide each other.
      */
     static RenderType glass(ResourceLocation texture) {
+        //#if MC >= 12111
+        //$$ return RenderType.entityTranslucent(texture);              // (1.21.11 render types: the plain translucent one)
+        //#else
         return GLASS.computeIfAbsent(texture, GlassType::create);
+        //#endif
     }
 
     /**
      * Builds the glass render type. A subclass of RenderType, so that it can read RenderStateShard's protected shards
      * directly on every loader (no access transformer / widener needed for them). Never instantiated.
      */
+    //#if MC < 12111
     private static final class GlassType extends RenderType {
         private GlassType() {
             super("", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 0, false, false, () -> {}, () -> {});
@@ -107,6 +149,7 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
                             .createCompositeState(true));
         }
     }
+    //#endif
 
     private static void spec(String model, Supplier<LabModel> def) {
         SPECS.put(model, new Spec(def, ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, "textures/block/lab/" + model + ".png"),
@@ -131,7 +174,9 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
 
     // ------------------------------------------------------------------------------------------------ drawing
 
+    //#if MC < 12109
     @Override
+    //#endif
     public void render(LabMachineBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (!(be.getBlockState().getBlock() instanceof LabMachineBlock)) return;
         String name = modelFor(be);
@@ -187,7 +232,12 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
      */
     static void drawItems(LabModel m, LabMachineBlockEntity be, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (m.itemPart.length == 0) return;
+        //#if MC >= 12104
+        //$$ net.minecraft.client.renderer.item.ItemModelResolver items = Minecraft.getInstance().getItemModelResolver();
+        //$$ net.minecraft.client.renderer.item.ItemStackRenderState itemState = new net.minecraft.client.renderer.item.ItemStackRenderState();
+        //#else
         net.minecraft.client.renderer.entity.ItemRenderer items = Minecraft.getInstance().getItemRenderer();
+        //#endif
         for (int a = 0; a < m.itemPart.length; a++) {
             if (!m.shown(m.itemPart[a])) continue;
             ItemStack stack = ItemStack.EMPTY;
@@ -199,7 +249,12 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
             float[] d = m.itemData;
             int o = a * 8;
             float size = d[o + 6] / 16.0F, block = d[o + 7] / 16.0F;
+            //#if MC >= 12104
+            //$$ items.updateForTopItem(itemState, stack, ItemDisplayContext.FIXED, be.getLevel(), null, (int) be.getBlockPos().asLong() + a);
+            //$$ boolean gui3d = itemState.usesBlockLight();
+            //#else
             boolean gui3d = items.getModel(stack, be.getLevel(), null, 0).isGui3d();
+            //#endif
             pose.pushPose();
             toPart(m, m.itemPart[a], pose);
             pose.translate(d[o] / 16.0F, d[o + 1] / 16.0F, d[o + 2] / 16.0F);
@@ -219,7 +274,13 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
                 if (d[o + 5] != 0.0F) pose.mulPose(Axis.ZP.rotation(d[o + 5]));
                 pose.scale(size, size, size);
             }
+            //#if MC >= 12109
+            //$$ itemState.submit(pose, buffers.collector(), light, overlay, 0);
+            //#elseif MC >= 12104
+            //$$ itemState.render(pose, buffers, light, overlay);
+            //#else
             items.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(), (int) be.getBlockPos().asLong() + a);
+            //#endif
             pose.popPose();
         }
     }
@@ -286,10 +347,10 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
         int color = 0xFF000000 | rgb;
         float l = (x0 - x) / 16.0F, r = (x0 - x - w) / 16.0F, b = (y0 + y) / 16.0F, tp = (y0 + y + h) / 16.0F, zz = z / 16.0F;
         // facing -z (towards the viewer in front): counter-clockwise seen from there
-        out.addVertex(last, l, tp, zz).setColor(color).setUv(0.0F, 0.0F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(last, 0.0F, 0.0F, -1.0F);
-        out.addVertex(last, l, b, zz).setColor(color).setUv(0.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(last, 0.0F, 0.0F, -1.0F);
-        out.addVertex(last, r, b, zz).setColor(color).setUv(1.0F, 1.0F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(last, 0.0F, 0.0F, -1.0F);
-        out.addVertex(last, r, tp, zz).setColor(color).setUv(1.0F, 0.0F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(last, 0.0F, 0.0F, -1.0F);
+        com.prehistoricreborn.client.version.ClientCompat.vertex(out, last, l, tp, zz, color, 0.0F, 0.0F, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, 0.0F, 0.0F, -1.0F);
+        com.prehistoricreborn.client.version.ClientCompat.vertex(out, last, l, b, zz, color, 0.0F, 1.0F, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, 0.0F, 0.0F, -1.0F);
+        com.prehistoricreborn.client.version.ClientCompat.vertex(out, last, r, b, zz, color, 1.0F, 1.0F, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, 0.0F, 0.0F, -1.0F);
+        com.prehistoricreborn.client.version.ClientCompat.vertex(out, last, r, tp, zz, color, 1.0F, 0.0F, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, 0.0F, 0.0F, -1.0F);
     }
 
     /** The machines reach a little above their block: keep drawing them while any of it is in view. */
@@ -326,9 +387,8 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
                 int n = b * 18 + f * 3;
                 for (int c = 0; c < 4; c++) {
                     int v = b * 120 + f * 20 + c * 5;
-                    out.addVertex(last, m.vertices[v] / 16.0F, m.vertices[v + 1] / 16.0F, m.vertices[v + 2] / 16.0F)
-                            .setColor(color).setUv(m.vertices[v + 3], m.vertices[v + 4]).setOverlay(overlay).setLight(light)
-                            .setNormal(last, m.normals[n], m.normals[n + 1], m.normals[n + 2]);
+                    com.prehistoricreborn.client.version.ClientCompat.vertex(out, last, m.vertices[v] / 16.0F, m.vertices[v + 1] / 16.0F, m.vertices[v + 2] / 16.0F,
+                            color, m.vertices[v + 3], m.vertices[v + 4], overlay, light, m.normals[n], m.normals[n + 1], m.normals[n + 2]);
                 }
             }
         }
@@ -337,29 +397,93 @@ public class LabMachineRenderer implements BlockEntityRenderer<LabMachineBlockEn
     }
 
     /** The machines' items: the same models (without contents), shrunk to fit a slot. */
-    public static class ItemRenderer extends BlockEntityWithoutLevelRenderer {
-        private final Map<String, LabModel> models = new LinkedHashMap<>();
+    private static final Map<String, LabModel> ITEM_MODELS = new LinkedHashMap<>();
 
+    /** Draws a machine's item (the block item of a LabMachineBlock; anything else draws nothing). */
+    static void drawItem(ItemStack stack, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (!(stack.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof LabMachineBlock block)) return;
+        String name = itemModel(block.kind);
+        Spec spec = SPECS.get(name);
+        LabModel model = ITEM_MODELS.computeIfAbsent(name, k -> spec.model().get());
+        model.pose(LabMachineModels.ITEM_PHASE, 1.0F);
+        for (int p = 0; p < model.parts; p++) if (model.showIf[p] >= 0) model.visible[p] = false;
+        float fit = LabMachineModels.FIT.getOrDefault(name, 1.0F);
+        pose.pushPose();
+        pose.translate(0.5F, 0.0F, 0.5F);
+        pose.scale(fit, fit, fit);
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        drawModel(model, spec, 1.0F, pose, buffers, light, overlay);
+        drawPart(model, 0, pose, buffers.getBuffer(glass(spec.texture())), LabModel.GLASS, light, overlay, 0xFFFFFFFF);
+        pose.popPose();
+    }
+
+    //#if MC >= 12104
+    //$$ /**
+    //$$  * 1.21.4: items draw through item model definitions; the machines' (assets/prehistoricreborn/items/<machine>.json,
+    //$$  * made by tools/multiversion/resources.py) is a "minecraft:special" model of this type, registered by each loader
+    //$$  * under {@link #ITEM_MODEL_ID}. The argument is the stack itself (its block item says which machine).
+    //$$  */
+    //$$ public static final class ItemModel implements net.minecraft.client.renderer.special.SpecialModelRenderer<ItemStack> {
+    //$$     public static final ResourceLocation ITEM_MODEL_ID = ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, "lab_machine");
+    //$$
+    //$$     @Override
+    //$$     public ItemStack extractArgument(ItemStack stack) {
+    //$$         return stack;
+    //$$     }
+    //$$
+    //#if MC >= 12109
+    //$$     @Override
+    //$$     public void submit(ItemStack stack, PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector collector, int light, int overlay,
+    //$$                        boolean foil, int outline) {
+    //$$         if (stack != null) drawItem(stack, pose, new com.prehistoricreborn.client.version.Buffers(collector), light, overlay);
+    //$$     }
+    //$$
+    //$$     @Override
+    //$$     public void getExtents(java.util.function.Consumer<org.joml.Vector3fc> output) {
+    //$$         // the item's display box (the models are fitted into one block)
+    //$$         for (int i = 0; i < 8; i++) output.accept(new org.joml.Vector3f(i & 1, (i >> 1) & 1, (i >> 2) & 1));
+    //$$     }
+    //#else
+    //$$     // (1.21.4 - 1.21.8: written from the 1.21.4 API, not compiled yet - check when porting those groups)
+    //$$     @Override
+    //$$     public void render(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
+    //$$                        boolean foil) {
+    //$$         if (stack != null) drawItem(stack, pose, buffers, light, overlay);
+    //$$     }
+    //#endif
+    //$$
+    //$$     public record Unbaked() implements net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked
+    //#if MC >= 12109
+    //$$             <ItemStack>
+    //#endif
+    //$$     {
+    //$$         public static final com.mojang.serialization.MapCodec<Unbaked> MAP_CODEC = com.mojang.serialization.MapCodec.unit(new Unbaked());
+    //$$
+    //$$         @Override
+    //$$         public com.mojang.serialization.MapCodec<Unbaked> type() {
+    //$$             return MAP_CODEC;
+    //$$         }
+    //$$
+    //$$         @Override
+    //#if MC >= 12109
+    //$$         public ItemModel bake(net.minecraft.client.renderer.special.SpecialModelRenderer.BakingContext context) {
+    //#else
+    //$$         public ItemModel bake(net.minecraft.client.model.geom.EntityModelSet models) {
+    //#endif
+    //$$             return new ItemModel();
+    //$$         }
+    //$$     }
+    //$$ }
+    //#else
+    public static class ItemRenderer extends BlockEntityWithoutLevelRenderer {
         public ItemRenderer() {
             super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
         }
 
         @Override
         public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-            if (!(stack.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof LabMachineBlock block)) return;
-            String name = itemModel(block.kind);
-            Spec spec = SPECS.get(name);
-            LabModel model = this.models.computeIfAbsent(name, k -> spec.model().get());
-            model.pose(LabMachineModels.ITEM_PHASE, 1.0F);
-            for (int p = 0; p < model.parts; p++) if (model.showIf[p] >= 0) model.visible[p] = false;
-            float fit = LabMachineModels.FIT.getOrDefault(name, 1.0F);
-            pose.pushPose();
-            pose.translate(0.5F, 0.0F, 0.5F);
-            pose.scale(fit, fit, fit);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
-            drawModel(model, spec, 1.0F, pose, buffers, light, overlay);
-            drawPart(model, 0, pose, buffers.getBuffer(glass(spec.texture())), LabModel.GLASS, light, overlay, 0xFFFFFFFF);
-            pose.popPose();
+            drawItem(stack, pose, buffers, light, overlay);
         }
     }
+    //#endif
 }

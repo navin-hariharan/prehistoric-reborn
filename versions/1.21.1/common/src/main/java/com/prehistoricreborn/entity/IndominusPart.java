@@ -51,6 +51,15 @@ public class IndominusPart extends PartEntityBase<IndominusRex> {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
     }
 
+    //#if MC >= 12106
+    //$$ @Override
+    //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+    //$$ }
+    //#else
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
     }
@@ -58,6 +67,7 @@ public class IndominusPart extends PartEntityBase<IndominusRex> {
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
     }
+    //#endif
 
     @Override
     public boolean isPickable() {
@@ -78,9 +88,15 @@ public class IndominusPart extends PartEntityBase<IndominusRex> {
 
     /** Right-clicking the head or tail counts as clicking the animal (feeding it meat, name tags, leads...). */
     @Override
+    //#if MC >= 260100
+    //$$ public InteractionResult interact(Player player, InteractionHand hand, net.minecraft.world.phys.Vec3 location) {
+    //$$     return this.getParent().interact(player, hand, location);
+    //$$ }
+    //#else
     public InteractionResult interact(Player player, InteractionHand hand) {
         return this.getParent().interact(player, hand);
     }
+    //#endif
 
     @Override
     public boolean is(Entity entity) {

@@ -13,7 +13,9 @@ import com.prehistoricreborn.platform.event.CommonEvents;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+//#if MC < 12104
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
+//#endif
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -57,7 +59,12 @@ public final class PrehistoricRebornFabricClient implements ClientModInitializer
             }
 
             @Override
+            //#if MC >= 12109
+            //$$ public <T extends BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void registerBlockEntityRenderer(
+            //$$         BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+            //#else
             public <T extends BlockEntity> void registerBlockEntityRenderer(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T> provider) {
+            //#endif
                 BlockEntityRenderers.register(type, provider);
             }
         };
@@ -70,11 +77,22 @@ public final class PrehistoricRebornFabricClient implements ClientModInitializer
                 MenuScreens.register(type, factory::create);
             }
         });
+        //#if MC < 12104
         for (Item item : LabClientEvents.machineItems()) {
             BuiltinItemRendererRegistry.INSTANCE.register(item, (stack, context, pose, buffers, light, overlay) ->
                     LabClientEvents.itemRenderer().renderByItem(stack, context, pose, buffers, light, overlay));
         }
+        //#else
+        //$$ // 1.21.4: the machines' item model definitions name this special model type (before the models load)
+        //$$ net.minecraft.client.renderer.special.SpecialModelRenderers.ID_MAPPER.put(
+        //$$         com.prehistoricreborn.client.lab.LabMachineRenderer.ItemModel.ITEM_MODEL_ID,
+        //$$         com.prehistoricreborn.client.lab.LabMachineRenderer.ItemModel.Unbaked.MAP_CODEC);
+        //#endif
+        //#if MC >= 12005
         ItemTooltipCallback.EVENT.register(CommonEvents::fireItemTooltip);
+        //#else
+        //$$ ItemTooltipCallback.EVENT.register((stack, flag, lines) -> CommonEvents.fireItemTooltip(stack, net.minecraft.client.Minecraft.getInstance().level, flag, lines));
+        //#endif
         ScreenEvents.BEFORE_INIT.register((client, screen, width, height) -> {
             if (!(screen instanceof CreativeModeInventoryScreen)) return;
             ScreenMouseEvents.allowMouseClick(screen).register((s, x, y, button) -> !CreativeTabSections.mouseClicked(s, button));

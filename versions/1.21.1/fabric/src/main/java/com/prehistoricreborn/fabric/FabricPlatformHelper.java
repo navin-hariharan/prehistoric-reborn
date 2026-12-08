@@ -5,7 +5,9 @@ import com.prehistoricreborn.platform.services.IPlatformHelper;
 import io.netty.buffer.Unpooled;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+//#if MC >= 12004
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
+//#endif
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
@@ -15,7 +17,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+//#if MC >= 12005
 import net.minecraft.network.codec.ByteBufCodecs;
+//#endif
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -85,8 +89,12 @@ public final class FabricPlatformHelper implements IPlatformHelper {
     /** The extra data travels as raw bytes (Fabric's ExtendedScreenHandlerType with a byte-array codec). */
     @Override
     public <M extends AbstractContainerMenu> MenuType<M> createMenuType(MenuFactory<M> factory) {
+        //#if MC >= 12005
         return new ExtendedScreenHandlerType<M, byte[]>((id, inventory, data) -> factory.create(id, inventory, new FriendlyByteBuf(Unpooled.wrappedBuffer(data))),
                 ByteBufCodecs.BYTE_ARRAY);
+        //#else
+        //$$ return new ExtendedScreenHandlerType<M>(factory::create);
+        //#endif
     }
 
     @Override
@@ -100,11 +108,19 @@ public final class FabricPlatformHelper implements IPlatformHelper {
         } finally {
             buf.release();
         }
+        //#if MC >= 12005
         player.openMenu(new ExtendedScreenHandlerFactory<byte[]>() {
             @Override
             public byte[] getScreenOpeningData(ServerPlayer p) {
                 return bytes;
             }
+        //#else
+        //$$ player.openMenu(new ExtendedScreenHandlerFactory() {
+        //$$     @Override
+        //$$     public void writeScreenOpeningData(ServerPlayer p, FriendlyByteBuf out) {
+        //$$         out.writeBytes(bytes);
+        //$$     }
+        //#endif
 
             @Override
             public Component getDisplayName() {
@@ -127,17 +143,31 @@ public final class FabricPlatformHelper implements IPlatformHelper {
 
     @Override
     public CompoundTag getPersistedData(ServerPlayer player) {
+        //#if MC >= 12004
         return ((AttachmentTarget) player).getAttachedOrCreate(FabricAttachments.PLAYER_PERSISTED);
+        //#else
+        //$$ CompoundTag all = this.getPersistentData(player);
+        //$$ if (!all.contains(FabricAttachments.PLAYER_PERSISTED_KEY, net.minecraft.nbt.Tag.TAG_COMPOUND)) all.put(FabricAttachments.PLAYER_PERSISTED_KEY, new CompoundTag());
+        //$$ return all.getCompound(FabricAttachments.PLAYER_PERSISTED_KEY);
+        //#endif
     }
 
     @Override
     public void setPersistedData(ServerPlayer player, CompoundTag data) {
+        //#if MC >= 12004
         ((AttachmentTarget) player).setAttached(FabricAttachments.PLAYER_PERSISTED, data);
+        //#else
+        //$$ this.getPersistentData(player).put(FabricAttachments.PLAYER_PERSISTED_KEY, data);
+        //#endif
     }
 
     @Override
     public CompoundTag getPersistentData(Entity entity) {
+        //#if MC >= 12004
         return ((AttachmentTarget) entity).getAttachedOrCreate(FabricAttachments.PERSISTENT_DATA);
+        //#else
+        //$$ return ((FabricAttachments.LegacyDataHolder) entity).prehistoricreborn$persistentData();
+        //#endif
     }
 
     /**

@@ -96,7 +96,7 @@ public class MetriacanthosaurusRenderer extends MobRenderer<Metriacanthosaurus, 
             int alpha = Mth.clamp((int) (flush * 230.0F), 0, 255);
             int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
             VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucentCull(Metriacanthosaurus.flushFor(entity.getVariantId())));
-            this.getParentModel().renderToBuffer(poseStack, consumer, packedLight, overlay, FastColor.ARGB32.color(alpha, 255, 255, 255));
+            this.getParentModel().draw(poseStack, consumer, packedLight, overlay, FastColor.ARGB32.color(alpha, 255, 255, 255));
         }
     }
 
@@ -114,7 +114,7 @@ public class MetriacanthosaurusRenderer extends MobRenderer<Metriacanthosaurus, 
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Metriacanthosaurus.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

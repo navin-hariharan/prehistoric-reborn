@@ -16,17 +16,21 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * parent's colours (never the dinosauroid's: that one is a name), and the chicks of a tamed pair belong to their owner.
  */
 public class StenonychosaurusEggBlock extends TroodonEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<StenonychosaurusEggBlock> CODEC = simpleCodec(StenonychosaurusEggBlock::new);
+    //#endif
 
     public StenonychosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     @SuppressWarnings("unchecked")
     public MapCodec<TroodonEggBlock> codec() {
         return (MapCodec<TroodonEggBlock>) (MapCodec<?>) CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

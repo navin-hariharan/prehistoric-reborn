@@ -108,7 +108,7 @@ public class ItemStackHandler implements IItemHandler {
             if (!this.stacks.get(i).isEmpty()) {
                 CompoundTag itemTag = new CompoundTag();
                 itemTag.putInt("Slot", i);
-                list.add(this.stacks.get(i).save(registries, itemTag));
+                list.add(com.prehistoricreborn.platform.version.VersionCompat.saveItem(this.stacks.get(i), registries, itemTag));
             }
         }
         CompoundTag nbt = new CompoundTag();
@@ -124,7 +124,7 @@ public class ItemStackHandler implements IItemHandler {
             CompoundTag itemTag = list.getCompound(i);
             int slot = itemTag.getInt("Slot");
             if (slot >= 0 && slot < this.stacks.size()) {
-                ItemStack.parse(registries, itemTag).ifPresent(stack -> this.stacks.set(slot, stack));
+                this.stacks.set(slot, com.prehistoricreborn.platform.version.VersionCompat.loadItem(registries, itemTag));
             }
         }
         this.onLoad();

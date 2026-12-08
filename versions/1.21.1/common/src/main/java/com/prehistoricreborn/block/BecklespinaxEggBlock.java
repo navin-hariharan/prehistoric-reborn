@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Becklespinax egg: a big, ochre shell streaked with dark brown (the Wealden mud); it cracks and hatches like the others. */
 public class BecklespinaxEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<BecklespinaxEggBlock> CODEC = simpleCodec(BecklespinaxEggBlock::new);
+    //#endif
 
     public BecklespinaxEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<BecklespinaxEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

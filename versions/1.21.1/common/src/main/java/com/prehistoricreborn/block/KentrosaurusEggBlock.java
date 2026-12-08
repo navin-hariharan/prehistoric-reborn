@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Kentrosaurus egg: an oval, leathery, red-ochre shell speckled dark (the Tendaguru earth); it cracks and hatches like the others. */
 public class KentrosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<KentrosaurusEggBlock> CODEC = simpleCodec(KentrosaurusEggBlock::new);
+    //#endif
 
     public KentrosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<KentrosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

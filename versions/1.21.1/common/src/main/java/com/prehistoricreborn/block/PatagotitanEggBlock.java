@@ -17,16 +17,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * about twice the usual time, a single calf.
  */
 public class PatagotitanEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<PatagotitanEggBlock> CODEC = simpleCodec(PatagotitanEggBlock::new);
+    //#endif
 
     public PatagotitanEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<PatagotitanEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     /** A slow egg: only every other random tick counts toward hatching. */
     @Override

@@ -1,0 +1,11 @@
+// gradle -I ../../tools/multiversion/print_classpath.gradle :<loader>:printClasspath  -> /tmp/cp_<group>_<loader>.txt
+// (for tools/multiversion/dev_compile.sh)
+allprojects {
+    tasks.register('printClasspath') {
+        if (project.tasks.findByName('createMinecraftArtifacts') != null) dependsOn('createMinecraftArtifacts')
+        doLast {
+            def g = rootProject.projectDir.name
+            new File("/tmp/cp_${g}_${project.name}.txt").text = project.sourceSets.main.compileClasspath.asPath
+        }
+    }
+}

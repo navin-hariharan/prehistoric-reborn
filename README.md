@@ -10,7 +10,7 @@
 
 Bring the ancient world into Minecraft. Raise creatures from DNA, watch herds move across the landscape, keep your distance from intelligent predators, and discover what happens when prehistoric life meets genetic engineering.
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-4b8b55?style=for-the-badge&logo=minecraft&logoColor=white)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-4b8b55?style=for-the-badge&logo=minecraft&logoColor=white)](https://www.minecraft.net/)
 [![NeoForge](https://img.shields.io/badge/NeoForge-21.1.1+-e45b32?style=for-the-badge)](https://neoforged.net/)
 [![Fabric](https://img.shields.io/badge/Fabric-0.16+-dbd0b4?style=for-the-badge)](https://fabricmc.net/)
 [![Forge](https://img.shields.io/badge/Forge-52.1+-1e2d44?style=for-the-badge)](https://files.minecraftforge.net/)
@@ -298,8 +298,8 @@ Every player gets a field book on first join (craft another: Book + Egg + Bone).
 
 | Component | Requirement |
 |:--|:--|
-| Minecraft | Java Edition **1.21.1** |
-| Mod loader | **NeoForge 21.1.1 or newer**, **Fabric** (Loader 0.16+) or **Forge 52.1 or newer** - for Minecraft 1.21.1 |
+| Minecraft | Java Edition **1.21.1** or **1.20.1** |
+| Mod loader | 1.21.1: **NeoForge 21.1.1 or newer**, **Fabric** (Loader 0.16+) or **Forge 52.1 or newer**; 1.20.1: **Forge 47.2 or newer** or **Fabric** (Loader 0.15+, Fabric API 0.92+) |
 | Java | **Java 21** |
 | Other mods | NeoForge: none. Forge: none. Fabric: [Fabric API](https://modrinth.com/mod/fabric-api) |
 
@@ -308,9 +308,9 @@ three.
 
 ### Install
 
-1. Install Minecraft Java Edition 1.21.1.
-2. Install your mod loader for Minecraft 1.21.1: NeoForge, Fabric or Forge.
-3. Download the Prehistoric Reborn jar for that loader from the [GitHub Releases](https://github.com/navin-hariharan/prehistoric-reborn/releases) page or a supported marketplace - the file name says which: `prehistoricreborn-mc1.21.1-<version>-neoforge.jar`, `-fabric.jar` or `-forge.jar`.
+1. Install Minecraft Java Edition 1.21.1 (or 1.20.1).
+2. Install your mod loader for that Minecraft version: NeoForge, Fabric or Forge (1.20.1: Forge or Fabric).
+3. Download the Prehistoric Reborn jar for that loader from the [GitHub Releases](https://github.com/navin-hariharan/prehistoric-reborn/releases) page or a supported marketplace - the file name says which: `prehistoricreborn-<version>+mc1.21.1-neoforge.jar`, `-fabric.jar` or `-forge.jar` (for Minecraft 1.20.1: `+mc1.20.1-forge.jar` or `-fabric.jar`).
 4. Place the jar in your Minecraft `mods` folder (on Fabric together with Fabric API).
 5. Launch the game with that loader's profile.
 
@@ -326,9 +326,11 @@ CurseForge. Pick the one that matches your game:
 
 | File | Minecraft | Loader |
 |:--|:--|:--|
-| `prehistoricreborn-mc1.21.1-1.5.1-neoforge.jar` | 1.21.1 | NeoForge |
-| `prehistoricreborn-mc1.21.1-1.5.1-fabric.jar` | 1.21.1 | Fabric (also needs Fabric API) |
-| `prehistoricreborn-mc1.21.1-1.5.1-forge.jar` | 1.21.1 | Forge |
+| `prehistoricreborn-1.5.1+mc1.21.1-neoforge.jar` | 1.21.1 | NeoForge |
+| `prehistoricreborn-1.5.1+mc1.21.1-fabric.jar` | 1.21.1 | Fabric (also needs Fabric API) |
+| `prehistoricreborn-1.5.1+mc1.21.1-forge.jar` | 1.21.1 | Forge |
+| `prehistoricreborn-1.5.1+mc1.20.1-fabric.jar` | 1.20.1 | Fabric (also needs Fabric API) |
+| `prehistoricreborn-1.5.1+mc1.20.1-forge.jar` | 1.20.1 | Forge (47.2 or newer) |
 
 | Channel | Version looks like | Meant for |
 |:--|:--|:--|
@@ -363,10 +365,12 @@ VERSIONS=1.21.1 ./build.sh                                 # only some Minecraft
 ./build.sh -Penabled_loaders=neoforge,fabric               # only some loaders
 ./neoforge-build.sh                                        # one loader: also ./fabric-build.sh, ./forge-build.sh
 ./build.sh -Prelease_channel=beta -Prelease_number=3       # versioned: 1.5.0-beta.3 (alpha / beta / release)
+JOBS=3 ./build.sh                                          # build 3 Minecraft versions at once (more memory)
+./pc-check.sh                                              # build + test everything with all your cores (report: build/pc-check/)
 ```
 
 The jars land in `build/release/` (with `manifest.json` describing them):
-`prehistoricreborn-mc<minecraft>-<version>-<loader>.jar`. Without a release channel the version is `<mod_version>-dev`
+`prehistoricreborn-<version>+mc<minecraft versions>-<loader>.jar`. Without a release channel the version is `<mod_version>-dev`
 (`mod.properties`). To work on one Minecraft version, open `versions/<minecraft>/` (its own Gradle project):
 `./gradlew build`, `./gradlew :neoforge:runClient`, `./gradlew :fabric:runClient`, `./gradlew :forge:runClient`.
 
@@ -377,7 +381,7 @@ The jars land in `build/release/` (with `manifest.json` describing them):
 | `versions/<minecraft>/common` | The code the loaders share for that Minecraft version. No loader API: loader differences go through `platform.Services` |
 | `versions/<minecraft>/neoforge`, `fabric`, `forge` | Each loader's entry points, event wiring and metadata (`src/main/templates`) |
 
-Building needs **JDK 21** for Minecraft 1.21.1 (Minecraft 26.x versions will need JDK 25); Gradle downloads itself.
+Building needs **JDK 21** for Minecraft 1.20.1 to 1.21.x (1.20.1 is compiled for Java 17 with it; Minecraft 26.x versions will need JDK 25) and **Python 3** (the version groups' sources are prepared from the master by `tools/multiversion`); Gradle downloads itself.
 How the versions and loaders share the code: [Multi-version, multi-loader guide](docs/MULTILOADER.md).
 
 ## FOR MODPACKS & CREATORS

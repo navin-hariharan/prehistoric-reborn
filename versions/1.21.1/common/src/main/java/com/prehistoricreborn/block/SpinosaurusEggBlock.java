@@ -11,16 +11,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Spinosaurus egg: a big, rough sandy-ochre shell with rust-brown blotches; it cracks and hatches like the others. */
 public class SpinosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<SpinosaurusEggBlock> CODEC = simpleCodec(SpinosaurusEggBlock::new);
+    //#endif
 
     public SpinosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<SpinosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

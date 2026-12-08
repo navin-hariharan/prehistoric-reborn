@@ -269,7 +269,12 @@ public class Paraceratherium extends HerbivoreDinosaur implements OwnableEntity,
 
     @Override
     protected void chooseSpawnVariant(Holder<Biome> biome) {
-        if (biome.value().getBaseTemperature() >= 1.5F && this.random.nextBoolean()) {
+        //#if MC >= 12005
+        float temperature = biome.value().getBaseTemperature();
+        //#else
+        //$$ float temperature = biome.value().hasPrecipitation() ? 0.8F : 2.0F;   // (no temperature getter: dry = the hot biomes)
+        //#endif
+        if (temperature >= 1.5F && this.random.nextBoolean()) {
             this.setVariantId(this.random.nextBoolean() ? 1 : 2);   // the desert coats
         } else {
             this.setVariantId(this.random.nextInt(VARIANT_NAMES.length));

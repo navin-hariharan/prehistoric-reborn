@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Velociraptor egg: a pale grey-blue shell with dark brown mottling; it cracks and hatches like the others. */
 public class VelociraptorEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<VelociraptorEggBlock> CODEC = simpleCodec(VelociraptorEggBlock::new);
+    //#endif
 
     public VelociraptorEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<VelociraptorEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

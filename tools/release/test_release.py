@@ -132,14 +132,18 @@ class NextNumber(unittest.TestCase):
 
 def write_manifest(folder: Path, version: str, loaders=("neoforge", "fabric", "forge"), mcs=("1.21.1",),
                    make_jars=True) -> Path:
+    """mcs: Minecraft versions or version groups ("1.21.2-1.21.3" = a jar for 1.21.2 and 1.21.3)."""
     entries = []
     for mc in mcs:
+        lo_v, _, hi_v = mc.partition("-")
+        gv = [lo_v, hi_v] if hi_v else [lo_v]
         for lo in loaders:
-            jar = folder / publish.expected_name(mc, version, lo)
+            e = {"loader": lo, "mc": gv[-1], "java": "21", "game_versions": gv, "display_loader": publish.LOADERS[lo]}
+            jar = folder / publish.expected_name(e, version)
             if make_jars:
                 jar.write_bytes(b"jar")
-            entries.append({"file": str(jar), "loader": lo, "mc": mc, "java": "21", "game_versions": [mc],
-                            "display_loader": publish.LOADERS[lo]})
+            e["file"] = str(jar)
+            entries.append(e)
     m = folder / "manifest.json"
     m.write_text(json.dumps(entries))
     return m
@@ -148,25 +152,39 @@ def write_manifest(folder: Path, version: str, loaders=("neoforge", "fabric", "f
 class Manifest(unittest.TestCase):
     def test_matrix(self):
         with tempfile.TemporaryDirectory() as d:
-            m = write_manifest(Path(d), "1.5.0-beta.3", mcs=("1.21.1", "1.20.1"))
+            m = write_manifest(Path(d), "1.5.0-beta.3", mcs=("1.21.1", "1.20.1", "1.21.2-1.21.3"))
             entries = publish.load_manifest(m)
             self.assertEqual(publish.check(entries, "1.5.0-beta.3"), [])
             mx = publish.matrix(entries, "1.5.0-beta.3", "beta", "dist")["include"]
-            self.assertEqual(len(mx), 6)
+            self.assertEqual(len(mx), 9)
             names = [j["name"] for j in mx]
-            self.assertEqual(names[:3], ["mc1.21.1-1.5.0-beta.3-fabric", "mc1.21.1-1.5.0-beta.3-forge",
-                                         "mc1.21.1-1.5.0-beta.3-neoforge"])   # newest Minecraft first
-            neo = next(j for j in mx if j["name"] == "mc1.21.1-1.5.0-beta.3-neoforge")
-            self.assertEqual(neo["file"], "dist/prehistoricreborn-mc1.21.1-1.5.0-beta.3-neoforge.jar")
+            self.assertEqual(names[:3], ["1.5.0-beta.3+mc1.21.2-1.21.3-fabric", "1.5.0-beta.3+mc1.21.2-1.21.3-forge",
+                                         "1.5.0-beta.3+mc1.21.2-1.21.3-neoforge"])   # newest Minecraft first
+            grp = next(j for j in mx if j["name"] == "1.5.0-beta.3+mc1.21.2-1.21.3-neoforge")
+            self.assertEqual(grp["file"], "dist/prehistoricreborn-1.5.0-beta.3+mc1.21.2-1.21.3-neoforge.jar")
+            self.assertEqual(grp["game_versions"], "1.21.2\n1.21.3")                    # every version of the group
+            neo = next(j for j in mx if j["name"] == "1.5.0-beta.3+mc1.21.1-neoforge")
+            self.assertEqual(neo["file"], "dist/prehistoricreborn-1.5.0-beta.3+mc1.21.1-neoforge.jar")
             self.assertEqual((neo["loaders"], neo["game_versions"], neo["java"], neo["version_type"]),
                              ("neoforge", "1.21.1", "21", "beta"))
-            fab = next(j for j in mx if j["name"] == "mc1.21.1-1.5.0-beta.3-fabric")
+            fab = next(j for j in mx if j["name"] == "1.5.0-beta.3+mc1.21.1-fabric")
             deps = fab["dependencies"].splitlines()
             self.assertIn("fabric-api(required){curseforge:fabric-api}{modrinth:fabric-api}", deps)
             self.assertFalse(any("forge-config-api-port" in d for d in deps))   # the mod's own config code: nothing to install
             self.assertIn("jei(optional){curseforge:jei}{modrinth:jei}", deps)
             self.assertNotIn("fabric-api", neo["dependencies"])
             json.dumps({"include": mx})   # fits a GitHub output
+
+    def test_check_catches_overlapping_groups(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = write_manifest(Path(d), "1.5.0", loaders=("fabric",), mcs=("1.21.2-1.21.3", "1.21.3"))
+            probs = publish.check(publish.load_manifest(m), "1.5.0")
+            self.assertTrue(any("also has another fabric jar" in p for p in probs))
+
+    def test_names(self):
+        self.assertEqual(publish.mc_label(["1.20.1"]), "mc1.20.1")
+        self.assertEqual(publish.mc_label(["26.1", "26.1.1", "26.1.2"]), "mc26.1-26.1.2")
+        self.assertEqual(publish.mc_range(["1.21.6", "1.21.7", "1.21.8"]), "1.21.6 - 1.21.8")
 
     def test_check_catches_wrong_names(self):
         with tempfile.TemporaryDirectory() as d:
@@ -178,14 +196,14 @@ class Manifest(unittest.TestCase):
     def test_manifest_variants(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "m.json"
-            p.write_text(json.dumps({"files": [{"file": "x/prehistoricreborn-mc1.21.1-1.5.0-neoforge.jar",
+            p.write_text(json.dumps({"files": [{"file": "x/prehistoricreborn-1.5.0+mc1.21.1-neoforge.jar",
                                                 "loader": "NeoForge", "mc": "1.21.1", "java": 21,
                                                 "game_versions": "1.21.1"}]}))
             e = publish.load_manifest(p)[0]
             self.assertEqual((e["loader"], e["java"], e["game_versions"], e["display_loader"]),
                              ("neoforge", "21", ["1.21.1"], "NeoForge"))
             self.assertEqual(publish.jar_path(e, "dist").as_posix(),
-                             "dist/prehistoricreborn-mc1.21.1-1.5.0-neoforge.jar")
+                             "dist/prehistoricreborn-1.5.0+mc1.21.1-neoforge.jar")
 
     def test_manifest_dependency_override(self):
         e = {"loader": "fabric", "dependencies": ["fabric-api(required)"]}
@@ -277,9 +295,9 @@ class Changelog(unittest.TestCase):
             m = write_manifest(Path(d), "1.5.1")
             notes = changelog.notes("1.5.1", "- x\n", "o/r", banner=True, manifest=str(m))
         self.assertIn("banner.png", notes)
-        self.assertIn("| 1.21.1 | Fabric | `prehistoricreborn-mc1.21.1-1.5.1-fabric.jar` | Fabric API |", notes)
-        self.assertIn("| 1.21.1 | Forge | `prehistoricreborn-mc1.21.1-1.5.1-forge.jar` | - |", notes)
-        self.assertIn("| 1.21.1 | NeoForge | `prehistoricreborn-mc1.21.1-1.5.1-neoforge.jar` | - |", notes)
+        self.assertIn("| 1.21.1 | Fabric | `prehistoricreborn-1.5.1+mc1.21.1-fabric.jar` | Fabric API |", notes)
+        self.assertIn("| 1.21.1 | Forge | `prehistoricreborn-1.5.1+mc1.21.1-forge.jar` | - |", notes)
+        self.assertIn("| 1.21.1 | NeoForge | `prehistoricreborn-1.5.1+mc1.21.1-neoforge.jar` | - |", notes)
         self.assertNotIn("Beta build", notes)
 
 
@@ -293,7 +311,7 @@ class Collect(unittest.TestCase):
                 rel.mkdir(parents=True)
                 es = []
                 for loader in ("neoforge", "fabric", "forge"):
-                    name = f"prehistoricreborn-mc{mc}-1.5.0-dev-{loader}.jar"
+                    name = f"prehistoricreborn-1.5.0-dev+mc{mc}-{loader}.jar"
                     (rel / name).write_bytes(b"PK")
                     es.append({"file": f"build/release/{name}", "loader": loader, "mc": mc, "java": "21",
                                "game_versions": [mc], "display_loader": loader})
@@ -306,7 +324,7 @@ class Collect(unittest.TestCase):
                 collect.ROOT = old
             self.assertEqual(len(out), 6)
             self.assertEqual([e["mc"] for e in out[:3]], ["26.3"] * 3)                 # newest Minecraft first
-            self.assertEqual(out[0]["file"], "build/release/prehistoricreborn-mc26.3-1.5.0-dev-fabric.jar")
+            self.assertEqual(out[0]["file"], "build/release/prehistoricreborn-1.5.0-dev+mc26.3-fabric.jar")
             self.assertTrue(all((root / e["file"]).exists() for e in out))
             self.assertEqual(json.loads((root / "build/release/manifest.json").read_text()), out)
         self.assertLess(collect.mc_key("1.21.11"), collect.mc_key("26.1"))
@@ -323,7 +341,7 @@ class DryRun(unittest.TestCase):
             self.assertEqual(r["problems"], [])
             self.assertEqual(len(r["assets"]), 3)
             self.assertEqual({j["name"] for j in r["matrix"]["include"]},
-                             {f"mc1.21.1-{want}-{lo}" for lo in ("neoforge", "fabric", "forge")})
+                             {f"{want}+mc1.21.1-{lo}" for lo in ("neoforge", "fabric", "forge")})
             self.assertTrue(all(j["version_type"] == ch for j in r["matrix"]["include"]))
 
 

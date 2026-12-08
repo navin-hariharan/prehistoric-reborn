@@ -18,16 +18,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * A pod a parent left holds that parent's coat; a lab-made one a random coat, the pale Steppe coat likelier in the cold.
  */
 public class MammothEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MammothEggBlock> CODEC = simpleCodec(MammothEggBlock::new);
+    //#endif
 
     public MammothEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MammothEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

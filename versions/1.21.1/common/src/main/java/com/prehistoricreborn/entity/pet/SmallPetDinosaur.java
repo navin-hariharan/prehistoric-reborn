@@ -1030,7 +1030,7 @@ public abstract class SmallPetDinosaur extends IndominusRex implements OwnableEn
         tag.putInt("PetMode", this.getMode().ordinal());
         tag.putBoolean("Sitting", this.getMode() == PetMode.SIT);
         if (this.home != null) tag.putLong("PetHome", this.home.asLong());
-        if (this.isCarrying()) tag.put("Held", this.getHeldItem().save(this.registryAccess()));
+        if (this.isCarrying()) tag.put("Held", com.prehistoricreborn.platform.version.VersionCompat.saveItem(this.getHeldItem(), this.registryAccess()));
     }
 
     @Override
@@ -1043,7 +1043,7 @@ public abstract class SmallPetDinosaur extends IndominusRex implements OwnableEn
         this.entityData.set(DATA_PET_MODE, (byte) mode.ordinal());
         this.home = tag.contains("PetHome") ? BlockPos.of(tag.getLong("PetHome")) : null;
         if (mode == PetMode.WANDER && this.home == null) this.home = this.blockPosition();
-        this.setHeldItem(tag.contains("Held") ? ItemStack.parseOptional(this.registryAccess(), tag.getCompound("Held")) : ItemStack.EMPTY);
+        this.setHeldItem(tag.contains("Held") ? com.prehistoricreborn.platform.version.VersionCompat.loadItem(this.registryAccess(), tag.getCompound("Held")) : ItemStack.EMPTY);
     }
 
     @Override

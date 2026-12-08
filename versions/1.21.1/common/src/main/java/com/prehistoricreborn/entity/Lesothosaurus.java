@@ -230,7 +230,8 @@ public class Lesothosaurus extends Hypsilophodon {
                     n++;
                 }
             } else if (e instanceof Animal a && !(e instanceof IndominusRex) && !(a instanceof TamableAnimal t && t.isTame())
-                    && a.distanceToSqr(this) < 16.0D * 16.0D && a instanceof PathfinderMob pm) {
+                    && a.distanceToSqr(this) < 16.0D * 16.0D) {
+                PathfinderMob pm = a;
                 Vec3 to = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(pm, 16, 6, threat.position());
                 if (to != null) {
                     a.getNavigation().moveTo(to.x, to.y, to.z, 1.6D);

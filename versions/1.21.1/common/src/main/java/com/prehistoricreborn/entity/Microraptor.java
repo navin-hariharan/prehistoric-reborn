@@ -583,11 +583,73 @@ public class Microraptor extends SmallPetDinosaur {
 
     /** Client: on the shoulder it ignores the server's position updates (it sits where its owner's shoulder is), so
      *  its legs don't walk as its owner walks. */
+    //#if MC >= 260100
+    //$$ // (the position updates go through the final moveOrInterpolateTo, which asks the entity's interpolation handler:
+    //$$ // a wrapper that takes them and does nothing while it rides the shoulder. 26.x: InterpolationHandler is an
+    //$$ // interface - 1.21.5 - 1.21.11 keep the plain behaviour, see below; version unsure)
+    //$$ @Override
+    //$$ protected net.minecraft.world.entity.InterpolationHandler createInterpolationHandler() {
+    //$$     return new ShoulderInterpolation(super.createInterpolationHandler());
+    //$$ }
+    //$$
+    //$$ private final class ShoulderInterpolation implements net.minecraft.world.entity.InterpolationHandler {
+    //$$     private final net.minecraft.world.entity.InterpolationHandler inner;
+    //$$
+    //$$     ShoulderInterpolation(net.minecraft.world.entity.InterpolationHandler inner) {
+    //$$         this.inner = inner;
+    //$$     }
+    //$$
+    //$$     @Override
+    //$$     public net.minecraft.world.entity.InterpolationTracker interpolationTracker() {
+    //$$         return this.inner.interpolationTracker();
+    //$$     }
+    //$$
+    //$$     @Override
+    //$$     public net.minecraft.core.PositionAndRotation target() {
+    //$$         return this.inner.target();
+    //$$     }
+    //$$
+    //$$     @Override
+    //$$     public boolean interpolateTo(net.minecraft.world.entity.PositionPath position, float yRot, float xRot, boolean hasRotation) {
+    //$$         if (Microraptor.this.isOnShoulder()) return true;          // taken, and ignored
+    //$$         return this.inner.interpolateTo(position, yRot, xRot, hasRotation);
+    //$$     }
+    //$$
+    //$$     @Override
+    //$$     public void interpolate() {
+    //$$         this.inner.interpolate();
+    //$$     }
+    //$$
+    //$$     @Override
+    //$$     public void applyPredictedMovement(Vec3 delta) {
+    //$$         this.inner.applyPredictedMovement(delta);
+    //$$     }
+    //$$
+    //$$     @Override
+    //$$     public boolean hasActiveInterpolation() {
+    //$$         return this.inner.hasActiveInterpolation();
+    //$$     }
+    //$$
+    //$$     @Override
+    //$$     public void cancel() {
+    //$$         this.inner.cancel();
+    //$$     }
+    //$$ }
+    //#elseif MC >= 12105
+    //$$ // (1.21.5: the position updates go through the final moveOrInterpolateTo: not overridable)
+    //#elseif MC >= 12003
     @Override
     public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
         if (this.isOnShoulder()) return;
         super.lerpTo(x, y, z, yRot, xRot, steps);
     }
+    //#else
+    //$$ @Override
+    //$$ public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps, boolean teleport) {
+    //$$     if (this.isOnShoulder()) return;
+    //$$     super.lerpTo(x, y, z, yRot, xRot, steps, teleport);
+    //$$ }
+    //#endif
 
     @Override
     public boolean isPushable() {

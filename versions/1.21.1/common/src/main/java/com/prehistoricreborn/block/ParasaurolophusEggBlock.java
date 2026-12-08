@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Parasaurolophus egg: an oval sage-cream shell finely speckled olive; it cracks and hatches like the others. */
 public class ParasaurolophusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ParasaurolophusEggBlock> CODEC = simpleCodec(ParasaurolophusEggBlock::new);
+    //#endif
 
     public ParasaurolophusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ParasaurolophusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

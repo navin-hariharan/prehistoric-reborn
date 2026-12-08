@@ -19,17 +19,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * hatchlings take a parent's colours.
  */
 public class AlvarezsaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<AlvarezsaurusEggBlock> CODEC = simpleCodec(AlvarezsaurusEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 3.5D, 12.0D);
 
     public AlvarezsaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<AlvarezsaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

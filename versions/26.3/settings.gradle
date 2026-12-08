@@ -1,0 +1,59 @@
+pluginManagement {
+    repositories {
+        maven {
+            name = 'MavenCentralMirror'
+            url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+        }
+        gradlePluginPortal()
+        mavenCentral()
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Fabric'
+                    url = uri('https://maven.fabricmc.net')
+                }
+            }
+            filter {
+                includeGroup('net.fabricmc')
+                includeGroup('fabric-loom')
+                includeGroup('net.fabricmc.unpick')
+                includeGroup('net.fabricmc.fabric-loom')
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Forge'
+                    url = uri('https://maven.minecraftforge.net')
+                }
+            }
+            filter {
+                includeGroupAndSubgroups('net.minecraftforge')
+            }
+        }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+// Minecraft 26.3 build (a version group, see docs/MULTILOADER.md): one subproject per loader, each compiling the master
+// sources (versions/1.21.1) PREPROCESSED for Minecraft 26.3 (tools/multiversion/prepare.py) into its jar.
+// Which loaders are built: enabled_loaders in gradle.properties (or -Penabled_loaders=forge).
+rootProject.name = 'PrehistoricReborn-26.3'
+
+def modProps = new Properties()
+file('../../mod.properties').withInputStream { modProps.load(it) }
+gradle.beforeProject { p ->
+    modProps.each { k, v -> if (!p.hasProperty(k as String)) p.ext.set(k as String, v) }
+}
+
+def available = ['neoforge', 'fabric', 'forge']
+def loaders = providers.gradleProperty('enabled_loaders').getOrElse(available.join(','))
+        .split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+loaders.each { loader ->
+    // a loader this Minecraft version has no build for is skipped
+    if (loader in available) include(loader)
+    else if (!(loader in ['neoforge', 'fabric', 'forge'])) throw new GradleException("enabled_loaders: unknown loader '${loader}'")
+}

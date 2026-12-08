@@ -20,17 +20,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * shore. One or two young hatch and run for the water; a tamed pair's young belong to their owner.
  */
 public class NothosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<NothosaurusEggBlock> CODEC = simpleCodec(NothosaurusEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 9.0D, 12.0D);
 
     public NothosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<NothosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

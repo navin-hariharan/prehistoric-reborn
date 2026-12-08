@@ -20,8 +20,25 @@ public class NestGenes extends SavedData {
     private static final String NAME = "prehistoricreborn_nest_genes";
     private final Map<Long, DinosaurGenes[]> parents = new HashMap<>();
 
+    //#if MC >= 12105
+    //$$ /** 1.21.5: saved data is described by its type (id, factory, codec). */
+    //$$ private static final net.minecraft.world.level.saveddata.SavedDataType<NestGenes> TYPE = new net.minecraft.world.level.saveddata.SavedDataType<>(
+    //#if MC >= 260100
+    //$$         net.minecraft.resources.Identifier.withDefaultNamespace(NAME),
+    //#else
+    //$$         NAME,
+    //#endif
+    //$$         NestGenes::new, CompoundTag.CODEC.xmap(t -> load(t, null), n -> n.save(new CompoundTag(), null)), null);
+    //#endif
+
     public static NestGenes get(ServerLevel level) {
+        //#if MC >= 12105
+        //$$ return level.getDataStorage().computeIfAbsent(TYPE);
+        //#elseif MC >= 12002
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(NestGenes::new, NestGenes::load, null), NAME);
+        //#else
+        //$$ return level.getDataStorage().computeIfAbsent(t -> NestGenes.load(t, null), NestGenes::new, NAME);
+        //#endif
     }
 
     public void put(BlockPos pos, DinosaurGenes a, DinosaurGenes b) {
@@ -36,8 +53,14 @@ public class NestGenes extends SavedData {
         return p;
     }
 
+    //#if MC < 12105
     @Override
+    //#endif
+    //#if MC >= 12005
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    //#else
+    //$$ public CompoundTag save(CompoundTag tag) {
+    //#endif
         ListTag list = new ListTag();
         this.parents.forEach((pos, p) -> {
             CompoundTag e = new CompoundTag();

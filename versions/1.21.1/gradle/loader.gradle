@@ -1,7 +1,8 @@
 // Shared setup of the loader modules (neoforge/, fabric/, forge/), applied from their build.gradle after their plugins.
 // Each loader module compiles the COMMON code (common/src/main/java, plus ../../shared/resources and common's own
 // resources) together with its own src/main/java and src/main/resources into one jar, named
-//     prehistoricreborn-mc<minecraft_version>-<version>-<loader>.jar   (e.g. prehistoricreborn-mc1.21.1-1.5.0-beta.3-neoforge.jar)
+//     prehistoricreborn-<version>+mc<minecraft versions>-<loader>.jar   (e.g. prehistoricreborn-1.5.0-beta.3+mc1.21.1-neoforge.jar;
+//     a version group's jars name their range: prehistoricreborn-1.5.0+mc1.21.2-1.21.3-neoforge.jar)
 // The per-loader classes (same name in every loader module, different superclass) replace the common copies, which
 // only exist so the common code compiles on its own.
 
@@ -98,6 +99,10 @@ def metadataProps = [
         fabric_api_version_range              : fabric_api_version_range,
         forge_version_range                   : forge_version_range,
         forge_loader_version_range            : forge_loader_version_range,
+        // fabric.mod.json "minecraft" (a version group: ">=1.20.3 <=1.20.4"; see tools/multiversion/gradle/loader.gradle)
+        fabric_minecraft_range                : minecraft_version,
+        jei_version_range                     : jei_version_range,
+        jade_version_range                    : jade_version_range,
         java_version                          : java_version,
         mod_id                                : mod_id,
         mod_name                              : mod_name,
@@ -107,6 +112,8 @@ def metadataProps = [
 ]
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     inputs.properties metadataProps
+    // the preprocessor's inactive lines (#$$ ...) and markers (##if ...) out first: '$' means something to expand
+    filter { String l -> (l.startsWith('#$$') || l ==~ /^##(if|elseif|else|endif)\b.*/) ? null : l }
     expand metadataProps
     from 'src/main/templates'
     into layout.buildDirectory.dir('generated/sources/modMetadata')
@@ -131,4 +138,4 @@ tasks.named('jar', Jar) {
 }
 
 // The release jar's file name (the loader's final jar task: jar, or remapJar on Fabric) - see ext.releaseJarTask
-ext.releaseJarName = "${mod_id}-mc${minecraft_version}-${project.version}-${loader}.jar"
+ext.releaseJarName = "${mod_id}-${project.version}+mc${minecraft_version}-${loader}.jar"

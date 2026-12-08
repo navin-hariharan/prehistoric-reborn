@@ -318,7 +318,8 @@ public final class FlierTaming {
 
     /** The host's travel: true if it flew this tick for its rider. */
     public boolean travel() {
-        if (this.controller() instanceof Player rider && this.flight.flyingNow()) {
+        Player rider = this.controller();
+        if (rider != null && this.flight.flyingNow()) {
             this.flight.travel(rider);
             return true;
         }

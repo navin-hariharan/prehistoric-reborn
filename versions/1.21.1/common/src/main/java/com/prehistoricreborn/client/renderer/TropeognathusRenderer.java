@@ -106,7 +106,7 @@ public class TropeognathusRenderer extends MobRenderer<Tropeognathus, Tropeognat
             int alpha = Mth.clamp((int) (flush * 235.0F), 0, 255);
             int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
             VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucentCull(Tropeognathus.flushFor(entity.getVariantId())));
-            this.getParentModel().renderToBuffer(poseStack, consumer, packedLight, overlay, FastColor.ARGB32.color(alpha, 255, 255, 255));
+            this.getParentModel().draw(poseStack, consumer, packedLight, overlay, FastColor.ARGB32.color(alpha, 255, 255, 255));
         }
     }
 
@@ -124,7 +124,7 @@ public class TropeognathusRenderer extends MobRenderer<Tropeognathus, Tropeognat
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Tropeognathus.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

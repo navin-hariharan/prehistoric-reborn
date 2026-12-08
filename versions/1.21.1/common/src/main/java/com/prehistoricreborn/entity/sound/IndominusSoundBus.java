@@ -63,10 +63,16 @@ public final class IndominusSoundBus {
     private static void onExplosion(Level level, Explosion explosion) {
         if (!(level instanceof ServerLevel) || ACTIVE.isEmpty()) return;   // (server first: the client thread must never touch ACTIVE)
         // tiny bursts (wind charges...) don't carry like real blasts
-        float range = explosion.radius() < 2.0F ? 48.0F : IndominusConfig.explosionHearingRange();
-        ModLog.debug("Explosion at {} (radius {}) - audible to Indominus within {} blocks", ModLog.pos(explosion.center()),
-                explosion.radius(), range);
-        deliver(level, explosion.center(), explosion.getDirectSourceEntity(), 4.0F, SoundKind.EXPLOSION, range);
+        //#if MC >= 12100
+        float radius = explosion.radius();
+        Vec3 center = explosion.center();
+        //#else
+        //$$ float radius = explosion.radius;                        // (made accessible by the access widener / transformer)
+        //$$ Vec3 center = new Vec3(explosion.x, explosion.y, explosion.z);
+        //#endif
+        float range = radius < 2.0F ? 48.0F : IndominusConfig.explosionHearingRange();
+        ModLog.debug("Explosion at {} (radius {}) - audible to Indominus within {} blocks", ModLog.pos(center), radius, range);
+        deliver(level, center, explosion.getDirectSourceEntity(), 4.0F, SoundKind.EXPLOSION, range);
     }
 
     private static void dispatchSound(Level level, Vec3 pos, @Nullable Entity entity, @Nullable Holder<SoundEvent> sound,

@@ -1,0 +1,39 @@
+// NeoForge 26.3: the preprocessed common code + neoforge glue (ModDevGradle; Minecraft 26.x is not obfuscated).
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+apply from: rootProject.file('../../tools/multiversion/gradle/loader.gradle')
+
+neoForge {
+    version = neo_version
+    accessTransformers.from(new File(project.ext.preprocessedDir, 'resources/META-INF/accesstransformer.cfg').absolutePath)
+    runs {
+        client {
+            client()
+            // -PquickPlay=<world>: straight into that singleplayer world (client checks)
+            if (findProperty('quickPlay')) programArguments.addAll('--quickPlaySingleplayer', findProperty('quickPlay').toString())
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    compileOnly "maven.modrinth:jade:${jade_version}"
+}
+
+ext.releaseJarTask = 'jar'
+tasks.named('jar', Jar) {
+    archiveFileName = releaseJarName
+}

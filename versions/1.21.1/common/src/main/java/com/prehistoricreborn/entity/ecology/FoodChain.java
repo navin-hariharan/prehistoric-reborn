@@ -342,8 +342,12 @@ public final class FoodChain {
      */
     public static boolean scares(IndominusRex rex, LivingEntity mob) {
         if (!vanillaMobsReact() || !rex.isAlive() || rex.isHerbivore() || rex.isBaby() || isOwned(rex) || rex.isSleeping()) return false;
-        // a hunter creeping up unseen scares nothing: its quarry keeps grazing until it has seen it (stealth memory)
-        if (rex.isStalking() && !rex.quarryAware(mob)) return false;
+        // a hunter creeping up unseen scares nothing: its quarry keeps grazing until it has seen it (stealth memory) - but
+        // not right under its nose, and not once it charges: then it bolts
+        if (rex.isStalking() && !rex.quarryAware(mob) && !rex.isCharging()
+                && rex.distanceToSqr(mob) > STARTLE_RANGE * STARTLE_RANGE) {
+            return false;
+        }
         if (rex.getTarget() == mob) return true;
         if (mob instanceof AbstractVillager) {
             return rex.killsOnSight() || villagersArePrey()
@@ -355,6 +359,25 @@ public final class FoodChain {
         }
         if (rex.killsOnSight()) return true;
         return isEdible(mob) && preyFits(rex, mob);
+    }
+
+    /** How close a stalking hunter gets before its quarry notices it anyway (blocks). */
+    public static final double STARTLE_RANGE = 5.0D;
+    /** How close a big meat-eater that would not eat it gets before an animal moves out of its way (blocks). */
+    public static final double WARY_RANGE = 7.0D;
+
+    /**
+     * Does this animal keep out of this dinosaur's way? Every one that {@link #scares} it; and, within {@link #WARY_RANGE},
+     * any wild adult meat-eater (awake) bigger than itself - a horse or a cow moves off from a Velociraptor too, it just
+     * doesn't flee across the plain from it. (Before, an animal the hunter would not eat walked right up to it.)
+     */
+    public static boolean frightens(IndominusRex rex, LivingEntity mob) {
+        if (scares(rex, mob)) return true;
+        if (!vanillaMobsReact() || !rex.isAlive() || rex.isHerbivore() || rex.isBaby() || isOwned(rex) || rex.isSleeping()) return false;
+        if (rex.isStalking() && !rex.quarryAware(mob) && !rex.isCharging()) return false;
+        if (mob instanceof AbstractVillager || mob instanceof WaterAnimal) return false;
+        return rex.distanceToSqr(mob) <= WARY_RANGE * WARY_RANGE
+                && FoodChainRules.area(rex.getBbWidth(), rex.getBbHeight()) >= FoodChainRules.area(mob.getBbWidth(), mob.getBbHeight());
     }
 
     /** A vanilla hunter (wolf, fox, cat, polar bear) going for this dinosaur: a wild one under half its size. */

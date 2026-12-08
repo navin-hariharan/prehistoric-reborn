@@ -26,7 +26,9 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
+//#if MC < 12109
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+//#endif
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.EventHooks;
@@ -46,7 +48,11 @@ public final class NeoForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public boolean isDevelopmentEnvironment() {
+        //#if MC >= 260100
+        //$$ return !FMLEnvironment.isProduction();
+        //#else
         return !FMLEnvironment.production;
+        //#endif
     }
 
     @Override
@@ -56,7 +62,12 @@ public final class NeoForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public SpawnEggItem createSpawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int backgroundColor, int highlightColor, Item.Properties properties) {
+        //#if MC >= 12109
+        //$$ // 1.21.9: the type comes from the item properties (no colours; the entity types are registered first)
+        //$$ return new SpawnEggItem(properties.spawnEgg(type.get()));
+        //#else
         return new DeferredSpawnEggItem(type, backgroundColor, highlightColor, properties);
+        //#endif
     }
 
     @Override

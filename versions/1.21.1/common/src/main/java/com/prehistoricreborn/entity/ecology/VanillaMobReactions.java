@@ -59,6 +59,14 @@ public final class VanillaMobReactions {
 
     /** Villager / brain-driven animal -> the hunter it is running from (server thread only). */
     private static final Map<Mob, LivingEntity> THREATS = new WeakHashMap<>();
+    /** Herd alarm: animal -> the hunter one of its kind bolted from, and until when (game time) it runs from it too. */
+    private static final Map<Mob, Alarm> ALARMS = new WeakHashMap<>();
+    /** How long a herd alarm lasts (ticks), and how far it carries (blocks). */
+    private static final int ALARM_TICKS = 100;
+    private static final double ALARM_RANGE = 10.0D;
+
+    private record Alarm(IndominusRex hunter, long until) {}
+
     /** Mobs already given their goals (an entity object joins a level once, but be safe). */
     private static final Set<Mob> SET_UP = Collections.newSetFromMap(new WeakHashMap<>());
     /** The brain each villager's flee behaviour was added to (refreshBrain makes a new one). */
@@ -91,21 +99,64 @@ public final class VanillaMobReactions {
             } else if (mob instanceof WanderingTrader) {
                 mob.goalSelector.addGoal(1, new FleePredatorGoal(mob, 12.0F, 0.5D, 0.6D));
             } else if (mob instanceof Animal && !(mob instanceof FlyingAnimal) && !FoodChain.isApexFoe(mob)) {
-                mob.goalSelector.addGoal(1, new FleePredatorGoal(mob, 12.0F, 1.3D, 1.7D));
+                mob.goalSelector.addGoal(1, new FleePredatorGoal(mob, 16.0F, 1.3D, 1.7D));
             }
         }
         if (FoodChain.isDinoHunter(mob)) {
             if (mob instanceof TamableAnimal tame) {
+                //#if MC >= 12102
+                //$$ mob.targetSelector.addGoal(5, new NonTameRandomTargetGoal<>(tame, IndominusRex.class, false, (d, lvl) -> FoodChain.huntedBy(mob, d)));
+                //#else
                 mob.targetSelector.addGoal(5, new NonTameRandomTargetGoal<>(tame, IndominusRex.class, false, d -> FoodChain.huntedBy(mob, d)));
+                //#endif
             } else {
                 mob.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(mob, IndominusRex.class, 10, false, false,
+                        //#if MC >= 12102
+                        //$$ (d, lvl) -> FoodChain.huntedBy(mob, d)));
+                        //#else
                         d -> FoodChain.huntedBy(mob, d)));
+                        //#endif
             }
         }
         if (mob instanceof IronGolem golem) {
             golem.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(golem, IndominusRex.class, 5, false, false,
+                    //#if MC >= 12102
+                    //$$ (d, lvl) -> FoodChain.threatensVillage(d)));
+                    //#else
                     FoodChain::threatensVillage));
+                    //#endif
         }
+    }
+
+    // =========================================================================== the herd alarm
+
+    /**
+     * One animal bolts from a hunter: the others of its kind within ALARM_RANGE run from it too for a few seconds, seen it
+     * or not (a herd scatters as one; before, the rest of it went on grazing while the hunter took one of them).
+     */
+    public static void alarmHerd(Mob first, IndominusRex hunter) {
+        if (!(first.level() instanceof ServerLevel level) || !FoodChain.vanillaMobsReact()) return;
+        long until = level.getGameTime() + ALARM_TICKS;
+        for (Mob m : level.getEntitiesOfClass(Mob.class, first.getBoundingBox().inflate(ALARM_RANGE, 4.0D, ALARM_RANGE),
+                m -> m != first && m.getType() == first.getType() && m.isAlive() && !m.isLeashed() && !m.isVehicle())) {
+            Alarm a = ALARMS.get(m);
+            if (a == null || a.until() < until - ALARM_TICKS / 2) {
+                ALARMS.put(m, new Alarm(hunter, until));
+                ModLog.debug("{} takes fright with its herd - runs from {}", ModLog.who(m), ModLog.who(hunter));
+            }
+        }
+    }
+
+    /** The hunter this animal's herd took fright from (still on), or null. */
+    @Nullable
+    public static IndominusRex alarmedBy(Mob mob) {
+        Alarm a = ALARMS.get(mob);
+        if (a == null) return null;
+        if (a.until() < mob.level().getGameTime() || !a.hunter().isAlive() || a.hunter().level() != mob.level()) {
+            ALARMS.remove(mob);
+            return null;
+        }
+        return a.hunter();
     }
 
     private static boolean has(Mob mob, Class<?> kind) {
@@ -138,7 +189,12 @@ public final class VanillaMobReactions {
         Brain<Villager> brain = v.getBrain();
         if (BRAINS.get(v) == brain) return;
         BRAINS.put(v, brain);
+        //#if MC >= 260300
+        //$$ brain.addActivity(Activity.CORE, ImmutableList.of(com.mojang.datafixers.util.Pair.of(VillagerFleePredatorBehavior.PRIORITY, new VillagerFleePredatorBehavior())),
+        //$$         java.util.Set.of(), java.util.Set.of());
+        //#else
         brain.addActivity(Activity.CORE, VillagerFleePredatorBehavior.PRIORITY, ImmutableList.of(new VillagerFleePredatorBehavior()));
+        //#endif
     }
 
     private static void onTick(Entity entity) {
@@ -147,6 +203,7 @@ public final class VanillaMobReactions {
         // (the mod's own animals walk by goals, never by a brain's WALK_TARGET: nothing below is for them - done before
         // the per-tick map lookups, as they are most of the mobs this runs for)
         if (mob instanceof IndominusRex) return;
+        if (!ALARMS.isEmpty() && (mob.tickCount + mob.getId()) % 10 == 0 && !usesBrainWalking(mob)) runFromAlarm(mob);
         boolean villager = mob instanceof Villager;
         if (villager) ensureBehavior((Villager) mob);
         if (!villager && !(mob instanceof Animal)) return;
@@ -157,11 +214,14 @@ public final class VanillaMobReactions {
             return;
         }
         if ((mob.tickCount + mob.getId()) % 10 == 0) {
-            LivingEntity threat = findThreat(mob, villager ? 10.0D : 12.0D);
+            LivingEntity threat = findThreat(mob, villager ? 10.0D : 16.0D);
             if (threat == null) {
                 THREATS.remove(mob);
             } else {
-                if (!THREATS.containsKey(mob)) ModLog.debug("{} sees {} - runs", ModLog.who(mob), ModLog.who(threat));
+                if (!THREATS.containsKey(mob)) {
+                    ModLog.debug("{} sees {} - runs", ModLog.who(mob), ModLog.who(threat));
+                    if (!villager && threat instanceof IndominusRex hunter && FoodChain.scares(hunter, mob)) alarmHerd(mob, hunter);
+                }
                 THREATS.put(mob, threat);
             }
         }
@@ -177,6 +237,18 @@ public final class VanillaMobReactions {
             Vec3 away = DefaultRandomPos.getPosAway(mob, 16, 7, threat.position());
             if (away != null) mob.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(away, 2.0F, 0));
         }
+    }
+
+    /** An alarmed goal-driven animal that is not already fleeing (it can't see the hunter): off, away from it. */
+    private static void runFromAlarm(PathfinderMob mob) {
+        IndominusRex hunter = alarmedBy(mob);
+        if (hunter == null || mob.isLeashed() || mob.isVehicle() || mob.isPassenger()) return;
+        for (WrappedGoal g : mob.goalSelector.getAvailableGoals()) {
+            if (g.isRunning() && g.getGoal() instanceof FleePredatorGoal) return;
+        }
+        if (mob.distanceToSqr(hunter) > 20.0D * 20.0D) return;
+        Vec3 away = DefaultRandomPos.getPosAway(mob, 16, 7, hunter.position());
+        if (away != null) mob.getNavigation().moveTo(away.x, away.y, away.z, mob.distanceToSqr(hunter) < 49.0D ? 1.7D : 1.3D);
     }
 
     /**
@@ -203,9 +275,9 @@ public final class VanillaMobReactions {
         IndominusRex best = null;
         double bestD = Double.MAX_VALUE;
         for (IndominusRex r : level.getEntitiesOfClass(IndominusRex.class, mob.getBoundingBox().inflate(range, 6.0D, range),
-                r -> FoodChain.scares(r, mob))) {
+                r -> FoodChain.frightens(r, mob) || alarmedBy(mob) == r)) {
             double d = mob.distanceToSqr(r);
-            if (d < bestD && mob.hasLineOfSight(r)) {
+            if (d < bestD && (mob.hasLineOfSight(r) || alarmedBy(mob) == r)) {
                 bestD = d;
                 best = r;
             }

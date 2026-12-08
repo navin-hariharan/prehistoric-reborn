@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Diplodocus egg: a round, rough-shelled sauropod egg, pale grey-green dappled with brown, laid in a clutch at the forest edge; it cracks and hatches like the others. */
 public class DiplodocusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<DiplodocusEggBlock> CODEC = simpleCodec(DiplodocusEggBlock::new);
+    //#endif
 
     public DiplodocusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<DiplodocusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

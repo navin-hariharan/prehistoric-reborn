@@ -45,18 +45,24 @@ public class MicroraptorRenderer extends MobRenderer<Microraptor, MicroraptorMod
         this.model.showFeathers(true);
         this.shadowRadius = entity.isOnShoulder() ? 0.0F : entity.isBaby() ? 0.06F : SHADOW;
         this.model.setDistant(RenderDetail.distant(this.entityRenderDispatcher, entity));
-        poseStack.pushPose();
+        super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
+    }
+
+    /**
+     * On the owner's shoulder it sits where the shoulder is drawn this frame (not where it was at the last tick): an
+     * offset the renderer dispatcher applies (from 1.21.2 the render() above only sets the model up - see PrMobRenderer).
+     */
+    @Override
+    public Vec3 getRenderOffset(Microraptor entity, float partialTick) {
         if (entity.isOnShoulder() && entity.getOwner() instanceof Player owner) {
-            // sit on the owner's shoulder as it is drawn this frame (not where it was at the last tick)
             Vec3 want = Microraptor.shoulderPos(owner, Mth.lerp(partialTick, owner.xo, owner.getX()), Mth.lerp(partialTick, owner.yo, owner.getY()),
                     Mth.lerp(partialTick, owner.zo, owner.getZ()), Mth.rotLerp(partialTick, owner.yBodyRotO, owner.yBodyRot));
             double x = Mth.lerp(partialTick, entity.xo, entity.getX());
             double y = Mth.lerp(partialTick, entity.yo, entity.getY());
             double z = Mth.lerp(partialTick, entity.zo, entity.getZ());
-            poseStack.translate(want.x - x, want.y - y, want.z - z);
+            return new Vec3(want.x - x, want.y - y, want.z - z);
         }
-        super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
-        poseStack.popPose();
+        return super.getRenderOffset(entity, partialTick);
     }
 
     @Override
@@ -109,7 +115,7 @@ public class MicroraptorRenderer extends MobRenderer<Microraptor, MicroraptorMod
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Microraptor.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

@@ -1,0 +1,93 @@
+// Shared root setup of a version group's build (versions/<group>/build.gradle applies it): the mod version, the
+// sources (tools/multiversion/prepare.py, run while the build is configured: the master preprocessed for this group) and the
+// release manifest. The master group (versions/1.21.1) has its own build.gradle and does not use this.
+//
+// The group's gradle.properties says which Minecraft versions its jars run on:
+//     minecraft_version=1.20.1            the version compiled against
+//     minecraft_versions=1.20.1           every version the jars support (comma-separated, lowest first)
+//     group_dir=1.20.1                    the group's directory (tools/multiversion/groups.json "dir")
+
+def repoRoot = rootProject.file('../..')
+ext.repoRoot = repoRoot
+
+// ------------------------------------------------------------------------------------------------ the version
+def releaseChannel = (findProperty('release_channel') ?: '').toString().trim().toLowerCase()
+def releaseNumber = (findProperty('release_number') ?: '').toString().trim()
+String fullVersion
+if (releaseChannel == 'release') {
+    fullVersion = mod_version
+} else if (releaseChannel == 'alpha' || releaseChannel == 'beta') {
+    if (releaseNumber && !(releaseNumber ==~ /\d+/)) throw new GradleException("release_number must be a number (got '${releaseNumber}')")
+    fullVersion = releaseNumber ? "${mod_version}-${releaseChannel}.${releaseNumber}" : "${mod_version}-${releaseChannel}"
+} else if (releaseChannel.isEmpty()) {
+    fullVersion = "${mod_version}-dev"
+} else {
+    throw new GradleException("release_channel must be alpha, beta or release (got '${releaseChannel}')")
+}
+ext.full_version = fullVersion
+def mcVersions = minecraft_versions.toString().split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+ext.mc_versions = mcVersions
+// mc1.20.1 or mc1.20.3-1.20.4: the part of the jar name that says which Minecraft versions it runs on
+def mcLabel = mcVersions.size() == 1 ? "mc${mcVersions[0]}" : "mc${mcVersions.first()}-${mcVersions.last()}"
+ext.mc_label = mcLabel
+allprojects {
+    version = fullVersion
+    group = mod_group_id
+}
+
+// ------------------------------------------------------------------------------------------------ the sources
+// python3 (python on Windows) runs tools/multiversion/prepare.py: the master copy (versions/1.21.1) preprocessed for this
+// Minecraft version and loader into build/preprocessed/<loader>/ (see that script).
+def python = providers.gradleProperty('python').orElse(
+        System.getProperty('os.name').toLowerCase().contains('windows') ? 'python' : 'python3').get()
+// It runs while Gradle configures the build (not as a task): the loader plugins read the preprocessed access widener /
+// transformer while they set up Minecraft. It is quick and rewrites only the files that changed.
+subprojects { p ->
+    def loader = p.name
+    def result = providers.exec {
+        workingDir = repoRoot
+        commandLine python, 'tools/multiversion/prepare.py', group_dir, loader
+        ignoreExitValue = true
+    }
+    def out = result.standardOutput.asText.get() + result.standardError.asText.get()
+    if (result.result.get().exitValue != 0) throw new GradleException("tools/multiversion/prepare.py ${group_dir} ${loader} failed:\n${out}")
+    logger.info(out)
+    p.ext.preprocessedDir = rootProject.layout.buildDirectory.dir("preprocessed/${loader}").get().asFile
+}
+
+// ------------------------------------------------------------------------------------------------ the release
+def releaseJars = [
+        neoforge: [task: 'jar', display: 'NeoForge'],
+        fabric  : [task: 'remapJar', display: 'Fabric'],
+        forge   : [task: 'reobfJar', display: 'Forge'],
+]
+tasks.register('releaseManifest') {
+    group = 'build'
+    description = 'Copies every loader jar to build/release/ and writes build/release/manifest.json'
+    def built = releaseJars.keySet().findAll { findProject(":${it}") != null }
+    built.each { loader -> dependsOn(":${loader}:${project(":${loader}").ext.releaseJarTask}") }
+    def outDir = layout.buildDirectory.dir('release')
+    def javaVersion = java_version
+    def mc = minecraft_version
+    outputs.dir(outDir)
+    outputs.upToDateWhen { false }
+    doLast {
+        def dir = outDir.get().asFile
+        project.delete(dir)
+        dir.mkdirs()
+        def entries = []
+        built.each { loader ->
+            def lp = project(":${loader}")
+            def jarFile = lp.tasks.named(lp.ext.releaseJarTask).get().outputs.files.files.find { it.name.endsWith('.jar') }
+            def dest = new File(dir, lp.ext.releaseJarName)
+            java.nio.file.Files.copy(jarFile.toPath(), dest.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            entries << [file: "build/release/${dest.name}", loader: loader, mc: mc, java: javaVersion,
+                        game_versions: mcVersions, display_loader: releaseJars[loader].display]
+        }
+        new File(dir, 'manifest.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(entries)) + '\n'
+        logger.lifecycle("Release ${fullVersion} (${mcLabel}): ${entries.size()} jar(s) in ${dir}")
+    }
+}
+tasks.named('build') {
+    finalizedBy('releaseManifest')
+}

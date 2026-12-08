@@ -40,8 +40,13 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerSleepInBedEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
+//#if MC >= 12106
+//$$ import net.minecraftforge.eventbus.api.bus.BusGroup;
+//$$ import net.minecraftforge.eventbus.api.listener.Priority;
+//#else
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
+//#endif
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -52,7 +57,77 @@ import org.jetbrains.annotations.Nullable;
 /** Forge entry point: registers the common code's content and wires Forge's events to the common handlers. */
 @Mod(PrehistoricReborn.MODID)
 public final class PrehistoricRebornForge {
+    //#if MC >= 12106
+    //$$ // EventBus 7 (Forge 56+ / 1.21.6 - version unsure): one bus per event type (XEvent.BUS), the mod's events through its
+    //$$ // BusGroup; a cancellable event's listener cancels it by returning true (Predicate)
+    //$$ public PrehistoricRebornForge(FMLJavaModLoadingContext context) {
+    //$$     BusGroup modBus = context.getModBusGroup();
+    //$$     PrehistoricReborn.registerConfig();
+    //$$     PrehistoricReborn.init();
+    //$$
+    //$$     // ---- registries, attributes, spawn rules, creative tabs
+    //$$     RegisterEvent.getBus(modBus).addListener(PrehistoricRebornForge::onRegister);
+    //$$     EntityAttributeCreationEvent.BUS.addListener(e -> PrehistoricReborn.registerAttributes(e::put));
+    //$$     SpawnPlacementRegisterEvent.BUS.addListener(e -> PrehistoricReborn.registerSpawnPlacements(new Registrars.SpawnPlacementRules() {
+    //$$         @Override
+    //$$         public <T extends Entity> void register(EntityType<T> type, SpawnPlacementType placement, Heightmap.Types heightmap,
+    //$$                                                 SpawnPlacements.SpawnPredicate<T> predicate) {
+    //$$             e.register(type, placement, heightmap, predicate, SpawnPlacementRegisterEvent.Operation.REPLACE);
+    //$$         }
+    //$$     }));
+    //$$     BuildCreativeModeTabContentsEvent.BUS.addListener(e -> PrehistoricReborn.addCreative(e.getTabKey(), e::accept));
+    //$$
+    //$$     // ---- game events -> common events
+    //$$     EntityJoinLevelEvent.BUS.addListener(Priority.LOW, (EntityJoinLevelEvent e) -> CommonEvents.fireEntityJoin(e.getEntity(), e.getLevel()));
+    //$$     LivingDeathEvent.BUS.addListener(Priority.LOWEST, (LivingDeathEvent e) -> CommonEvents.fireLivingDeath(e.getEntity(), e.getSource()));
+    //$$     EntityMountEvent.BUS.addListener((EntityMountEvent e) -> e.isDismounting() && !CommonEvents.fireDismount(e.getEntityMounting(), e.getEntityBeingMounted()));
+    //$$     LivingDamageEvent.BUS.addListener((LivingDamageEvent e) -> e.setAmount(CommonEvents.fireLivingDamage(e.getEntity(), e.getSource(), e.getAmount())));
+    //$$     ServerStoppedEvent.BUS.addListener(e -> CommonEvents.fireServerStopped());
+    //$$     PlayerSleepInBedEvent.BUS.addListener(e -> {
+    //$$         if (!(e.getEntity() instanceof ServerPlayer player)) return;
+    //$$         Player.BedSleepingProblem before = e.getResultStatus();
+    //$$         Player.BedSleepingProblem after = CommonEvents.firePlayerSleep(player, e.getPos(), before);
+    //$$         if (after != before) e.setResult(after);
+    //$$     });
+    //$$     // (sounds and entity ticks: server side only, as on Fabric)
+    //$$     PlayLevelSoundEvent.AtPosition.BUS.addListener(Priority.LOWEST, e -> {
+    //$$         if (!e.getLevel().isClientSide()) {
+    //$$             CommonEvents.firePlaySound(e.getLevel(), e.getPosition(), null, e.getSound(), e.getSource(), e.getNewVolume());
+    //$$         }
+    //$$     });
+    //$$     PlayLevelSoundEvent.AtEntity.BUS.addListener(Priority.LOWEST, e -> {
+    //$$         if (e.getEntity() != null && !e.getLevel().isClientSide()) {
+    //$$             CommonEvents.firePlaySound(e.getLevel(), e.getEntity().position(), e.getEntity(), e.getSound(), e.getSource(), e.getNewVolume());
+    //$$         }
+    //$$     });
+    //$$     ExplosionEvent.Detonate.BUS.addListener(Priority.LOWEST, e -> CommonEvents.fireExplosion(e.getLevel(), e.getExplosion()));
+    //$$     LivingEvent.LivingTickEvent.BUS.addListener((LivingEvent.LivingTickEvent e) -> {
+    //$$         if (!e.getEntity().level().isClientSide()) CommonEvents.fireEntityTick(e.getEntity());
+    //$$     });
+    //$$     ProjectileImpactEvent.BUS.addListener(Priority.LOWEST, e -> CommonEvents.fireProjectileImpact(e.getProjectile(), e.getRayTraceResult()));
+    //$$     PlayerEvent.PlayerLoggedInEvent.BUS.addListener(e -> {
+    //$$         if (e.getEntity() instanceof ServerPlayer player) CommonEvents.firePlayerLogin(player);
+    //$$     });
+    //$$     RegisterCommandsEvent.BUS.addListener(e -> CommonEvents.fireCommands(e.getDispatcher(), e.getBuildContext(), e.getCommandSelection()));
+    //$$     // (no EntityInteract on Forge 56+: the entity-specific one, which comes first)
+    //$$     PlayerInteractEvent.EntityInteractSpecific.BUS.addListener((PlayerInteractEvent.EntityInteractSpecific e) -> {
+    //$$         InteractionResult result = CommonEvents.fireEntityInteract(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget());
+    //$$         if (result == InteractionResult.PASS) return false;
+    //$$         e.setCancellationResult(result);
+    //$$         return true;
+    //$$     });
+    //$$     AttachCapabilitiesEvent.BlockEntities.BUS.addListener(PrehistoricRebornForge::onAttachCapabilities);
+    //$$
+    //$$     if (FMLEnvironment.dist == Dist.CLIENT) com.prehistoricreborn.forge.client.PrehistoricRebornForgeClient.init(modBus);
+    //$$ }
+    //#else
+    //#if MC >= 12005
     public PrehistoricRebornForge(FMLJavaModLoadingContext context) {
+    //#else
+    //$$ // (Forge 47: the mod's constructor takes no arguments on every 47.x)
+    //$$ public PrehistoricRebornForge() {
+    //$$     FMLJavaModLoadingContext context = FMLJavaModLoadingContext.get();
+    //#endif
         IEventBus modBus = context.getModEventBus();
         PrehistoricReborn.registerConfig();
         PrehistoricReborn.init();
@@ -118,6 +193,7 @@ public final class PrehistoricRebornForge {
 
         if (FMLEnvironment.dist == Dist.CLIENT) com.prehistoricreborn.forge.client.PrehistoricRebornForgeClient.init(modBus);
     }
+    //#endif
 
     /** Puts the common DeferredRegisters' entries into the game's registries. */
     private static void onRegister(RegisterEvent event) {
@@ -132,7 +208,11 @@ public final class PrehistoricRebornForge {
     private static final ResourceLocation ITEMS_CAP = ResourceLocation.fromNamespaceAndPath(PrehistoricReborn.MODID, "lab_items");
 
     /** Item access (pipes of other mods) for every lab machine; vanilla hoppers also use the machine's container side. */
+    //#if MC >= 12106
+    //$$ private static void onAttachCapabilities(AttachCapabilitiesEvent.BlockEntities event) {
+    //#else
     private static void onAttachCapabilities(AttachCapabilitiesEvent<BlockEntity> event) {
+    //#endif
         if (!(event.getObject() instanceof LabMachineBlockEntity be)) return;
         LazyOptional<IItemHandler> handler = LazyOptional.of(() -> new ItemHandlerAdapter(be.itemHandler(null)));
         event.addCapability(ITEMS_CAP, new ICapabilityProvider() {

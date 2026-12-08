@@ -23,17 +23,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * picked by the place: the muddy skin in swamps, the horned frog's green in the jungle.
  */
 public class BeelzebufoEggBlock extends AquaticEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<BeelzebufoEggBlock> CODEC = simpleCodec(BeelzebufoEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 4.0D, 15.0D);
 
     public BeelzebufoEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<BeelzebufoEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

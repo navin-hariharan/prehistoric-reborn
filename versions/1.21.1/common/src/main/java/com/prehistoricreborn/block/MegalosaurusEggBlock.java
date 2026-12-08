@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Megalosaurus egg: a big, rough, slate-grey shell flecked with ochre (the Stonesfield Slate); it cracks and hatches like the others. */
 public class MegalosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<MegalosaurusEggBlock> CODEC = simpleCodec(MegalosaurusEggBlock::new);
+    //#endif
 
     public MegalosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<MegalosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

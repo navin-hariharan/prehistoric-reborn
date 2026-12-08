@@ -23,17 +23,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * standing in for a birth); the pups take a parent's coat, and a tamed pair's pups belong to their owner.
  */
 public class LeptictidiumEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<LeptictidiumEggBlock> CODEC = simpleCodec(LeptictidiumEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(3.5D, 0.0D, 3.5D, 12.5D, 4.0D, 12.5D);
 
     public LeptictidiumEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<LeptictidiumEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

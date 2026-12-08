@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Corythosaurus egg: a round, pale stone-grey shell blotched rusty brown; it cracks and hatches like the others. */
 public class CorythosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<CorythosaurusEggBlock> CODEC = simpleCodec(CorythosaurusEggBlock::new);
+    //#endif
 
     public CorythosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<CorythosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

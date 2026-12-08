@@ -88,11 +88,11 @@ public class CarcharodontosaurusRenderer extends MobRenderer<Carcharodontosaurus
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Carcharodontosaurus.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             float f = entity.frenzyAmount(partialTick);
             if (f > 0.05F) {
                 int v = Mth.clamp((int) (f * (215.0F + 40.0F * Mth.sin(ageInTicks * 0.5F))), 0, 255);
-                this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
+                this.getParentModel().draw(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
                         FastColor.ARGB32.color(255, v, v / 3, v / 4));
             }
             this.getParentModel().setGlowPass(false);

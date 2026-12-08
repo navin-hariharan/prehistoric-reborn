@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Stygimoloch egg: smaller than its big relative's, a thick chalky shell, cream speckled grey-brown; it cracks and hatches like the others. */
 public class StygimolochEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<StygimolochEggBlock> CODEC = simpleCodec(StygimolochEggBlock::new);
+    //#endif
 
     public StygimolochEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<StygimolochEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

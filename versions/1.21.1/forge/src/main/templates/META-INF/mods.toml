@@ -1,4 +1,4 @@
-# Forge 1.21.1 metadata of Prehistoric Reborn (filled in from gradle.properties by the build).
+# Forge metadata of Prehistoric Reborn (filled in from gradle.properties by the build).
 modLoader="javafml" #mandatory
 loaderVersion="${forge_loader_version_range}" #mandatory
 license="${mod_license}"
@@ -31,7 +31,7 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="jei"
     mandatory=false
-    versionRange="[19.19,)"
+    versionRange="${jei_version_range}"
     ordering="NONE"
     side="CLIENT"
 
@@ -39,6 +39,6 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="jade"
     mandatory=false
-    versionRange="[15.0,)"
+    versionRange="${jade_version_range}"
     ordering="NONE"
     side="BOTH"

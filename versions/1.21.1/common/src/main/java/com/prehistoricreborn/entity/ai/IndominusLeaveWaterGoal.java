@@ -42,7 +42,10 @@ public class IndominusLeaveWaterGoal extends Goal {
             this.cooldown--;
             return false;
         }
-        return this.rex.isAlive() && this.rex.swimTicks() >= 30 && this.rex.getTarget() == null
+        // swimming for a while, or standing about in the shallows (a wading animal never counted as swimming: it stood in
+        // the water by the bank for good)
+        boolean wet = this.rex.swimTicks() >= 30 || this.rex.wadeIdleTicks() >= 60;
+        return this.rex.isAlive() && wet && this.rex.getTarget() == null
                 && !this.rex.isRetreating() && !this.rex.isActionLocked()
                 && this.rex.readyToLeaveWater();      // (a real swimmer stays in while it has a reason to: SwimController)
     }

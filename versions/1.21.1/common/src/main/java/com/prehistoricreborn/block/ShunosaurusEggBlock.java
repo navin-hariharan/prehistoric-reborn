@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Shunosaurus egg: a round sauropod egg, pale grey-green and pitted, speckled dark olive (the Dashanpu riverbanks); it cracks and hatches like the others. */
 public class ShunosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ShunosaurusEggBlock> CODEC = simpleCodec(ShunosaurusEggBlock::new);
+    //#endif
 
     public ShunosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ShunosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

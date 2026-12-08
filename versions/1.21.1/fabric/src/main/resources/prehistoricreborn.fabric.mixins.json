@@ -5,6 +5,7 @@
   "refmap": "prehistoricreborn.refmap.json",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EntityDataMixin",
     "EntityMixin",
     "ExplosionMixin",
     "LevelMixin",

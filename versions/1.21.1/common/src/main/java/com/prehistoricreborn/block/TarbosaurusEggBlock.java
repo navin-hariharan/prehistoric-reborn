@@ -16,16 +16,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  * placed the egg).
  */
 public class TarbosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<TarbosaurusEggBlock> CODEC = simpleCodec(TarbosaurusEggBlock::new);
+    //#endif
 
     public TarbosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<TarbosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

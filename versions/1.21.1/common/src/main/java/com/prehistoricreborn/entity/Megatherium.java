@@ -367,7 +367,11 @@ public class Megatherium extends HerbivoreDinosaur {
 
     /** Insects (ARK): spiders, cave spiders, silverfish, endermites, angry bees - fought on sight. */
     public static boolean isInsect(LivingEntity e) {
+        //#if MC >= 12005
         return e.getType().is(EntityTypeTags.ARTHROPOD) || e instanceof net.minecraft.world.entity.monster.Spider
+        //#else
+        //$$ return e.getMobType() == net.minecraft.world.entity.MobType.ARTHROPOD || e instanceof net.minecraft.world.entity.monster.Spider
+        //#endif
                 || e instanceof net.minecraft.world.entity.monster.Silverfish || e instanceof net.minecraft.world.entity.monster.Endermite
                 || e instanceof net.minecraft.world.entity.animal.Bee;
     }

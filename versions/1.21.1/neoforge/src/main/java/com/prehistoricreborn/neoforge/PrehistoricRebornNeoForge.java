@@ -37,7 +37,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+//#if MC < 260100
 import net.neoforged.neoforge.items.IItemHandler;
+//#endif
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /** NeoForge entry point: registers the common code's content and wires NeoForge's events to the common handlers. */
@@ -111,6 +113,16 @@ public final class PrehistoricRebornNeoForge {
         register.registerAll((id, value) -> event.register(register.getRegistryKey(), id, () -> value));
     }
 
+    //#if MC >= 260100
+    //$$ /**
+    //$$  * Item access (hoppers, pipes) for every lab machine: NeoForge's transfer API (26.x: IItemHandler is gone) over the
+    //$$  * machine's WorldlyContainer, which has the same rules as LabMachineBlockEntity.AutomationHandler - as on Fabric.
+    //$$  */
+    //$$ private static void onCapabilities(RegisterCapabilitiesEvent event) {
+    //$$     event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.LAB_MACHINE.get(),
+    //$$             net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper::new);
+    //$$ }
+    //#else
     /** Item access (hoppers, pipes) for every lab machine; see LabMachineBlockEntity.AutomationHandler for the rules. */
     private static void onCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.LAB_MACHINE.get(),
@@ -149,4 +161,5 @@ public final class PrehistoricRebornNeoForge {
             return this.inner.isItemValid(slot, stack);
         }
     }
+    //#endif
 }

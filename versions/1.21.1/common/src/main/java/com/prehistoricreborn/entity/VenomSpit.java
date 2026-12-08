@@ -48,7 +48,9 @@ public class VenomSpit extends Projectile {
         this.setPos(mouth.x, mouth.y, mouth.z);
     }
 
+    //#if MC >= 12005
     @Override
+    //#endif
     protected double getDefaultGravity() {
         return 0.04D;
     }
@@ -83,7 +85,11 @@ public class VenomSpit extends Projectile {
             return;
         }
         this.setDeltaMovement(v.scale(0.99D));
+        //#if MC >= 12005
         this.applyGravity();
+        //#else
+        //$$ if (!this.isNoGravity()) this.setDeltaMovement(this.getDeltaMovement().add(0.0D, -this.getDefaultGravity(), 0.0D));
+        //#endif
         this.setPos(nx, ny, nz);
     }
 

@@ -218,7 +218,6 @@ def java_files(specs):
     put('registry/ModCreativeTabs.java', 'tabs', gen_tabs(specs))
     put('PrehistoricReborn.java', 'attributes', gen_attributes(specs))
     put('PrehistoricReborn.java', 'spawn_placements', gen_spawns(specs))
-    put('PrehistoricReborn.java', 'creative_spawn_eggs', gen_creative(specs, '_SPAWN_EGG'))
     put('PrehistoricReborn.java', 'creative_eggs', gen_creative(specs, '_EGG'))
     put('client/PrehistoricRebornClient.java', 'layers', gen_layers(specs))
     put('client/PrehistoricRebornClient.java', 'renderers', gen_renderers(specs))

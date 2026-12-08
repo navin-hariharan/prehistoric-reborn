@@ -95,7 +95,7 @@ public class TroodonRenderer extends MobRenderer<Troodon, TroodonModel<Troodon>>
             int v = Mth.clamp((int) (k * 255.0F), 0, 255);
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Troodon.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(255, v, v, v));
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(255, v, v, v));
             this.getParentModel().setGlowPass(false);
         }
     }

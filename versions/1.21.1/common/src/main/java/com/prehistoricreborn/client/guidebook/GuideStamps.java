@@ -30,6 +30,14 @@ public final class GuideStamps {
         ClientPacketListener conn = Minecraft.getInstance().getConnection();
         if (conn == null) return s;
         ClientAdvancements adv = conn.getAdvancements();
+        //#if MC >= 260100
+        //$$ // (26.1: the listener no longer replays the progress; the client keeps it in progress())
+        //$$ adv.progress().forEach((holder, progress) -> {
+        //$$     Set<String> set = new HashSet<>();
+        //$$     for (String c : progress.getCompletedCriteria()) set.add(c);
+        //$$     s.done.put(holder.id().toString(), set);
+        //$$ });
+        //#else
         try {
             adv.setListener(new ClientAdvancements.Listener() {
                 @Override
@@ -60,6 +68,7 @@ public final class GuideStamps {
         } finally {
             adv.setListener(null);
         }
+        //#endif
         return s;
     }
 

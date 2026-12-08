@@ -34,9 +34,11 @@ requests only build (the jars are downloadable from the run's page for 14 days).
   release writes `mod_version=1.5.1` back to `main`. To start a minor or major version, raise `mod_version` yourself
   (or run the workflow by hand with a bump). An alpha / beta line that is already tagged (e.g. `v1.6.0-beta.2`)
   is continued until it has its full release.
-- Every jar is named `prehistoricreborn-mc<minecraft>-<version>-<loader>.jar`, e.g.
-  `prehistoricreborn-mc1.21.1-1.5.0-beta.3-neoforge.jar`. On CurseForge each file is shown as
-  `mc1.21.1-1.5.0-beta.3-neoforge`. Local builds without a channel are `...-1.5.0-dev-<loader>.jar`.
+- One jar per loader per Minecraft version group (`tools/multiversion/groups.json`), named
+  `prehistoricreborn-<version>+mc<minecraft versions>-<loader>.jar`, e.g. `prehistoricreborn-1.5.0-beta.3+mc1.21.1-neoforge.jar`
+  or `prehistoricreborn-1.5.0-beta.3+mc1.21.2-1.21.3-neoforge.jar` for a jar that runs on both. On CurseForge each
+  file is shown as `1.5.0-beta.3+mc1.21.1-neoforge` and is uploaded with every Minecraft version of its group. Local
+  builds without a channel are `prehistoricreborn-1.5.0-dev+mc...-<loader>.jar`.
 
 `python3 tools/release/version.py plan` shows what the next release would be called;
 `python3 tools/release/dry_run.py --channel beta` rehearses a whole release (version, tag, GitHub assets, every
@@ -57,7 +59,7 @@ CurseForge upload and the notes) without touching anything.
      For a full release it first moves `CHANGELOG.md`'s `[Unreleased]` into the new version's section and commits it
      to `main` (`chore(release): v1.5.1 [skip ci]`; the tag points at that commit). Alpha and beta leave
      `CHANGELOG.md` alone and use the `[Unreleased]` entries as their notes.
-   - `upload mc1.21.1-...-<loader>`: one job per jar, uploading it to CurseForge (and Modrinth) with its loader,
+   - `upload <version>+mc...-<loader>`: one job per jar, uploading it to CurseForge (and Modrinth) with its loader,
      Minecraft version, Java version, release type and dependencies.
 
    The run ends green.
@@ -103,13 +105,13 @@ scopes "Create versions" and "Write projects"). Modrinth is skipped while `MODRI
 
 - **Git tag** `v<version>` (annotated; its message names the channel and the workflow run).
 - **GitHub release** `Prehistoric Reborn <version>`: the notes (from `CHANGELOG.md`, with a downloads table) and one
-  jar per loader and Minecraft version, e.g. `prehistoricreborn-mc1.21.1-1.5.1-neoforge.jar`,
+  jar per loader and Minecraft version group, e.g. `prehistoricreborn-1.5.1+mc1.21.1-neoforge.jar`,
   `...-fabric.jar`, `...-forge.jar`. Alphas and betas are marked pre-release and never become "latest".
-- **CurseForge** (project 1848867): one file per jar named `mc1.21.1-1.5.1-<loader>`, release type alpha / beta /
+- **CurseForge** (project 1848867): one file per jar named `1.5.1+mc1.21.1-<loader>`, release type alpha / beta /
   release, with the game version, loader and Java version set, and the dependencies from
   [`tools/release/dependencies.json`](../tools/release/dependencies.json) (Fabric: Fabric API required; JEI and Jade
   optional on every loader).
-- **Modrinth** (if set up): the same files, each as its own version `mc1.21.1-1.5.1-<loader>`.
+- **Modrinth** (if set up): the same files, each as its own version `1.5.1+mc1.21.1-<loader>`.
 
 ## The scripts
 

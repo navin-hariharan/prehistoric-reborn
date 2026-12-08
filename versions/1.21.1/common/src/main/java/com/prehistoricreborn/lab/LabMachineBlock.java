@@ -37,10 +37,12 @@ import org.jetbrains.annotations.Nullable;
 public class LabMachineBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<LabMachineBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             MachineKind.CODEC.fieldOf("kind").forGetter(b -> b.kind),
             propertiesCodec()
     ).apply(i, LabMachineBlock::new));
+    //#endif
 
     public final MachineKind kind;
 
@@ -50,10 +52,12 @@ public class LabMachineBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ACTIVE, false));
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -66,23 +70,27 @@ public class LabMachineBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return LabMachineShapes.of(this.kind);      // the machine model's envelope (generated)
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
+        //#if MC >= 12104
+        //$$ return RenderShape.INVISIBLE;                     // drawn by client.lab.LabMachineRenderer (1.21.4 removed ENTITYBLOCK_ANIMATED)
+        //#else
         return RenderShape.ENTITYBLOCK_ANIMATED;        // drawn by client.lab.LabMachineRenderer (the machine models)
+        //#endif
     }
 
     @Nullable
@@ -109,21 +117,27 @@ public class LabMachineBlock extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    //#if MC < 12105
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof LabMachineBlockEntity be) {
             be.dropContents();
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
+    //#endif
 
     @Override
-    protected boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    //#if MC >= 12109
+    //$$ public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction from) {
+    //#else
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    //#endif
         return level.getBlockEntity(pos) instanceof LabMachineBlockEntity be ? be.comparatorSignal() : 0;
     }
 }

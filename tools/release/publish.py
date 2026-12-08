@@ -3,11 +3,15 @@
 
 `./build.sh` writes build/release/manifest.json: one entry per jar (every loader and Minecraft version), e.g.
 
-    [{"file": "build/release/prehistoricreborn-mc1.21.1-1.5.0-beta.3-neoforge.jar", "loader": "neoforge",
-      "mc": "1.21.1", "java": "21", "game_versions": ["1.21.1"], "display_loader": "NeoForge"}, ...]
+    [{"file": "build/release/prehistoricreborn-1.5.0-beta.3+mc1.21.2-1.21.3-neoforge.jar", "loader": "neoforge",
+      "mc": "1.21.3", "java": "21", "game_versions": ["1.21.2", "1.21.3"], "display_loader": "NeoForge"}, ...]
+
+One jar per loader per Minecraft version GROUP (versions/<group>/, tools/multiversion/groups.json): "mc" is the version
+it is compiled against, "game_versions" every version it runs on (lowest first) - all of them are uploaded as its game
+versions on CurseForge and Modrinth.
 
     python tools/release/publish.py check   --manifest M --version 1.5.0-beta.3
-        every jar exists and is named prehistoricreborn-mc<mc>-<version>-<loader>.jar
+        every jar exists and is named prehistoricreborn-<version>+mc<lowest>[-<highest>]-<loader>.jar
     python tools/release/publish.py assets  --manifest M
         the jars for the GitHub release, one path per line
     python tools/release/publish.py matrix  --manifest M --version 1.5.0-beta.3 --channel beta [--dir dist]
@@ -73,29 +77,47 @@ def jar_path(entry: dict, folder: str | None = None) -> Path:
     return f if f.is_absolute() else ROOT / f
 
 
-def expected_name(mc: str, version: str, loader: str) -> str:
-    return f"{MOD_ID}-mc{mc}-{version}-{loader}.jar"
+def mc_label(game_versions: list[str]) -> str:
+    """mc1.20.1 for one Minecraft version, mc1.21.2-1.21.3 for a group (lowest-highest)."""
+    gv = list(game_versions)
+    return f"mc{gv[0]}" if len(gv) == 1 else f"mc{gv[0]}-{gv[-1]}"
+
+
+def mc_range(game_versions: list[str]) -> str:
+    """1.20.1, or 1.21.2 - 1.21.3 (for tables)."""
+    gv = list(game_versions)
+    return gv[0] if len(gv) == 1 else f"{gv[0]} - {gv[-1]}"
+
+
+def expected_name(entry: dict, version: str) -> str:
+    return f"{MOD_ID}-{version}+{mc_label(entry['game_versions'])}-{entry['loader']}.jar"
 
 
 def display_name(entry: dict, version: str) -> str:
-    """The file's name on CurseForge / Modrinth: mc1.21.1-1.5.0-beta.3-neoforge."""
-    return f"mc{entry['mc']}-{version}-{entry['loader']}"
+    """The file's name on CurseForge / Modrinth: 1.5.0-beta.3+mc1.21.2-1.21.3-neoforge (unique per project)."""
+    return f"{version}+{mc_label(entry['game_versions'])}-{entry['loader']}"
 
 
 def check(entries: list[dict], version: str, folder: str | None = None) -> list[str]:
     problems = []
     seen = set()
+    claimed: dict = {}
     for e in entries:
         p = jar_path(e, folder)
-        want = expected_name(e["mc"], version, e["loader"])
+        want = expected_name(e, version)
         if p.name != want:
             problems.append(f"{p.name}: expected the name {want}")
         if not p.is_file():
             problems.append(f"{p}: missing")
-        key = (e["mc"], e["loader"])
+        key = (mc_label(e["game_versions"]), e["loader"])
         if key in seen:
-            problems.append(f"two jars for Minecraft {e['mc']} / {e['loader']}")
+            problems.append(f"two jars for Minecraft {mc_range(e['game_versions'])} / {e['loader']}")
         seen.add(key)
+        overlap = [v for (lab, lo), gvs in claimed.items() if lo == e["loader"] and lab != key[0]
+                   for v in gvs if v in e["game_versions"]]
+        if overlap:
+            problems.append(f"{p.name}: Minecraft {', '.join(overlap)} also has another {e['loader']} jar")
+        claimed[key] = e["game_versions"]
         if e["loader"] not in LOADERS:
             problems.append(f"{p.name}: unknown loader '{e['loader']}'")
     return problems
@@ -146,7 +168,7 @@ def table(entries: list[dict], deps_file: Path = DEPS) -> str:
     lines = ["| Minecraft | Loader | Download | Also needs |", "|:--|:--|:--|:--|"]
     for e in entries:
         need = ", ".join(dep_names(e["loader"], "required", deps_file)) or "-"
-        lines.append(f"| {e['mc']} | {e['display_loader']} | `{Path(e['file']).name}` | {need} |")
+        lines.append(f"| {mc_range(e['game_versions'])} | {e['display_loader']} | `{Path(e['file']).name}` | {need} |")
     return "\n".join(lines) + "\n"
 
 
@@ -211,7 +233,7 @@ def main() -> None:
             sys.exit("check needs --version")
         problems = check(entries, a.version, a.dir)
         for e in entries:
-            print(f"  {e['display_loader']:<9} mc{e['mc']:<8} java {e['java']:<3} {jar_path(e, a.dir).name}")
+            print(f"  {e['display_loader']:<9} {mc_label(e['game_versions']):<16} java {e['java']:<3} {jar_path(e, a.dir).name}")
         if problems:
             for p in problems:
                 print(f"::error::{p}")

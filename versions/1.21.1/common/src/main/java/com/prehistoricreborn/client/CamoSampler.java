@@ -25,6 +25,16 @@ public final class CamoSampler {
 
     private CamoSampler() {}
 
+    /** The block's tint colour where it stands (-1: not tinted). */
+    private static int color(BlockColors colors, BlockState state, Level level, BlockPos pos) {
+        //#if MC >= 260100
+        //$$ net.minecraft.client.color.block.BlockTintSource tint = colors.getTintSource(state, 0);
+        //$$ return tint == null || !(level instanceof net.minecraft.client.multiplayer.ClientLevel cl) ? -1 : tint.colorInWorld(state, cl, pos);
+        //#else
+        return colors.getColor(state, level, pos, 0);
+        //#endif
+    }
+
     public static int sample(IndominusRex rex) {
         Level level = rex.level();
         BlockColors colors = Minecraft.getInstance().getBlockColors();
@@ -43,7 +53,7 @@ public final class CamoSampler {
             pos.set(x, rex.getY() + h, z);
             BlockState state = level.getBlockState(pos);
             if (state.isAir()) continue;
-            int c = colors.getColor(state, level, pos, 0);
+            int c = color(colors, state, level, pos);
             boolean tinted = c != -1;
             if (!tinted) {
                 MapColor map = state.getMapColor(level, pos);
@@ -60,9 +70,13 @@ public final class CamoSampler {
             // open ground: the ground under it, blended with the local foliage colour
             pos.set(rex.getX(), rex.getY() - 0.5D, rex.getZ());
             BlockState ground = level.getBlockState(pos);
-            int g = colors.getColor(ground, level, pos, 0);
+            int g = color(colors, ground, level, pos);
             if (g == -1) g = brighten(ground.getMapColor(level, pos).col);
+            //#if MC >= 260100
+            //$$ int f = level instanceof net.minecraft.client.multiplayer.ClientLevel cl ? BiomeColors.getAverageFoliageColor(cl, rex.blockPosition()) : g;
+            //#else
             int f = BiomeColors.getAverageFoliageColor(level, rex.blockPosition());
+            //#endif
             return mix(g, f, 0.5F);
         }
         int r = (int) Math.min(255, sumR / weight);

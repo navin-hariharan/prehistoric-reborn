@@ -47,6 +47,10 @@ public final class SwimController {
     private static final double LAND_GAIN = 1.0D / (1.0D - 0.546D);
     /** How fast it rises up a bank it is hauling itself onto (blocks per tick). */
     private static final double HAUL_SPEED = 0.24D;
+    /** Longest haul (ticks): enough for a bank two blocks above its feet, with time to spare. */
+    private static final int HAUL_TICKS = 24;
+    /** How hard it pushes on over the edge (blocks per tick) once it is up. */
+    private static final double HAUL_PUSH = 0.12D;
     /** Highest bank above the water it can haul itself onto (blocks; its step height is 1.6). */
     private static final double HAUL_ABOVE_WATER = 1.6D;
     /** It comes up for air with this much of its breath left. */
@@ -118,8 +122,10 @@ public final class SwimController {
         if (want > thrust) rex.moveRelative((float) (want - thrust), input);
     }
 
-    /** After vanilla's water physics: float at its depth (or dive), and haul itself up a bank it swims into. */
+    /** After vanilla's water physics: haul itself up a bank it swims or wades into (every animal), float at its depth
+     *  (or dive: the real swimmers). */
     public static void afterTravel(IndominusRex rex) {
+        if (haulOut(rex)) return;
         SwimProfile p = active(rex);
         if (p == null || !rex.isInWater() || paused(rex) || !rex.isAlive()) return;
         SwimState st = rex.swimState();
@@ -127,13 +133,6 @@ public final class SwimController {
         double surface = surfaceY(level, rex.position(), rex.getBbHeight() + 2.0D);
         if (Double.isNaN(surface)) return;
         Vec3 v = rex.getDeltaMovement();
-        // ---- hauling out: swimming into a bank it can climb, it heaves itself up (and keeps rising a moment more)
-        if (rex.horizontalCollision && rex.zza > 0.01F && canHaul(rex, surface)) st.haulTicks = 3;   // (while it pushes, +3 to clear the lip)
-        if (st.haulTicks > 0) {
-            st.haulTicks--;
-            rex.setDeltaMovement(v.x, Math.max(v.y, HAUL_SPEED), v.z);
-            return;
-        }
         // ---- float at its depth (or follow the dive)
         double target = surface - p.floatDepth(rex);
         double dive = diveTarget(rex, p, st, surface);
@@ -164,13 +163,116 @@ public final class SwimController {
         return Double.NaN;
     }
 
-    /** A bank right ahead it can climb out onto: solid footing at most HAUL_ABOVE_WATER above the water. */
-    private static boolean canHaul(IndominusRex rex, double surface) {
-        Level level = rex.level();
-        float yaw = rex.getYRot() * Mth.DEG_TO_RAD;
+    /**
+     * Hauling out (every animal, swimmer or not): swimming or wading into a bank it can climb - its top up to
+     * ~HAUL_ABOVE_WATER above the water, higher than it can step - while it is going that way, it heaves itself up the
+     * bank until its feet are level with the top, then on over the edge. Vanilla's own lift out of the water only clears a
+     * lip ~0.6 above the feet: a bank a block above a river, or the river's shallows two below that bank, kept every land
+     * animal swimming and wading along the edge.
+     *
+     * @return hauling (the floating is skipped this tick)
+     */
+    private static boolean haulOut(IndominusRex rex) {
+        if (rex.level().isClientSide() || !rex.isAlive() || rex.isPassenger() || paused(rex)) return false;
+        SwimState st = rex.swimState();
+        if (st.haulTicks <= 0) {
+            // (its head against the bank counts: a long-necked, low-floating animal's head met the bank before its body did)
+            if (!rex.isInWater() || !rex.horizontalCollision && !rex.isHeadBlocked() || !goingAhead(rex)) return false;
+            double surface = surfaceY(rex.level(), rex.position(), rex.getBbHeight() + 2.0D);
+            if (Double.isNaN(surface)) return false;
+            // which way: where its route goes next, where it is steering, the way it faces, or half-right / half-left of that
+            // (wedged in a corner of the bank, or sidestepping along it, it faced along the bank and found no way up)
+            double top = Double.NaN;
+            float yaw = 0.0F;
+            for (float y : haulHeadings(rex)) {
+                top = haulTop(rex, y, surface);
+                if (!Double.isNaN(top)) {
+                    yaw = y;
+                    break;
+                }
+            }
+            if (Double.isNaN(top)) return false;
+            st.haulTicks = HAUL_TICKS;
+            st.haulTop = top;
+            st.haulYaw = yaw;
+            ModLog.debug("{} hauls itself out onto the bank ({} above its feet)", ModLog.who(rex), String.format("%.1f", top - rex.getY()));
+        }
+        st.haulTicks--;
+        Vec3 v = rex.getDeltaMovement();
+        double fx = -Mth.sin(st.haulYaw) * HAUL_PUSH, fz = Mth.cos(st.haulYaw) * HAUL_PUSH;
+        if (rex.getY() >= st.haulTop - 0.02D) {
+            // up: on over the edge (and done once it stands on the bank, or after a few ticks of pushing)
+            rex.setDeltaMovement(fx, Math.max(v.y, 0.0D), fz);
+            if (rex.onGround() && !rex.isInWater()) st.haulTicks = 0;
+            else st.haulTicks = Math.min(st.haulTicks, 6);
+            return true;
+        }
+        // still below the top: up the bank, leaning on it (a little way forward keeps it against the bank, not drifting off)
+        rex.setDeltaMovement(fx * 0.5D, Math.max(v.y, HAUL_SPEED), fz * 0.5D);
+        return true;
+    }
+
+    /** Is it going somewhere (pushing forward, or a route / a place to get to)? An animal standing idle doesn't climb. */
+    private static boolean goingAhead(IndominusRex rex) {
+        return rex.zza > 0.01F || rex.getNavigation().isInProgress() || rex.getMoveControl().hasWanted();
+    }
+
+    /** The top of a bank right ahead it can climb out onto: solid footing up to ~HAUL_ABOVE_WATER above the water and
+     *  higher than a step (NaN: none). */
+    /** The headings (radians) to look for a bank in, most wanted first. */
+    private static float[] haulHeadings(IndominusRex rex) {
+        float facing = rex.getYRot() * Mth.DEG_TO_RAD;
+        float route = Float.NaN, steer = Float.NaN;
+        net.minecraft.world.level.pathfinder.Path path = rex.getNavigation().getPath();
+        if (path != null && !path.isDone()) {
+            BlockPos next = path.getNextNodePos();
+            route = headingTo(rex, next.getX() + 0.5D, next.getZ() + 0.5D);
+        }
+        if (rex.getMoveControl().hasWanted()) {
+            steer = headingTo(rex, rex.getMoveControl().getWantedX(), rex.getMoveControl().getWantedZ());
+        }
+        float q = (float) (Math.PI / 4.0D);
+        return new float[]{Float.isNaN(route) ? facing : route, Float.isNaN(steer) ? facing : steer, facing, facing + q, facing - q};
+    }
+
+    /** The heading (radians, as yaw) from the animal to a point (NaN: right on it). */
+    private static float headingTo(IndominusRex rex, double x, double z) {
+        double dx = x - rex.getX(), dz = z - rex.getZ();
+        if (dx * dx + dz * dz < 0.04D) return Float.NaN;
+        return (float) Mth.atan2(-dx, dz);
+    }
+
+    private static double haulTop(IndominusRex rex, float yaw, double surface) {
         double reach = rex.getBbWidth() * 0.5D + 0.6D;
-        double px = rex.getX() - Mth.sin(yaw) * reach;
-        double pz = rex.getZ() + Mth.cos(yaw) * reach;
+        double limit = surface + HAUL_ABOVE_WATER + 0.5D;
+        double rise = rex.onGround() ? 0.4D : 0.02D;
+        // how far ahead to look: past its body, as far as its head reaches (a long, low head met the bank with the body still
+        // two blocks short of it), and for a big animal past a strip of shallows too narrow to stand on (it slid back off it
+        // into the deep water, over and over): straight up onto the bank behind it
+        double far = reach + rex.getBbWidth() * 0.5D;
+        net.minecraft.world.phys.AABB head = rex.headBox();
+        if (head != null) {
+            double hx = (head.minX + head.maxX) * 0.5D - rex.getX(), hz = (head.minZ + head.maxZ) * 0.5D - rex.getZ();
+            double ahead = -hx * Mth.sin(yaw) + hz * Mth.cos(yaw) + Math.max(head.getXsize(), head.getZsize()) * 0.5D;
+            far = Math.max(far, ahead + 0.6D);
+        }
+        double top = Double.NaN;
+        for (double dist = reach; dist <= far + 1.0E-3D; dist += 0.5D) {
+            double t = ledgeTop(rex, yaw, dist, surface);
+            // a ledge, not a step - but afloat it can't step at all (vanilla steps up only from the ground): even the lip of
+            // the shallows a hand above its feet stopped a floating animal for good
+            if (Double.isNaN(t) || t > limit || t - rex.getY() <= rise) continue;
+            if (Double.isNaN(top) || t > top) top = t;
+        }
+        return top;
+    }
+
+    /** The top of the first footing with room above it, going up from its feet, at {@code dist} ahead (NaN: none within
+     *  reach of the water's surface). */
+    private static double ledgeTop(IndominusRex rex, float yaw, double dist, double surface) {
+        Level level = rex.level();
+        double px = rex.getX() - Mth.sin(yaw) * dist;
+        double pz = rex.getZ() + Mth.cos(yaw) * dist;
         int y0 = Mth.floor(rex.getY());
         int y1 = Mth.floor(surface + HAUL_ABOVE_WATER);
         for (int y = y0 + 1; y <= y1 + 1; y++) {
@@ -179,9 +281,9 @@ public final class SwimController {
             boolean solidUnder = !level.getBlockState(under).getCollisionShape(level, under).isEmpty();
             boolean free = level.getBlockState(at).getCollisionShape(level, at).isEmpty()
                     && level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty();
-            if (solidUnder && free) return y <= y1 + 1 && y - rex.getY() > 0.4D;      // a ledge (higher than a step)
+            if (solidUnder && free) return y - 1 + level.getBlockState(under).getCollisionShape(level, under).max(net.minecraft.core.Direction.Axis.Y);
         }
-        return false;
+        return Double.NaN;
     }
 
     // =========================================================================== bookkeeping (server AI tick)
@@ -200,7 +302,7 @@ public final class SwimController {
             if (rex.getPathfindingMalus(PathType.WATER_BORDER) > p.waterMalus()) rex.setPathfindingMalus(PathType.WATER_BORDER, p.waterMalus());
         }
         boolean swimming = rex.isInWater() && rex.isSwimmingDeep();
-        if (swimming) {
+        if (rex.isInWater()) {         // (swimming, or wading in water too deep to float in: the Spinosaurus in a pond)
             boolean busy = rex.getTarget() != null || !rex.getNavigation().isDone() || rex.isActionLocked();
             st.idleTicks = busy ? 0 : st.idleTicks + 1;
         } else {

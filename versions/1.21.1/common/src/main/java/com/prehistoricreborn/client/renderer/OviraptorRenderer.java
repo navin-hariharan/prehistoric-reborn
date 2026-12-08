@@ -71,7 +71,7 @@ public class OviraptorRenderer extends MobRenderer<Oviraptor, OviraptorModel<Ovi
             ResourceLocation glow = entity.isFemale() ? Oviraptor.GLOW_FEMALE : Oviraptor.GLOW_MALE;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(glow));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

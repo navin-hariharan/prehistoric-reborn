@@ -18,16 +18,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * geothermally heated soil); a clutch sometimes holds two.
  */
 public class DreadnoughtusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<DreadnoughtusEggBlock> CODEC = simpleCodec(DreadnoughtusEggBlock::new);
+    //#endif
 
     public DreadnoughtusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<DreadnoughtusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     /** Warm ground: it cracks and hatches about twice as fast. */
     @Override

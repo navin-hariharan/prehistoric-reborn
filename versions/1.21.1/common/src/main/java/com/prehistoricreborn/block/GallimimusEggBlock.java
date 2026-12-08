@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Gallimimus egg: a long, glossy, cream-white shell flecked with tan (an ostrich-sized egg); it cracks and hatches like the others. */
 public class GallimimusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<GallimimusEggBlock> CODEC = simpleCodec(GallimimusEggBlock::new);
+    //#endif
 
     public GallimimusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<GallimimusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

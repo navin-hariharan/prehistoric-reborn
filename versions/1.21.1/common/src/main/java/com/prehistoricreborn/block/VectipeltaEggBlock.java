@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Vectipelta egg: a small, round, thick-shelled egg, dull ochre-buff with fine rust-brown speckles; it hatches like the others. */
 public class VectipeltaEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<VectipeltaEggBlock> CODEC = simpleCodec(VectipeltaEggBlock::new);
+    //#endif
 
     public VectipeltaEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<VectipeltaEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

@@ -36,7 +36,12 @@ displayName="${mod_name}" #mandatory
 displayURL="https://github.com/navin-hariharan/prehistoric-reborn" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
+##if MC >= 260100
+#$$ # (26.x: logoFile is deprecated - a load warning screen; the square logo is an icon)
+#$$ iconFile="prehistoricreborn_logo.png" #optional
+##else
 logoFile="prehistoricreborn_logo.png" #optional
+##endif
 
 # A text field displayed in the mod UI
 credits="Animation, leg-IK and entity-property helpers adapted from Citadel by Alexthe666 (LGPL-3.0-only). Standalone: Citadel is not required. Unofficial fan-made mod, not affiliated with Universal Pictures, Amblin Entertainment, Studio Wildcard or the Jurassic World / King Kong / ARK: Survival Evolved franchises."
@@ -110,7 +115,7 @@ Every one has HD textures, keyframed and procedural animation with leg IK, reali
 [[dependencies.${mod_id}]]
     modId="jei"
     type="optional"
-    versionRange="[19.19,)"
+    versionRange="${jei_version_range}"
     ordering="NONE"
     side="CLIENT"
 
@@ -119,6 +124,6 @@ Every one has HD textures, keyframed and procedural animation with leg IK, reali
 [[dependencies.${mod_id}]]
     modId="jade"
     type="optional"
-    versionRange="[15.0,)"
+    versionRange="${jade_version_range}"
     ordering="NONE"
     side="BOTH"

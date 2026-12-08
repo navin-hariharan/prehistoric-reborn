@@ -10,16 +10,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Proceratosaurus egg: a warm buff shell, streaked dark brown with a few rust blotches; it cracks and hatches like the others. */
 public class ProceratosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<ProceratosaurusEggBlock> CODEC = simpleCodec(ProceratosaurusEggBlock::new);
+    //#endif
 
     public ProceratosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<ProceratosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

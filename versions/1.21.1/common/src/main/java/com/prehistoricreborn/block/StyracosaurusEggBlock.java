@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Styracosaurus egg: a round, chalky shell, greenish-grey and speckled dark; it cracks and hatches like the others. */
 public class StyracosaurusEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<StyracosaurusEggBlock> CODEC = simpleCodec(StyracosaurusEggBlock::new);
+    //#endif
 
     public StyracosaurusEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<StyracosaurusEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     protected IndominusRex createHatchling(ServerLevel level) {

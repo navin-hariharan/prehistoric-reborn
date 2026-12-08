@@ -20,17 +20,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * needles. The hatchlings take a parent's colours, and the chicks of a tamed pair belong to their owner.
  */
 public class OthnieliaEggBlock extends IndominusEggBlock {
+    //#if MC >= 12003 && MC < 260300
     public static final MapCodec<OthnieliaEggBlock> CODEC = simpleCodec(OthnieliaEggBlock::new);
+    //#endif
     private static final VoxelShape SHAPE = Block.box(2.5D, 0.0D, 2.5D, 13.5D, 5.0D, 13.5D);
 
     public OthnieliaEggBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
+    //#if MC >= 12003 && MC < 260300
     @Override
     public MapCodec<OthnieliaEggBlock> codec() {
         return CODEC;
     }
+    //#endif
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

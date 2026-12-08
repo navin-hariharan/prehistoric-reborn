@@ -24,7 +24,7 @@ public class IndominusGlowLayer extends RenderLayer<IndominusRex, IndominusRexMo
         if (entity.isInvisible()) return;
         VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(entity.getVariant().getGlowTexture()));
         this.getParentModel().setGlowPass(true);                 // eyes stay a faint glint under camouflage
-        this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+        this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
         this.getParentModel().setGlowPass(false);
     }
 }

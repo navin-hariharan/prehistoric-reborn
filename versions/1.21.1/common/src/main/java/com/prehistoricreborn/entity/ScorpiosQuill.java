@@ -21,13 +21,23 @@ public class ScorpiosQuill extends AbstractArrow {
     }
 
     public ScorpiosQuill(Level level, LivingEntity owner) {
+        //#if MC >= 12100
         super(ModEntities.SCORPIOS_QUILL.get(), owner, level, new ItemStack(Items.ARROW), null);
+        //#elseif MC >= 12005
+        //$$ super(ModEntities.SCORPIOS_QUILL.get(), owner, level, new ItemStack(Items.ARROW));
+        //#else
+        //$$ super(ModEntities.SCORPIOS_QUILL.get(), owner, level);
+        //#endif
         this.pickup = Pickup.DISALLOWED;
         this.setBaseDamage(2.5D);
     }
 
     @Override
+    //#if MC >= 12005
     protected ItemStack getDefaultPickupItem() {
+    //#else
+    //$$ protected ItemStack getPickupItem() {
+    //#endif
         return new ItemStack(Items.ARROW);                    // (never picked up: pickup is disallowed)
     }
 

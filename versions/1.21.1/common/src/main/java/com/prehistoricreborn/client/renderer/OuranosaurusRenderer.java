@@ -76,7 +76,7 @@ public class OuranosaurusRenderer extends MobRenderer<Ouranosaurus, Ouranosaurus
             int alpha = Mth.clamp((int) (flush * 220.0F), 0, 255);
             int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
             VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucentCull(Ouranosaurus.flushFor(entity.getVariantId())));
-            this.getParentModel().renderToBuffer(poseStack, consumer, packedLight, overlay, FastColor.ARGB32.color(alpha, 255, 255, 255));
+            this.getParentModel().draw(poseStack, consumer, packedLight, overlay, FastColor.ARGB32.color(alpha, 255, 255, 255));
         }
     }
 
@@ -94,7 +94,7 @@ public class OuranosaurusRenderer extends MobRenderer<Ouranosaurus, Ouranosaurus
             if (entity.isInvisible()) return;
             VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(Ouranosaurus.glowFor(entity.getVariantId())));
             this.getParentModel().setGlowPass(true);
-            this.getParentModel().renderToBuffer(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.getParentModel().draw(poseStack, consumer, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
             this.getParentModel().setGlowPass(false);
         }
     }

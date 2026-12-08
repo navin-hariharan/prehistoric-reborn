@@ -7,10 +7,12 @@ set -uo pipefail
 cd "$(dirname "$0")/../.."
 tries=3
 for attempt in $(seq 1 $tries); do
+  rm -rf build/logs
   ./build.sh "$@" 2>&1 | tee build.log
   status=${PIPESTATUS[0]}
   [ "$status" -eq 0 ] && exit 0
-  if [ "$attempt" -eq "$tries" ] || ! grep -qE "status code (408|429|5[0-9][0-9])|Too Many Requests|Could not (GET|HEAD) '|Connection reset|Read timed out|connect timed out|Remote host terminated" build.log; then
+  # (with JOBS > 1 each version's Gradle output is in build/logs/build-<version>.log)
+  if [ "$attempt" -eq "$tries" ] || ! cat build.log build/logs/build-*.log 2>/dev/null | grep -qE "status code (408|429|5[0-9][0-9])|Too Many Requests|Could not (GET|HEAD) '|Connection reset|Read timed out|connect timed out|Remote host terminated"; then
     exit "$status"
   fi
   wait=$((attempt * 120))

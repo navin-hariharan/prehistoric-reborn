@@ -1,0 +1,35 @@
+// Fabric 1.20.1: the preprocessed common code + fabric glue (Fabric API 0.92.x).
+plugins {
+    id 'java-library'
+    id 'fabric-loom'
+}
+
+apply from: rootProject.file('../../tools/multiversion/gradle/loader.gradle')
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${parchment_minecraft_version}:${parchment_mappings_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+    modCompileOnly "maven.modrinth:jade:${jade_version_fabric}"
+}
+
+loom {
+    accessWidenerPath.set(new File(project.ext.preprocessedDir, 'resources/prehistoricreborn.accesswidener'))
+    mixin {
+        defaultRefmapName.set('prehistoricreborn.refmap.json')
+    }
+}
+
+tasks.named('jar', Jar) {
+    archiveClassifier = 'dev'
+}
+ext.releaseJarTask = 'remapJar'
+tasks.named('remapJar') {
+    archiveFileName = releaseJarName
+}

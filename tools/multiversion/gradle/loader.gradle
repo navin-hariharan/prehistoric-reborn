@@ -1,0 +1,140 @@
+// Shared setup of a version group's loader module (versions/<group>/<loader>/build.gradle applies it after its plugins).
+// Like the master's versions/1.21.1/gradle/loader.gradle, but the sources are the PREPROCESSED copy of the master
+// (build/preprocessed/<loader>/, made by tools/multiversion/prepare.py while the root project is configured):
+//     common-java + java           -> compiled
+//     resources, data-overlay      -> the jar (data-overlay first: converted data, pack.mcmeta, the group's overrides)
+//     + the master's assets        -> the jar (../../shared/resources and versions/1.21.1/common/src/main/resources)
+//     templates                    -> the mod metadata, filled in from gradle.properties
+// The jar: prehistoricreborn-<version>+mc<lowest>-<highest>-<loader>.jar (ext.releaseJarName).
+
+def loader = project.name
+def pre = project.ext.preprocessedDir
+def repoRoot = rootProject.ext.repoRoot
+// (the per-loader classes platform/PartEntityBase and MultipartAnimal: prepare.py leaves the common copies out)
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(Math.max(21, java_version as int))
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = java_version as int
+    // every error, not just the first 100 (porting)
+    options.compilerArgs.addAll(['-Xmaxerrs', '100000'])
+}
+sourceSets.main.java.srcDirs = [new File(pre, 'java'), new File(pre, 'common-java')]
+sourceSets.main.resources.srcDirs = [new File(pre, 'resources')]
+
+base {
+    archivesName = "${mod_id}-${rootProject.ext.mc_label}"
+}
+
+repositories {
+    maven {
+        name = 'MavenCentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+    }
+    mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'ParchmentMC'
+                url = 'https://maven.parchmentmc.org/'
+            }
+        }
+        filter { includeGroupAndSubgroups('org.parchmentmc') }
+    }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei' }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+}
+
+// The loader plugins add Maven Central themselves (for Minecraft's libraries), in front of the repositories above:
+// point it at Google's mirror too (Maven Central answers "429 Too Many Requests" to busy machines).
+repositories.withType(MavenArtifactRepository).configureEach { r ->
+    if (r.url.toString().startsWith('https://repo.maven.apache.org/maven2')) {
+        r.url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    from(new File(pre, 'data-overlay'))
+    from(new File(repoRoot, 'versions/1.21.1/common/src/main/resources')) {
+        exclude('**/*.bbmodel', 'data/**', 'pack.mcmeta')
+    }
+    from(new File(repoRoot, 'shared/resources')) {
+        exclude('**/*.bbmodel', 'data/**', 'pack.mcmeta')
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    filteringCharset = 'UTF-8'
+    filesMatching('**/*.json') {
+        filter { String line -> line.trim() }
+    }
+    // the Mixin config names the Java level the mixins are compiled for
+    filesMatching('*.mixins.json') {
+        filter { String line -> line.replace('"JAVA_21"', "\"JAVA_${java_version}\"") }
+    }
+}
+
+// The mod's metadata from the (preprocessed) templates, filled in from gradle.properties / ../../mod.properties
+def mcVersions = rootProject.ext.mc_versions
+def metadataProps = [
+        minecraft_version          : minecraft_version,
+        // Maven range: [1.20.1] for one version ([a,a] is refused), [1.21.2,1.21.3] for a group
+        minecraft_version_range    : mcVersions.size() == 1 ? "[${mcVersions[0]}]" : "[${mcVersions.first()},${mcVersions.last()}]",
+        // fabric.mod.json: ">=1.20.3 <=1.20.4" or "1.20.1"
+        fabric_minecraft_range     : mcVersions.size() == 1 ? mcVersions[0] : ">=${mcVersions.first()} <=${mcVersions.last()}",
+        loader_version_range       : findProperty('loader_version_range') ?: '',
+        neo_version                : findProperty('neo_version') ?: '',
+        neo_version_range          : findProperty('neo_version_range') ?: '',
+        fabric_loader_version_range: findProperty('fabric_loader_version_range') ?: '',
+        fabric_api_version_range   : findProperty('fabric_api_version_range') ?: '',
+        forge_version_range        : findProperty('forge_version_range') ?: '',
+        forge_loader_version_range : findProperty('forge_loader_version_range') ?: '',
+        jei_version_range          : findProperty('jei_version_range') ?: '[0,)',
+        jade_version_range         : findProperty('jade_version_range') ?: '[0,)',
+        java_version               : java_version,
+        mod_id                     : mod_id,
+        mod_name                   : mod_name,
+        mod_license                : mod_license,
+        mod_description            : mod_description,
+        mod_version                : project.version.toString(),
+]
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    inputs.properties metadataProps
+    // the preprocessor's inactive lines (#$$ ...) and markers (##if ...) out first: '$' means something to expand
+    filter { String l -> (l.startsWith('#$$') || l ==~ /^##(if|elseif|else|endif)\b.*/) ? null : l }
+    expand metadataProps
+    from new File(pre, 'templates')
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+sourceSets.main.resources.srcDir(generateModMetadata)
+
+tasks.named('jar', Jar) {
+    from(new File(repoRoot, 'LICENSE.md')) {
+        into 'META-INF/licenses'
+    }
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_name,
+                'Specification-Version' : project.version.toString(),
+                'Implementation-Title'  : "${mod_name} (${loader})",
+                'Implementation-Version': project.version.toString(),
+                'Built-On-Minecraft'    : minecraft_version,
+        ])
+    }
+}
+
+ext.releaseJarName = "${mod_id}-${project.version}+${rootProject.ext.mc_label}-${loader}.jar"

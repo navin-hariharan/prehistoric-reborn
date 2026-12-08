@@ -16,7 +16,9 @@ import com.prehistoricreborn.util.ModLog;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
+//#if MC >= 12005
 import net.minecraft.core.component.DataComponents;
+//#endif
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -49,7 +51,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+//#if MC >= 12005
 import net.minecraft.world.item.component.LodestoneTracker;
+//#endif
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
@@ -395,18 +399,34 @@ public class Hypsilophodon extends SmallPetDinosaur {
             kind = "death";
             where = player.getLastDeathLocation().orElse(null);
         } else {
+            //#if MC >= 12005
             LodestoneTracker tracker = compass.get(DataComponents.LODESTONE_TRACKER);
-            if (tracker != null && tracker.target().isPresent()) {
+            GlobalPos lodestone = tracker != null ? tracker.target().orElse(null) : null;
+            //#else
+            //$$ GlobalPos lodestone = net.minecraft.world.item.CompassItem.isLodestoneCompass(compass)
+            //$$         ? net.minecraft.world.item.CompassItem.getLodestonePosition(compass.getOrCreateTag()) : null;
+            //#endif
+            if (lodestone != null) {
                 kind = "lodestone";
-                where = tracker.target().get();
+                where = lodestone;
             } else {
                 kind = "bed";
+                //#if MC >= 12109
+                //$$ if (player instanceof ServerPlayer sp && sp.getRespawnConfig() != null) {
+                //$$     where = GlobalPos.of(sp.getRespawnConfig().respawnData().dimension(), sp.getRespawnConfig().respawnData().pos());
+                //$$ }
+                //#else
                 if (player instanceof ServerPlayer sp && sp.getRespawnPosition() != null) {
                     where = GlobalPos.of(sp.getRespawnDimension(), sp.getRespawnPosition());
                 }
+                //#endif
                 if (where == null || where.dimension() != this.level().dimension()) {
                     kind = "spawn";
+                    //#if MC >= 12109
+                    //$$ where = this.level() instanceof ServerLevel sl ? GlobalPos.of(sl.getRespawnData().dimension(), sl.getRespawnData().pos()) : null;
+                    //#else
                     where = this.level() instanceof ServerLevel sl ? GlobalPos.of(sl.dimension(), sl.getSharedSpawnPos()) : null;
+                    //#endif
                 }
             }
         }

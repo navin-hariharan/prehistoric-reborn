@@ -259,7 +259,7 @@ public final class HuntSupport {
         }
         double[] herd = null;
         List<? extends LivingEntity> kin = level.getEntitiesOfClass(prey.getClass(), prey.getBoundingBox().inflate(16.0D),
-                k -> k != prey && k.isAlive() && (hunter == null || !(k instanceof Mob m && m.getTarget() == hunter)));
+                k -> k != prey && k.isAlive() && (hunter == null || !(((Object) k) instanceof Mob m && m.getTarget() == hunter)));
         if (!kin.isEmpty()) {
             int n = Math.min(8, kin.size());
             herd = new double[n * 2];

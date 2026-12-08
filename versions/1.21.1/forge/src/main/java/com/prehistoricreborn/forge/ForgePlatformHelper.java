@@ -27,7 +27,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+//#if MC < 12109
 import net.minecraftforge.common.ForgeSpawnEggItem;
+//#endif
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.entity.PartEntity;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -44,7 +46,11 @@ public final class ForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public boolean isModLoaded(String modId) {
+        //#if MC >= 260100
+        //$$ return ModList.isLoaded(modId);            // (Forge 6x: static)
+        //#else
         return ModList.get().isLoaded(modId);
+        //#endif
     }
 
     @Override
@@ -59,7 +65,12 @@ public final class ForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public SpawnEggItem createSpawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int backgroundColor, int highlightColor, Item.Properties properties) {
+        //#if MC >= 12109
+        //$$ // 1.21.9: the type comes from the item properties (no colours; the entity types are registered first)
+        //$$ return new SpawnEggItem(properties.spawnEgg(type.get()));
+        //#else
         return new ForgeSpawnEggItem(type, backgroundColor, highlightColor, properties);
+        //#endif
     }
 
     /**
@@ -97,7 +108,11 @@ public final class ForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public void openMenu(ServerPlayer player, MenuProvider provider, Consumer<FriendlyByteBuf> extraData) {
+        //#if MC >= 12005
         player.openMenu(provider, extraData);
+        //#else
+        //$$ net.minecraftforge.network.NetworkHooks.openScreen(player, provider, extraData);
+        //#endif
     }
 
     @Override
