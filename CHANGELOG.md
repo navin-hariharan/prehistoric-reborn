@@ -15,6 +15,8 @@ workflow writes the notes from the commit messages instead.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-14
+
 ### Added
 - **The Kairuku dances to music.** Play a disc in a jukebox and every Kairuku within 16 blocks waddles over and dances
   until the song ends. The dance is taken frame by frame from a reference dance video and fitted to the Kairuku's own
@@ -1550,7 +1552,8 @@ The first public release, for **Minecraft 1.21.1** on **NeoForge 21.1.1 or newer
 - Build check on pull requests and other branches; Dependabot keeps the workflow actions up to date.
 - `.gitignore` and `.gitattributes` for a clean repository.
 
-[Unreleased]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v1.5.0...v3.0.0
 [1.5.0]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v1.0.0...v1.5.0
 [1.0.0]: https://github.com/navin-hariharan/prehistoric-reborn/compare/v0.5.0...v1.0.0
