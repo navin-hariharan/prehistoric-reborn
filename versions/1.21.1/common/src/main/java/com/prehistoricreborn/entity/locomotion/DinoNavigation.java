@@ -89,9 +89,13 @@ public class DinoNavigation extends GroundPathNavigation {
         // same goal, path still good: keep it (vanilla does the same)
         if (this.path instanceof DinoPath && !this.path.isDone() && target.equals(this.dinoTarget) && !this.pendingRepath) return this.path;
         Path patched = this.tryExtend(target, accuracy);
-        if (patched != null) return patched;
+        if (patched != null) {
+            if (!this.level.isClientSide()) PathStats.extensions++;
+            return patched;
+        }
         if (!PathBudget.take(this.level)) {
             // out of this tick's budget: keep going on the old path (or straight at it) and plan next tick
+            if (!this.level.isClientSide()) PathStats.budgetWaits++;
             this.pendingRepath = true;
             this.dinoTarget = target;
             this.dinoReach = accuracy;
@@ -113,8 +117,10 @@ public class DinoNavigation extends GroundPathNavigation {
         o.reach = Math.max(1, accuracy);
         o.maxNodes = IndominusConfig.pathNodes();
         o.avoidBerries = g.width < 1.2D;
+        long t0 = System.nanoTime();
         GroundPlanner.Result r = GroundPlanner.plan(this.terrain, g, o, this.mob.getX(), this.mob.getY(), this.mob.getZ(),
                 target.getX(), target.getY(), target.getZ());
+        if (!this.level.isClientSide()) PathStats.search(r == null ? 0 : r.expanded, r != null && r.reached, System.nanoTime() - t0);
         this.level.getProfiler().pop();
         this.pendingRepath = false;
         this.patches = 0;
@@ -180,7 +186,7 @@ public class DinoNavigation extends GroundPathNavigation {
 
     @Override
     public boolean shouldRecomputePath(BlockPos pos) {
-        this.terrain.invalidate(pos);
+        this.terrain.invalidateAround(pos);
         if (!smart()) return super.shouldRecomputePath(pos);
         if (this.path == null || this.path.isDone() || this.pendingRepath) return false;
         // its own crashing through leaves doesn't make it re-plan; a new obstacle near its path does

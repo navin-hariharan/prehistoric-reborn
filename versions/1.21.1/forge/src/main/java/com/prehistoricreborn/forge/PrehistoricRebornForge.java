@@ -11,10 +11,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.api.distmarker.Dist;
@@ -27,6 +29,7 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.PlayLevelSoundEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityMountEvent;
@@ -53,6 +56,11 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.RegisterEvent;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /** Forge entry point: registers the common code's content and wires Forge's events to the common handlers. */
 @Mod(PrehistoricReborn.MODID)
@@ -82,7 +90,10 @@ public final class PrehistoricRebornForge {
     //$$     LivingDeathEvent.BUS.addListener(Priority.LOWEST, (LivingDeathEvent e) -> CommonEvents.fireLivingDeath(e.getEntity(), e.getSource()));
     //$$     EntityMountEvent.BUS.addListener((EntityMountEvent e) -> e.isDismounting() && !CommonEvents.fireDismount(e.getEntityMounting(), e.getEntityBeingMounted()));
     //$$     LivingDamageEvent.BUS.addListener((LivingDamageEvent e) -> e.setAmount(CommonEvents.fireLivingDamage(e.getEntity(), e.getSource(), e.getAmount())));
-    //$$     ServerStoppedEvent.BUS.addListener(e -> CommonEvents.fireServerStopped());
+    //$$     ServerStoppedEvent.BUS.addListener(e -> {
+    //$$         TICKING.clear();
+    //$$         CommonEvents.fireServerStopped();
+    //$$     });
     //$$     PlayerSleepInBedEvent.BUS.addListener(e -> {
     //$$         if (!(e.getEntity() instanceof ServerPlayer player)) return;
     //$$         Player.BedSleepingProblem before = e.getResultStatus();
@@ -101,8 +112,9 @@ public final class PrehistoricRebornForge {
     //$$         }
     //$$     });
     //$$     ExplosionEvent.Detonate.BUS.addListener(Priority.LOWEST, e -> CommonEvents.fireExplosion(e.getLevel(), e.getExplosion()));
-    //$$     LivingEvent.LivingTickEvent.BUS.addListener((LivingEvent.LivingTickEvent e) -> {
-    //$$         if (!e.getEntity().level().isClientSide()) CommonEvents.fireEntityTick(e.getEntity());
+    //$$     LivingEvent.LivingTickEvent.BUS.addListener((LivingEvent.LivingTickEvent e) -> noteTicking(e.getEntity()));
+    //$$     TickEvent.LevelTickEvent.Post.BUS.addListener(e -> {
+    //$$         if (!e.level().isClientSide()) fireTicked(e.level());
     //$$     });
     //$$     ProjectileImpactEvent.BUS.addListener(Priority.LOWEST, e -> CommonEvents.fireProjectileImpact(e.getProjectile(), e.getRayTraceResult()));
     //$$     PlayerEvent.PlayerLoggedInEvent.BUS.addListener(e -> {
@@ -152,7 +164,10 @@ public final class PrehistoricRebornForge {
             if (e.isDismounting() && !CommonEvents.fireDismount(e.getEntityMounting(), e.getEntityBeingMounted())) e.setCanceled(true);
         });
         bus.addListener((LivingDamageEvent e) -> e.setAmount(CommonEvents.fireLivingDamage(e.getEntity(), e.getSource(), e.getAmount())));
-        bus.addListener((ServerStoppedEvent e) -> CommonEvents.fireServerStopped());
+        bus.addListener((ServerStoppedEvent e) -> {
+            TICKING.clear();
+            CommonEvents.fireServerStopped();
+        });
         bus.addListener((PlayerSleepInBedEvent e) -> {
             if (!(e.getEntity() instanceof ServerPlayer player)) return;
             Player.BedSleepingProblem before = e.getResultStatus();
@@ -172,9 +187,9 @@ public final class PrehistoricRebornForge {
             }
         });
         bus.addListener(EventPriority.LOWEST, false, ExplosionEvent.Detonate.class, e -> CommonEvents.fireExplosion(e.getLevel(), e.getExplosion()));
-        // (Forge has no post-tick event for single entities: a living entity's tick event, which fires as its tick starts)
-        bus.addListener((LivingEvent.LivingTickEvent e) -> {
-            if (!e.getEntity().level().isClientSide()) CommonEvents.fireEntityTick(e.getEntity());
+        bus.addListener((LivingEvent.LivingTickEvent e) -> noteTicking(e.getEntity()));
+        bus.addListener((TickEvent.LevelTickEvent e) -> {
+            if (e.phase == TickEvent.Phase.END && !e.level.isClientSide()) fireTicked(e.level);
         });
         bus.addListener(EventPriority.LOWEST, false, ProjectileImpactEvent.class,
                 e -> CommonEvents.fireProjectileImpact(e.getProjectile(), e.getRayTraceResult()));
@@ -194,6 +209,24 @@ public final class PrehistoricRebornForge {
         if (FMLEnvironment.dist == Dist.CLIENT) com.prehistoricreborn.forge.client.PrehistoricRebornForgeClient.init(modBus);
     }
     //#endif
+
+    // ---- CommonEvents.ENTITY_TICK: after the entity ticked, as on NeoForge (EntityTickEvent.Post) and Fabric (a mixin at
+    // the end of the entity's tick). Forge has no post-tick event for single entities - its living tick event fires as
+    // the tick starts - so the entity is noted then, and its handlers run at the end of its level's tick (after it
+    // ticked, same game tick). Server thread only; a level's list is taken out whole each tick (nothing stays behind).
+    private static final Map<Level, List<LivingEntity>> TICKING = new WeakHashMap<>();
+
+    private static void noteTicking(LivingEntity entity) {
+        if (!entity.level().isClientSide()) TICKING.computeIfAbsent(entity.level(), l -> new ArrayList<>()).add(entity);
+    }
+
+    private static void fireTicked(Level level) {
+        List<LivingEntity> ticked = TICKING.remove(level);
+        if (ticked == null) return;
+        for (LivingEntity entity : ticked) {
+            if (!entity.isRemoved() && entity.level() == level) CommonEvents.fireEntityTick(entity);
+        }
+    }
 
     /** Puts the common DeferredRegisters' entries into the game's registries. */
     private static void onRegister(RegisterEvent event) {

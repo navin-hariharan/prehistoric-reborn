@@ -26,6 +26,11 @@ import net.minecraft.util.Mth;
  *   <li><b>Preening</b> (GROOM, NUZZLE: its own feathers, or its mate's): the bill working down the breast and under a
  *       flipper, the head turning from side to side.</li>
  *   <li><b>The huddle</b>: flippers pressed tight to the sides, the head drawn down into the shoulders, a slow shiver.</li>
+ *   <li><b>Dancing</b> to a jukebox: the reference dance, as data (KairukuDance) - each flipper in turn sends a wave out
+ *       along itself, the shoulder leading and the tip following through: up from the side, then the shoulder dropping
+ *       as the tip flicks out level, the tip swinging back in to lie along the body as the shoulder rises again; the
+ *       other flipper half a figure behind. The body leans a little away from the rising flipper and sinks slowly
+ *       through three figures, standing tall again; the bill held open. Every bird in step: the world's clock.</li>
  *   <li><b>Brooding</b>: the egg on its feet - standing tall over it with the belly fold let down over the feet, the head
  *       bowed to look at it.</li>
  *   <li><b>At rest, asleep, dying</b>: the shared rig drops the hips for a crouching dinosaur - a penguin sits back on
@@ -58,9 +63,11 @@ public final class KairukuPoser {
      * @param pitch  its flight pitch through the air on a leap (radians, + = nose down: Kairuku#leapPitch)
      * @param dead   0..1 the death topple
      * @param age    ticks
+     * @param dance  0..1 dancing to a jukebox (Kairuku#danceBlend)
+     * @param danceClock the dance's loop phase, 0..1 (KairukuDance#loopPhase of the world's time: every dancer in step)
      */
     public void pose(IndominusAnimState a, float pt, float slide, float huddle, float brood, float leap, float pitch, float dead,
-                     float age) {
+                     float age, float dance, float danceClock) {
         float sl = IndominusAnimState.smooth(Mth.clamp(slide, 0.0F, 1.0F));
         float hu = IndominusAnimState.smooth(Mth.clamp(huddle, 0.0F, 1.0F));
         float br = IndominusAnimState.smooth(Mth.clamp(brood, 0.0F, 1.0F));
@@ -207,6 +214,10 @@ public final class KairukuPoser {
             this.m.rightUpperArm.zRot += 0.12F * br;
         }
 
+        // ---- dancing to a jukebox
+        float dn = IndominusAnimState.smooth(Mth.clamp(dance, 0.0F, 1.0F)) * (1.0F - flat) * (1.0F - dd) * (1.0F - sleep) * (1.0F - rest);
+        if (dn > 0.0F) this.dance(dn, danceClock);
+
         // ---- rest and sleep: the shared rig sinks a crouching dinosaur's hips - a penguin sits back on its tarsi, and
         //      sleeps lying on its belly, the bill tucked down on its breast
         if (rest > 0.0F) {
@@ -246,6 +257,54 @@ public final class KairukuPoser {
         }
         // (the death: the shared collapse sinks a dinosaur's hips; the topple above lays the penguin on its belly instead)
         if (dd > 0.0F) this.m.hips.y = Mth.lerp(dd, this.m.hips.y, this.hipsY0 + HIP - BELLY);
+    }
+
+    /** How far each flipper turns on its long axis while dancing (radians): its flat face to the front, as the reference. */
+    private static final float TWIST = 1.1F;
+    /** The bill's opening while dancing (radians): held open, as the reference. */
+    private static final float BILL = 0.14F;
+
+    /**
+     * The dance, weighted by dn: KairukuDance's measured poses, set (blended in by dn) rather than added - the shared
+     * rig's idle sway would otherwise fight them. Nothing else moves: the head, the feet and the bill hold still.
+     */
+    private void dance(float dn, float loop) {
+        float fig = KairukuDance.figure(loop);
+        // the slow squash, the volume kept (it bulges a little as it sinks), and the lean away from the rising flipper
+        float sq = KairukuDance.SQUASH * KairukuDance.squash(loop) * dn;
+        this.m.body.yScale *= 1.0F - sq;
+        this.m.body.xScale *= 1.0F + 0.5F * sq;
+        this.m.body.zScale *= 1.0F + 0.5F * sq;
+        this.m.body.zRot += KairukuDance.lean(fig) * dn;
+        this.m.jaw.xRot = Mth.lerp(dn, this.m.jaw.xRot, BILL);
+        for (int s = 0; s < 2; s++) {
+            float sx = s == 0 ? 1.0F : -1.0F;                               // +1 the left flipper (+x), -1 the right
+            float u = s == 0 ? fig + 0.5F : fig;                            // (the left half a figure behind)
+            ModelPart ua = s == 0 ? this.m.leftUpperArm : this.m.rightUpperArm;
+            ModelPart fa = s == 0 ? this.m.leftForearm : this.m.rightForearm;
+            ModelPart hd = s == 0 ? this.m.leftHand : this.m.rightHand;
+            float tw = TWIST * sx;                                          // (out from the side: -sx * angle)
+            ua.zRot = Mth.lerp(dn, ua.zRot, -sx * KairukuDance.upper(u));
+            ua.yRot = Mth.lerp(dn, ua.yRot, tw);
+            ua.xRot = Mth.lerp(dn, ua.xRot, 0.0F);
+            bendInPlane(fa, -sx * KairukuDance.forearm(u), tw, dn);
+            bendInPlane(hd, -sx * KairukuDance.hand(u), tw, dn);
+        }
+    }
+
+    /**
+     * A joint below a flipper turned twist on its long axis, bent by bend in the plane of the flipper's swing (the
+     * front's): the rotation twist^-1 * bend * twist, as the rig's Euler angles (Rz * Ry * Rx) - so the bend stays the
+     * swing the reference shows and the twist carries on down the flipper unchanged. Blended in by w.
+     */
+    private static void bendInPlane(ModelPart p, float bend, float twist, float w) {
+        float c = Mth.cos(twist), s = Mth.sin(twist), cb = Mth.cos(bend), sb = Mth.sin(bend);
+        float y = (float) Math.asin(Mth.clamp(s * c * (1.0F - cb), -1.0F, 1.0F));
+        float x = (float) Math.atan2(-s * sb, s * s * cb + c * c);
+        float z = (float) Math.atan2(sb * c, c * c * cb + s * s);
+        p.xRot = Mth.lerp(w, p.xRot, x);
+        p.yRot = Mth.lerp(w, p.yRot, y);
+        p.zRot = Mth.lerp(w, p.zRot, z);
     }
 
     /** An action's envelope: 0 before / after, easing in over the first `in` of its progress and out after `out`. */

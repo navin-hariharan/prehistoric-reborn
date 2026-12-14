@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * The Kairuku's own behaviour (see {@link Kairuku}): fishing (diving after fish and squid), feeding a begging chick,
  * the huddle, the chicks' creche, keeping to the coast, the ecstatic display (the colony's braying chorus), preening and
- * mutual preening, and brooding the egg on its feet.
+ * mutual preening, brooding the egg on its feet, and dancing to a jukebox.
  */
 public final class KairukuGoals {
     private KairukuGoals() {}
@@ -445,6 +445,143 @@ public final class KairukuGoals {
     }
 
     // =========================================================================== the ecstatic display
+
+    /**
+     * Music: a jukebox playing within {@link #HEAR} blocks draws it over - it waddles up to within a few blocks of it - and
+     * there it dances, facing the music, for as long as the song plays (KairukuPoser: the flippers waving out one after
+     * the other, bobbing to the beat, the bill open; every bird in step, chicks too - the beat runs on the world's
+     * clock). The song ending, the jukebox broken or emptied, a threat, a fight, sleep or the sea end it. Not on its egg.
+     */
+    public static final class Dance extends Goal {
+        /** How far it hears a jukebox (blocks), and how close it goes before it dances. */
+        public static final double HEAR = 16.0D, NEAR = 4.5D;
+        private static final int WALK_TICKS = 600;
+        private final Kairuku k;
+        @Nullable
+        private BlockPos jukebox;
+        private int listen, check, walk, shortPaths;
+
+        public Dance(Kairuku k) {
+            this.k = k;
+            this.listen = k.getRandom().nextInt(20);
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        private boolean able() {
+            return this.k.isAlive() && this.k.onGround() && !this.k.isInWater() && !this.k.isBrooding() && !this.k.isPassenger()
+                    && this.k.getTarget() == null && !this.k.isFleeing() && !this.k.isSleeping() && !this.k.isRetreating();
+        }
+
+        @Override
+        public boolean canUse() {
+            if (--this.listen > 0) return false;
+            this.listen = 20;                                                   // (it listens once a second)
+            if (!this.able() || !free(this.k)) return false;
+            this.jukebox = Kairuku.playingJukebox(this.k.level(), this.k.position(), HEAR);
+            return this.jukebox != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.jukebox != null && this.able();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void start() {
+            this.check = 20;
+            this.walk = 0;
+            this.shortPaths = 0;
+            ModLog.debug("{} hears a jukebox at {}", ModLog.who(this.k), this.jukebox);
+        }
+
+        @Override
+        public void tick() {
+            BlockPos at = this.jukebox;
+            if (at == null) return;
+            if (--this.check <= 0) {                                            // the song still on? (once a second)
+                this.check = 20;
+                if (!Kairuku.jukeboxPlaying(this.k.level(), at) || this.k.distanceToSqr(Vec3.atCenterOf(at)) > HEAR * HEAR) {
+                    this.jukebox = null;
+                    return;
+                }
+            }
+            Vec3 c = Vec3.atCenterOf(at);
+            double d2 = this.k.distanceToSqr(c.x, this.k.getY(), c.z);
+            if (!this.k.isDancing() && d2 > NEAR * NEAR && this.walk < WALK_TICKS) {
+                // drawn to the music: it waddles over, a little quicker than its stroll (and dances where it got to if
+                // it can get no closer: its path ended twice short of the music, or it has been on its way 30 s)
+                if (this.walk == 0 || this.walk % 60 == 0 || this.k.getNavigation().isDone()) {
+                    if (this.walk > 0 && this.k.getNavigation().isDone() && ++this.shortPaths >= 2) this.walk = WALK_TICKS;
+                    else {
+                        // (to open ground beside it: the jukebox itself is a solid block no path can end in)
+                        BlockPos spot = this.spotBeside(at);
+                        if (spot != null) this.k.getNavigation().moveTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D, 1.15D);
+                        else this.k.getNavigation().moveTo(c.x, c.y, c.z, 1.15D);
+                    }
+                }
+                this.walk++;
+                this.k.getLookControl().setLookAt(c.x, c.y, c.z, 10.0F, 30.0F);
+                return;
+            }
+            if (!this.k.isDancing()) {
+                this.k.getNavigation().stop();
+                this.k.turnBodyToward(c.x, c.z, 180.0F);
+                this.k.setDancing(true);
+                ModLog.debug("{} dances to the jukebox at {} ({} blocks away)", ModLog.who(this.k), at, String.format(java.util.Locale.ROOT, "%.1f", Math.sqrt(d2)));
+            }
+            this.k.getNavigation().stop();
+            this.k.getLookControl().setLookAt(c.x, c.y + 0.5D, c.z, 10.0F, 20.0F);
+        }
+
+        /**
+         * The nearest open spot (to it) within 3 blocks of the jukebox, at the jukebox's height or a step either way,
+         * where it can stand: room for it, solid ground under it. Null: none (it heads for the jukebox itself).
+         */
+        @Nullable
+        private BlockPos spotBeside(BlockPos at) {
+            net.minecraft.world.level.Level level = this.k.level();
+            BlockPos best = null;
+            double bestD = Double.MAX_VALUE;
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+            for (int r = 1; r <= 3 && best == null; r++) {
+                for (int dx = -r; dx <= r; dx++) {
+                    for (int dz = -r; dz <= r; dz++) {
+                        if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;   // (this ring only)
+                        for (int dy = -1; dy <= 1; dy++) {
+                            p.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz);
+                            if (!level.isLoaded(p) || !standable(level, p)) continue;
+                            double d = this.k.distanceToSqr(p.getX() + 0.5D, p.getY(), p.getZ() + 0.5D);
+                            if (d < bestD) {
+                                bestD = d;
+                                best = p.immutable();
+                            }
+                        }
+                    }
+                }
+            }
+            return best;
+        }
+
+        private static boolean standable(net.minecraft.world.level.Level level, BlockPos p) {
+            BlockPos below = p.below(), head = p.above();
+            return level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getFluidState(p).isEmpty()
+                    && level.getBlockState(head).getCollisionShape(level, head).isEmpty()
+                    && level.getBlockState(below).isFaceSturdy(level, below, net.minecraft.core.Direction.UP);
+        }
+
+        @Override
+        public void stop() {
+            if (this.k.isDancing()) ModLog.debug("{} stops dancing", ModLog.who(this.k));
+            this.jukebox = null;
+            this.k.setDancing(false);
+            this.k.getNavigation().stop();
+        }
+    }
 
     /**
      * Now and then an adult gives the ecstatic display - head and bill thrown to the sky, flippers spread, the long

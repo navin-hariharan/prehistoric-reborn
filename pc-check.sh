@@ -3,8 +3,10 @@
 #   1. builds every Minecraft version and loader - several versions at once if there is memory for it (build.sh JOBS);
 #   2. smoke-tests every jar on a dedicated server - several at once (smoke_test.py --jobs): every block, item and
 #      animal, fights, an explosion, /reload, errors in the log;
-#   3. the water test on each Minecraft version (tools/qa/water_exit_test.py): every land animal must get out of a pond
-#      whose banks stand a block above the water - all versions at once.
+#   2b. the same with the performance mods most packs ship (smoke_test.py --modpack: Lithium / Canary, ModernFix,
+#      FerriteCore, Krypton);
+#   3. the water test on every jar (tools/qa/water_all.py): every land animal must get out of a pond whose banks stand
+#      a block above the water - several servers at once.
 # The jars go to build/release/, the report and every log to build/pc-check/ (REPORT.md first) in this folder.
 #
 #   ./pc-check.sh              everything (about 30-60 minutes on an 8-core PC with 16 GB)
@@ -98,25 +100,36 @@ else
     done
   } >> "$REPORT"
 
-  # ---- 3. the water test, every version at once
+  # ---- 2b. the modpack test: the smoke test with the performance mods most packs ship
+  if [ $QUICK -eq 0 ]; then
+    phase "2b. modpack test ($TEST_JOBS at once)"
+    t0=$(date +%s)
+    rm -f /tmp/modpack-*.out
+    python3 tools/multiversion/smoke_test.py --manifest build/release/manifest.json --jobs "$TEST_JOBS" --modpack \
+      > "$OUT/modpack.log" 2>&1
+    rc=$?
+    [ $rc -eq 0 ] || status=1
+    for f in /tmp/modpack-*.out; do [ -f "$f" ] && cp "$f" "$OUT/"; done
+    { echo "## Modpack test (Lithium / Canary, ModernFix, FerriteCore, Krypton): $([ $rc -eq 0 ] && echo 'all passed' || echo FAILED) ($(( ($(date +%s) - t0) / 60 )) min)"
+      echo
+      grep -h "smoke test:" "$OUT/modpack.log" | sed 's/^/    /'
+      echo
+      for f in "$OUT"/modpack-*.out; do
+        grep -q "FAILED" "$f" 2>/dev/null && { echo "### $(basename "$f")"; echo '```'; grep -A3 "log:[0-9]\\|problem\\|modpack:" "$f" | head -40; echo '```'; }
+      done
+    } >> "$REPORT"
+  fi
+
+  # ---- 3. the water test, every jar (several at once)
   if [ $QUICK -eq 0 ]; then
     phase "3. water test"
     t0=$(date +%s)
-    pids=(); names=(); port=25700
-    for jar in build/release/*-fabric.jar; do
-      [ -f "$jar" ] || continue
-      g=$(basename "$jar" | sed 's/.*+mc\(.*\)-fabric\.jar/\1/')
-      python3 tools/qa/water_exit_test.py --jar "$jar" --loader fabric --group "$g" --seconds 60 --port $port \
-        > "$OUT/water-$g.log" 2>&1 &
-      pids+=($!); names+=("$g"); port=$((port + 1))
-    done
-    { echo "## Water test (land animals out of a pond with banks a block above the water, 60 s each)"; echo; } >> "$REPORT"
-    for i in "${!pids[@]}"; do
-      wait "${pids[$i]}"; rc=$?
-      [ $rc -eq 0 ] || status=1
-      cp "/tmp/water_exit-${names[$i]}/water.log" "$OUT/water-server-${names[$i]}.log" 2>/dev/null || true
-      { echo "### Minecraft ${names[$i]}: $([ $rc -eq 0 ] && echo OK || echo 'some stuck')"
-        grep -h "out:\|STUCK\|stayed\|slowest" "$OUT/water-${names[$i]}.log" | sed 's/^/    /'; echo; } >> "$REPORT"
+    python3 tools/qa/water_all.py --manifest build/release/manifest.json --jobs "$TEST_JOBS" --logs "$OUT" \
+      --summary "$OUT/water-summary.md" > "$OUT/water-all.log" 2>&1 || status=1
+    { echo "## Water test (every jar: land animals out of a pond with banks a block above the water)"; echo
+      cat "$OUT/water-summary.md" 2>/dev/null; } >> "$REPORT"
+    for d in /tmp/water_exit-*/; do
+      [ -f "$d/water.log" ] && cp "$d/water.log" "$OUT/water-server-$(basename "$d" | sed 's/^water_exit-//').log"
     done
     echo "($(( ($(date +%s) - t0) / 60 )) min)" >> "$REPORT"
   fi

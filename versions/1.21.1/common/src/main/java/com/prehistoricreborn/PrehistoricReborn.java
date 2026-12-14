@@ -98,6 +98,7 @@ public final class PrehistoricReborn {
         com.prehistoricreborn.entity.PachycephalosaurusEvents.register();   // Pachycephalosaurus: anything thrown or shot at it is a taunt
         com.prehistoricreborn.item.HandbookItem.register();   // the Paleontologist's Handbook on first join
         com.prehistoricreborn.command.DnaCommand.register();  // /prehistoricreborn dna | formula (operators)
+        com.prehistoricreborn.command.PerfCommand.register(); // /prehistoricreborn perf [reset] (operators): pathfinding cost
     }
 
     /** The loaders call this when the common config was loaded or reloaded ("loaded" / "reloaded"). */

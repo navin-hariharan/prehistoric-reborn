@@ -325,6 +325,31 @@ public final class NavTest {
             check(x != null && x.reached, "the T. rex wades / swims across: " + describe(x));
         }
 
+        System.out.println("--- modded fluids (oil, acid, molten metal...: never entered unless a tag says so) ---");
+        {
+            int unknown = Terrain.fluidFlags(false, false, false, false, false);
+            check(unknown == Terrain.LAVA, "an untagged modded fluid is never entered (like lava)");
+            check(Terrain.fluidFlags(true, false, false, false, false) == Terrain.WATER, "water is water");
+            check(Terrain.fluidFlags(false, true, false, false, false) == Terrain.LAVA, "lava is lava");
+            check(Terrain.fluidFlags(true, false, true, false, false) == Terrain.LAVA, "dinosaur_dangerous wins over the water tag");
+            check(Terrain.fluidFlags(false, false, false, true, false) == Terrain.WATER, "dinosaur_swimmable: swum like water");
+            check(Terrain.fluidFlags(false, false, false, false, true) == 0, "dinosaur_passable: walked through like air");
+            World pool = new World(64);
+            pool.dig(8, 14, -3, 3, 2, Terrain.pack(unknown, 0.0F));
+            GroundPlanner.Result r = plan(pool, trex(), false, 0.5D, 0.5D, 22, 0);
+            boolean inIt = false;
+            if (r != null) for (Step st : r.steps) inIt |= Terrain.has(pool.kind(st.x, st.y, st.z) | pool.kind(st.x, st.y - 1, st.z), Terrain.LAVA);
+            check(r != null && r.reached && !inIt, "the T. rex walks round a pool of an unknown modded fluid: " + describe(r));
+            World channel = new World(64);
+            channel.dig(10, 12, -300, 300, 4, Terrain.pack(unknown, 0.0F));
+            GroundPlanner.Result t = plan(channel, trex(), false, 0.5D, 0.5D, 20, 0);
+            check(t != null && !t.reached, "...and never crosses a channel of it: " + describe(t));
+            World tagged = new World(64);
+            tagged.dig(10, 12, -300, 300, 4, Terrain.fluidFlags(false, false, false, true, false));
+            GroundPlanner.Result u = plan(tagged, trex(), false, 0.5D, 0.5D, 20, 0);
+            check(u != null && u.reached, "the same channel tagged dinosaur_swimmable is waded / swum: " + describe(u));
+        }
+
         System.out.println("--- out of deep water onto a bank above it (a chase across a river) ---");
         {
             // a deep river (10 wide, water 8 deep) whose banks stand a block above the water - the usual river in the game

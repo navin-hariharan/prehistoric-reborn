@@ -1380,7 +1380,8 @@ A('kairuku', 'piscivore', 'peaceful', 'Oligocene', '27-25 million years ago', 'N
   [('swim', 'Underwater flight', 'It flies under water after fish and squid, and porpoises when it flees.'),
    ('cold', 'Toboggan', 'It waddles on land and slides on its belly over snow and ice.'),
    ('call', 'Ecstatic display', 'Colonies bray, preen each other and huddle - the huddle keeps you warm.'),
-   ('egg', 'Egg on its feet', 'A single egg brooded on its feet; chicks in a creche.')],
+   ('egg', 'Egg on its feet', 'A single egg brooded on its feet; chicks in a creche.'),
+   ('star', 'Dances to music', 'A jukebox playing within 16 blocks draws it over: it dances, flippers waving, till the song ends.')],
   'A penguin as tall as a child, with the longest flippers of any penguin.')
 
 A('ichthyosaurus', 'piscivore', 'peaceful', 'Early Jurassic', '200-190 million years ago', 'England and Germany',

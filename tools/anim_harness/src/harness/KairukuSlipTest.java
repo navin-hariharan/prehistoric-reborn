@@ -59,7 +59,7 @@ public class KairukuSlipTest {
                 int i = t * S + k;
                 // (as in game: a frame between the last tick and this one, pt = ageInTicks - tickCount)
                 model.setupAnim(rex, 0, 0, rex.tickCount + pt, 0, 0);
-                poser.pose(rex.getAnimState(), pt, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, rex.tickCount + pt);
+                poser.pose(rex.getAnimState(), pt, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, rex.tickCount + pt, 0.0F, 0.0F);
                 lf[i] = world(model.leftFoot);
                 rf[i] = world(model.rightFoot);
                 hipsY[i] = world(model.hips)[1];

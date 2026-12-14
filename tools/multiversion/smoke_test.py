@@ -158,6 +158,48 @@ def optional_mods(loader: str, mc: str, cache: Path) -> list[Path]:
     return out
 
 
+# The modpack test (--modpack): the mods most packs ship that work on the same game code as this mod - the entity
+# lookups its multipart animals hook into, entity ticking, AI and pathfinding, collision, chunk and network code. Each
+# one that exists for the loader and Minecraft version is installed with its required dependencies (from Modrinth).
+MODPACK = ("lithium", "canary", "modernfix", "ferrite-core", "krypton")
+
+
+def _modrinth_file(project: str, loader: str, mc: str, cache: Path) -> tuple[Path, dict] | None:
+    url = (f"https://api.modrinth.com/v2/project/{project}/version?game_versions=%5B%22{mc}%22%5D"
+           f"&loaders=%5B%22{loader}%22%5D")
+    try:
+        versions = get_json(url)
+    except Exception as e:                                       # (network): the test goes on without it
+        print(f"  ({project}: not available: {e})")
+        return None
+    if not versions:
+        return None
+    v = next((v for v in versions if v.get("version_type") == "release"), versions[0])
+    f = next((f for f in v["files"] if f.get("primary")), v["files"][0])
+    return download(f["url"], cache / "modpack" / f["filename"]), v
+
+
+def modpack_mods(loader: str, mc: str, cache: Path) -> list[Path]:
+    """MODPACK's mods for the loader and Minecraft version, and the mods they require (Fabric API is there anyway)."""
+    out: dict[str, Path] = {}
+    todo = list(MODPACK)
+    seen = set()
+    while todo:
+        project = todo.pop(0)
+        if project in seen or project in ("fabric-api", "P7dR8mSH"):
+            continue
+        seen.add(project)
+        got = _modrinth_file(project, loader, mc, cache)
+        if got is None:
+            if project in MODPACK:
+                print(f"  ({project}: no {loader} {mc} version)")
+            continue
+        path, v = got
+        out[project] = path
+        todo += [d["project_id"] for d in v.get("dependencies", []) if d.get("dependency_type") == "required" and d.get("project_id")]
+    return list(out.values())
+
+
 # ------------------------------------------------------------------------------------------------ servers
 def install_server(loader: str, mc: str, p: dict, cache: Path, java: str) -> tuple[Path, list[str]]:
     """A clean installed server (cached) -> (its folder, the command that starts it)."""
@@ -257,7 +299,7 @@ class Server:
 
 # ------------------------------------------------------------------------------------------------ the test
 def smoke(jar: Path, loader: str, group: str, java: str, cache: Path, workdir: Path, keep: bool, settle: int,
-          optional: bool = True, port: int = 25565) -> int:
+          optional: bool = True, port: int = 25565, modpack: bool = False) -> int:
     p = props(group)
     mc = p["minecraft_version"]
     java = find_java(int(p.get("java_version", "21")), java, cache, temurin=loader == "forge")
@@ -294,6 +336,13 @@ def smoke(jar: Path, loader: str, group: str, java: str, cache: Path, workdir: P
         for m in optional_mods(loader, mc, cache):
             shutil.copy2(m, workdir / "mods" / m.name)
             print(f"  with {m.name}")
+    if modpack:
+        mods = modpack_mods(loader, mc, cache)
+        for m in mods:
+            shutil.copy2(m, workdir / "mods" / m.name)
+            print(f"  modpack: {m.name}")
+        if not mods:
+            print("  modpack: none of its mods exist for this loader and version")
     (workdir / "eula.txt").write_text("eula=true\n")
     (workdir / "server.properties").write_text("\n".join([
         "online-mode=false", f"server-port={port}", "pause-when-empty-seconds=0", "level-type=minecraft\\:flat", "spawn-protection=0", "max-tick-time=-1",
@@ -308,7 +357,7 @@ def smoke(jar: Path, loader: str, group: str, java: str, cache: Path, workdir: P
     try:
         if srv.wait_for(r"Done \(\d", 900) is None:
             problems.append("the server did not start (no 'Done' line)")
-            return report(srv, problems, workdir, keep, started)
+            return report(srv, problems, workdir, keep, started, modpack)
         print(f"  started in {time.time() - started:.0f} s")
         # flat world: grass at y=-61, standing at -60. Everything happens in force-loaded chunks around 0,0.
         for x0, z0 in ((-48, -48), (80, -48), (-48, 80), (80, 80)):          # (at most 256 chunks per command)
@@ -387,7 +436,7 @@ def smoke(jar: Path, loader: str, group: str, java: str, cache: Path, workdir: P
     finally:
         if srv.p.poll() is None:
             srv.p.kill()
-    return report(srv, problems, workdir, keep, started)
+    return report(srv, problems, workdir, keep, started, modpack)
 
 
 def mc_int(v: str) -> int:
@@ -395,7 +444,7 @@ def mc_int(v: str) -> int:
     return parts[0] * 10000 + parts[1] * 100 + parts[2]
 
 
-def report(srv: Server, problems: list[str], workdir: Path, keep: bool, started: float) -> int:
+def report(srv: Server, problems: list[str], workdir: Path, keep: bool, started: float, modpack: bool = False) -> int:
     time.sleep(1)
     err = [re.compile(x) for x in ERROR_PATTERNS]
     ign = [re.compile(x) for x in IGNORED]
@@ -412,6 +461,22 @@ def report(srv: Server, problems: list[str], workdir: Path, keep: bool, started:
             continue
         if any(r.search(line) for r in err):
             bad.append(f"log:{n}: {line}")
+    if modpack:
+        # with other mods, only what involves this mod counts: an error block (the line and its stack trace) that
+        # names it; the other mods' own errors are theirs (a crash, a failed start or stop is still a problem)
+        mine = re.compile(r"(?i)prehistoricreborn|prehistoric reborn")
+        blocks, cur = [], []
+        for n, line in enumerate(srv.lines, 1):
+            if line.startswith("[") or line.strip() == "":
+                if cur:
+                    blocks.append(cur)
+                cur = [(n, line)] if line.startswith("[") else []
+            else:
+                cur.append((n, line))
+        if cur:
+            blocks.append(cur)
+        flagged = {f"log:{n}: {line}" for n, line in ((n, l) for b in blocks if any(mine.search(l) for _, l in b) for n, l in b)}
+        bad = [b for b in bad if b in flagged]
     crash = list((workdir / "crash-reports").glob("*.txt")) if (workdir / "crash-reports").exists() else []
     for c in crash:
         problems.append(f"crash report {c.name}")
@@ -441,6 +506,9 @@ def main() -> int:
     ap.add_argument("--settle", type=int, default=40, help="seconds the world runs with everything in it")
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--no-optional", action="store_true", help="without Jade")
+    ap.add_argument("--modpack", action="store_true",
+                    help="with the mods most packs ship (MODPACK: Lithium / Canary, ModernFix, FerriteCore, Krypton); "
+                         "only errors that involve this mod count")
     ap.add_argument("--port", type=int, default=25565, help="the server's port")
     ap.add_argument("--jobs", type=int, default=1,
                     help="with --manifest: test this many jars at the same time (each its own server, port and log)")
@@ -455,15 +523,17 @@ def main() -> int:
             jar = Path(e["file"]) if Path(e["file"]).is_absolute() else ROOT / e["file"]
             if not jar.exists():                      # a group's own manifest (versions/<group>/build/release)
                 jar = a.manifest.resolve().parents[2] / e["file"]
-            workdir = Path("/tmp") / f"prehistoricreborn-smoke-{group}-{e['loader']}"
-            if smoke(jar.resolve(), e["loader"], group, a.java, a.cache, workdir, a.keep, a.settle, not a.no_optional) != 0:
+            workdir = Path("/tmp") / f"prehistoricreborn-{'modpack' if a.modpack else 'smoke'}-{group}-{e['loader']}"
+            if smoke(jar.resolve(), e["loader"], group, a.java, a.cache, workdir, a.keep, a.settle, not a.no_optional,
+                     modpack=a.modpack) != 0:
                 failed.append(jar.name)
         print(f"smoke tests: {'all passed' if not failed else 'FAILED: ' + ', '.join(failed)}")
         return 1 if failed else 0
     if not (a.jar and a.loader and a.group):
         ap.error("--jar, --loader and --group (or --manifest)")
-    workdir = a.workdir or Path("/tmp") / f"prehistoricreborn-smoke-{a.group}-{a.loader}"
-    return smoke(a.jar.resolve(), a.loader, a.group, a.java, a.cache, workdir, a.keep, a.settle, not a.no_optional, a.port)
+    workdir = a.workdir or Path("/tmp") / f"prehistoricreborn-{'modpack' if a.modpack else 'smoke'}-{a.group}-{a.loader}"
+    return smoke(a.jar.resolve(), a.loader, a.group, a.java, a.cache, workdir, a.keep, a.settle, not a.no_optional, a.port,
+                 a.modpack)
 
 
 def manifest_jobs(manifest: Path) -> list[tuple[Path, str, str]]:
@@ -494,10 +564,12 @@ def parallel(a) -> int:
         install_server(loader, p["minecraft_version"], p, a.cache, java)
         if not a.no_optional:
             optional_mods(loader, p["minecraft_version"], a.cache)
+        if a.modpack:
+            modpack_mods(loader, p["minecraft_version"], a.cache)
 
     def run(i: int, job) -> tuple[str, int, str]:
         jar, loader, group = job
-        out = Path("/tmp") / f"smoke-{group}-{loader}.out"
+        out = Path("/tmp") / f"{'modpack' if a.modpack else 'smoke'}-{group}-{loader}.out"
         cmd = [sys.executable, str(Path(__file__).resolve()), "--jar", str(jar), "--loader", loader, "--group", group,
                "--cache", str(a.cache), "--settle", str(a.settle), "--port", str(a.port + 1 + i)]
         if a.java:
@@ -506,6 +578,8 @@ def parallel(a) -> int:
             cmd.append("--keep")
         if a.no_optional:
             cmd.append("--no-optional")
+        if a.modpack:
+            cmd.append("--modpack")
         with open(out, "w", encoding="utf-8") as f:
             rc = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT).returncode
         last = [l for l in out.read_text(encoding="utf-8", errors="replace").splitlines() if l.startswith("smoke test:")]

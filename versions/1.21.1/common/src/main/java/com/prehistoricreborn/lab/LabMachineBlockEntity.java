@@ -182,6 +182,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
         if (this.soundCooldown > 0) this.soundCooldown--;
         if (this.ticks % 10 == 1) this.redstone = level.hasNeighborSignal(this.worldPosition);
         boolean working = false;
+        int run = 0;
         int firstProblem = IDLE;
         for (int lane = 0; lane < this.kind.lanes; lane++) {
             int check = this.check(lane);
@@ -195,6 +196,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
                 continue;
             }
             working = true;
+            run |= 1 << lane;
             if (++this.progress[lane] >= this.kind.processTime) {
                 this.progress[lane] = 0;
                 this.complete(level, lane);
@@ -202,6 +204,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
             }
         }
         this.status = working ? WORKING : firstProblem;
+        this.running = run;
         this.syncProgress(level);
         if (working) this.playWorkSound(level);
         if (this.status != this.lastStatus) {
@@ -442,10 +445,15 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
     private final ItemStack[] shown;
     /** Client copy of the status and the lanes' progress, and the client game time they arrived at. */
     private int shownStatus = IDLE;
+    /** Client: bit n = lane n is running (its bar moves - from 0 too: a lane that has just started or restarted). */
+    private int shownRunning;
     private final int[] shownProgress = new int[5];
     private long shownAt;
     /** Server: what was sent last (to send only changes). */
     private int syncedStatus = -1;
+    private int syncedRunning = -1;
+    /** Server: bit n = lane n worked this tick. */
+    private int running;
     private final int[] syncedStep = {-1, -1, -1, -1, -1};
     private long lastSync = Long.MIN_VALUE / 2;
 
@@ -462,9 +470,9 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
         this.sendUpdate();
     }
 
-    /** Server, every tick: resend when the status changes or a lane's progress passes a step (throttled). */
+    /** Server, every tick: resend when the status or the running lanes change, or a lane's progress passes a step (throttled). */
     private void syncProgress(ServerLevel level) {
-        boolean statusChanged = this.status != this.syncedStatus;
+        boolean statusChanged = this.status != this.syncedStatus || this.running != this.syncedRunning;
         boolean stepped = false;
         for (int lane = 0; lane < 5; lane++) {
             if (this.step(lane) != this.syncedStep[lane]) stepped = true;
@@ -479,6 +487,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
     private void sendUpdate() {
         if (!(this.level instanceof ServerLevel level)) return;
         this.syncedStatus = this.status;
+        this.syncedRunning = this.running;
         for (int lane = 0; lane < 5; lane++) this.syncedStep[lane] = this.step(lane);
         this.lastSync = level.getGameTime();
         level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
@@ -508,13 +517,14 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
     }
 
     /**
-     * Client: how far a lane is through its job (0..1): the last value sent, run on with the game clock while the
-     * machine works (the server resends every sixteenth of a job, so the bar never runs far ahead).
+     * Client: how far a lane is through its job (0..1): the last value sent, run on with the game clock while that
+     * lane runs - from 0 too, a job that has just started (the server resends every sixteenth of a job, and at once
+     * when a lane starts or stops, so the bar never runs far ahead).
      */
     public float shownProgress(int lane, float partialTick) {
         if (lane < 0 || lane >= 5 || this.kind.processTime <= 0) return 0.0F;
         float p = this.shownProgress[lane];
-        if (this.shownStatus == WORKING && p > 0 && this.level != null) {
+        if (this.shownStatus == WORKING && (this.shownRunning & (1 << lane)) != 0 && this.level != null) {
             p += Math.min(this.kind.processTime / (float) PROGRESS_STEPS, this.level.getGameTime() - this.shownAt + partialTick);
         }
         return Mth.clamp(p / this.kind.processTime, 0.0F, 1.0F);
@@ -550,6 +560,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
         tag.putInt("Display", this.computeDisplay());
         tag.putInt("Status", this.status);
         tag.putIntArray("Progress", this.progress);
+        tag.putInt("Running", this.running);
         net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
         for (int i = 0; i < this.items.getSlots(); i++) {
             ItemStack s = this.at(i);
@@ -572,6 +583,7 @@ public class LabMachineBlockEntity extends BlockEntity implements MenuProvider, 
     private void readClientView(CompoundTag tag, HolderLookup.Provider registries) {
         this.display = tag.getInt("Display");
         this.shownStatus = tag.getInt("Status");
+        this.shownRunning = tag.getInt("Running");
         int[] p = tag.getIntArray("Progress");
         for (int i = 0; i < 5; i++) this.shownProgress[i] = i < p.length ? p[i] : 0;
         this.shownAt = this.level != null ? this.level.getGameTime() : 0L;

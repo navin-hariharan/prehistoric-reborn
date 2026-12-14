@@ -71,6 +71,9 @@ import org.jetbrains.annotations.Nullable;
  *       other</b>; it preens itself and shakes itself dry after a swim.</li>
  *   <li><b>The egg on its feet</b>: a single egg, brooded by both parents in turn - standing over it, the belly fold let
  *       down over it (it hatches faster brooded); an adult who has eaten feeds a begging chick.</li>
+ *   <li><b>It dances to music</b>: a jukebox playing within 16 blocks draws it over, and it dances there for as long as
+ *       the song plays - the flippers waving out one after the other, bobbing to the beat, the bill open (KairukuGoals.
+ *       Dance; the whole colony, chicks too, in step: the beat runs on the world's clock).</li>
  *   <li><b>Chicks huddle</b> in a creche; at night, in the cold or the snow the colony <b>huddles</b> close - and a player
  *       standing among the huddle thaws out (no freezing in powder snow); a Kairuku itself never freezes.</li>
  *   <li><b>Not a threat to players</b>: it never hunts anything but fish and squid; it pecks back when it is hurt up
@@ -117,7 +120,7 @@ public class Kairuku extends HerbivoreDinosaur {
 
     // ---- synced flags (the poser's states)
     private static final EntityDataAccessor<Byte> DATA_KAIRU = SynchedEntityData.defineId(Kairuku.class, EntityDataSerializers.BYTE);
-    private static final int FLAG_SLIDE = 1, FLAG_HUDDLE = 2, FLAG_BROOD = 4, FLAG_LEAP = 8;
+    private static final int FLAG_SLIDE = 1, FLAG_HUDDLE = 2, FLAG_BROOD = 4, FLAG_LEAP = 8, FLAG_DANCE = 16;
 
     /** Under water flight speeds (blocks per tick): cruising, and flat out (chasing a fish, fleeing). */
     public static final double CRUISE = 0.16D, BURST = 0.30D;
@@ -147,7 +150,7 @@ public class Kairuku extends HerbivoreDinosaur {
     private static final long NEVER = -1_000_000L;
     private long lastMeal = NEVER;
     // ---- client: the poser's blends
-    private float slide, slideO, huddle, huddleO, brood, broodO, leap, leapO, leapPitch, leapPitchO;
+    private float slide, slideO, huddle, huddleO, brood, broodO, leap, leapO, leapPitch, leapPitchO, dance, danceO;
 
     public Kairuku(EntityType<? extends Kairuku> type, Level level) {
         super(type, level);
@@ -198,6 +201,7 @@ public class Kairuku extends HerbivoreDinosaur {
         // a fish- and squid-eater: no grazing; its own brooding replaces the shared nest-tending
         this.goalSelector.removeAllGoals(g -> g instanceof HerbivoreGrazeGoal || g instanceof IndominusTendNestGoal);
         this.goalSelector.addGoal(4, new KairukuGoals.Brood(this));
+        this.goalSelector.addGoal(5, new KairukuGoals.Dance(this));
         this.goalSelector.addGoal(5, new KairukuGoals.Fish(this));
         this.goalSelector.addGoal(6, new KairukuGoals.FeedChick(this));
         this.goalSelector.addGoal(6, new KairukuGoals.Huddle(this));
@@ -217,6 +221,7 @@ public class Kairuku extends HerbivoreDinosaur {
     @Override
     public String variantName() {
         String name = VARIANT_NAMES[Mth.clamp(this.getVariantId(), 0, VARIANT_NAMES.length - 1)];
+        if (this.isDancing()) return name + " (dancing)";
         if (this.isSliding()) return name + " (tobogganing)";
         if (this.isBrooding()) return name + " (brooding)";
         if (this.isHuddling()) return name + " (huddling)";
@@ -274,6 +279,14 @@ public class Kairuku extends HerbivoreDinosaur {
         return this.flag(FLAG_LEAP);
     }
 
+    public boolean isDancing() {
+        return this.flag(FLAG_DANCE);
+    }
+
+    public void setDancing(boolean on) {
+        this.setFlag(FLAG_DANCE, on);
+    }
+
     public void setHuddling(boolean on) {
         this.setFlag(FLAG_HUDDLE, on);
     }
@@ -299,6 +312,101 @@ public class Kairuku extends HerbivoreDinosaur {
     }
 
     /** Client: its pitch along a porpoising leap (radians, + = nose down). */
+    /** Client: 0..1 dancing to a jukebox (KairukuPoser). */
+    public float danceBlend(float pt) {
+        return Mth.lerp(pt, this.danceO, this.dance);
+    }
+
+    /**
+     * The nearest jukebox playing a song within {@code range} blocks of {@code at}, or null. Reads only the chunks already
+     * loaded (never loads one), the block entities in them only - a handful of chunks, every second or so.
+     */
+    @Nullable
+    public static BlockPos playingJukebox(Level level, Vec3 at, double range) {
+        BlockPos best = null;
+        double bestD = range * range;
+        int c0x = Mth.floor(at.x - range) >> 4, c1x = Mth.floor(at.x + range) >> 4;
+        int c0z = Mth.floor(at.z - range) >> 4, c1z = Mth.floor(at.z + range) >> 4;
+        for (int cx = c0x; cx <= c1x; cx++) {
+            for (int cz = c0z; cz <= c1z; cz++) {
+                net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) continue;
+                for (net.minecraft.world.level.block.entity.BlockEntity be : chunk.getBlockEntities().values()) {
+                    if (!(be instanceof net.minecraft.world.level.block.entity.JukeboxBlockEntity jukebox)
+                            || !com.prehistoricreborn.platform.version.VersionCompat.jukeboxPlaying(jukebox)) continue;
+                    double d = Vec3.atCenterOf(be.getBlockPos()).distanceToSqr(at);
+                    if (d <= bestD) {
+                        bestD = d;
+                        best = be.getBlockPos();
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
+    /** Dancing to a jukebox keeps it awake (no nap in the middle of the song). */
+    @Override
+    public boolean staysAwake() {
+        return this.isDancing();
+    }
+
+    /**
+     * Music is no threat to a Kairuku: a playing jukebox (its sound comes round every second while it plays) draws it
+     * over to dance (KairukuGoals.Dance) - it never runs from it. Every other noise as for any animal.
+     */
+    @Override
+    public void onHeard(Vec3 pos, @Nullable Entity source, float volume, com.prehistoricreborn.entity.sound.SoundKind kind) {
+        if (kind == com.prehistoricreborn.entity.sound.SoundKind.MECHANISM && jukeboxPlaying(this.level(), BlockPos.containing(pos))) return;
+        if (kind == com.prehistoricreborn.entity.sound.SoundKind.EXPLOSION) this.explosionHeard = this.level().getGameTime();
+        // with music playing it is at ease: a footstep, a door, a block set down don't send it running - only a hunter
+        // (or an explosion) does
+        if (this.hearsMusic() && kind != com.prehistoricreborn.entity.sound.SoundKind.EXPLOSION
+                && !(source instanceof net.minecraft.world.entity.LivingEntity hunter && this.isPredator(hunter))) return;
+        super.onHeard(pos, source, volume, kind);
+    }
+
+    /** The game time it last heard a jukebox playing within earshot (it listens once a second). */
+    private long musicHeard = Long.MIN_VALUE / 2;
+
+    /**
+     * Once a second: a jukebox playing within earshot? Then it is at ease - and if it was startled by a noise (not a
+     * hunter it can see, nor a fight, nor an explosion just now) the music settles it, so that it can come over and
+     * dance (KairukuGoals.Dance). Here and not in the dance goal: while it runs from or watches a noise, that goal (a
+     * lesser one) isn't even asked.
+     */
+    private void listenForMusic() {
+        if (this.isNoAi() || this.isBrooding()) return;
+        BlockPos j = playingJukebox(this.level(), this.position(), com.prehistoricreborn.entity.ai.KairukuGoals.Dance.HEAR);
+        if (j == null) return;
+        this.musicHeard = this.level().getGameTime();
+        if (this.preyFright().isActive() && this.getTarget() == null && !this.isFleeing() && !this.isRetreating()
+                && !this.shakenByExplosion()) {
+            this.preyFright().calm();
+            this.getNavigation().stop();
+            com.prehistoricreborn.util.ModLog.debug("{} is calmed by the music at {}", com.prehistoricreborn.util.ModLog.who(this), j);
+        }
+    }
+
+    /** The game time it last heard an explosion. */
+    private long explosionHeard = Long.MIN_VALUE / 2;
+
+    /** Did an explosion go off within earshot in the last 10 s? (no music settles it after that till then) */
+    public boolean shakenByExplosion() {
+        return this.level().getGameTime() - this.explosionHeard < 200L;
+    }
+
+    /** Has it heard music within the last two seconds? */
+    public boolean hearsMusic() {
+        return this.level().getGameTime() - this.musicHeard <= 40L;
+    }
+
+    /** Is the jukebox at pos (still) playing? */
+    public static boolean jukeboxPlaying(Level level, BlockPos pos) {
+        return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.JukeboxBlockEntity jukebox
+                && com.prehistoricreborn.platform.version.VersionCompat.jukeboxPlaying(jukebox);
+    }
+
     public float leapPitch(float pt) {
         return Mth.lerp(pt, this.leapPitchO, this.leapPitch);
     }
@@ -530,6 +638,8 @@ public class Kairuku extends HerbivoreDinosaur {
             this.broodO = this.brood;
             this.leapO = this.leap;
             this.leapPitchO = this.leapPitch;
+            this.danceO = this.dance;
+            this.dance = approach(this.dance, this.isDancing() ? 1.0F : 0.0F, 0.1F);
             this.slide = approach(this.slide, this.isSliding() ? 1.0F : 0.0F, 0.15F);
             this.huddle = approach(this.huddle, this.isHuddling() ? 1.0F : 0.0F, 0.08F);
             this.brood = approach(this.brood, this.isBrooding() ? 1.0F : 0.0F, 0.1F);
@@ -563,6 +673,7 @@ public class Kairuku extends HerbivoreDinosaur {
         if (--this.chickCheck <= 0) {
             this.chickCheck = 20;
             this.chickNear = !this.isBaby() && !this.calvesNear(12.0D).isEmpty();
+            this.listenForMusic();
         }
         if (this.quarry != null && (!this.quarry.isAlive() || ++this.quarryTicks > 400)) this.quarry = null;
         // the porpoising leap: in the air until it is back in the water (or lands)

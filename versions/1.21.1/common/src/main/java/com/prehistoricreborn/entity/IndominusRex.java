@@ -3437,6 +3437,14 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
         }
     }
 
+    /** Ticks after it appears (a spawn egg, a summon, its chunk loading) before it reacts to sounds. */
+    public static final int ARRIVAL_DEAF_TICKS = 20;
+
+    /** Kept awake by something it is doing (the Kairuku dancing to a jukebox): it doesn't drop off to sleep meanwhile. */
+    public boolean staysAwake() {
+        return false;
+    }
+
     /**
      * Something was heard: by {@link IndominusHearing} (vibrations: footsteps, a snowball thudding into the ground...)
      * or {@link IndominusSoundBus} (every sound the server plays: doors, levers, buttons, pressure plates, arrows,
@@ -3449,6 +3457,9 @@ public class IndominusRex extends MultipartAnimal implements IAnimatedEntity, IE
      */
     public void onHeard(Vec3 pos, @Nullable Entity source, float volume, SoundKind kind) {
         if (this.isDeadOrDying() || this.isNoAi() || this.level().isClientSide() || this.isFeigning()) return;
+        // its own arrival (the thump of the spawn egg it came out of, the block it was set down on) is no noise to run
+        // from: a newly spawned (or newly loaded) animal hears nothing for its first second
+        if (this.tickCount < ARRIVAL_DEAF_TICKS) return;
         double dist = Math.sqrt(this.distanceToSqr(pos));
         // prey calls only matter when it needs food or healing
         if (kind == SoundKind.CREATURE && !this.wantsFood() && !this.needsHealing()) return;

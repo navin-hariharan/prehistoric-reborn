@@ -33,7 +33,7 @@ public class IndominusSleepGoal extends Goal {
         }
         if (this.rex.getBehaviourState() != IndominusState.IDLE || this.rex.getTarget() != null || this.rex.isInLove()
                 || this.rex.isAmbushing() || this.rex.isRetreating()
-                || !this.rex.onGround() || this.rex.isInWater() || this.rex.isActionLocked()) {
+                || !this.rex.onGround() || this.rex.isInWater() || this.rex.isActionLocked() || this.rex.staysAwake()) {
             return false;
         }
         boolean night = this.rex.isRestTime();             // (night - or day, for the nocturnal Scorpios)

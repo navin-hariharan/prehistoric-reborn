@@ -388,6 +388,25 @@ How the versions and loaders share the code: [Multi-version, multi-loader guide]
 
 Planning to include Prehistoric Reborn in a modpack, showcase it in a video, or feature it in a community project? Please credit the project and link back to its official page. For redistribution and third-party asset conditions, read [LICENSE.md](LICENSE.md) before publishing.
 
+**Tuning it for your pack** (data pack tags, no code):
+
+| Tag | What it does |
+| --- | --- |
+| `prehistoricreborn:dinosaur_crashable` (block) | Plants the big animals crash through or trample |
+| `prehistoricreborn:dinosaur_swimmable` (fluid) | Modded fluids the animals wade and swim in like water |
+| `prehistoricreborn:dinosaur_passable` (fluid) | Harmless shallow modded fluids walked through like air |
+| `prehistoricreborn:dinosaur_dangerous` (fluid) | Fluids never entered, even if they are also tagged as water |
+
+A modded fluid in none of these tags (and not tagged `minecraft:water` or `minecraft:lava`) is never entered: the
+animals walk round oil, acid or molten metal rather than into it.
+
+**Lag with many dinosaurs?** `/prehistoricreborn perf` (operators) shows how many animals are loaded and what their
+pathfinding costs: searches per second, nodes, goals not reached, planner time and the terrain cache's hit rate.
+`/prehistoricreborn perf reset` starts a new measurement. Paste its output in a bug report.
+
+Every release is tested on a dedicated server together with the performance mods most packs ship (Lithium / Canary,
+ModernFix, FerriteCore, Krypton, wherever they exist for the loader and version).
+
 ## CREDITS & LEGAL
 
 Prehistoric Reborn is an independent, unofficial fan-made Minecraft mod. It is not affiliated with, endorsed by or sponsored by Universal Pictures, Amblin Entertainment, Studio Wildcard, Mojang or Microsoft. Franchise names and trademarks remain the property of their respective owners.

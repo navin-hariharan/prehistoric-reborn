@@ -40,7 +40,7 @@ rm -rf out && javac -J-Xmx1g -d out $(find src -name "*.java") $EXTRA_SRC $M/ent
   $M/client/model/AlvarezsaurusModel.java $M/client/model/AlvarezsaurusPoser.java \
   $M/client/model/LeaellynasauraModel.java $M/client/model/LeaellynasauraPoser.java \
   $M/client/model/LeptictidiumModel.java $M/client/model/LeptictidiumPoser.java $M/entity/anim/LeptictidiumHop.java \
-  $M/client/model/KairukuModel.java $M/client/model/KairukuPoser.java \
+  $M/client/model/KairukuModel.java $M/client/model/KairukuPoser.java $M/client/model/KairukuDance.java \
   $M/client/model/ZhenyuanopterusModel.java $M/client/model/ZhenyuanopterusPoser.java \
   $M/client/model/MoganopterusModel.java $M/client/model/MoganopterusPoser.java \
   $M/client/model/TropeognathusModel.java $M/client/model/TropeognathusPoser.java \
@@ -117,7 +117,8 @@ rm -rf out && javac -J-Xmx1g -d out $(find src -name "*.java") $EXTRA_SRC $M/ent
   && echo '--- Dodo model (+ DodoPoser: the waddle, the wing-flap display, the clumsy stumble, the beak tucked in) ---' && java -cp out harness.DodoHarness && java -cp out harness.DodoSlipTest \
   && echo '--- Leaellynasaura model (+ LeaellynasauraPoser: the tail-wrap at rest, the big eyelids) ---' && java -cp out harness.LeaellynHarness && java -cp out harness.LeaellynSlipTest \
   && echo '--- Leptictidium model (+ LeptictidiumPoser: the hop, on all fours, the alert posture, snuffling, the foot drum; its real scale and speeds) ---' && java -cp out harness.LeptictidiumHarness && java -cp out harness.LeptictidiumSlipTest \
-  && echo '--- Kairuku model (+ KairukuPoser: the waddle, the belly-slide, flying under water, the porpoising leap, the bray, preening, the huddle, brooding; its real scale and speeds) ---' && java -cp out harness.KairukuHarness && java -cp out harness.KairukuSlipTest \
+  && echo '--- Kairuku model (+ KairukuPoser: the waddle, the belly-slide, flying under water, the porpoising leap, the bray, preening, the huddle, brooding, the dance; its real scale and speeds) ---' && java -cp out harness.KairukuHarness && java -cp out harness.KairukuSlipTest \
+  && echo '--- Kairuku jukebox dance against its reference video (KairukuDanceTest; KEYS fresh: anim_reference/kairuku_dance.py --check) ---' && python3 ../anim_reference/kairuku_dance.py --check && java -cp out harness.KairukuDanceTest \
   && echo '--- Pachycephalosaurus model ---' && java -cp out harness.PachyHarness && java -cp out harness.PachySlipTest \
   && echo '--- Stygimoloch model (+ StygimolochPoser: the dome-head ram sequence and the crown display) ---' && java -cp out harness.StygiHarness && java -cp out harness.StygiSlipTest \
   && echo '--- Therizinosaurus model ---' && java -cp out harness.TheriHarness && java -cp out harness.TheriSlipTest \

@@ -140,6 +140,21 @@ jobs:
           tools/release/build_with_retry.sh "${args[@]}"   # = ./build.sh, retried on download errors (429); every versions/<minecraft version>/ build, then all jars in build/release/
           python3 tools/release/publish.py check --version "$VERSION"
 
+      - name: Smoke-test the exact jars being published
+        if: steps.claim.outputs.mode != 'skip'
+        run: |
+          # The Release workflow tested the -dev build; these jars were rebuilt with the release version, so they are
+          # tested again: every jar that is uploaded has started a dedicated server (NeoForge's mod scan included).
+          python3 tools/multiversion/smoke_test.py --manifest build/release/manifest.json --jobs 3
+          for f in /tmp/smoke-*.out; do echo "::group::$f"; cat "$f"; echo "::endgroup::"; done
+
+      - name: Checksums of the jars
+        if: steps.claim.outputs.mode != 'skip'
+        run: |
+          # SHA256SUMS.txt goes on the GitHub release: a server owner can check a downloaded or copied jar with
+          # sha256sum -c (a damaged copy fails NeoForge's mod scan with an ArrayIndexOutOfBoundsException in ASM).
+          (cd build/release && sha256sum *.jar > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
       - name: Write the changelog and release notes
         if: steps.claim.outputs.mode != 'skip'
         env:
@@ -188,6 +203,7 @@ jobs:
           TAG: ${{ steps.v.outputs.tag }}
         run: |
           mapfile -t assets < <(python3 tools/release/publish.py assets --manifest build/release/manifest.json)
+          assets+=(build/release/SHA256SUMS.txt)
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${assets[@]}" --clobber
           else

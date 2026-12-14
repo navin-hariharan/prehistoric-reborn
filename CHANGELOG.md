@@ -16,6 +16,21 @@ workflow writes the notes from the commit messages instead.
 ## [Unreleased]
 
 ### Added
+- **The Kairuku dances to music.** Play a disc in a jukebox and every Kairuku within 16 blocks waddles over and dances
+  until the song ends. The dance is taken frame by frame from a reference dance video and fitted to the Kairuku's own
+  flippers (`tools/anim_reference/kairuku_dance.py`): each flipper in turn sends a wave out along itself - the shoulder
+  rising, then dropping as the tip flicks out level, the tip swinging back to lie along the body - the other half a beat
+  behind, the body leaning a little and sinking slowly through three beats; the head and feet hold still. Smooth at any
+  frame rate, and checked against the reference by the animation tests (`KairukuDanceTest`). Chicks dance too, and the
+  whole colony dances in step. A threat, a fight, sleep or the sea ends the dance; a brooding parent stays on its egg.
+  Music settles a startled Kairuku (one that ran from a footstep, a door or the spawn egg it came out of) and it comes
+  over; while the song plays, small noises don't send it running - a hunter or an explosion still does. It walks to
+  open ground beside the jukebox, not into the block. (Every version; `tools/qa/dance_test.py` checks it on a server,
+  `--scare` with a startle first.)
+- **`/prehistoricreborn perf`** (operators): how many of the mod's animals are loaded and what their pathfinding costs
+  since the last `/prehistoricreborn perf reset` - searches per second, searches that waited for the per-tick budget,
+  nodes per search, goals not reached, planner time, the terrain cache's hit rate. For lag reports from big packs.
+
 - **Minecraft 26.3** for NeoForge, Fabric and Forge: every animal, the genetics lab (machines, menus and their
   animated models, also in the inventory), eggs, items, advancements, the handbook and guidebook, the creative tab
   with its sections, the venom splat and the sauropods' camera shake - the same mod as on 1.21.1, from the same
@@ -31,6 +46,12 @@ workflow writes the notes from the commit messages instead.
   `prehistoricreborn-3.0.0+mc1.20.1-forge.jar` or `...+mc1.21.2-1.21.3-neoforge.jar` for a jar that runs on both.
 
 ### Changed
+
+- **Path planner: about 10 % faster and two-thirds less garbage per search** (every version) - measured on 1,200
+  searches through a forest, across a river and over open ground: 1,188 MB -> 404 MB allocated, the same paths. The
+  open set is now a heap that moves a node up in place when a cheaper way to it is found (before, a copy was queued
+  and the node's key changed while it was still in the queue, out of order); the moves out of a node and the
+  standing spots it looks at reuse their arrays / objects instead of one new object each.
 
 - **A much smaller download.** The textures (most of the jar) are stored as 256-colour palettes where that is
   invisible (every colour within 1 step of 255 on average) and recompressed losslessly: 174 MB of textures became
@@ -48,6 +69,24 @@ workflow writes the notes from the commit messages instead.
   the mod's own animals before their per-tick lookups.
 
 ### Fixed
+
+- **A newly spawned animal no longer bolts from its own spawn egg** (every version). The thump of the egg (and of the
+  block it is set down on) counted as a frightening noise at point blank, so prey hatched from a spawn egg ran 20 blocks
+  the moment it appeared and stayed wary for half a minute. Animals now hear nothing for their first second.
+- **Modded fluids: the dinosaurs no longer walk into oil, acid or molten metal** (every version). The path planner only
+  knew water and lava; any other fluid read as open air, so an animal could path straight into a pool of a modded
+  fluid. Now a fluid it doesn't know is never entered (it walks round it), and modpacks can say otherwise with fluid
+  tags: `prehistoricreborn:dinosaur_swimmable` (like water), `dinosaur_passable` (walked through) and
+  `dinosaur_dangerous` (never entered, even if also tagged water).
+- **Fabric: the damage hook sees the same number as on NeoForge / Forge** (every version). It ran before armour on
+  Fabric, after armour on the other loaders; now all three see the damage after armour and enchantment protection,
+  before absorption hearts (a snatched player's fall protection is the same on every loader).
+- **Forge: the food chain's per-entity tick runs after the entity's tick**, as on NeoForge and Fabric (Forge has only
+  a start-of-tick event for single entities: the entities are noted then and handled at the end of the level's tick).
+- **Path planning after a block changes next to a fence, wall or pane**: the changed block's neighbours are re-read
+  too (their collision shape can change with it); before, the planner could keep the old shape for up to 3 s.
+- **Lab machines: a lane that has just started moves its bar at once.** A lane starting while another one worked, or
+  starting its next job, sat at 0 for a sixteenth of the job (the server now tells the clients which lanes run).
 
 - **Vanilla animals run from the dinosaurs properly** (every version; their own speed is untouched - they flee at their
   own walking speed with vanilla's panic multipliers). Before, a cow or a horse walked right up to a Velociraptor (it
@@ -85,6 +124,18 @@ workflow writes the notes from the commit messages instead.
 
 ### Build
 
+- **Modpack test** (CI, release and `pc-check.sh`): every jar is smoke-tested again with the performance mods most
+  packs ship - Lithium (Canary on Forge 1.20.1), ModernFix, FerriteCore, Krypton, wherever they exist for the loader
+  and version, with their dependencies (`smoke_test.py --modpack`). It fails on a crash, a failed start, or any error
+  that involves this mod.
+- **The water test blocks a build and a release**, on every jar (all loaders, `tools/qa/water_all.py`). An animal fails
+  if it makes no progress for 20 s after the first minute, or is still in the water after two; it is tried once more
+  before it counts (a giant still wading out is given the time while it keeps moving).
+
+- **Every published jar is smoke-tested.** Publishing rebuilds the jars with the release version; those exact jars now
+  start a dedicated server each (NeoForge's mod scan included) before anything is tagged or uploaded. Before, only
+  the -dev build of the same commit was tested. The GitHub release also carries `SHA256SUMS.txt`, so a server owner
+  can check a copied jar with `sha256sum -c SHA256SUMS.txt`.
 - **`./pc-check.sh`: the whole check on your own PC with all its cores.** It builds every Minecraft version and loader
   (several versions at once when there is memory for it - `JOBS=n ./build.sh` does that too), smoke-tests every jar
   on its own dedicated server (several at once, `smoke_test.py --jobs n`), runs the water test on every version, and

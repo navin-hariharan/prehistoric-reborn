@@ -2,6 +2,7 @@ package com.prehistoricreborn.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.prehistoricreborn.client.model.KairukuDance;
 import com.prehistoricreborn.client.model.KairukuModel;
 import com.prehistoricreborn.client.model.KairukuPoser;
 import com.prehistoricreborn.entity.Kairuku;
@@ -19,7 +20,8 @@ import net.minecraft.util.Mth;
 /**
  * Kairuku: its own model on the shared biped rig (an upright penguin's body on it: the spindle-shaped trunk, the long
  * slender bill, the long flippers, the webbed feet; the plumage painted by build.py kairuku_skin) with KairukuPoser on top
- * (the waddle, flying under water, the porpoising leap, the belly-slide, the bray, preening, the huddle, brooding), in
+ * (the waddle, flying under water, the porpoising leap, the belly-slide, the bray, preening, the huddle, brooding, the
+ * dance to a jukebox), in
  * one of four plumages - the chicks and the fledgling plumage wearing their tufts of down - and a faint eye-shine.
  */
 public class KairukuRenderer extends MobRenderer<Kairuku, KairukuModel<Kairuku>> {
@@ -71,7 +73,8 @@ public class KairukuRenderer extends MobRenderer<Kairuku, KairukuModel<Kairuku>>
             if (entity.getAnimState() == null) return;
             float pt = Mth.clamp(ageInTicks - entity.tickCount, 0.0F, 1.0F);
             this.poser.pose(entity.getAnimState(), pt, entity.slideBlend(pt), entity.huddleBlend(pt), entity.broodBlend(pt),
-                    entity.leapBlend(pt), entity.leapPitch(pt), entity.deadBlend(pt), ageInTicks);
+                    entity.leapBlend(pt), entity.leapPitch(pt), entity.deadBlend(pt), ageInTicks,
+                    entity.danceBlend(pt), KairukuDance.loopPhase(entity.level().getGameTime(), pt));  // (the world's clock: all in step)
         }
     }
 

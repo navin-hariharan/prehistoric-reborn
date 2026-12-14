@@ -22,13 +22,14 @@ import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.WitherRoseBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The game world as the planner sees it ({@link Terrain}), read straight from the loaded chunks (an unloaded chunk is
- * solid - planning never loads one) and cached: cells are kept for a few seconds and dropped at once when the block's
- * collision changes (DinoNavigation#shouldRecomputePath). The cell cache is shared by all the animals in a level (a
+ * solid - planning never loads one) and cached: cells are kept for a few seconds and dropped at once, with their six
+ * neighbours, when a block's collision changes (DinoNavigation#shouldRecomputePath). The cell cache is shared by all the animals in a level (a
  * herd plans over the same ground: one read serves them all, and the memory is one cache per level instead of up to
  * a couple of megabytes per animal). Cells marked by stuck recovery ({@link #avoid}) are the animal's own: they read as
  * {@link Terrain#AVOID} for it alone until they expire.
@@ -37,6 +38,15 @@ public final class McTerrain implements Terrain {
     /** Plants a big animal crashes through / tramples (data-driven). */
     public static final TagKey<Block> CRASHABLE = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath("prehistoricreborn", "dinosaur_crashable"));
+    /** Fluids the dinosaurs never enter, even ones also tagged water (Terrain#fluidFlags). */
+    public static final TagKey<Fluid> DANGEROUS_FLUID = TagKey.create(Registries.FLUID,
+            ResourceLocation.fromNamespaceAndPath("prehistoricreborn", "dinosaur_dangerous"));
+    /** Modded fluids the dinosaurs treat like water (wade / swim). */
+    public static final TagKey<Fluid> SWIMMABLE_FLUID = TagKey.create(Registries.FLUID,
+            ResourceLocation.fromNamespaceAndPath("prehistoricreborn", "dinosaur_swimmable"));
+    /** Modded fluids walked through like air (harmless and shallow). Any other modded fluid is never entered. */
+    public static final TagKey<Fluid> PASSABLE_FLUID = TagKey.create(Registries.FLUID,
+            ResourceLocation.fromNamespaceAndPath("prehistoricreborn", "dinosaur_passable"));
 
     /** Cells kept in a level's shared cache before it is emptied early (~6 MB at most). */
     private static final int SHARED_CELLS = 160000;
@@ -57,6 +67,8 @@ public final class McTerrain implements Terrain {
     }
 
     private final Level level;
+    /** Server side: counts for /prehistoricreborn perf (PathStats). */
+    private final boolean counted;
     private final Shared shared;
     private final LongIntCache cache;
     /** Cell (BlockPos#asLong) -> game time it stops being avoided. */
@@ -68,6 +80,7 @@ public final class McTerrain implements Terrain {
 
     public McTerrain(Level level) {
         this.level = level;
+        this.counted = !level.isClientSide();
         this.shared = sharedFor(level);
         this.cache = this.shared.cache;
     }
@@ -93,6 +106,18 @@ public final class McTerrain implements Terrain {
         this.cache.remove(p.asLong());
     }
 
+    /**
+     * Forgets a changed block and its six neighbours: fences, walls, panes, stairs and many modded connected blocks
+     * change their collision shape with a neighbour, and a cached neighbour would keep the old shape for up to 3 s.
+     */
+    public void invalidateAround(BlockPos p) {
+        long k = p.asLong();
+        this.cache.remove(k);
+        for (Direction d : DIRECTIONS) this.cache.remove(BlockPos.offset(k, d.getStepX(), d.getStepY(), d.getStepZ()));
+    }
+
+    private static final Direction[] DIRECTIONS = Direction.values();
+
     /** Treat this cell as solid for a while (an obstacle it got stuck on). */
     public void avoid(BlockPos p, int ticks) {
         this.avoid.put(p.asLong(), this.level.getGameTime() + ticks);
@@ -103,7 +128,9 @@ public final class McTerrain implements Terrain {
     public int kind(int x, int y, int z) {
         long key = BlockPos.asLong(x, y, z);
         int k = this.cache.get(key);
+        if (this.counted) PathStats.terrainReads++;
         if (k == -1) {
+            if (this.counted) PathStats.terrainMisses++;
             k = this.classify(x, y, z);
             this.cache.put(key, k);
         }
@@ -135,8 +162,8 @@ public final class McTerrain implements Terrain {
         int flags = 0;
         FluidState fluid = st.getFluidState();
         if (!fluid.isEmpty()) {
-            if (fluid.is(FluidTags.WATER)) flags |= WATER;
-            if (fluid.is(FluidTags.LAVA)) flags |= LAVA;
+            flags |= Terrain.fluidFlags(fluid.is(FluidTags.WATER), fluid.is(FluidTags.LAVA), fluid.is(DANGEROUS_FLUID),
+                    fluid.is(SWIMMABLE_FLUID), fluid.is(PASSABLE_FLUID));
         }
         Block b = st.getBlock();
         if (b instanceof BaseFireBlock || st.is(BlockTags.FIRE)) flags |= FIRE;

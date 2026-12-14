@@ -12,6 +12,7 @@ public interface Terrain {
     /** A plant a big animal can crash through / trample (leaves, saplings, bushes, flowers, grass, ferns, crops, vines...). */
     int PLANT = 2;
     int WATER = 4;
+    /** Lava - or any fluid that must never be entered: a modded fluid nothing says is safe ({@link #fluidFlags}). */
     int LAVA = 8;
     /** Fire, soul fire, a lit campfire: burns. */
     int FIRE = 16;
@@ -45,6 +46,20 @@ public interface Terrain {
 
     static float top(int kind) {
         return ((kind >> 16) & 0xFF) / 16.0F;
+    }
+
+    /**
+     * What a non-empty fluid is to the planner. Modded fluids are unknown ground: unless a data tag or the vanilla water
+     * tag says otherwise, one is never entered (like lava) - oil, acid, molten metal, poison... a dinosaur must not walk
+     * or swim into something the planner can't judge. The tags (data/prehistoricreborn/tags/fluid/): dinosaur_dangerous
+     * (never entered, even if it is also tagged water), dinosaur_swimmable (like water), dinosaur_passable (walked through
+     * like air: harmless shallow fluids).
+     */
+    static int fluidFlags(boolean water, boolean lava, boolean dangerous, boolean swimmable, boolean passable) {
+        if (dangerous) return LAVA;
+        if (water || swimmable) return WATER;
+        if (lava) return LAVA;
+        return passable ? 0 : LAVA;
     }
 
     static boolean has(int kind, int flag) {

@@ -15,7 +15,7 @@ import java.util.*;
  * own, at its real scale and speeds: the waddle (walk, trot, flat out), turning, the belly-slide (tobogganing) and its
  * kicks, swimming at the surface, flying under water (cruising, hard, turning, diving and climbing), the porpoising leap
  * out of the water and back in, the ecstatic display (the bray), preening and mutual preening, the huddle, brooding the
- * egg on its feet, the peck, rest (sitting on its tarsi), sleep (on its belly), the death topple, the chick - 3 render
+ * egg on its feet, dancing to a jukebox, the peck, rest (sitting on its tarsi), sleep (on its belly), the death topple, the chick - 3 render
  * frames per tick, validating every part transform (finite, bounded) and measuring frame-to-frame jumps (pops).
  */
 public class KairukuHarness {
@@ -41,8 +41,10 @@ public class KairukuHarness {
     static int frames, problems;
     static float worstJump; static String worstWhere = "";
     static String phase = "";
-    static float speed, turnRate, headYaw, ikL, ikR, slide, huddle, brood, leap, leapPitch, dead;
+    static float speed, turnRate, headYaw, ikL, ikR, slide, huddle, brood, leap, leapPitch, dead, dance;
     static double rise, climbRate, vy;
+    /** The dance's loop phase for a snapshot (null: the world's clock). */
+    static Float danceLoop;
     /** Its real land speeds (blocks per tick): the waddle, a hurried waddle, flat out; the belly-slide; swimming. */
     static final float WALK = 0.034F, TROT = 0.044F, RUN = 0.054F, SLIDE = 0.12F, CRUISE = 0.16F, BURST = 0.30F;
     static final Map<String, Float> jumpByPhase = new LinkedHashMap<>();
@@ -91,6 +93,14 @@ public class KairukuHarness {
         // the huddle
         ease("huddle_in", () -> huddle, v -> huddle = v, 1); run("huddle", 60, 30); speed = WALK * 0.4F; run("huddle_shuffle", 20, 10); speed = 0;
         ease("huddle_out", () -> huddle, v -> huddle = v, 0);
+        // dancing to a jukebox: into it, a figure frame by frame (dance_c0..c9: one whole figure), out of it
+        ease("dance_in", () -> dance, v -> dance = v, 1); run("dance", 40, 10); cycle("dance", 10);
+        // (and the whole loop at 24 moments a figure - dance_p00..p71 - for the previews against the reference)
+        for (int i = 0; i < 24 * com.prehistoricreborn.client.model.KairukuDance.LOOP; i++) {
+            danceLoop = i / (24.0F * com.prehistoricreborn.client.model.KairukuDance.LOOP); snap(String.format("dance_p%02d", i));
+        }
+        danceLoop = null;
+        ease("dance_out", () -> dance, v -> dance = v, 0); run("dance_settle", 20, -1);
         // brooding the egg on its feet (the NEST state + its brood layer), nudging it
         state(IndominusState.NEST); ease("brood_in", () -> brood, v -> brood = v, 1); run("brood", 60, 40);
         action(IndominusAction.EGG_NUDGE, "act_brood_nudge"); state(IndominusState.IDLE); ease("brood_out", () -> brood, v -> brood = v, 0);
@@ -145,6 +155,7 @@ public class KairukuHarness {
         run("baby_idle", 60, 50); speed = WALK * 0.4F; run("baby_walk", 40, 30); speed = 0;
         ease("baby_huddle_in", () -> huddle, v -> huddle = v, 1); run("baby_huddle", 30, 20); ease("baby_huddle_out", () -> huddle, v -> huddle = v, 0);
         action(IndominusAction.CHIRP, "act_baby_call");
+        ease("baby_dance_in", () -> dance, v -> dance = v, 1); run("baby_dance", 20, 12); ease("baby_dance_out", () -> dance, v -> dance = v, 0);
 
         json.setLength(json.length() - 1);
         json.append("}");
@@ -207,7 +218,8 @@ public class KairukuHarness {
     }
 
     static void pose(float pt) {
-        poser.pose(rex.getAnimState(), pt, slide, huddle, brood, leap, leapPitch, dead, rex.tickCount + pt);
+        poser.pose(rex.getAnimState(), pt, slide, huddle, brood, leap, leapPitch, dead, rex.tickCount + pt, dance,
+                danceLoop != null ? danceLoop : com.prehistoricreborn.client.model.KairukuDance.loopPhase(rex.tickCount, pt));
     }
 
     static void render(float pt) {

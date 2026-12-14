@@ -3,7 +3,6 @@ package com.prehistoricreborn.entity.locomotion;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.PriorityQueue;
 
 /**
  * The dinosaurs' path planner: A* over block cells for a body of any size, with the moves a real animal has.
@@ -110,7 +109,7 @@ public final class GroundPlanner {
 
     // ================================================================================================= search
 
-    static final class N implements Comparable<N> {
+    static final class N {
         final int x, y, z;
         int ox, oz;
         /** Feet height of the body (the highest ground under its footprint); the node column's own floor. */
@@ -125,16 +124,13 @@ public final class GroundPlanner {
         double g = Double.MAX_VALUE, f;
         N parent;
         boolean closed;
+        /** Its place in the open heap (-1: not in it). */
+        int heap = -1;
 
         N(int x, int y, int z) {
             this.x = x;
             this.y = y;
             this.z = z;
-        }
-
-        @Override
-        public int compareTo(N o) {
-            return Double.compare(this.f, o.f);
         }
     }
 
@@ -144,6 +140,9 @@ public final class GroundPlanner {
         final Gait g;
         final Options o;
         final NodeMap nodes = new NodeMap();
+        final Edges edges = new Edges();
+        final Stand stand = new Stand(), stand2 = new Stand();
+        final boolean[] level = new boolean[4];
         final int w, h;
         /** Plants counted by the last columnCost / windowCost calls. */
         int plants;
@@ -220,15 +219,14 @@ public final class GroundPlanner {
         if (start == null) return null;
         start.g = 0.0D;
         start.f = heuristic(start, tx, ty, tz) * o.greed;
-        PriorityQueue<N> open = new PriorityQueue<>();
-        open.add(start);
+        OpenHeap open = new OpenHeap();
+        open.push(start);
         N best = start;
         double bestH = heuristic(start, tx, ty, tz);
         int expanded = 0;
-        List<Edge> out = new ArrayList<>(24);
+        Edges out = c.edges;
         while (!open.isEmpty()) {
             N n = open.poll();
-            if (n.closed) continue;
             n.closed = true;
             double hh = heuristic(n, tx, ty, tz);
             if (hh < bestH) {
@@ -237,19 +235,20 @@ public final class GroundPlanner {
             }
             if (atGoal(c, n, tx, ty, tz)) return new Result(trace(n), true, expanded);
             if (++expanded >= o.maxNodes) break;
-            out.clear();
+            out.size = 0;
             neighbours(c, n, out);
-            for (Edge e : out) {
-                N m = e.to;
+            for (int i = 0; i < out.size; i++) {
+                N m = out.to[i];
                 if (m.closed) continue;
                 if (Math.abs(m.x - start.x) > o.range || Math.abs(m.z - start.z) > o.range) continue;
-                double ng = n.g + e.cost;
+                double ng = n.g + out.cost[i];
                 if (ng < m.g) {
                     m.g = ng;
                     m.parent = n;
-                    m.how = e.how;
+                    m.how = out.how[i];
                     m.f = ng + heuristic(m, tx, ty, tz) * o.greed;
-                    open.add(m);
+                    if (m.heap >= 0) open.decreased(m);              // already queued: moved up in place (no copy)
+                    else open.push(m);
                 }
             }
         }
@@ -307,19 +306,32 @@ public final class GroundPlanner {
 
     // ================================================================================================= standing
 
-    /** Where a body can stand in a column. */
+    /**
+     * Where a body can stand in a column. findStand fills one of its search's two (Ctx#stand / Ctx#stand2) instead of
+     * making a new one for every column looked at - most of the planner's garbage - so a Stand is only good until the
+     * next findStand into the same one (node() copies what it needs).
+     */
     static final class Stand {
-        final int y;
-        final double floor;
-        final boolean swim, wade;
+        int y;
+        double floor;
+        boolean swim, wade;
         /** Wading: the top of the water column it stands in (NaN otherwise). */
         double waterTop = Double.NaN;
 
+        Stand() {
+        }
+
         Stand(int y, double floor, boolean swim, boolean wade) {
+            this.set(y, floor, swim, wade);
+        }
+
+        Stand set(int y, double floor, boolean swim, boolean wade) {
             this.y = y;
             this.floor = floor;
             this.swim = swim;
             this.wade = wade;
+            this.waterTop = Double.NaN;
+            return this;
         }
     }
 
@@ -354,6 +366,11 @@ public final class GroundPlanner {
      * bottom if shallow enough for the animal, else swimming at the surface).
      */
     static Stand findStand(Ctx c, int x, int z, double ref, double up, double down) {
+        return findStand(c, c.stand, x, z, ref, up, down);
+    }
+
+    /** findStand into a given Stand (two are needed at once: a leap's take-off and its landing). */
+    static Stand findStand(Ctx c, Stand into, int x, int z, double ref, double up, double down) {
         Terrain t = c.t;
         int top = floor(ref + up + EPS);
         int bottom = floor(ref - down - EPS);
@@ -366,29 +383,29 @@ public final class GroundPlanner {
                 int bed = y - d + 1;
                 double f = floorAt(t, x, bed, z);
                 if (!Double.isNaN(f) && (y + 1 - f) <= c.g.wadeDepth + EPS && f >= ref - down - EPS) {
-                    Stand w = new Stand(bed, f, false, true);
+                    Stand w = into.set(bed, f, false, true);
                     w.waterTop = y + 1.0D;
                     return w;
                 }
                 if (c.g.swimCost < 0.0D) return null;
-                return new Stand(y, y + 0.5D, true, false);
+                return into.set(y, y + 0.5D, true, false);
             }
             double f = floorAt(t, x, y, z);
             if (!Double.isNaN(f)) {
                 if (f <= ref + up + EPS && f >= ref - down - EPS) {
-                    if (!Terrain.has(k, Terrain.WATER)) return new Stand(y, f, false, false);
+                    if (!Terrain.has(k, Terrain.WATER)) return into.set(y, f, false, false);
                     // the bottom of water whose surface is above the cells looked at (a tall animal wading in deep water):
                     // still wading - or, too deep for it, swimming at the surface. (Taken for dry ground, the bottom of a
                     // pond gave a big wading animal no way up the bank: it only had its step height.)
                     int s = y;
                     while (s - y < 16 && Terrain.has(t.kind(x, s + 1, z), Terrain.WATER)) s++;
                     if (s + 1 - f <= c.g.wadeDepth + EPS) {
-                        Stand w = new Stand(y, f, false, true);
+                        Stand w = into.set(y, f, false, true);
                         w.waterTop = s + 1.0D;
                         return w;
                     }
                     if (c.g.swimCost < 0.0D) return null;
-                    return new Stand(s, s + 0.5D, true, false);
+                    return into.set(s, s + 0.5D, true, false);
                 }
             }
             if (Terrain.has(k, Terrain.COLLIDE) && !Terrain.has(k, Terrain.PLANT) && y < top) {
@@ -557,17 +574,103 @@ public final class GroundPlanner {
 
     // ================================================================================================= moves
 
-    /** A move from one node to another. */
-    private record Edge(N to, double cost, byte how) {
+    /** The moves out of one node, in parallel arrays reused by the whole search (no object per move). */
+    static final class Edges {
+        N[] to = new N[32];
+        double[] cost = new double[32];
+        byte[] how = new byte[32];
+        int size;
+
+        void add(N m, double c, byte h) {
+            if (this.size == this.to.length) {
+                this.to = java.util.Arrays.copyOf(this.to, this.size * 2);
+                this.cost = java.util.Arrays.copyOf(this.cost, this.size * 2);
+                this.how = java.util.Arrays.copyOf(this.how, this.size * 2);
+            }
+            this.to[this.size] = m;
+            this.cost[this.size] = c;
+            this.how[this.size] = h;
+            this.size++;
+        }
     }
 
-    private static void link(N m, double cost, byte how, List<Edge> out) {
-        out.add(new Edge(m, cost + m.cost, how));
+    /**
+     * The open set: a binary min-heap on f that knows each node's place, so a node reached more cheaply is moved up
+     * where it is (decrease-key). (A PriorityQueue took a second copy of the node instead - and changing f of the copy
+     * still in the queue left its heap out of order.)
+     */
+    static final class OpenHeap {
+        private N[] a = new N[256];
+        private int size;
+
+        boolean isEmpty() {
+            return this.size == 0;
+        }
+
+        void push(N n) {
+            if (this.size == this.a.length) this.a = java.util.Arrays.copyOf(this.a, this.size * 2);
+            this.a[this.size] = n;
+            n.heap = this.size++;
+            this.up(n.heap);
+        }
+
+        /** n's f went down. */
+        void decreased(N n) {
+            this.up(n.heap);
+        }
+
+        N poll() {
+            N top = this.a[0];
+            N last = this.a[--this.size];
+            this.a[this.size] = null;
+            if (this.size > 0) {
+                this.a[0] = last;
+                last.heap = 0;
+                this.down(0);
+            }
+            top.heap = -1;
+            return top;
+        }
+
+        private void up(int i) {
+            N n = this.a[i];
+            while (i > 0) {
+                int p = (i - 1) >>> 1;
+                N q = this.a[p];
+                if (q.f <= n.f) break;
+                this.a[i] = q;
+                q.heap = i;
+                i = p;
+            }
+            this.a[i] = n;
+            n.heap = i;
+        }
+
+        private void down(int i) {
+            N n = this.a[i];
+            int half = this.size >>> 1;
+            while (i < half) {
+                int l = 2 * i + 1, r = l + 1;
+                int m = r < this.size && this.a[r].f < this.a[l].f ? r : l;
+                N q = this.a[m];
+                if (n.f <= q.f) break;
+                this.a[i] = q;
+                q.heap = i;
+                i = m;
+            }
+            this.a[i] = n;
+            n.heap = i;
+        }
     }
 
-    private static void neighbours(Ctx c, N n, List<Edge> out) {
+    private static void link(N m, double cost, byte how, Edges out) {
+        out.add(m, cost + m.cost, how);
+    }
+
+    private static void neighbours(Ctx c, N n, Edges out) {
         Gait g = c.g;
-        boolean[] level = new boolean[4];                       // a plain step that way (for corner cutting)
+        boolean[] level = c.level;                              // a plain step that way (for corner cutting)
+        java.util.Arrays.fill(level, false);
         for (int d = 0; d < 8; d++) {
             int dx = DIRS[d][0], dz = DIRS[d][1];
             boolean diag = d >= 4;
@@ -641,7 +744,7 @@ public final class GroundPlanner {
     }
 
     /** Strides over a 1-block gap; leaps gaps and hops onto ledges. */
-    private static void tryJumps(Ctx c, N n, int dx, int dz, boolean diag, List<Edge> out) {
+    private static void tryJumps(Ctx c, N n, int dx, int dz, boolean diag, Edges out) {
         Gait g = c.g;
         if (g.strideGap <= 0 && !g.leaps()) return;
         double unit = diag ? SQRT2 : 1.0D;
@@ -665,7 +768,7 @@ public final class GroundPlanner {
                 // (a hop straight at the face would hit it on the way up: land a cell or two further in if need be)
                 for (int e = 1; e <= Math.max(1, maxD); e++) {
                     int ex = n.x + dx * e, ez = n.z + dz * e;
-                    Stand top = e == 1 ? s : findStand(c, ex, ez, s.floor, 0.3D, 0.3D);
+                    Stand top = e == 1 ? s : findStand(c, c.stand2, ex, ez, s.floor, 0.3D, 0.3D);
                     if (top == null || top.swim) return;
                     N m = node(c, ex, ez, top);
                     if (m == null || m.closed) return;

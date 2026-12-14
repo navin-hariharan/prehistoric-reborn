@@ -43,7 +43,11 @@ public final class CommonEvents {
     public static final Hook<LivingDeath> LIVING_DEATH = new Hook<>();
     /** A rider is about to get off its vehicle: any handler returning false keeps it on. */
     public static final Hook<Dismount> DISMOUNT = new Hook<>();
-    /** Damage about to be taken (after armour): handlers may lower it. */
+    /**
+     * Damage about to be taken: handlers may lower it. The amount is after armour and enchantment / potion protection,
+     * before absorption hearts - the same point on every loader (NeoForge LivingDamageEvent.Pre, Forge LivingDamageEvent,
+     * Fabric: LivingEntityMixin / PlayerMixin right after getDamageAfterMagicAbsorb).
+     */
     public static final Hook<LivingDamage> LIVING_DAMAGE = new Hook<>();
     /** The server stopped (single player: the world was closed). */
     public static final Hook<Runnable> SERVER_STOPPED = new Hook<>();
@@ -53,7 +57,11 @@ public final class CommonEvents {
     public static final Hook<PlaySound> PLAY_SOUND = new Hook<>();
     /** An explosion is detonating. */
     public static final Hook<ExplosionDetonate> EXPLOSION = new Hook<>();
-    /** After an entity ticked, server side (Forge: at the start of a living entity's tick - Forge has no post-tick entity event). */
+    /**
+     * After an entity ticked, server side: NeoForge EntityTickEvent.Post, Fabric right after its tick (ServerLevelMixin);
+     * Forge, which has no post-tick event for single entities, at the end of the level's tick for every living entity
+     * that ticked in it (PrehistoricRebornForge) - after the entity's own tick on every loader.
+     */
     public static final Hook<EntityTick> ENTITY_TICK = new Hook<>();
     /** A projectile hit something. */
     public static final Hook<ProjectileImpact> PROJECTILE_IMPACT = new Hook<>();

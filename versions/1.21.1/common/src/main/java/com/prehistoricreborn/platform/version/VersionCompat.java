@@ -7,6 +7,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 
 /**
  * Small helpers that hide Minecraft API differences between the versions the mod is built for (see
@@ -393,5 +394,14 @@ public final class VersionCompat {
         //$$ }
         //#endif
         return p;
+    }
+
+    /** A jukebox playing a song now (1.21+: its song player; before: the record playing flag). */
+    public static boolean jukeboxPlaying(JukeboxBlockEntity jukebox) {
+        //#if MC >= 12100
+        return jukebox.getSongPlayer().isPlaying();
+        //#else
+        //$$ return jukebox.isRecordPlaying();
+        //#endif
     }
 }
